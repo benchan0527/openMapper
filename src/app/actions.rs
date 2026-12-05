@@ -736,6 +736,10 @@ impl App {
                 }
             }
         }
+        // (OPENMAPPER_POCKET_BARE: nothing left selected, the bay seen as it is)
+        if std::env::var_os("OPENMAPPER_POCKET_BARE").is_some() {
+            self.ed.set_selection(Vec::new());
+        }
         // (from `OPENMAPPER_POCKET_VIEW=<distance>,<pitch>,<yaw>[,<dx>,<dy>]` if given: the
         // view's middle that far from the point)
         let view: Vec<f64> = std::env::var("OPENMAPPER_POCKET_VIEW").unwrap_or_default().split(',').filter_map(|x| x.trim().parse().ok()).collect();

@@ -89,9 +89,22 @@ fn chain_of_segs(file: &str, segs: &[Seg], road: &RoadLine, mirror: bool, lift: 
     }).collect()
 }
 
+/// The folder under `Splines\openMapper` a bay's types on the road type `rel` go into: the
+/// folders it lies in under `Splines`, joined (`Splines\Marcel\x.sli`: `Marcel`), in ASCII.
+fn pack_folder(rel: &str) -> String {
+    let parts: Vec<&str> = rel.split(['\\', '/']).filter(|p| !p.is_empty()).collect();
+    let dirs = &parts[..parts.len().saturating_sub(1)];
+    let dirs = if dirs.first().is_some_and(|d| d.eq_ignore_ascii_case("splines")) { &dirs[1..] } else { dirs };
+    let name = crate::omsi_name::ascii_stem(&dirs.join("_"));
+    if name.is_empty() { "Splines".into() } else { name }
+}
+
 /// Write `text` as `Splines\openMapper\<name>.sli` unless it is there already as it is.
-fn write_type(content: &std::path::Path, name: &str, text: &str) -> Result<String, String> {
-    let dir = content.join("Splines").join("openMapper");
+fn write_type(content: &std::path::Path, sub: &str, name: &str, text: &str) -> Result<String, String> {
+    let mut dir = content.join("Splines").join("openMapper");
+    if !sub.is_empty() {
+        dir = dir.join(sub);
+    }
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let path = dir.join(format!("{name}.sli"));
     let bytes = omsi_cfg::encode_text(&text.replace("\r\n", "\n").replace('\n', "\r\n"));
@@ -99,7 +112,7 @@ fn write_type(content: &std::path::Path, name: &str, text: &str) -> Result<Strin
         crate::hot::own_change();
         crate::doc::safe::write_atomic(&path, &bytes).map_err(|e| e.to_string())?;
     }
-    Ok(format!("Splines\\openMapper\\{name}.sli"))
+    Ok(if sub.is_empty() { format!("Splines\\openMapper\\{name}.sli") } else { format!("Splines\\openMapper\\{sub}\\{name}.sli") })
 }
 
 impl Editor {
@@ -115,8 +128,12 @@ impl Editor {
             let main = assets.spline_wait(main_rel, 3000).ok_or_else(|| tr("The road type could not be read", "Не удалось прочитать тип дороги").to_string())?;
             let text = omsi_cfg::vfs::read_text(&assets.resolve(main_rel)).map_err(|e| e.to_string())?;
             let t = bay::bay_texts(&text, pside, depth).ok_or_else(|| tr("This side of the road has no kerb and footway to move out: a bay is cut in behind a kerb", "На этой стороне дороги нет бордюра с тротуаром, которые можно отодвинуть: карман делается за бордюром").to_string())?;
-            // (the textures the road type names, beside the new types: they are read from there)
-            let tex_dir = content.join("Splines").join("openMapper").join("texture");
+            // (the textures the road type names, beside the new types: they are read from there.
+            // A folder of their own for each folder road types come from: packs name different
+            // pictures alike, and with one shared folder a bay's footway took another pack's
+            // `str_side1.bmp`, grass, that was there first)
+            let sub = pack_folder(main_rel);
+            let tex_dir = content.join("Splines").join("openMapper").join(&sub).join("texture");
             std::fs::create_dir_all(&tex_dir).map_err(|e| e.to_string())?;
             for m in &main.materials {
                 if let Some(tex) = &m.texture {
@@ -126,12 +143,12 @@ impl Editor {
             let stem = crate::omsi_name::ascii_stem(&std::path::Path::new(&main_rel.replace('\\', "/")).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default());
             let side = if pside >= 0.0 { "r" } else { "l" };
             // (no dot but the extension's: OMSI 2 reads no `_3.5m.sli`)
-            let stretch = write_type(&content, &format!("{stem}_bay_{side}_{}", format!("{depth:.1}m").replace('.', "_")), &t.stretch)?;
-            let footway = write_type(&content, &format!("{stem}_walk_{side}"), &t.footway)?;
+            let stretch = write_type(&content, &sub, &format!("{stem}_bay_{side}_{}", format!("{depth:.1}m").replace('.', "_")), &t.stretch)?;
+            let footway = write_type(&content, &sub, &format!("{stem}_walk_{side}"), &t.footway)?;
             let lane = match t.section.lane {
                 Some(l) => {
                     let w = (l.width.max(2.5) * 100.0).round() as i32;
-                    Some(write_type(&content, &format!("bay_lane_w{w}_h{}", (l.y * 100.0).round() as i32), &bay::lane_text(l.y, l.width.max(2.5)))?)
+                    Some(write_type(&content, "", &format!("bay_lane_w{w}_h{}", (l.y * 100.0).round() as i32), &bay::lane_text(l.y, l.width.max(2.5)))?)
                 }
                 None => None,
             };
@@ -446,5 +463,19 @@ fn add_stop(doc: &mut Document, file: &str, pos: DVec3, heading: f64, length: f6
     if let Some(t) = doc.tiles.get_mut(&k) {
         t.tile.objects.push(o);
         t.touch_content();
+    }
+}
+
+#[cfg(test)]
+mod pack_tests {
+    use super::pack_folder;
+
+    /// Each pack's bays get a folder of their own (and so their own pictures).
+    #[test]
+    fn bays_are_kept_by_the_folder_their_road_comes_from() {
+        assert_eq!(pack_folder("Splines\\Marcel\\str_2spur_8m_borkumer1.sli"), "Marcel");
+        assert_eq!(pack_folder("Splines\\ADDON_SimpleStreets\\Kerbs\\RQ_10,5.sli"), "ADDON_SimpleStreets_Kerbs");
+        assert_eq!(pack_folder("Splines\\RQ_10,5_2spur_7,5m.sli"), "Splines");
+        assert_ne!(pack_folder("Splines\\Moscow_Streets\\a.sli"), pack_folder("Splines\\Marcel\\a.sli"));
     }
 }

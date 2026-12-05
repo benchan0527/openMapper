@@ -335,10 +335,22 @@ pub fn bay_texts(text: &str, pside: f64, depth: f64) -> Option<Texts> {
     }
     let (ha, hb) = if s > 0.0 { (edge, edge + depth) } else { (edge - depth, edge) };
     let height = Item::new("[heightprofile]", &[num(ha), num(hb), num(road_h), num(road_h)]);
-    // (the profiles after the last profile, the height after the last height profile)
-    let last_profile = st.iter().rposition(|i| i.tag == "[profilepnt]" || i.tag == "[profile]").unwrap_or(st.len() - 1);
-    for (k, it) in add.into_iter().enumerate() {
-        st.insert(last_profile + 1 + k, it);
+    // (the profiles in order across, left to right, as the road's own: OMSI 2 and openOMSI
+    // cut the ground under a spline along its profiles joined end to end from the first one,
+    // so bands on the left put after the road made a hole of their own and the ground came
+    // up over the bay's sides. On the right they go after the last profile, on the left,
+    // outermost first, before the first)
+    if s > 0.0 {
+        let last_profile = st.iter().rposition(|i| i.tag == "[profilepnt]" || i.tag == "[profile]").unwrap_or(st.len() - 1);
+        for (k, it) in add.into_iter().enumerate() {
+            st.insert(last_profile + 1 + k, it);
+        }
+    } else {
+        let first_profile = st.iter().position(|i| i.tag == "[profile]").unwrap_or(st.len());
+        let outer_first: Vec<Item> = add.chunks(3).rev().flatten().cloned().collect();
+        for (k, it) in outer_first.into_iter().enumerate() {
+            st.insert(first_profile + k, it);
+        }
     }
     match st.iter().rposition(|i| i.tag == "[heightprofile]") {
         Some(h) => st.insert(h + 1, height),
@@ -844,6 +856,52 @@ mod tests {
         }).collect()
     }
 
+    /// How many runs the profiles make joined end to end, each from the first profile not yet
+    /// in one (as `omsi_geometry::terrain_hole_profiles` joins them).
+    fn cuts(text: &str) -> usize {
+        let all: Vec<_> = profiles(text).into_iter().filter(|g| g.len() >= 2).collect();
+        let mut used = vec![false; all.len()];
+        let mut n = 0;
+        while let Some(first) = used.iter().position(|u| !u) {
+            n += 1;
+            used[first] = true;
+            let mut last = first;
+            while let Some(j) = (0..all.len()).find(|&j| {
+                let (a, b) = (all[last].last().unwrap(), all[j][0]);
+                !used[j] && (a.0 - b.0).abs() < 0.01 && (a.1 - b.1).abs() < 0.01
+            }) {
+                used[j] = true;
+                last = j;
+            }
+        }
+        n
+    }
+
+    /// A stock road laid out as OMSI 2's are, its profiles left to right: a footway, a kerb, the
+    /// roadway, a kerb, a footway.
+    fn stock_text() -> String {
+        let mut t = String::from("[texture]\nside.bmp\n\n[texture]\nroad.bmp\n\n");
+        for (tex, a, b) in [(0, (-7.0, 0.25, 0.187), (-4.0, 0.25, 0.953)), (0, (-4.0, 0.25, 0.953), (-4.0, 0.1, 0.995)), (1, (-4.0, 0.1, 0.0), (4.0, 0.1, 1.0)), (0, (4.0, 0.1, 0.995), (4.0, 0.25, 0.953)), (0, (4.0, 0.25, 0.953), (7.0, 0.25, 0.187))] {
+            t += &format!("[profile]\n{tex}\n\n[profilepnt]\n{}\n{}\n{}\n0.2\n\n[profilepnt]\n{}\n{}\n{}\n0.2\n\n", a.0, a.1, a.2, b.0, b.1, b.2);
+        }
+        for (a, b, h) in [(-7.0, -4.0, 0.25), (-4.0, 4.0, 0.1), (4.0, 7.0, 0.25)] {
+            t += &format!("[heightprofile]\n{a}\n{b}\n{h}\n{h}\n\n");
+        }
+        t += "[path]\n0\n1.75\n0.1\n3.5\n0\n\n[path]\n0\n-1.75\n0.1\n3.5\n1\n\n[path]\n1\n5.5\n0.25\n2.5\n0\n\n[path]\n1\n-5.5\n0.25\n2.5\n1\n";
+        t
+    }
+
+    /// A stock road's bay on either side cuts the ground in one run across, as the road does.
+    #[test]
+    fn a_bay_on_a_stock_road_cuts_the_ground_in_one_run() {
+        let text = stock_text();
+        assert_eq!(cuts(&text), 1);
+        for pside in [1.0, -1.0] {
+            let t = bay_texts(&text, pside, 3.0).unwrap();
+            assert_eq!(cuts(&t.stretch), 1, "side {pside}: {}", t.stretch);
+        }
+    }
+
     fn profiles(text: &str) -> Vec<Vec<(f32, f32, f32, f32)>> {
         let mut out: Vec<Vec<(f32, f32, f32, f32)>> = Vec::new();
         for i in items_of(text) {
@@ -896,6 +954,11 @@ mod tests {
                 covered += (g[1].0 - g[0].0).abs();
             }
             assert!((covered - 3.0).abs() < 1e-3);
+            // the bay's asphalt joins the road's profiles end to end, as the games join them to
+            // cut the ground under a spline: no more separate cuts than the road had (bands
+            // on the left put after the road were cuts of their own, and the ground came up
+            // over a left-hand bay's sides)
+            assert!(cuts(&t.stretch) <= cuts(&text), "{} cuts, the road {} (side {sign})", cuts(&t.stretch), cuts(&text));
             // the lanes stay, the footway's path goes with it
             let paths = |t: &str| items_of(t).iter().filter(|i| i.tag == "[path]").map(|i| (i.value(0).unwrap() as i32, i.value(1).unwrap())).collect::<Vec<_>>();
             let (all, st_p, ft_p) = (paths(&text), paths(&t.stretch), paths(&t.footway));
