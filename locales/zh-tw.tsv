@@ -4944,3 +4944,51 @@ main road	主要道路
 give way	讓行
 never green	無綠燈
 green in stage	燈號階段綠燈
+More of the bar's buttons: the window is too narrow for them	工具列的更多按鈕：視窗太窄，放不下
+Customize the bar: add, remove and order its buttons (or right-click the bar)	自訂工具列：加入、移除及排列按鈕（或在工具列上按右鍵）
+(empty: add commands to it in Customize)	（空：在「自訂」中加入指令）
+Remove from the bar	從工具列移除
+Customize the bar…	自訂工具列…
+Names by the icons	圖示旁顯示名稱
+Reset the bar to default	將工具列還原為預設
+Standard	標準
+Customize the top bar	自訂頂部工具列
+Commands	指令
+Adding to the group	正加入群組
+Adding to the bar, before its right end	正加入工具列右端之前
+Switches on and off: shown pressed while on	開關切換：開啟時顯示為按下
+Already in the bar	已在工具列中
+Click + or double-click to add it	按 + 或連按兩下以加入
+The bar	工具列
+Names by the icons (icon and text)	圖示旁顯示名稱（圖示及文字）
+Drag the handles to change the order; right-click a command to put it in a group	拖動把手改變次序；在指令上按右鍵可放入群組
+Separator	分隔線
+A line between buttons	按鈕之間的線
+A button that opens a menu of commands: choose it, then add commands to it	開啟指令選單的按鈕：選取它，然後加入指令
+Right end	右端
+What comes after it stands at the bar's right end	其後的項目位於工具列右端
+Reset to default	還原預設
+The bar's buttons as openMapper first had them	openMapper 最初的工具列按鈕
+Layout	版面
+A new layout, starting from this one: switch between them by right-clicking the bar	以此為基礎的新版面：在工具列上按右鍵切換
+Delete this layout	刪除此版面
+Right end: what follows stands at the bar's right end	右端：後面的項目位於工具列右端
+The bar is empty: add commands from the list on the left	工具列是空的：從左邊清單加入指令
+Drag to move it	拖動以移動
+no such command	沒有此指令
+Its name is shown by its icon: click for the icon only	名稱顯示在圖示旁：按一下只顯示圖示
+Show its name by its icon	在圖示旁顯示名稱
+No groups yet: add one below	還沒有群組：在下方加入一個
+Into the group	放入群組
+The group's name, in its button's help	群組名稱，顯示在其按鈕的提示中
+Remove the group and its commands from the bar	從工具列移除此群組及其指令
+Commands chosen on the left go into this group: click to add to the bar instead	左邊選取的指令會放入此群組：按一下改為加入工具列
+Add the commands chosen on the left to this group	將左邊選取的指令加入此群組
+Add here	加到這裡
+Remove from the group	從群組移除
+Take it out of the group, onto the bar	移出群組，放到工具列
+Empty: choose Add here, then commands on the left	空：選「加到這裡」，再選左邊的指令
+In the panels	面板中
+Keyboard commands	鍵盤指令
+Hide objects	隱藏物件
+Hide roads and splines	隱藏道路與Spline

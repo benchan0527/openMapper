@@ -4949,3 +4949,51 @@ main road	huvudväg
 give way	lämnar företräde
 never green	aldrig grönt
 green in stage	grönt i fas
+More of the bar's buttons: the window is too narrow for them	Fler knappar i fältet: fönstret är för smalt för dem
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Anpassa fältet: lägg till, ta bort och ordna knappar (eller högerklicka på fältet)
+(empty: add commands to it in Customize)	(tom: lägg till kommandon i Anpassa)
+Remove from the bar	Ta bort från fältet
+Customize the bar…	Anpassa fältet…
+Names by the icons	Namn vid ikonerna
+Reset the bar to default	Återställ fältet till standard
+Standard	Standard
+Customize the top bar	Anpassa det övre fältet
+Commands	Kommandon
+Adding to the group	Läggs till i gruppen
+Adding to the bar, before its right end	Läggs till i fältet, före dess högra ände
+Switches on and off: shown pressed while on	Slås på och av: visas intryckt medan den är på
+Already in the bar	Redan i fältet
+Click + or double-click to add it	Klicka på + eller dubbelklicka för att lägga till
+The bar	Fältet
+Names by the icons (icon and text)	Namn vid ikonerna (ikon och text)
+Drag the handles to change the order; right-click a command to put it in a group	Dra i handtagen för att ändra ordningen; högerklicka på ett kommando för att lägga det i en grupp
+Separator	Avgränsare
+A line between buttons	En linje mellan knappar
+A button that opens a menu of commands: choose it, then add commands to it	En knapp som öppnar en meny med kommandon: välj den och lägg sedan till kommandon
+Right end	Högra änden
+What comes after it stands at the bar's right end	Det som kommer efter står vid fältets högra ände
+Reset to default	Återställ standard
+The bar's buttons as openMapper first had them	Fältets knappar som openMapper först hade dem
+Layout	Layout
+A new layout, starting from this one: switch between them by right-clicking the bar	En ny layout utifrån denna: växla mellan dem genom att högerklicka på fältet
+Delete this layout	Ta bort denna layout
+Right end: what follows stands at the bar's right end	Högra änden: det som följer står vid fältets högra ände
+The bar is empty: add commands from the list on the left	Fältet är tomt: lägg till kommandon från listan till vänster
+Drag to move it	Dra för att flytta
+no such command	inget sådant kommando
+Its name is shown by its icon: click for the icon only	Namnet visas vid ikonen: klicka för bara ikonen
+Show its name by its icon	Visa namnet vid ikonen
+No groups yet: add one below	Inga grupper än: lägg till en nedan
+Into the group	Till gruppen
+The group's name, in its button's help	Gruppens namn, i hjälpen för dess knapp
+Remove the group and its commands from the bar	Ta bort gruppen och dess kommandon från fältet
+Commands chosen on the left go into this group: click to add to the bar instead	Kommandon som väljs till vänster hamnar i den här gruppen: klicka för att lägga till i fältet
+Add the commands chosen on the left to this group	Lägg till kommandon som väljs till vänster i den här gruppen
+Add here	Hit
+Remove from the group	Ta bort från gruppen
+Take it out of the group, onto the bar	Ta ut ur gruppen, till fältet
+Empty: choose Add here, then commands on the left	Tom: välj Hit, sedan kommandon till vänster
+In the panels	I panelerna
+Keyboard commands	Tangentkommandon
+Hide objects	Dölj objekt
+Hide roads and splines	Dölj vägar och splines

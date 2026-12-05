@@ -4950,3 +4950,51 @@ main road	hoofdweg
 give way	voorrang geven
 never green	nooit groen
 green in stage	groen in fase
+More of the bar's buttons: the window is too narrow for them	Meer knoppen van de balk: het venster is te smal voor ze
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Balk aanpassen: knoppen toevoegen, verwijderen en ordenen (of rechtsklik op de balk)
+(empty: add commands to it in Customize)	(leeg: voeg er opdrachten aan toe in Aanpassen)
+Remove from the bar	Van de balk halen
+Customize the bar…	Balk aanpassen…
+Names by the icons	Namen bij de pictogrammen
+Reset the bar to default	Balk terugzetten naar standaard
+Standard	Standaard
+Customize the top bar	Bovenste balk aanpassen
+Commands	Opdrachten
+Adding to the group	Toevoegen aan de groep
+Adding to the bar, before its right end	Toevoegen aan de balk, voor het rechtereinde
+Switches on and off: shown pressed while on	Gaat aan en uit: ingedrukt getoond zolang aan
+Already in the bar	Al op de balk
+Click + or double-click to add it	Klik op + of dubbelklik om het toe te voegen
+The bar	De balk
+Names by the icons (icon and text)	Namen bij de pictogrammen (pictogram en tekst)
+Drag the handles to change the order; right-click a command to put it in a group	Sleep de grepen om de volgorde te wijzigen; rechtsklik op een opdracht om die in een groep te zetten
+Separator	Scheiding
+A line between buttons	Een lijn tussen knoppen
+A button that opens a menu of commands: choose it, then add commands to it	Een knop die een menu met opdrachten opent: kies hem en voeg er dan opdrachten aan toe
+Right end	Rechtereinde
+What comes after it stands at the bar's right end	Wat erna komt, staat aan het rechtereinde van de balk
+Reset to default	Terugzetten naar standaard
+The bar's buttons as openMapper first had them	De knoppen van de balk zoals openMapper ze eerst had
+Layout	Indeling
+A new layout, starting from this one: switch between them by right-clicking the bar	Een nieuwe indeling, uitgaande van deze: wissel met een rechtsklik op de balk
+Delete this layout	Deze indeling verwijderen
+Right end: what follows stands at the bar's right end	Rechtereinde: wat volgt staat aan het rechtereinde van de balk
+The bar is empty: add commands from the list on the left	De balk is leeg: voeg opdrachten toe uit de lijst links
+Drag to move it	Sleep om het te verplaatsen
+no such command	geen opdracht met deze naam
+Its name is shown by its icon: click for the icon only	De naam staat bij het pictogram: klik voor alleen het pictogram
+Show its name by its icon	De naam bij het pictogram tonen
+No groups yet: add one below	Nog geen groepen: voeg er hieronder een toe
+Into the group	In de groep
+The group's name, in its button's help	De naam van de groep, in de hulp van zijn knop
+Remove the group and its commands from the bar	De groep en zijn opdrachten van de balk halen
+Commands chosen on the left go into this group: click to add to the bar instead	Links gekozen opdrachten gaan naar deze groep: klik om ze aan de balk toe te voegen
+Add the commands chosen on the left to this group	Links gekozen opdrachten aan deze groep toevoegen
+Add here	Hierheen
+Remove from the group	Uit de groep halen
+Take it out of the group, onto the bar	Uit de groep halen, op de balk
+Empty: choose Add here, then commands on the left	Leeg: kies Hierheen, dan opdrachten links
+In the panels	In de panelen
+Keyboard commands	Toetsopdrachten
+Hide objects	Objecten verbergen
+Hide roads and splines	Wegen en splines verbergen

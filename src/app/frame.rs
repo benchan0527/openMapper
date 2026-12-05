@@ -495,6 +495,10 @@ impl App {
             self.prefs.snap = snap;
             self.prefs.save();
         }
+        if self.ui.quick != self.prefs.quick {
+            self.prefs.quick = self.ui.quick.clone();
+            self.prefs.save();
+        }
         let plant = self.ed.plant_settings(&self.prefs.plant);
         if plant != self.prefs.plant {
             self.prefs.plant = plant;

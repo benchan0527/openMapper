@@ -4947,3 +4947,51 @@ main road	principale
 give way	cédez
 never green	jamais vert
 green in stage	vert en phase
+More of the bar's buttons: the window is too narrow for them	Autres boutons de la barre : la fenêtre est trop étroite pour eux
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Personnaliser la barre : ajouter, retirer et ordonner ses boutons (ou clic droit sur la barre)
+(empty: add commands to it in Customize)	(vide : ajoutez-y des commandes dans Personnaliser)
+Remove from the bar	Retirer de la barre
+Customize the bar…	Personnaliser la barre…
+Names by the icons	Noms à côté des icônes
+Reset the bar to default	Rétablir la barre par défaut
+Standard	Standard
+Customize the top bar	Personnaliser la barre du haut
+Commands	Commandes
+Adding to the group	Ajout dans le groupe
+Adding to the bar, before its right end	Ajout dans la barre, avant son extrémité droite
+Switches on and off: shown pressed while on	S'active et se désactive : affiché enfoncé tant qu'actif
+Already in the bar	Déjà dans la barre
+Click + or double-click to add it	Cliquez sur + ou double-cliquez pour l'ajouter
+The bar	La barre
+Names by the icons (icon and text)	Noms à côté des icônes (icône et texte)
+Drag the handles to change the order; right-click a command to put it in a group	Faites glisser les poignées pour changer l'ordre ; clic droit sur une commande pour la mettre dans un groupe
+Separator	Séparateur
+A line between buttons	Une ligne entre les boutons
+A button that opens a menu of commands: choose it, then add commands to it	Un bouton qui ouvre un menu de commandes : choisissez-le, puis ajoutez-y des commandes
+Right end	Extrémité droite
+What comes after it stands at the bar's right end	Ce qui vient après se place à l'extrémité droite de la barre
+Reset to default	Rétablir par défaut
+The bar's buttons as openMapper first had them	Les boutons de la barre tels qu'openMapper les avait au départ
+Layout	Disposition
+A new layout, starting from this one: switch between them by right-clicking the bar	Une nouvelle disposition, à partir de celle-ci : passez de l'une à l'autre par un clic droit sur la barre
+Delete this layout	Supprimer cette disposition
+Right end: what follows stands at the bar's right end	Extrémité droite : ce qui suit se place à l'extrémité droite de la barre
+The bar is empty: add commands from the list on the left	La barre est vide : ajoutez des commandes depuis la liste de gauche
+Drag to move it	Faites glisser pour le déplacer
+no such command	commande inexistante
+Its name is shown by its icon: click for the icon only	Son nom est affiché à côté de l'icône : cliquez pour l'icône seule
+Show its name by its icon	Afficher son nom à côté de l'icône
+No groups yet: add one below	Pas encore de groupes : ajoutez-en un ci-dessous
+Into the group	Dans le groupe
+The group's name, in its button's help	Le nom du groupe, dans l'aide de son bouton
+Remove the group and its commands from the bar	Retirer le groupe et ses commandes de la barre
+Commands chosen on the left go into this group: click to add to the bar instead	Les commandes choisies à gauche vont dans ce groupe : cliquez pour ajouter plutôt à la barre
+Add the commands chosen on the left to this group	Ajouter les commandes choisies à gauche à ce groupe
+Add here	Ajouter ici
+Remove from the group	Retirer du groupe
+Take it out of the group, onto the bar	La sortir du groupe, sur la barre
+Empty: choose Add here, then commands on the left	Vide : choisissez Ajouter ici, puis des commandes à gauche
+In the panels	Dans les panneaux
+Keyboard commands	Commandes clavier
+Hide objects	Masquer les objets
+Hide roads and splines	Masquer les routes et les splines

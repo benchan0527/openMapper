@@ -4949,3 +4949,51 @@ main road	đường chính
 give way	nhường
 never green	không bao giờ xanh
 green in stage	xanh ở pha
+More of the bar's buttons: the window is too narrow for them	Các nút khác của thanh: cửa sổ quá hẹp để hiện chúng
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Tùy chỉnh thanh: thêm, bỏ và sắp xếp nút (hoặc nhấp phải vào thanh)
+(empty: add commands to it in Customize)	(trống: thêm lệnh vào trong Tùy chỉnh)
+Remove from the bar	Bỏ khỏi thanh
+Customize the bar…	Tùy chỉnh thanh…
+Names by the icons	Tên bên cạnh biểu tượng
+Reset the bar to default	Đưa thanh về mặc định
+Standard	Chuẩn
+Customize the top bar	Tùy chỉnh thanh trên cùng
+Commands	Lệnh
+Adding to the group	Đang thêm vào nhóm
+Adding to the bar, before its right end	Đang thêm vào thanh, trước đầu bên phải
+Switches on and off: shown pressed while on	Bật và tắt: hiện như được nhấn khi đang bật
+Already in the bar	Đã có trên thanh
+Click + or double-click to add it	Nhấp + hoặc nhấp đúp để thêm
+The bar	Thanh
+Names by the icons (icon and text)	Tên bên cạnh biểu tượng (biểu tượng và chữ)
+Drag the handles to change the order; right-click a command to put it in a group	Kéo tay nắm để đổi thứ tự; nhấp phải vào lệnh để đưa vào nhóm
+Separator	Đường phân cách
+A line between buttons	Một đường giữa các nút
+A button that opens a menu of commands: choose it, then add commands to it	Nút mở menu lệnh: chọn nó rồi thêm lệnh vào
+Right end	Đầu bên phải
+What comes after it stands at the bar's right end	Những gì sau nó nằm ở đầu bên phải của thanh
+Reset to default	Đưa về mặc định
+The bar's buttons as openMapper first had them	Các nút của thanh như openMapper có lúc đầu
+Layout	Bố cục
+A new layout, starting from this one: switch between them by right-clicking the bar	Bố cục mới dựa trên bố cục này: chuyển đổi bằng cách nhấp phải vào thanh
+Delete this layout	Xóa bố cục này
+Right end: what follows stands at the bar's right end	Đầu bên phải: những gì theo sau nằm ở đầu bên phải của thanh
+The bar is empty: add commands from the list on the left	Thanh trống: thêm lệnh từ danh sách bên trái
+Drag to move it	Kéo để di chuyển
+no such command	không có lệnh này
+Its name is shown by its icon: click for the icon only	Tên đang hiện bên cạnh biểu tượng: nhấp để chỉ hiện biểu tượng
+Show its name by its icon	Hiện tên bên cạnh biểu tượng
+No groups yet: add one below	Chưa có nhóm: thêm một nhóm bên dưới
+Into the group	Vào nhóm
+The group's name, in its button's help	Tên nhóm, trong lời gợi ý của nút
+Remove the group and its commands from the bar	Bỏ nhóm và các lệnh của nó khỏi thanh
+Commands chosen on the left go into this group: click to add to the bar instead	Lệnh chọn bên trái sẽ vào nhóm này: nhấp để thêm vào thanh
+Add the commands chosen on the left to this group	Thêm các lệnh chọn bên trái vào nhóm này
+Add here	Thêm vào đây
+Remove from the group	Bỏ khỏi nhóm
+Take it out of the group, onto the bar	Lấy ra khỏi nhóm, đặt lên thanh
+Empty: choose Add here, then commands on the left	Trống: chọn Thêm vào đây, rồi các lệnh bên trái
+In the panels	Trong các bảng
+Keyboard commands	Lệnh bàn phím
+Hide objects	Ẩn đối tượng
+Hide roads and splines	Ẩn đường và spline

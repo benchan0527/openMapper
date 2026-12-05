@@ -4949,3 +4949,51 @@ main road	principal
 give way	cedeix
 never green	mai verd
 green in stage	verd a la fase
+More of the bar's buttons: the window is too narrow for them	Més botons de la barra: la finestra és massa estreta per a ells
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Personalitza la barra: afegeix, treu i ordena els botons (o clic dret a la barra)
+(empty: add commands to it in Customize)	(buit: afegeix-hi ordres a Personalitza)
+Remove from the bar	Treu de la barra
+Customize the bar…	Personalitza la barra…
+Names by the icons	Noms al costat de les icones
+Reset the bar to default	Restableix la barra predeterminada
+Standard	Estàndard
+Customize the top bar	Personalitza la barra superior
+Commands	Ordres
+Adding to the group	S'afegeix al grup
+Adding to the bar, before its right end	S'afegeix a la barra, abans del seu extrem dret
+Switches on and off: shown pressed while on	S'activa i es desactiva: es mostra premut mentre és actiu
+Already in the bar	Ja és a la barra
+Click + or double-click to add it	Fes clic a + o doble clic per afegir-lo
+The bar	La barra
+Names by the icons (icon and text)	Noms al costat de les icones (icona i text)
+Drag the handles to change the order; right-click a command to put it in a group	Arrossega les nanses per canviar l'ordre; clic dret en una ordre per posar-la en un grup
+Separator	Separador
+A line between buttons	Una línia entre botons
+A button that opens a menu of commands: choose it, then add commands to it	Un botó que obre un menú d'ordres: tria'l i després afegeix-hi ordres
+Right end	Extrem dret
+What comes after it stands at the bar's right end	El que ve després queda a l'extrem dret de la barra
+Reset to default	Restableix el predeterminat
+The bar's buttons as openMapper first had them	Els botons de la barra com openMapper els tenia al principi
+Layout	Disposició
+A new layout, starting from this one: switch between them by right-clicking the bar	Una disposició nova a partir d'aquesta: canvia entre elles amb clic dret a la barra
+Delete this layout	Suprimeix aquesta disposició
+Right end: what follows stands at the bar's right end	Extrem dret: el que segueix queda a l'extrem dret de la barra
+The bar is empty: add commands from the list on the left	La barra és buida: afegeix ordres de la llista de l'esquerra
+Drag to move it	Arrossega per moure'l
+no such command	no existeix aquesta ordre
+Its name is shown by its icon: click for the icon only	El seu nom es mostra al costat de la icona: fes clic per deixar només la icona
+Show its name by its icon	Mostra el seu nom al costat de la icona
+No groups yet: add one below	Encara no hi ha grups: afegeix-ne un a sota
+Into the group	Al grup
+The group's name, in its button's help	El nom del grup, a l'ajuda del seu botó
+Remove the group and its commands from the bar	Treu el grup i les seves ordres de la barra
+Commands chosen on the left go into this group: click to add to the bar instead	Les ordres triades a l'esquerra van a aquest grup: fes clic per afegir a la barra
+Add the commands chosen on the left to this group	Afegeix a aquest grup les ordres triades a l'esquerra
+Add here	Afegeix aquí
+Remove from the group	Treu del grup
+Take it out of the group, onto the bar	Treu-lo del grup, a la barra
+Empty: choose Add here, then commands on the left	Buit: tria Afegeix aquí i després ordres a l'esquerra
+In the panels	Als panells
+Keyboard commands	Ordres de teclat
+Hide objects	Amaga els objectes
+Hide roads and splines	Amaga les carreteres i les splines

@@ -4947,3 +4947,51 @@ main road	Hauptstraße
 give way	Vorfahrt gewähren
 never green	nie grün
 green in stage	grün in Phase
+More of the bar's buttons: the window is too narrow for them	Weitere Schaltflächen der Leiste: das Fenster ist zu schmal für sie
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Leiste anpassen: Schaltflächen hinzufügen, entfernen und ordnen (oder Rechtsklick auf die Leiste)
+(empty: add commands to it in Customize)	(leer: im Fenster „Anpassen“ Befehle hinzufügen)
+Remove from the bar	Aus der Leiste entfernen
+Customize the bar…	Leiste anpassen…
+Names by the icons	Namen neben den Symbolen
+Reset the bar to default	Leiste auf Standard zurücksetzen
+Standard	Standard
+Customize the top bar	Obere Leiste anpassen
+Commands	Befehle
+Adding to the group	Wird hinzugefügt zur Gruppe
+Adding to the bar, before its right end	Wird zur Leiste hinzugefügt, vor ihrem rechten Ende
+Switches on and off: shown pressed while on	Schaltet ein und aus: gedrückt dargestellt, solange eingeschaltet
+Already in the bar	Schon in der Leiste
+Click + or double-click to add it	Auf + klicken oder doppelklicken, um ihn hinzuzufügen
+The bar	Die Leiste
+Names by the icons (icon and text)	Namen neben den Symbolen (Symbol und Text)
+Drag the handles to change the order; right-click a command to put it in a group	An den Griffen ziehen, um die Reihenfolge zu ändern; Rechtsklick auf einen Befehl, um ihn in eine Gruppe zu legen
+Separator	Trennlinie
+A line between buttons	Eine Linie zwischen Schaltflächen
+A button that opens a menu of commands: choose it, then add commands to it	Eine Schaltfläche, die ein Menü mit Befehlen öffnet: sie auswählen, dann Befehle hinzufügen
+Right end	Rechtes Ende
+What comes after it stands at the bar's right end	Was danach kommt, steht am rechten Ende der Leiste
+Reset to default	Auf Standard zurücksetzen
+The bar's buttons as openMapper first had them	Die Schaltflächen der Leiste, wie openMapper sie anfangs hatte
+Layout	Anordnung
+A new layout, starting from this one: switch between them by right-clicking the bar	Eine neue Anordnung, ausgehend von dieser: per Rechtsklick auf die Leiste zwischen ihnen wechseln
+Delete this layout	Diese Anordnung löschen
+Right end: what follows stands at the bar's right end	Rechtes Ende: was folgt, steht am rechten Ende der Leiste
+The bar is empty: add commands from the list on the left	Die Leiste ist leer: Befehle aus der Liste links hinzufügen
+Drag to move it	Ziehen, um es zu verschieben
+no such command	kein solcher Befehl
+Its name is shown by its icon: click for the icon only	Der Name steht neben dem Symbol: klicken für nur das Symbol
+Show its name by its icon	Den Namen neben dem Symbol zeigen
+No groups yet: add one below	Noch keine Gruppen: unten eine hinzufügen
+Into the group	In die Gruppe
+The group's name, in its button's help	Name der Gruppe, im Hilfetext ihrer Schaltfläche
+Remove the group and its commands from the bar	Die Gruppe und ihre Befehle aus der Leiste entfernen
+Commands chosen on the left go into this group: click to add to the bar instead	Links gewählte Befehle kommen in diese Gruppe: klicken, um stattdessen zur Leiste hinzuzufügen
+Add the commands chosen on the left to this group	Links gewählte Befehle zu dieser Gruppe hinzufügen
+Add here	Hierhin
+Remove from the group	Aus der Gruppe entfernen
+Take it out of the group, onto the bar	Aus der Gruppe nehmen, auf die Leiste
+Empty: choose Add here, then commands on the left	Leer: „Hierhin“ wählen, dann Befehle links
+In the panels	In den Panels
+Keyboard commands	Tastaturbefehle
+Hide objects	Objekte ausblenden
+Hide roads and splines	Straßen und Splines ausblenden

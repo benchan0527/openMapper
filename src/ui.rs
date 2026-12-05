@@ -297,6 +297,10 @@ pub struct UiState {
     pub recent_assets: Vec<String>,
     /// The preferences' sets of path rules kept under a name.
     pub rule_presets: Vec<crate::path_rules::Preset>,
+    /// The top bar's Quick Actions as the settings keep them (written back when changed).
+    pub quick: crate::quick::QuickBar,
+    /// The window that changes them.
+    pub quick_edit: quick_dialog::Customize,
     /// The selected object's file and whether its textures' PBR maps were made here.
     pub pbr_made: Option<(String, bool)>,
     /// The selected object's model, for its properties.
@@ -373,6 +377,8 @@ impl Default for UiState {
             history_open: false,
             favourites: Vec::new(),
             rule_presets: Vec::new(),
+            quick: Default::default(),
+            quick_edit: Default::default(),
             recent_assets: Vec::new(),
             pbr_made: None,
             obj_info: None,
@@ -651,6 +657,8 @@ fn theme_choice(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
 mod dialogs;
 mod editor_view;
 mod left_panel;
+mod quick_bar;
+mod quick_dialog;
 mod right_panel;
 mod welcome;
 pub use dialogs::*;
@@ -659,5 +667,7 @@ use left_panel::*;
 pub(crate) use right_panel::*;
 pub use welcome::*;
 
+#[cfg(test)]
+mod quick_tests;
 #[cfg(test)]
 mod tests;

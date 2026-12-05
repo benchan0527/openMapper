@@ -4949,3 +4949,51 @@ main road	สายหลัก
 give way	ให้ทาง
 never green	ไม่เคยเขียว
 green in stage	เขียวในเฟส
+More of the bar's buttons: the window is too narrow for them	ปุ่มอื่นของแถบ: หน้าต่างแคบเกินไป
+Customize the bar: add, remove and order its buttons (or right-click the bar)	ปรับแต่งแถบ: เพิ่ม ลบ และจัดลำดับปุ่ม (หรือคลิกขวาที่แถบ)
+(empty: add commands to it in Customize)	(ว่าง: เพิ่มคำสั่งในปรับแต่ง)
+Remove from the bar	นำออกจากแถบ
+Customize the bar…	ปรับแต่งแถบ…
+Names by the icons	ชื่อข้างไอคอน
+Reset the bar to default	คืนแถบเป็นค่าเริ่มต้น
+Standard	มาตรฐาน
+Customize the top bar	ปรับแต่งแถบด้านบน
+Commands	คำสั่ง
+Adding to the group	กำลังเพิ่มลงในกลุ่ม
+Adding to the bar, before its right end	กำลังเพิ่มลงในแถบ ก่อนปลายด้านขวา
+Switches on and off: shown pressed while on	เปิดและปิด: แสดงเป็นปุ่มที่ถูกกดขณะเปิด
+Already in the bar	อยู่ในแถบแล้ว
+Click + or double-click to add it	คลิก + หรือดับเบิลคลิกเพื่อเพิ่ม
+The bar	แถบ
+Names by the icons (icon and text)	ชื่อข้างไอคอน (ไอคอนและข้อความ)
+Drag the handles to change the order; right-click a command to put it in a group	ลากที่จับเพื่อเปลี่ยนลำดับ คลิกขวาที่คำสั่งเพื่อใส่ลงในกลุ่ม
+Separator	เส้นคั่น
+A line between buttons	เส้นระหว่างปุ่ม
+A button that opens a menu of commands: choose it, then add commands to it	ปุ่มที่เปิดเมนูคำสั่ง: เลือกปุ่มนี้แล้วเพิ่มคำสั่งลงไป
+Right end	ปลายด้านขวา
+What comes after it stands at the bar's right end	สิ่งที่อยู่ถัดไปจะอยู่ที่ปลายด้านขวาของแถบ
+Reset to default	คืนค่าเริ่มต้น
+The bar's buttons as openMapper first had them	ปุ่มของแถบแบบที่ openMapper มีตอนแรก
+Layout	เลย์เอาต์
+A new layout, starting from this one: switch between them by right-clicking the bar	เลย์เอาต์ใหม่ที่เริ่มจากอันนี้: สลับได้โดยคลิกขวาที่แถบ
+Delete this layout	ลบเลย์เอาต์นี้
+Right end: what follows stands at the bar's right end	ปลายด้านขวา: สิ่งที่ตามมาจะอยู่ที่ปลายด้านขวาของแถบ
+The bar is empty: add commands from the list on the left	แถบว่างเปล่า: เพิ่มคำสั่งจากรายการด้านซ้าย
+Drag to move it	ลากเพื่อย้าย
+no such command	ไม่มีคำสั่งนี้
+Its name is shown by its icon: click for the icon only	แสดงชื่อข้างไอคอนอยู่: คลิกเพื่อแสดงเฉพาะไอคอน
+Show its name by its icon	แสดงชื่อข้างไอคอน
+No groups yet: add one below	ยังไม่มีกลุ่ม: เพิ่มได้ด้านล่าง
+Into the group	ลงในกลุ่ม
+The group's name, in its button's help	ชื่อกลุ่ม ในคำแนะนำของปุ่ม
+Remove the group and its commands from the bar	นำกลุ่มและคำสั่งในกลุ่มออกจากแถบ
+Commands chosen on the left go into this group: click to add to the bar instead	คำสั่งที่เลือกทางซ้ายจะเข้ากลุ่มนี้: คลิกเพื่อเพิ่มลงแถบแทน
+Add the commands chosen on the left to this group	เพิ่มคำสั่งที่เลือกทางซ้ายลงในกลุ่มนี้
+Add here	เพิ่มที่นี่
+Remove from the group	นำออกจากกลุ่ม
+Take it out of the group, onto the bar	นำออกจากกลุ่มไปไว้บนแถบ
+Empty: choose Add here, then commands on the left	ว่าง: กดเพิ่มที่นี่ แล้วเลือกคำสั่งทางซ้าย
+In the panels	ในแผง
+Keyboard commands	คำสั่งแป้นพิมพ์
+Hide objects	ซ่อนวัตถุ
+Hide roads and splines	ซ่อนถนนและสไปลน์

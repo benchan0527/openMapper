@@ -4949,3 +4949,51 @@ main road	मुख्य
 give way	रास्ता दें
 never green	कभी हरा नहीं
 green in stage	हरा, चरण
+More of the bar's buttons: the window is too narrow for them	बार के और बटन: विंडो उनके लिए बहुत संकरी है
+Customize the bar: add, remove and order its buttons (or right-click the bar)	बार अनुकूलित करें: बटन जोड़ें, हटाएँ और क्रम बदलें (या बार पर राइट-क्लिक करें)
+(empty: add commands to it in Customize)	(खाली: अनुकूलित करें में इसमें कमांड जोड़ें)
+Remove from the bar	बार से हटाएँ
+Customize the bar…	बार अनुकूलित करें…
+Names by the icons	आइकन के पास नाम
+Reset the bar to default	बार को डिफ़ॉल्ट पर लौटाएँ
+Standard	मानक
+Customize the top bar	ऊपरी बार अनुकूलित करें
+Commands	कमांड
+Adding to the group	ग्रुप में जोड़ा जा रहा है
+Adding to the bar, before its right end	बार में, उसके दाएँ छोर से पहले जोड़ा जा रहा है
+Switches on and off: shown pressed while on	चालू और बंद होता है: चालू रहते दबा हुआ दिखता है
+Already in the bar	पहले से बार में है
+Click + or double-click to add it	जोड़ने के लिए + पर क्लिक करें या डबल-क्लिक करें
+The bar	बार
+Names by the icons (icon and text)	आइकन के पास नाम (आइकन और टेक्स्ट)
+Drag the handles to change the order; right-click a command to put it in a group	क्रम बदलने के लिए हैंडल खींचें; किसी कमांड पर राइट-क्लिक करके उसे ग्रुप में रखें
+Separator	विभाजक
+A line between buttons	बटनों के बीच एक रेखा
+A button that opens a menu of commands: choose it, then add commands to it	कमांड का मेनू खोलने वाला बटन: इसे चुनें, फिर इसमें कमांड जोड़ें
+Right end	दायाँ छोर
+What comes after it stands at the bar's right end	इसके बाद आने वाले बार के दाएँ छोर पर रहते हैं
+Reset to default	डिफ़ॉल्ट पर लौटाएँ
+The bar's buttons as openMapper first had them	बार के बटन जैसे openMapper में शुरू में थे
+Layout	लेआउट
+A new layout, starting from this one: switch between them by right-clicking the bar	इसी से शुरू होने वाला नया लेआउट: बार पर राइट-क्लिक करके बदलें
+Delete this layout	यह लेआउट हटाएँ
+Right end: what follows stands at the bar's right end	दायाँ छोर: आगे वाले बार के दाएँ छोर पर रहते हैं
+The bar is empty: add commands from the list on the left	बार खाली है: बाईं सूची से कमांड जोड़ें
+Drag to move it	खिसकाने के लिए खींचें
+no such command	ऐसी कोई कमांड नहीं
+Its name is shown by its icon: click for the icon only	इसका नाम आइकन के पास दिख रहा है: सिर्फ़ आइकन के लिए क्लिक करें
+Show its name by its icon	आइकन के पास इसका नाम दिखाएँ
+No groups yet: add one below	अभी कोई ग्रुप नहीं: नीचे एक जोड़ें
+Into the group	ग्रुप में
+The group's name, in its button's help	ग्रुप का नाम, उसके बटन की सहायता में
+Remove the group and its commands from the bar	ग्रुप और उसकी कमांड बार से हटाएँ
+Commands chosen on the left go into this group: click to add to the bar instead	बाईं ओर चुनी कमांड इस ग्रुप में जाती हैं: बार में जोड़ने के लिए क्लिक करें
+Add the commands chosen on the left to this group	बाईं ओर चुनी कमांड इस ग्रुप में जोड़ें
+Add here	यहाँ जोड़ें
+Remove from the group	ग्रुप से हटाएँ
+Take it out of the group, onto the bar	ग्रुप से निकालकर बार पर रखें
+Empty: choose Add here, then commands on the left	खाली: 'यहाँ जोड़ें' चुनें, फिर बाईं ओर की कमांड
+In the panels	पैनलों में
+Keyboard commands	कीबोर्ड कमांड
+Hide objects	ऑब्जेक्ट छिपाएँ
+Hide roads and splines	सड़कें और स्प्लाइन छिपाएँ

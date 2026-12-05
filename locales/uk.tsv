@@ -4947,3 +4947,51 @@ main road	головна
 give way	поступись
 never green	немає зеленого
 green in stage	зелений у фазі
+More of the bar's buttons: the window is too narrow for them	Інші кнопки панелі: вікно для них завузьке
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Налаштувати панель: додати, прибрати й упорядкувати кнопки (або правий клік по панелі)
+(empty: add commands to it in Customize)	(порожньо: додайте команди в «Налаштувати»)
+Remove from the bar	Прибрати з панелі
+Customize the bar…	Налаштувати панель…
+Names by the icons	Назви біля значків
+Reset the bar to default	Повернути панель за замовчуванням
+Standard	Стандартний
+Customize the top bar	Налаштування верхньої панелі
+Commands	Команди
+Adding to the group	Додається до групи
+Adding to the bar, before its right end	Додається на панель, перед її правим краєм
+Switches on and off: shown pressed while on	Вмикається й вимикається: натиснута, поки ввімкнена
+Already in the bar	Уже на панелі
+Click + or double-click to add it	Клацніть + або двічі по рядку, щоб додати
+The bar	Панель
+Names by the icons (icon and text)	Назви біля значків (значок і текст)
+Drag the handles to change the order; right-click a command to put it in a group	Тягніть за ручки, щоб змінити порядок; правий клік по команді: покласти її в групу
+Separator	Роздільник
+A line between buttons	Лінія між кнопками
+A button that opens a menu of commands: choose it, then add commands to it	Кнопка з меню команд: виберіть її й додавайте до неї команди
+Right end	Правий край
+What comes after it stands at the bar's right end	Те, що після нього, стоїть біля правого краю панелі
+Reset to default	За замовчуванням
+The bar's buttons as openMapper first had them	Кнопки панелі такими, якими вони були спочатку
+Layout	Набір
+A new layout, starting from this one: switch between them by right-clicking the bar	Новий набір, починаючи з цього: перемикаються правим кліком по панелі
+Delete this layout	Видалити цей набір
+Right end: what follows stands at the bar's right end	Правий край: наступне стоїть біля правого краю панелі
+The bar is empty: add commands from the list on the left	Панель порожня: додайте команди зі списку ліворуч
+Drag to move it	Тягніть, щоб перемістити
+no such command	немає такої команди
+Its name is shown by its icon: click for the icon only	Назву показано біля значка: клацніть, щоб лишити тільки значок
+Show its name by its icon	Показувати назву біля значка
+No groups yet: add one below	Груп поки немає: додайте внизу
+Into the group	У групу
+The group's name, in its button's help	Назва групи, у підказці її кнопки
+Remove the group and its commands from the bar	Прибрати групу та її команди з панелі
+Commands chosen on the left go into this group: click to add to the bar instead	Команди ліворуч додаються в цю групу: клацніть, щоб додавати на панель
+Add the commands chosen on the left to this group	Додавати вибрані ліворуч команди в цю групу
+Add here	Сюди
+Remove from the group	Прибрати з групи
+Take it out of the group, onto the bar	Вийняти з групи на панель
+Empty: choose Add here, then commands on the left	Порожньо: натисніть «Сюди», потім команди ліворуч
+In the panels	У панелях
+Keyboard commands	Команди клавіш
+Hide objects	Сховати об'єкти
+Hide roads and splines	Сховати дороги й сплайни

@@ -4949,3 +4949,51 @@ main road	jalan utama
 give way	beri jalan
 never green	tak pernah hijau
 green in stage	hijau di fase
+More of the bar's buttons: the window is too narrow for them	Tombol bilah lainnya: jendela terlalu sempit untuknya
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Sesuaikan bilah: tambah, hapus, dan urutkan tombol (atau klik kanan bilah)
+(empty: add commands to it in Customize)	(kosong: tambahkan perintah di Sesuaikan)
+Remove from the bar	Hapus dari bilah
+Customize the bar…	Sesuaikan bilah…
+Names by the icons	Nama di samping ikon
+Reset the bar to default	Kembalikan bilah ke bawaan
+Standard	Standar
+Customize the top bar	Sesuaikan bilah atas
+Commands	Perintah
+Adding to the group	Menambah ke grup
+Adding to the bar, before its right end	Menambah ke bilah, sebelum ujung kanannya
+Switches on and off: shown pressed while on	Nyala dan mati: tampak tertekan saat menyala
+Already in the bar	Sudah ada di bilah
+Click + or double-click to add it	Klik + atau klik dua kali untuk menambahkan
+The bar	Bilah
+Names by the icons (icon and text)	Nama di samping ikon (ikon dan teks)
+Drag the handles to change the order; right-click a command to put it in a group	Seret pegangan untuk mengubah urutan; klik kanan perintah untuk memasukkannya ke grup
+Separator	Pemisah
+A line between buttons	Garis di antara tombol
+A button that opens a menu of commands: choose it, then add commands to it	Tombol yang membuka menu perintah: pilih, lalu tambahkan perintah ke dalamnya
+Right end	Ujung kanan
+What comes after it stands at the bar's right end	Yang datang sesudahnya berada di ujung kanan bilah
+Reset to default	Kembalikan bawaan
+The bar's buttons as openMapper first had them	Tombol bilah seperti yang dimiliki openMapper semula
+Layout	Tata letak
+A new layout, starting from this one: switch between them by right-clicking the bar	Tata letak baru berdasarkan yang ini: beralih dengan klik kanan bilah
+Delete this layout	Hapus tata letak ini
+Right end: what follows stands at the bar's right end	Ujung kanan: yang berikutnya berada di ujung kanan bilah
+The bar is empty: add commands from the list on the left	Bilah kosong: tambahkan perintah dari daftar di kiri
+Drag to move it	Seret untuk memindahkan
+no such command	perintah tidak ada
+Its name is shown by its icon: click for the icon only	Namanya ditampilkan di samping ikon: klik untuk ikon saja
+Show its name by its icon	Tampilkan nama di samping ikon
+No groups yet: add one below	Belum ada grup: tambahkan di bawah
+Into the group	Ke grup
+The group's name, in its button's help	Nama grup, di bantuan tombolnya
+Remove the group and its commands from the bar	Hapus grup dan perintahnya dari bilah
+Commands chosen on the left go into this group: click to add to the bar instead	Perintah yang dipilih di kiri masuk ke grup ini: klik untuk menambah ke bilah
+Add the commands chosen on the left to this group	Tambahkan perintah yang dipilih di kiri ke grup ini
+Add here	Tambah di sini
+Remove from the group	Hapus dari grup
+Take it out of the group, onto the bar	Keluarkan dari grup, ke bilah
+Empty: choose Add here, then commands on the left	Kosong: pilih Tambah di sini, lalu perintah di kiri
+In the panels	Di panel
+Keyboard commands	Perintah papan ketik
+Hide objects	Sembunyikan objek
+Hide roads and splines	Sembunyikan jalan dan spline

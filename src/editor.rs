@@ -215,18 +215,6 @@ pub enum Xform {
 }
 
 impl Xform {
-    pub const ALL: [Xform; 4] = [Xform::Select, Xform::Move, Xform::Rotate, Xform::Scale];
-
-    pub fn icon(self) -> crate::icons::Icon {
-        use crate::icons::Icon;
-        match self {
-            Xform::Select => Icon::Select,
-            Xform::Move => Icon::Move,
-            Xform::Rotate => Icon::Rotate,
-            Xform::Scale => Icon::Scale,
-        }
-    }
-
     pub fn label(self) -> &'static str {
         match self {
             Xform::Select => tr("Select", "Выбор"),

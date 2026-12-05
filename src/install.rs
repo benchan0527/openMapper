@@ -132,6 +132,9 @@ pub struct Prefs {
     /// Sets of path rules kept under a name, to put on other roads (`crate::path_rules`).
     #[serde(default)]
     pub rule_presets: Vec<crate::path_rules::Preset>,
+    /// The top bar's buttons (Quick Actions) and their named layouts.
+    #[serde(default)]
+    pub quick: crate::quick::QuickBar,
 }
 
 /// The Objects tool's plant brush settings and selected mix, kept between runs.

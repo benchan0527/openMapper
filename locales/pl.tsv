@@ -4949,3 +4949,51 @@ main road	główna
 give way	ustępuje
 never green	nigdy zielone
 green in stage	zielone w fazie
+More of the bar's buttons: the window is too narrow for them	Pozostałe przyciski paska: okno jest dla nich za wąskie
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Dostosuj pasek: dodawaj, usuwaj i układaj przyciski (lub kliknij pasek prawym przyciskiem)
+(empty: add commands to it in Customize)	(pusta: dodaj do niej polecenia w Dostosuj)
+Remove from the bar	Usuń z paska
+Customize the bar…	Dostosuj pasek…
+Names by the icons	Nazwy przy ikonach
+Reset the bar to default	Przywróć domyślny pasek
+Standard	Standardowy
+Customize the top bar	Dostosuj górny pasek
+Commands	Polecenia
+Adding to the group	Dodawanie do grupy
+Adding to the bar, before its right end	Dodawanie do paska, przed jego prawym końcem
+Switches on and off: shown pressed while on	Włącza się i wyłącza: wciśnięty, gdy włączony
+Already in the bar	Już na pasku
+Click + or double-click to add it	Kliknij + lub kliknij dwukrotnie, aby dodać
+The bar	Pasek
+Names by the icons (icon and text)	Nazwy przy ikonach (ikona i tekst)
+Drag the handles to change the order; right-click a command to put it in a group	Przeciągaj uchwyty, aby zmienić kolejność; prawy klik na poleceniu: włóż je do grupy
+Separator	Separator
+A line between buttons	Linia między przyciskami
+A button that opens a menu of commands: choose it, then add commands to it	Przycisk otwierający menu poleceń: wybierz go, a potem dodawaj do niego polecenia
+Right end	Prawy koniec
+What comes after it stands at the bar's right end	To, co po nim, stoi przy prawym końcu paska
+Reset to default	Przywróć domyślne
+The bar's buttons as openMapper first had them	Przyciski paska takie, jakie openMapper miał na początku
+Layout	Układ
+A new layout, starting from this one: switch between them by right-clicking the bar	Nowy układ, zaczynając od tego: przełączaj prawym kliknięciem paska
+Delete this layout	Usuń ten układ
+Right end: what follows stands at the bar's right end	Prawy koniec: to, co dalej, stoi przy prawym końcu paska
+The bar is empty: add commands from the list on the left	Pasek jest pusty: dodaj polecenia z listy po lewej
+Drag to move it	Przeciągnij, aby przesunąć
+no such command	nie ma takiego polecenia
+Its name is shown by its icon: click for the icon only	Nazwa jest pokazana przy ikonie: kliknij, by zostawić samą ikonę
+Show its name by its icon	Pokazuj nazwę przy ikonie
+No groups yet: add one below	Nie ma jeszcze grup: dodaj jedną poniżej
+Into the group	Do grupy
+The group's name, in its button's help	Nazwa grupy, w podpowiedzi jej przycisku
+Remove the group and its commands from the bar	Usuń grupę i jej polecenia z paska
+Commands chosen on the left go into this group: click to add to the bar instead	Polecenia wybrane po lewej trafiają do tej grupy: kliknij, by dodawać na pasek
+Add the commands chosen on the left to this group	Dodawaj polecenia wybrane po lewej do tej grupy
+Add here	Tutaj
+Remove from the group	Usuń z grupy
+Take it out of the group, onto the bar	Wyjmij z grupy na pasek
+Empty: choose Add here, then commands on the left	Pusta: wybierz Tutaj, potem polecenia po lewej
+In the panels	W panelach
+Keyboard commands	Polecenia klawiszy
+Hide objects	Ukryj obiekty
+Hide roads and splines	Ukryj drogi i splajny
