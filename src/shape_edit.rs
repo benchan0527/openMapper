@@ -105,6 +105,10 @@ pub struct Session {
     pub export_over: bool,
     /// The object's `texture` folder.
     pub tex_dir: std::path::PathBuf,
+    /// Its mesh as the view draws it while the files are behind it, with its pictures (made
+    /// again with the mesh; the pictures are the ones the map's objects share, never read
+    /// again for a move).
+    pub live: Option<std::sync::Arc<crate::assets::ObjectModel>>,
 }
 
 impl Session {
@@ -144,6 +148,7 @@ impl Session {
             export_size: 1024,
             export_over: true,
             tex_dir,
+            live: None,
         }
     }
 
@@ -659,11 +664,15 @@ impl Session {
 
     // ------------------------------------------------------------------------- drawing
 
-    /// The shape as the view shows it: its mesh solid (tinted as its texture runs) while its
-    /// files are behind it; in the vertex mode its triangles, outline, holes and vertices.
+    /// The shape as the view shows it: its mesh with its pictures while its files are behind
+    /// it (solid, tinted as its texture runs, until that is made); in the vertex mode its
+    /// triangles, outline, holes and vertices.
     pub fn extras(&self, view: &View, x: &mut FrameExtras) {
         let eye = view.cam.eye();
-        if self.drawn_here() {
+        if let (true, Some(model)) = (self.drawn_here(), &self.live) {
+            x.live.push(crate::render::LiveModel { key: format!("\u{4}{}", self.rel.to_lowercase()), model: model.clone(), place: self.place, sel: self.inst });
+            x.resized.push((self.inst, DVec3::ZERO));
+        } else if self.drawn_here() {
             let light = Vec3::new(0.35, -0.45, 0.82).normalize();
             let look = self.shape().look;
             if let Some(mesh) = self.src.model.parts.first().map(|p| &p.mesh) {

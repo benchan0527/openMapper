@@ -104,8 +104,9 @@ impl App {
             }
         }
         log::info!("camera at ({:.1}, {:.1}, {:.1}), tile size {:.2} m, {} tiles", self.cam.target.x, self.cam.target.y, self.cam.target.z, tile_size(), keys.len());
+        let same = self.ed.doc.as_ref().is_some_and(|d| d.dir == doc.dir);
         if let Some(g) = &mut self.gfx {
-            g.renderer.reset_map();
+            g.renderer.reset_map(same);
         }
         self.crossing.map_gone();
         self.ed.open(doc);
@@ -1062,11 +1063,12 @@ impl App {
     pub(super) fn set_season(&mut self, f: Option<&'static str>) {
         self.ui.season = f;
         omsi_texture::set_season_folder(f.map(str::to_string));
+        // (read again in place: the view keeps the summer's models until the season's are read)
         if let Some(a) = &mut self.assets {
-            a.clear();
+            a.refresh(crate::assets::Scope::All);
         }
         if let Some(g) = &mut self.gfx {
-            g.renderer.reset_models();
+            g.renderer.refresh_models(None);
         }
     }
 
@@ -1112,19 +1114,33 @@ impl App {
         }
     }
 
+    /// The content read again: the catalogue, and the models and pictures in place - the view
+    /// draws the ones it has until their new reads are here, and replaces each then.
     pub(super) fn reload_content(&mut self) {
+        self.reload_changed(None);
+    }
+
+    /// The content files that changed on disk read again (None: all of it): only the models and
+    /// pictures they bear on, in place (see `reload_content`); the catalogue and the ground
+    /// textures' list only when files of theirs changed.
+    pub(super) fn reload_changed(&mut self, changed: Option<&[(PathBuf, bool)]>) {
         let Some(roots) = &self.roots else { return };
         omsi_cfg::content_changed();
-        self.lib.start_scan(roots);
-        if let Some(a) = &mut self.assets {
-            a.clear();
+        let named = |exts: &[&str]| changed.is_none_or(|c| c.iter().any(|(p, _)| p.extension().is_some_and(|e| exts.iter().any(|x| e.eq_ignore_ascii_case(x)))));
+        if named(&["sco", "sli", "cfg", "x", "o3d", "bmp", "png", "jpg", "jpeg", "dds", "tga"]) {
+            self.lib.start_scan(roots);
         }
+        let scope = changed.map_or(crate::assets::Scope::All, crate::assets::Scope::Files);
+        let read = self.assets.as_mut().map(|a| a.refresh(scope)).unwrap_or_default();
+        log::info!("content read again: {} objects{}", read.len(), changed.map(|c| format!(" for {} files changed", c.len())).unwrap_or_default());
         if let Some(g) = &mut self.gfx {
-            g.renderer.reset_models();
-            g.renderer.thumbs.clear();
+            g.renderer.refresh_models(changed.map(|_| read.as_slice()));
         }
-        let roots = roots.clone();
-        self.scan_textures(&roots);
+        // (the ground textures' list: a picture came or went)
+        if changed.is_none_or(|c| c.iter().any(|(p, came)| *came && p.extension().is_some_and(|e| ["bmp", "png", "jpg", "jpeg", "dds", "tga"].iter().any(|x| e.eq_ignore_ascii_case(x))))) {
+            let roots = roots.clone();
+            self.scan_textures(&roots);
+        }
         self.ui.pbr_made = None;
     }
 
@@ -1703,13 +1719,10 @@ impl App {
                 }
             }
             Action::CrossingSaved(rel) => {
-                // (only this object's files were written: read its model again, but not the
-                // catalogue, the other models or the whole map)
-                if let Some(roots) = &self.roots {
-                    let (dir, _) = crate::editable::folder_of(roots, &rel);
-                    if let Some(g) = &mut self.gfx {
-                        g.renderer.forget_model(&rel, &dir);
-                    }
+                // (only this object's files were written: its model is read again, in place,
+                // but not the catalogue, the other models or the whole map)
+                if let Some(g) = &mut self.gfx {
+                    g.renderer.model_written(&rel);
                 }
             }
             Action::Timetable => self.tt.open = !self.tt.open,

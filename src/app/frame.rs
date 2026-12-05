@@ -41,9 +41,9 @@ impl App {
         }
         // (what a running openOMSI writes into the content folder is not the catalogue's news)
         let game_runs = self.drive.is_running();
-        if !self.prefs.content_watch_off && self.hot.as_ref().map(|h| h.poll()).unwrap_or(false) && !game_runs {
-            log::info!("content files changed on disk: reading them again");
-            self.reload_content();
+        if let Some(changed) = self.hot.as_ref().and_then(|h| h.poll()).filter(|_| !self.prefs.content_watch_off && !game_runs) {
+            log::info!("content files changed on disk: reading {} of them again", changed.len());
+            self.reload_changed(Some(&changed));
             self.ed.toast(tr("Files changed on disk: the catalogue and models are updated", "Файлы на диске изменились: каталог и модели обновлены"));
         }
         // (the switches on offer, once the library is read)
@@ -542,6 +542,9 @@ impl App {
                 let y0 = (v.min.y * ppp).clamp(0.0, h - 1.0);
                 let vp = [x0, y0, (v.width() * ppp).min(w - x0).max(1.0), (v.height() * ppp).min(h - y0).max(1.0)];
                 g.renderer.draw(&g.gpu, &mut enc, &scene_view, &self.cam, &extras, vp);
+                if crate::render::trace::on() {
+                    log::info!("flicker trace: frame {} {:?}, solid {}, loading {}", self.frames, g.renderer.drawable(), extras.solid.len(), assets.pending);
+                }
                 if crate::render::profile::gpu() {
                     g.renderer.time_gpu(&g.gpu, &self.cam, &extras, vp);
                 }
@@ -689,6 +692,23 @@ impl App {
                             self.tt.demo(&mut self.ed, self.roots.as_ref());
                             self.save();
                         }
+                    }
+                }
+            }
+            // OPENMAPPER_RELOAD=<frame>[,<frame>…]: the content read again at those frames, as
+            // the hot reload and the import do; `map@<frame>`: the map opened again from disk, as
+            // Reload from disk does (what the view keeps drawing meanwhile: OPENMAPPER_FLICKER)
+            if let Ok(v) = std::env::var("OPENMAPPER_RELOAD") {
+                for f in v.split(',').map(str::trim) {
+                    let (map, at) = f.strip_prefix("map@").map_or((false, f), |a| (true, a));
+                    if at.parse::<u64>().ok() != Some(self.frames) {
+                        continue;
+                    }
+                    log::info!("reload check: {} at frame {}", if map { "the map opened again" } else { "the content read again" }, self.frames);
+                    if !map {
+                        self.reload_content();
+                    } else if let Some(dir) = self.ed.doc.as_ref().map(|d| d.dir.clone()) {
+                        self.open_map(&dir.join("global.cfg"));
                     }
                 }
             }

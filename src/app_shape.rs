@@ -26,6 +26,15 @@ impl App {
         {
             self.shape_hook(&h);
         }
+        // OPENMAPPER_SHAPE_MOVE=<from>,<frames>,<metres>: the selected shape moved that far along
+        // x each frame for that many frames from that one, as a drag moves it (what the view
+        // draws meanwhile: OPENMAPPER_FLICKER)
+        if let Some(v) = std::env::var("OPENMAPPER_SHAPE_MOVE").ok().map(|v| v.split(',').filter_map(|x| x.trim().parse::<f64>().ok()).collect::<Vec<_>>())
+            && v.len() == 3
+            && (v[0]..v[0] + v[1]).contains(&(self.frames as f64))
+        {
+            self.ed.move_selection_by(DVec2::new(v[2], 0.0));
+        }
         // (an outline clicked out on the map: the shape made of it)
         if let Some(pts) = self.ed.shape_new.take()
             && let Err(e) = self.new_shape(&pts)
@@ -516,13 +525,13 @@ fn save_presets(roots: &crate::install::Roots, presets: &[(String, crate::shape:
 
 /// The shape's mesh made again: with Fit To Mesh on, laid on what is under it (gathered again
 /// for each new drag, and once it is a few seconds old; one drag keeps it).
-fn build(s: &mut Session, doc: Option<&crate::doc::Document>, assets: Option<&mut crate::assets::Assets>, hide: [bool; 3], held: bool) {
+fn build(s: &mut Session, doc: Option<&crate::doc::Document>, mut assets: Option<&mut crate::assets::Assets>, hide: [bool; 3], held: bool) {
     let fit = s.shape().fit.on;
     if fit {
         let (lo, hi) = world_box(s);
         let old = !held && !s.dragging() && s.cover_at.elapsed().as_secs_f32() > 2.0;
         let fresh = !s.cover_stale && !old && s.cover.as_ref().is_some_and(|c| c.contains(lo, hi));
-        if let (false, Some(doc), Some(assets)) = (fresh, doc, assets) {
+        if let (false, Some(doc), Some(assets)) = (fresh, doc, assets.as_deref_mut()) {
             s.cover = Some(Cover::gather(doc, assets, lo, hi, Some(s.inst), hide));
             s.cover_stale = false;
             s.cover_at = std::time::Instant::now();
@@ -539,6 +548,11 @@ fn build(s: &mut Session, doc: Option<&crate::doc::Document>, assets: Option<&mu
         _ => s.build(None),
     }
     s.cover = cover;
+    // (what the view draws until the files are written: this mesh, with the pictures the
+    // written object will show - put up once, not read again for each move)
+    if let (Some(a), Some(dir)) = (assets.as_deref(), s.tex_dir.parent()) {
+        s.live = Some(std::sync::Arc::new(a.object_in_memory(dir, &s.src.model, s.shape().surface)));
+    }
 }
 
 /// The UV layout of these triangles written to `path`: an SVG drawing if it ends so, else a
