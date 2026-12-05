@@ -5141,3 +5141,82 @@ Remove the objects afterwards	Potem usuń obiekty
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Wł.: obiekty znikają, gdy grunt przyjmie ich kształt. Wył.: zostają na miejscu (stojący na gruncie zachowuje swoją wysokość)
 Turn into ground	Zamień w grunt
 The picked objects become the ground, as set above. One undo step	Wybrane obiekty stają się gruntem, jak ustawiono powyżej. Jeden krok cofnięcia
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Łuk jest zbyt ciasny dla rzędów po jego wewnętrznej stronie: narysuj go szerzej lub zbliż rzędy
+Add the spline types of the set first (pick one in the catalogue, then Add)	Najpierw dodaj typy spline'ów zestawu (wybierz jeden w katalogu, potem Dodaj)
+Splines laid side by side:	Spline'ów ułożonych obok siebie:
+The set leaves the map: add tiles there first	Zestaw wychodzi poza mapę: najpierw dodaj tam kafelki
+Build splines side by side	Budowa spline'ów obok siebie
+Select the reference spline first, then the others	Najpierw zaznacz spline odniesienia, potem pozostałe
+Make parallel	Ustaw równolegle
+No room between the reference and the farthest spline for those between	Między odniesieniem a najdalszym spline'em nie ma miejsca na te pośrodku
+The reference spline is not selected	Spline odniesienia nie jest zaznaczony
+Select the reference and at least one other road that is not linked to it	Zaznacz odniesienie i co najmniej jedną inną drogę, która nie jest z nim powiązana
+A selected spline lies on the reference: move it to one side first	Zaznaczony spline leży na odniesieniu: najpierw przesuń go w bok
+A selected spline runs across the reference, not along it	Zaznaczony spline biegnie w poprzek odniesienia, a nie wzdłuż niego
+A bend of the reference is too tight for a spline that far on its inner side	Łuk odniesienia jest zbyt ciasny dla spline'u tak daleko po jego wewnętrznej stronie
+The spline would leave the map: add tiles there first	Spline wyszedłby poza mapę: najpierw dodaj tam kafelki
+A set needs two rows or more	Zestaw potrzebuje co najmniej dwóch rzędów
+The rows alone are wider than that	Same rzędy są już szersze
+Multi-Spline Tool	Narzędzie wielu spline'ów
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Rysuj kilka spline'ów obok siebie naraz (chodnik, droga, tor tramwajowy, chodnik): wypisz typy spline'ów od lewej do prawej z odstępami między nimi, potem kliknij, gdzie zestaw się zaczyna i dokąd biegnie. Każdy rząd jest układany dokładnie równolegle do narysowanej linii, także na łukach, na tych samych wysokościach; końce, które trafią na wolny koniec drogi, są z nim łączone. Jedno cofnięcie usuwa cały zestaw
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Kliknij, gdzie zestaw się zaczyna i dokąd biegnie; zacznij na wolnym końcu drogi, aby ją kontynuować. Shift: prosto. Prawy klik lub Esc kończy
+Sets kept by name	Zestawy zapisane pod nazwą
+No sets kept yet	Brak zapisanych zestawów
+Kept sets…	Zapisane zestawy…
+Put a set kept before in place of the one shown	Wstaw wcześniej zapisany zestaw w miejsce pokazanego
+The name the set is kept under	Nazwa, pod którą zestaw jest zapisywany
+Keep this set under the name (one of that name is replaced)	Zapisz zestaw pod tą nazwą (zestaw o tej nazwie zostanie zastąpiony)
+Forget the set of this name	Zapomnij zestaw o tej nazwie
+No content folder	Brak folderu z zawartością
+Set kept:	Zestaw zapisany:
+Set forgotten:	Zestaw zapomniany:
+The sets could not be written:	Nie udało się zapisać zestawów:
+Splines from left to right across the way you draw:	Spline'y od lewej do prawej w poprzek kierunku rysowania:
+Free space between this row's edge and the edge of the row before it	Wolne miejsce między krawędzią tego rzędu a krawędzią poprzedniego
+Distance from the centre line of the row before it to this one's	Odległość od osi poprzedniego rzędu do osi tego
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Odbicie lustrzane: lewa i prawa strona zamienione (krawężnik chodnika zwrócony do drogi)
+Runs against the way you draw (the other carriageway, the other track)	Biegnie przeciwnie do kierunku rysowania (druga jezdnia, drugi tor)
+One place to the left	O jedno miejsce w lewo
+One place to the right	O jedno miejsce w prawo
+Make it the type chosen in the catalogue	Zmień na typ wybrany w katalogu
+Take this row out of the set	Usuń ten rząd z zestawu
+Add the chosen type	Dodaj wybrany typ
+Add the spline type chosen in the catalogue as a new row on the right of the set	Dodaj typ spline'u wybrany w katalogu jako nowy rząd po prawej stronie zestawu
+Pick a spline type in the catalogue first	Najpierw wybierz typ spline'u w katalogu
+Each gap is the free space from one row's edge to the next one's	Każdy odstęp to wolne miejsce od krawędzi jednego rzędu do krawędzi następnego
+Each gap is the distance from one row's centre line to the next one's	Każdy odstęp to odległość od osi jednego rzędu do osi następnego
+Line drawn	Rysowana linia
+middle of the set	środek zestawu
+row	rząd
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Linia, którą rysujesz myszą: środek całego zestawu lub oś jednego rzędu
+Same gap for all	Jednakowy odstęp
+The gap to give every row	Odstęp dla każdego rzędu
+Give every row this gap	Ustaw ten odstęp wszystkim rzędom
+Total width	Szerokość całkowita
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Jak szeroki ma być cały zestaw: od zewnętrznej krawędzi do zewnętrznej krawędzi (odstępy między krawędziami) lub od pierwszej osi do ostatniej
+Make the gaps equal so the set is this wide	Wyrównaj odstępy, aby zestaw miał tę szerokość
+Width of the set:	Szerokość zestawu:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Pozostałe zaznaczone drogi i spline'y ułożone na nowo dokładnie równolegle do zaznaczonego jako pierwszy (odniesienia) na odcinku, na którym biegną obok niego: ręcznie rysowane chodniki, tory i jezdnie zostają wyrównane. Każdy zachowuje swój typ, kierunek i powiązania
+none (select a spline first)	brak (najpierw zaznacz spline)
+Reference:	Odniesienie:
+The spline selected first stays as it is; the others line up with it	Spline zaznaczony jako pierwszy zostaje bez zmian; pozostałe wyrównują się do niego
+Keep distances	Zachowaj odległości
+Each stays about as far from the reference as it is now, made exactly parallel	Każdy zostaje mniej więcej w tej samej odległości od odniesienia co teraz, ale dokładnie równolegle
+At steps	Z krokiem
+On each side, one after another at the gap given from the reference and from each other	Z każdej strony jeden za drugim, w podanym odstępie od odniesienia i od siebie nawzajem
+Equal gaps	Równe odstępy
+The farthest on each side stays where it is; those between are spread at equal gaps	Najdalszy z każdej strony zostaje na miejscu; te pośrodku są rozstawiane w równych odstępach
+The gap from the reference to the first on each side, and between the next ones	Odstęp od odniesienia do pierwszego z każdej strony oraz między kolejnymi
+Gaps are the free space between the splines' edges	Odstępy to wolne miejsce między krawędziami spline'ów
+Gaps are the distances between the splines' centre lines	Odstępy to odległości między osiami spline'ów
+Take the reference's heights	Przejmij wysokości odniesienia
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Każdy leży na wysokości odniesienia w tym miejscu, z jego przechyłem przedłużonym aż do niego; wyłączone: każdy zachowuje, o ile leży wyżej lub niżej niż odniesienie
+Show where they go	Pokaż, gdzie się ułożą
+Draw the splines as they would be, in blue, before you make them so	Narysuj spline'y na niebiesko tak, jak będą wyglądać, zanim to zastosujesz
+To line up:	Do wyrównania:
+How far each will lie right of the reference (negative: left), the way the reference runs	Jak daleko na prawo od odniesienia ułoży się każdy (ujemne: na lewo), w kierunku odniesienia
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Ułóż pozostałe zaznaczone spline'y na nowo obok odniesienia, jak pokazano; jedno cofnięcie przywraca je
+Made parallel:	Ustawione równolegle:
+Gaps measured	Odstępy mierzone
+edge to edge	od krawędzi do krawędzi
+centre to centre	od osi do osi

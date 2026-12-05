@@ -5141,3 +5141,82 @@ Remove the objects afterwards	Buang objek selepas itu
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Hidup: objek dibuang sebaik tanah mengambil bentuknya. Mati: objek kekal di tempatnya (yang berdiri di atas tanah mengekalkan ketinggiannya)
 Turn into ground	Jadikan tanah
 The picked objects become the ground, as set above. One undo step	Objek terpilih menjadi tanah, seperti yang ditetapkan di atas. Satu langkah buat asal
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Selekoh terlalu tajam untuk baris di sisi dalamnya: lukis lebih lebar atau rapatkan baris
+Add the spline types of the set first (pick one in the catalogue, then Add)	Tambah jenis splin set dahulu (pilih satu dalam katalog, kemudian Tambah)
+Splines laid side by side:	Splin diletakkan bersebelahan:
+The set leaves the map: add tiles there first	Set keluar dari peta: tambah jubin di sana dahulu
+Build splines side by side	Bina splin bersebelahan
+Select the reference spline first, then the others	Pilih splin rujukan dahulu, kemudian yang lain
+Make parallel	Jadikan selari
+No room between the reference and the farthest spline for those between	Tiada ruang antara rujukan dan splin paling jauh untuk yang di antaranya
+The reference spline is not selected	Splin rujukan tidak dipilih
+Select the reference and at least one other road that is not linked to it	Pilih rujukan dan sekurang-kurangnya satu jalan lain yang tidak dipautkan kepadanya
+A selected spline lies on the reference: move it to one side first	Splin terpilih terletak di atas rujukan: alihkan ke satu sisi dahulu
+A selected spline runs across the reference, not along it	Splin terpilih melintang rujukan, bukan menyusurinya
+A bend of the reference is too tight for a spline that far on its inner side	Selekoh rujukan terlalu tajam untuk splin sejauh itu di sisi dalamnya
+The spline would leave the map: add tiles there first	Splin akan keluar dari peta: tambah jubin di sana dahulu
+A set needs two rows or more	Set memerlukan dua baris atau lebih
+The rows alone are wider than that	Baris sahaja sudah lebih lebar daripada itu
+Multi-Spline Tool	Alat Multi-Splin
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Lukis beberapa splin bersebelahan sekali gus (kaki lima, jalan, trek trem, kaki lima): senaraikan jenis splin dari kiri ke kanan dengan sela di antaranya, kemudian klik tempat set bermula dan ke mana ia pergi. Setiap baris diletakkan tepat selari dengan garisan yang dilukis, termasuk di selekoh, pada ketinggian yang sama; hujung yang jatuh pada hujung bebas jalan disambungkan kepadanya. Satu buat asal membuang seluruh set
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Klik tempat set bermula dan ke mana ia pergi; mula pada hujung bebas jalan untuk menyambungnya. Shift: lurus. Klik kanan atau Esc berhenti
+Sets kept by name	Set yang disimpan dengan nama
+No sets kept yet	Belum ada set disimpan
+Kept sets…	Set tersimpan…
+Put a set kept before in place of the one shown	Letak set yang disimpan sebelum ini menggantikan yang ditunjukkan
+The name the set is kept under	Nama untuk menyimpan set
+Keep this set under the name (one of that name is replaced)	Simpan set ini dengan nama itu (set yang sama nama diganti)
+Forget the set of this name	Lupakan set bernama ini
+No content folder	Tiada folder kandungan
+Set kept:	Set disimpan:
+Set forgotten:	Set dilupakan:
+The sets could not be written:	Set tidak dapat ditulis:
+Splines from left to right across the way you draw:	Splin dari kiri ke kanan, merentasi arah anda melukis:
+Free space between this row's edge and the edge of the row before it	Ruang kosong antara tepi baris ini dan tepi baris sebelumnya
+Distance from the centre line of the row before it to this one's	Jarak dari garisan tengah baris sebelumnya ke garisan tengah baris ini
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Dicerminkan: kiri dan kanannya ditukar (bebendul kaki lima menghadap jalan)
+Runs against the way you draw (the other carriageway, the other track)	Bergerak bertentangan dengan arah anda melukis (laluan kenderaan bertentangan, trek yang satu lagi)
+One place to the left	Satu tempat ke kiri
+One place to the right	Satu tempat ke kanan
+Make it the type chosen in the catalogue	Jadikan jenis yang dipilih dalam katalog
+Take this row out of the set	Keluarkan baris ini daripada set
+Add the chosen type	Tambah jenis yang dipilih
+Add the spline type chosen in the catalogue as a new row on the right of the set	Tambah jenis splin yang dipilih dalam katalog sebagai baris baharu di kanan set
+Pick a spline type in the catalogue first	Pilih jenis splin dalam katalog dahulu
+Each gap is the free space from one row's edge to the next one's	Setiap sela ialah ruang kosong dari tepi satu baris ke tepi baris seterusnya
+Each gap is the distance from one row's centre line to the next one's	Setiap sela ialah jarak dari garisan tengah satu baris ke garisan tengah baris seterusnya
+Line drawn	Garisan dilukis
+middle of the set	tengah set
+row	baris
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Garisan yang anda lukis dengan tetikus: tengah seluruh set atau garisan tengah satu baris
+Same gap for all	Sela sama untuk semua
+The gap to give every row	Sela untuk setiap baris
+Give every row this gap	Beri setiap baris sela ini
+Total width	Lebar keseluruhan
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Berapa lebar seluruh set: dari tepi luar ke tepi luar (sela antara tepi), atau dari garisan tengah pertama ke yang terakhir
+Make the gaps equal so the set is this wide	Samakan sela supaya set selebar ini
+Width of the set:	Lebar set:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Jalan dan splin lain yang dipilih diletakkan semula tepat selari dengan yang dipilih dahulu (rujukan), sepanjang bahagian yang berjalan di sebelahnya: kaki lima, trek dan laluan kenderaan yang dilukis tangan menjadi sejajar. Setiap satu mengekalkan jenis, arah dan pautannya
+none (select a spline first)	tiada (pilih splin dahulu)
+Reference:	Rujukan:
+The spline selected first stays as it is; the others line up with it	Splin yang dipilih dahulu kekal seperti sedia ada; yang lain diselaraskan dengannya
+Keep distances	Kekalkan jarak
+Each stays about as far from the reference as it is now, made exactly parallel	Setiap satu kekal lebih kurang sejauh sekarang dari rujukan, dijadikan tepat selari
+At steps	Berlangkah
+On each side, one after another at the gap given from the reference and from each other	Di setiap sisi, satu demi satu pada sela yang diberi dari rujukan dan antara satu sama lain
+Equal gaps	Sela sama
+The farthest on each side stays where it is; those between are spread at equal gaps	Yang paling jauh di setiap sisi kekal di tempatnya; yang di antaranya disebarkan pada sela sama
+The gap from the reference to the first on each side, and between the next ones	Sela dari rujukan ke yang pertama di setiap sisi, dan antara yang seterusnya
+Gaps are the free space between the splines' edges	Sela ialah ruang kosong antara tepi splin
+Gaps are the distances between the splines' centre lines	Sela ialah jarak antara garisan tengah splin
+Take the reference's heights	Ambil ketinggian rujukan
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Setiap satu terletak pada ketinggian rujukan di sebelahnya, kecondongan rujukan diteruskan kepadanya; jika mati, setiap satu mengekalkan berapa tinggi atau rendah ia dari rujukan
+Show where they go	Tunjukkan kedudukannya
+Draw the splines as they would be, in blue, before you make them so	Lukis splin seperti hasilnya nanti, dengan warna biru, sebelum dilaksanakan
+To line up:	Akan diselaraskan:
+How far each will lie right of the reference (negative: left), the way the reference runs	Berapa jauh setiap satu akan terletak di kanan rujukan (negatif: kiri), mengikut arah rujukan
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Letak semula splin lain yang dipilih di sebelah rujukan, seperti ditunjukkan; satu buat asal mengembalikannya
+Made parallel:	Dijadikan selari:
+Gaps measured	Sela diukur
+edge to edge	tepi ke tepi
+centre to centre	garisan tengah ke garisan tengah

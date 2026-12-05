@@ -5141,3 +5141,82 @@ Remove the objects afterwards	Xóa đối tượng sau đó
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Bật: đối tượng bị xóa khi mặt đất đã có hình của chúng. Tắt: chúng ở nguyên chỗ (đối tượng đứng trên mặt đất giữ độ cao của nó)
 Turn into ground	Biến thành mặt đất
 The picked objects become the ground, as set above. One undo step	Các đối tượng đã chọn trở thành mặt đất theo cài đặt ở trên. Một bước hoàn tác
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Khúc cua quá gắt cho các hàng ở phía trong: hãy vẽ rộng hơn hoặc đưa các hàng lại gần nhau
+Add the spline types of the set first (pick one in the catalogue, then Add)	Hãy thêm các loại spline của bộ trước (chọn một loại trong danh mục rồi bấm Thêm)
+Splines laid side by side:	Spline đã đặt cạnh nhau:
+The set leaves the map: add tiles there first	Bộ ra khỏi bản đồ: hãy thêm ô ở đó trước
+Build splines side by side	Dựng spline cạnh nhau
+Select the reference spline first, then the others	Hãy chọn spline tham chiếu trước, rồi đến các spline khác
+Make parallel	Làm song song
+No room between the reference and the farthest spline for those between	Không đủ chỗ giữa spline tham chiếu và spline xa nhất cho các spline ở giữa
+The reference spline is not selected	Spline tham chiếu chưa được chọn
+Select the reference and at least one other road that is not linked to it	Hãy chọn spline tham chiếu và ít nhất một đường khác không nối với nó
+A selected spline lies on the reference: move it to one side first	Một spline đã chọn nằm trên spline tham chiếu: hãy dời nó sang một bên trước
+A selected spline runs across the reference, not along it	Một spline đã chọn chạy cắt ngang spline tham chiếu, không chạy dọc theo nó
+A bend of the reference is too tight for a spline that far on its inner side	Một khúc cua của spline tham chiếu quá gắt cho spline nằm xa như vậy ở phía trong
+The spline would leave the map: add tiles there first	Spline sẽ ra khỏi bản đồ: hãy thêm ô ở đó trước
+A set needs two rows or more	Một bộ cần từ hai hàng trở lên
+The rows alone are wider than that	Riêng các hàng đã rộng hơn mức đó
+Multi-Spline Tool	Công cụ Nhiều spline
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Vẽ nhiều spline cạnh nhau cùng lúc (vỉa hè, đường, ray tàu điện, vỉa hè): liệt kê các loại spline từ trái sang phải cùng khoảng cách giữa chúng, rồi nhấp nơi bộ bắt đầu và nơi nó đi tới. Mỗi hàng được đặt song song chính xác với đường đã vẽ, kể cả ở khúc cua, ở cùng độ cao; các đầu rơi vào đầu tự do của một con đường sẽ được nối vào đó. Một lần hoàn tác xóa cả bộ
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Nhấp nơi bộ bắt đầu và nơi nó đi tới; bắt đầu ở đầu tự do của một con đường để vẽ tiếp từ đó. Shift: đi thẳng. Nhấp chuột phải hoặc Esc để dừng
+Sets kept by name	Các bộ đã lưu theo tên
+No sets kept yet	Chưa có bộ nào được lưu
+Kept sets…	Bộ đã lưu…
+Put a set kept before in place of the one shown	Đặt một bộ đã lưu trước đó thay cho bộ đang hiện
+The name the set is kept under	Tên dùng để lưu bộ
+Keep this set under the name (one of that name is replaced)	Lưu bộ này dưới tên đó (bộ cùng tên sẽ bị thay)
+Forget the set of this name	Quên bộ có tên này
+No content folder	Không có thư mục nội dung
+Set kept:	Đã lưu bộ:
+Set forgotten:	Đã quên bộ:
+The sets could not be written:	Không ghi được các bộ:
+Splines from left to right across the way you draw:	Spline từ trái sang phải, cắt ngang hướng vẽ:
+Free space between this row's edge and the edge of the row before it	Khoảng trống giữa mép của hàng này và mép của hàng trước
+Distance from the centre line of the row before it to this one's	Khoảng cách từ đường tâm của hàng trước đến đường tâm của hàng này
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Lật gương: đổi bên trái và bên phải (bó vỉa của vỉa hè quay về phía đường)
+Runs against the way you draw (the other carriageway, the other track)	Chạy ngược hướng vẽ (làn đường bên kia, ray còn lại)
+One place to the left	Sang trái một vị trí
+One place to the right	Sang phải một vị trí
+Make it the type chosen in the catalogue	Đổi thành loại đã chọn trong danh mục
+Take this row out of the set	Bỏ hàng này khỏi bộ
+Add the chosen type	Thêm loại đã chọn
+Add the spline type chosen in the catalogue as a new row on the right of the set	Thêm loại spline đã chọn trong danh mục thành hàng mới ở bên phải bộ
+Pick a spline type in the catalogue first	Hãy chọn một loại spline trong danh mục trước
+Each gap is the free space from one row's edge to the next one's	Mỗi khoảng cách là khoảng trống từ mép của một hàng đến mép của hàng kế tiếp
+Each gap is the distance from one row's centre line to the next one's	Mỗi khoảng cách là khoảng cách từ đường tâm của một hàng đến đường tâm của hàng kế tiếp
+Line drawn	Đường được vẽ
+middle of the set	giữa bộ
+row	hàng
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Đường bạn vẽ bằng chuột: phần giữa của cả bộ hoặc đường tâm của một hàng
+Same gap for all	Cùng khoảng cách cho tất cả
+The gap to give every row	Khoảng cách cho mỗi hàng
+Give every row this gap	Đặt khoảng cách này cho mọi hàng
+Total width	Tổng chiều rộng
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Cả bộ rộng bao nhiêu: từ mép ngoài đến mép ngoài (khoảng cách giữa các mép), hoặc từ đường tâm đầu tiên đến đường tâm cuối cùng
+Make the gaps equal so the set is this wide	Chia đều khoảng cách để bộ có chiều rộng này
+Width of the set:	Chiều rộng của bộ:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Các đường và spline khác đã chọn được đặt lại song song chính xác với cái được chọn đầu tiên (tham chiếu), trên đoạn chúng chạy bên cạnh nó: vỉa hè, ray và làn đường vẽ tay được xếp thẳng hàng. Mỗi cái giữ nguyên loại, hướng và liên kết của nó
+none (select a spline first)	không có (hãy chọn một spline trước)
+Reference:	Tham chiếu:
+The spline selected first stays as it is; the others line up with it	Spline được chọn đầu tiên giữ nguyên; các spline khác căn theo nó
+Keep distances	Giữ khoảng cách
+Each stays about as far from the reference as it is now, made exactly parallel	Mỗi cái giữ khoảng cách tới tham chiếu gần như hiện tại, được làm song song chính xác
+At steps	Theo bước
+On each side, one after another at the gap given from the reference and from each other	Ở mỗi bên, lần lượt từng cái theo khoảng cách cho trước tính từ tham chiếu và giữa chúng với nhau
+Equal gaps	Khoảng cách đều
+The farthest on each side stays where it is; those between are spread at equal gaps	Cái xa nhất ở mỗi bên giữ nguyên chỗ; các cái ở giữa được dàn đều khoảng cách
+The gap from the reference to the first on each side, and between the next ones	Khoảng cách từ tham chiếu đến cái đầu tiên ở mỗi bên, và giữa các cái tiếp theo
+Gaps are the free space between the splines' edges	Khoảng cách là khoảng trống giữa các mép spline
+Gaps are the distances between the splines' centre lines	Khoảng cách là khoảng cách giữa các đường tâm spline
+Take the reference's heights	Lấy độ cao của tham chiếu
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Mỗi cái nằm ở độ cao của tham chiếu bên cạnh nó, độ nghiêng ngang của tham chiếu được kéo dài tới nó; khi tắt, mỗi cái giữ nguyên mức cao hơn hoặc thấp hơn tham chiếu
+Show where they go	Hiện vị trí sẽ đặt
+Draw the splines as they would be, in blue, before you make them so	Vẽ các spline như chúng sẽ trở thành, màu xanh lam, trước khi áp dụng
+To line up:	Sẽ căn thẳng:
+How far each will lie right of the reference (negative: left), the way the reference runs	Mỗi cái sẽ nằm cách bên phải tham chiếu bao xa (âm: bên trái), theo hướng của tham chiếu
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Đặt lại các spline khác đã chọn bên cạnh tham chiếu, như đang hiện; một lần hoàn tác sẽ đưa chúng về như cũ
+Made parallel:	Đã làm song song:
+Gaps measured	Đo khoảng cách
+edge to edge	mép đến mép
+centre to centre	đường tâm đến đường tâm

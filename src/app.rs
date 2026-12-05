@@ -1136,6 +1136,7 @@ pub(crate) fn read_frame(gpu: &Gpu, tex: &wgpu::Texture) -> anyhow::Result<image
 mod actions;
 mod frame;
 mod terrain_hook;
+mod multi_check;
 mod input;
 
 #[cfg(test)]

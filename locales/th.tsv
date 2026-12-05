@@ -5141,3 +5141,82 @@ Remove the objects afterwards	ลบวัตถุภายหลัง
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	เปิด: วัตถุจะถูกลบเมื่อพื้นดินได้รูปทรงของวัตถุแล้ว ปิด: วัตถุอยู่ที่เดิม (วัตถุที่ตั้งบนพื้นดินคงความสูงไว้)
 Turn into ground	แปลงเป็นพื้นดิน
 The picked objects become the ground, as set above. One undo step	วัตถุที่เลือกกลายเป็นพื้นดินตามที่ตั้งไว้ด้านบน เลิกทำได้หนึ่งขั้น
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	โค้งแคบเกินไปสำหรับแถวที่อยู่ด้านใน: วาดให้กว้างขึ้นหรือนำแถวมาชิดกันมากขึ้น
+Add the spline types of the set first (pick one in the catalogue, then Add)	เพิ่มชนิดสไปลน์ของชุดก่อน (เลือกชนิดในแค็ตตาล็อก แล้วกด เพิ่ม)
+Splines laid side by side:	สไปลน์ที่วางเรียงข้างกัน:
+The set leaves the map: add tiles there first	ชุดออกนอกแผนที่: เพิ่มไทล์ตรงนั้นก่อน
+Build splines side by side	สร้างสไปลน์เรียงข้างกัน
+Select the reference spline first, then the others	เลือกสไปลน์อ้างอิงก่อน แล้วจึงเลือกเส้นอื่น
+Make parallel	ทำให้ขนาน
+No room between the reference and the farthest spline for those between	ไม่มีที่ว่างระหว่างเส้นอ้างอิงกับสไปลน์ที่ไกลที่สุดสำหรับเส้นที่อยู่ระหว่างกลาง
+The reference spline is not selected	ไม่ได้เลือกสไปลน์อ้างอิง
+Select the reference and at least one other road that is not linked to it	เลือกถนนอ้างอิงและถนนอื่นอย่างน้อยหนึ่งเส้นที่ไม่ได้เชื่อมกับมัน
+A selected spline lies on the reference: move it to one side first	สไปลน์ที่เลือกทับอยู่บนเส้นอ้างอิง: เลื่อนไปด้านข้างก่อน
+A selected spline runs across the reference, not along it	สไปลน์ที่เลือกวิ่งตัดขวางเส้นอ้างอิง ไม่ได้วิ่งตามแนว
+A bend of the reference is too tight for a spline that far on its inner side	โค้งของเส้นอ้างอิงแคบเกินไปสำหรับสไปลน์ที่อยู่ไกลขนาดนั้นทางด้านใน
+The spline would leave the map: add tiles there first	สไปลน์จะออกนอกแผนที่: เพิ่มไทล์ตรงนั้นก่อน
+A set needs two rows or more	ชุดต้องมีอย่างน้อยสองแถว
+The rows alone are wider than that	แค่แถวอย่างเดียวก็กว้างกว่านั้นแล้ว
+Multi-Spline Tool	เครื่องมือหลายสไปลน์
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	วาดสไปลน์หลายเส้นเรียงข้างกันในครั้งเดียว (ทางเท้า ถนน รางรถราง ทางเท้า): ระบุชนิดสไปลน์จากซ้ายไปขวาพร้อมระยะห่างระหว่างกัน แล้วคลิกจุดเริ่มต้นของชุดและทิศทางที่จะไป ทุกแถววางขนานกับเส้นที่วาดอย่างแม่นยำ รวมทั้งช่วงโค้ง ที่ความสูงเดียวกัน; ปลายที่ตกบนปลายว่างของถนนจะเชื่อมเข้ากับถนนนั้น การเลิกทำครั้งเดียวจะเอาทั้งชุดออก
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	คลิกจุดเริ่มต้นของชุดและทิศทางที่จะไป; เริ่มที่ปลายว่างของถนนเพื่อต่อจากถนนนั้น Shift: ตรงไป คลิกขวาหรือ Esc เพื่อหยุด
+Sets kept by name	ชุดที่บันทึกไว้ตามชื่อ
+No sets kept yet	ยังไม่มีชุดที่บันทึกไว้
+Kept sets…	ชุดที่บันทึกไว้…
+Put a set kept before in place of the one shown	ใช้ชุดที่บันทึกไว้ก่อนหน้าแทนชุดที่แสดงอยู่
+The name the set is kept under	ชื่อที่ใช้บันทึกชุดนี้
+Keep this set under the name (one of that name is replaced)	บันทึกชุดนี้ภายใต้ชื่อนี้ (ชุดที่มีชื่อเดียวกันจะถูกแทนที่)
+Forget the set of this name	ลบชุดที่บันทึกไว้ด้วยชื่อนี้
+No content folder	ไม่มีโฟลเดอร์เนื้อหา
+Set kept:	บันทึกชุดแล้ว:
+Set forgotten:	ลบชุดแล้ว:
+The sets could not be written:	เขียนชุดไม่สำเร็จ:
+Splines from left to right across the way you draw:	สไปลน์จากซ้ายไปขวา ขวางทิศทางที่วาด:
+Free space between this row's edge and the edge of the row before it	ที่ว่างระหว่างขอบของแถวนี้กับขอบของแถวก่อนหน้า
+Distance from the centre line of the row before it to this one's	ระยะจากเส้นกึ่งกลางของแถวก่อนหน้าถึงเส้นกึ่งกลางของแถวนี้
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	กลับด้านกระจก: สลับซ้ายกับขวา (ขอบทางของทางเท้าหันเข้าหาถนน)
+Runs against the way you draw (the other carriageway, the other track)	วิ่งสวนทิศทางที่วาด (ถนนอีกฝั่ง รางอีกเส้น)
+One place to the left	เลื่อนไปทางซ้ายหนึ่งตำแหน่ง
+One place to the right	เลื่อนไปทางขวาหนึ่งตำแหน่ง
+Make it the type chosen in the catalogue	เปลี่ยนเป็นชนิดที่เลือกในแค็ตตาล็อก
+Take this row out of the set	เอาแถวนี้ออกจากชุด
+Add the chosen type	เพิ่มชนิดที่เลือก
+Add the spline type chosen in the catalogue as a new row on the right of the set	เพิ่มชนิดสไปลน์ที่เลือกในแค็ตตาล็อกเป็นแถวใหม่ทางขวาของชุด
+Pick a spline type in the catalogue first	เลือกชนิดสไปลน์ในแค็ตตาล็อกก่อน
+Each gap is the free space from one row's edge to the next one's	แต่ละระยะห่างคือที่ว่างจากขอบของแถวหนึ่งถึงขอบของแถวถัดไป
+Each gap is the distance from one row's centre line to the next one's	แต่ละระยะห่างคือระยะจากเส้นกึ่งกลางของแถวหนึ่งถึงเส้นกึ่งกลางของแถวถัดไป
+Line drawn	เส้นที่วาด
+middle of the set	กึ่งกลางชุด
+row	แถว
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	เส้นที่คุณวาดด้วยเมาส์: กึ่งกลางของทั้งชุด หรือเส้นกึ่งกลางของแถวใดแถวหนึ่ง
+Same gap for all	ระยะห่างเท่ากันทั้งหมด
+The gap to give every row	ระยะห่างที่จะให้ทุกแถว
+Give every row this gap	ให้ทุกแถวใช้ระยะห่างนี้
+Total width	ความกว้างรวม
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	ความกว้างของทั้งชุด: จากขอบนอกถึงขอบนอก (เมื่อวัดระยะห่างระหว่างขอบ) หรือจากเส้นกึ่งกลางแรกถึงเส้นสุดท้าย
+Make the gaps equal so the set is this wide	ปรับระยะห่างให้เท่ากันเพื่อให้ชุดกว้างเท่านี้
+Width of the set:	ความกว้างของชุด:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	ถนนและสไปลน์อื่นที่เลือกจะถูกวางใหม่ให้ขนานอย่างแม่นยำกับเส้นที่เลือกเป็นอันแรก (เส้นอ้างอิง) ตลอดช่วงที่วิ่งข้างกัน: ทางเท้า ราง และผิวจราจรที่วาดด้วยมือจะเรียงแนวกัน แต่ละเส้นคงชนิด ทิศทาง และการเชื่อมต่อไว้
+none (select a spline first)	ไม่มี (เลือกสไปลน์ก่อน)
+Reference:	อ้างอิง:
+The spline selected first stays as it is; the others line up with it	สไปลน์ที่เลือกเป็นอันแรกคงอยู่ตามเดิม; เส้นอื่นจะเรียงแนวตามเส้นนี้
+Keep distances	คงระยะห่าง
+Each stays about as far from the reference as it is now, made exactly parallel	แต่ละเส้นอยู่ห่างจากเส้นอ้างอิงประมาณเท่าเดิม แต่ขนานอย่างแม่นยำ
+At steps	ตามระยะขั้น
+On each side, one after another at the gap given from the reference and from each other	ในแต่ละด้าน เรียงทีละเส้นตามระยะห่างที่กำหนดจากเส้นอ้างอิงและจากกันและกัน
+Equal gaps	ระยะห่างเท่ากัน
+The farthest on each side stays where it is; those between are spread at equal gaps	เส้นที่ไกลที่สุดในแต่ละด้านอยู่ที่เดิม; เส้นที่อยู่ระหว่างกลางจะกระจายด้วยระยะห่างเท่ากัน
+The gap from the reference to the first on each side, and between the next ones	ระยะห่างจากเส้นอ้างอิงถึงเส้นแรกในแต่ละด้าน และระหว่างเส้นถัดไป
+Gaps are the free space between the splines' edges	ระยะห่างคือที่ว่างระหว่างขอบของสไปลน์
+Gaps are the distances between the splines' centre lines	ระยะห่างคือระยะระหว่างเส้นกึ่งกลางของสไปลน์
+Take the reference's heights	ใช้ความสูงของเส้นอ้างอิง
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	แต่ละเส้นอยู่ที่ความสูงของเส้นอ้างอิงข้างๆ โดยต่อความเอียงของเส้นอ้างอิงออกมา; เมื่อปิด แต่ละเส้นจะคงระยะที่สูงหรือต่ำกว่าเส้นอ้างอิงไว้
+Show where they go	แสดงตำแหน่งที่จะวาง
+Draw the splines as they would be, in blue, before you make them so	แสดงสไปลน์เป็นสีน้ำเงินตามที่จะเป็น ก่อนนำไปใช้จริง
+To line up:	จะเรียงแนว:
+How far each will lie right of the reference (negative: left), the way the reference runs	ระยะที่แต่ละเส้นจะอยู่ทางขวาของเส้นอ้างอิง (ค่าลบ: ทางซ้าย) ตามทิศทางของเส้นอ้างอิง
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	วางสไปลน์อื่นที่เลือกใหม่ข้างเส้นอ้างอิงตามที่แสดง; การเลิกทำครั้งเดียวจะคืนกลับ
+Made parallel:	ทำให้ขนานแล้ว:
+Gaps measured	วัดระยะห่าง
+edge to edge	ขอบถึงขอบ
+centre to centre	เส้นกึ่งกลางถึงเส้นกึ่งกลาง

@@ -544,6 +544,7 @@ pub fn group_properties(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, paren
     link_group_section(ui, ed, lib);
     array_section(ui, ed, lib);
     parallel_section(ui, ed, lib);
+    crate::ui_multispline::align_section(ui, ed, lib);
     rows_section(ui, ed, lib);
 }
 

@@ -5141,3 +5141,82 @@ Remove the objects afterwards	Poté objekty odebrat
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Zapnuto: objekty zmizí, jakmile zem převezme jejich tvar. Vypnuto: zůstanou na místě (objekt stojící na zemi si ponechá výšku)
 Turn into ground	Proměnit v zem
 The picked objects become the ground, as set above. One undo step	Vybrané objekty se stanou zemí podle nastavení výše. Jeden krok zpět
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Zatáčka je příliš ostrá pro řady na její vnitřní straně: nakreslete ji širší nebo řady přibližte
+Add the spline types of the set first (pick one in the catalogue, then Add)	Nejprve přidejte typy splinů sady (vyberte jeden v katalogu, pak Přidat)
+Splines laid side by side:	Splinů položeno vedle sebe:
+The set leaves the map: add tiles there first	Sada opouští mapu: nejprve tam přidejte dlaždice
+Build splines side by side	Stavba splinů vedle sebe
+Select the reference spline first, then the others	Nejprve vyberte referenční spline, pak ostatní
+Make parallel	Srovnat rovnoběžně
+No room between the reference and the farthest spline for those between	Mezi referenčním a nejvzdálenějším splinem není místo pro ty mezi nimi
+The reference spline is not selected	Referenční spline není vybrán
+Select the reference and at least one other road that is not linked to it	Vyberte referenční spline a alespoň jednu další silnici, která s ním není propojená
+A selected spline lies on the reference: move it to one side first	Vybraný spline leží na referenčním: nejprve ho posuňte stranou
+A selected spline runs across the reference, not along it	Vybraný spline vede napříč referenčním, ne podél něj
+A bend of the reference is too tight for a spline that far on its inner side	Zatáčka referenčního splinu je příliš ostrá pro spline tak daleko na její vnitřní straně
+The spline would leave the map: add tiles there first	Spline by opustil mapu: nejprve tam přidejte dlaždice
+A set needs two rows or more	Sada potřebuje dvě řady nebo víc
+The rows alone are wider than that	Už samotné řady jsou širší
+Multi-Spline Tool	Nástroj více splinů
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Kreslete několik splinů vedle sebe najednou (chodník, silnice, tramvajová kolej, chodník): uveďte typy splinů zleva doprava s mezerami mezi nimi, pak klikněte, kde sada začíná a kam vede. Každá řada se položí přesně rovnoběžně s nakreslenou čarou, včetně zatáček, ve stejných výškách; konce, které padnou na volný konec silnice, se k němu připojí. Jedno Zpět odstraní celou sadu
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Klikněte, kde sada začíná a kam vede; začněte na volném konci silnice, abyste na ni navázali. Shift: rovně. Pravý klik nebo Esc ukončí
+Sets kept by name	Sady uložené pod názvem
+No sets kept yet	Zatím žádné uložené sady
+Kept sets…	Uložené sady…
+Put a set kept before in place of the one shown	Dosadit dříve uloženou sadu místo zobrazené
+The name the set is kept under	Název, pod kterým se sada uloží
+Keep this set under the name (one of that name is replaced)	Uložit sadu pod tímto názvem (sada se stejným názvem se nahradí)
+Forget the set of this name	Zapomenout sadu s tímto názvem
+No content folder	Žádná složka obsahu
+Set kept:	Sada uložena:
+Set forgotten:	Sada zapomenuta:
+The sets could not be written:	Sady se nepodařilo zapsat:
+Splines from left to right across the way you draw:	Spliny zleva doprava napříč směrem kreslení:
+Free space between this row's edge and the edge of the row before it	Volné místo mezi okrajem této řady a okrajem předchozí řady
+Distance from the centre line of the row before it to this one's	Vzdálenost od osy předchozí řady k ose této
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Zrcadlově: levá a pravá strana prohozené (obrubník chodníku otočený k silnici)
+Runs against the way you draw (the other carriageway, the other track)	Vede proti směru kreslení (druhá jízdní dráha, druhá kolej)
+One place to the left	O místo doleva
+One place to the right	O místo doprava
+Make it the type chosen in the catalogue	Změnit na typ vybraný v katalogu
+Take this row out of the set	Odebrat tuto řadu ze sady
+Add the chosen type	Přidat vybraný typ
+Add the spline type chosen in the catalogue as a new row on the right of the set	Přidat typ splinu vybraný v katalogu jako novou řadu vpravo v sadě
+Pick a spline type in the catalogue first	Nejprve vyberte typ splinu v katalogu
+Each gap is the free space from one row's edge to the next one's	Každá mezera je volné místo od okraje jedné řady k okraji další
+Each gap is the distance from one row's centre line to the next one's	Každá mezera je vzdálenost od osy jedné řady k ose další
+Line drawn	Kreslená čára
+middle of the set	střed sady
+row	řada
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Čára, kterou kreslíte myší: střed celé sady nebo osa jedné řady
+Same gap for all	Stejná mezera pro všechny
+The gap to give every row	Mezera pro každou řadu
+Give every row this gap	Dát tuto mezeru všem řadám
+Total width	Celková šířka
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Jak široká má být celá sada: od vnějšího okraje k vnějšímu okraji (mezery mezi okraji), nebo od první osy k poslední
+Make the gaps equal so the set is this wide	Vyrovnat mezery, aby sada byla takto široká
+Width of the set:	Šířka sady:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Ostatní vybrané silnice a spliny se znovu položí přesně rovnoběžně s tím, který byl vybrán první (referenčním), v úseku, kde vedou vedle něj: ručně kreslené chodníky, koleje a jízdní dráhy se srovnají. Každý si ponechá svůj typ, směr a vazby
+none (select a spline first)	žádný (nejprve vyberte spline)
+Reference:	Referenční:
+The spline selected first stays as it is; the others line up with it	Spline vybraný jako první zůstane, jak je; ostatní se srovnají podle něj
+Keep distances	Zachovat vzdálenosti
+Each stays about as far from the reference as it is now, made exactly parallel	Každý zůstane zhruba stejně daleko od referenčního jako teď, jen přesně rovnoběžně
+At steps	S krokem
+On each side, one after another at the gap given from the reference and from each other	Na každé straně jeden za druhým v zadané mezeře od referenčního i od sebe navzájem
+Equal gaps	Stejné mezery
+The farthest on each side stays where it is; those between are spread at equal gaps	Nejvzdálenější na každé straně zůstane na místě; ty mezi nimi se rozmístí ve stejných mezerách
+The gap from the reference to the first on each side, and between the next ones	Mezera od referenčního k prvnímu na každé straně a mezi dalšími
+Gaps are the free space between the splines' edges	Mezery jsou volné místo mezi okraji splinů
+Gaps are the distances between the splines' centre lines	Mezery jsou vzdálenosti mezi osami splinů
+Take the reference's heights	Převzít výšky referenčního
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Každý leží ve výšce referenčního vedle sebe, s jeho příčným sklonem protaženým až k němu; vypnuto: každý si ponechá, o kolik leží výš nebo níž než referenční
+Show where they go	Ukázat, kam se položí
+Draw the splines as they would be, in blue, before you make them so	Nakreslit spliny modře tak, jak budou vypadat, než to provedete
+To line up:	Ke srovnání:
+How far each will lie right of the reference (negative: left), the way the reference runs	Jak daleko vpravo od referenčního se každý položí (záporné: vlevo), ve směru referenčního
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Znovu položit ostatní vybrané spliny vedle referenčního, jak je ukázáno; jedno Zpět je vrátí
+Made parallel:	Srovnáno rovnoběžně:
+Gaps measured	Mezery měřeny
+edge to edge	od okraje k okraji
+centre to centre	od osy k ose

@@ -5137,3 +5137,82 @@ Remove the objects afterwards	完成后移除物体
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	开启：地面取得物体形状后移除物体。关闭：物体留在原处（立在地面上的物体保持其高度）
 Turn into ground	转为地面
 The picked objects become the ground, as set above. One undo step	所选物体按上面的设置变为地面。一步撤销
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	弯道对内侧的行来说太急：请画得更宽，或让各行靠得更近
+Add the spline types of the set first (pick one in the catalogue, then Add)	请先添加组合中的Spline线类型（在目录中选择一个类型，然后点“添加”）
+Splines laid side by side:	并排铺设的Spline线：
+The set leaves the map: add tiles there first	组合超出地图：请先在那里添加图块
+Build splines side by side	并排建造Spline线
+Select the reference spline first, then the others	请先选择参考Spline线，再选择其他的
+Make parallel	设为平行
+No room between the reference and the farthest spline for those between	参考与最远的Spline线之间没有空间容纳中间的Spline线
+The reference spline is not selected	未选择参考Spline线
+Select the reference and at least one other road that is not linked to it	请选择参考道路，以及至少一条未与其链接的其他道路
+A selected spline lies on the reference: move it to one side first	一条所选Spline线与参考重合：请先将它移到一侧
+A selected spline runs across the reference, not along it	一条所选Spline线横穿参考，而不是沿着它
+A bend of the reference is too tight for a spline that far on its inner side	参考的弯道太急，内侧那么远处放不下Spline线
+The spline would leave the map: add tiles there first	Spline线会超出地图：请先在那里添加图块
+A set needs two rows or more	组合至少需要两行
+The rows alone are wider than that	仅各行本身就已比这更宽
+Multi-Spline Tool	多Spline线工具
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	一次并排绘制多条Spline线（人行道、道路、有轨电车轨道、人行道）：从左到右列出Spline线类型及其间距，然后点击组合的起点和去向。每一行都精确平行于所画的线铺设，弯道也一样，高度相同；落在道路自由端上的端点会与之相连。一次撤销即可移除整个组合
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	点击组合的起点和去向；从道路的自由端开始可延续该道路。Shift：直行。右键或 Esc 结束
+Sets kept by name	按名称保存的组合
+No sets kept yet	尚未保存任何组合
+Kept sets…	已保存的组合…
+Put a set kept before in place of the one shown	用之前保存的组合替换当前显示的组合
+The name the set is kept under	保存组合所用的名称
+Keep this set under the name (one of that name is replaced)	以此名称保存该组合（同名组合会被替换）
+Forget the set of this name	删除以此名称保存的组合
+No content folder	没有内容文件夹
+Set kept:	组合已保存：
+Set forgotten:	组合已删除：
+The sets could not be written:	无法写入组合：
+Splines from left to right across the way you draw:	横跨绘制方向从左到右的Spline线：
+Free space between this row's edge and the edge of the row before it	此行边缘与上一行边缘之间的空隙
+Distance from the centre line of the row before it to this one's	从上一行中心线到此行中心线的距离
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	镜像：左右互换（让人行道的路缘朝向道路）
+Runs against the way you draw (the other carriageway, the other track)	与绘制方向相反（另一半车行道、另一条轨道）
+One place to the left	左移一位
+One place to the right	右移一位
+Make it the type chosen in the catalogue	改为目录中选定的类型
+Take this row out of the set	将此行移出组合
+Add the chosen type	添加选定类型
+Add the spline type chosen in the catalogue as a new row on the right of the set	将目录中选定的Spline线类型作为新行添加到组合右侧
+Pick a spline type in the catalogue first	请先在目录中选择一个Spline线类型
+Each gap is the free space from one row's edge to the next one's	每个间距是一行边缘到下一行边缘的空隙
+Each gap is the distance from one row's centre line to the next one's	每个间距是一行中心线到下一行中心线的距离
+Line drawn	所画的线
+middle of the set	组合中间
+row	行
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	用鼠标画的线：整个组合的中间，或某一行的中心线
+Same gap for all	统一间距
+The gap to give every row	给每一行的间距
+Give every row this gap	将此间距应用于每一行
+Total width	总宽度
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	整个组合的宽度：从外缘到外缘（按边缘计算间距时），或从第一条中心线到最后一条
+Make the gaps equal so the set is this wide	使间距相等，让组合达到此宽度
+Width of the set:	组合宽度：
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	将其他所选道路和Spline线，在与第一个选中者（参考）并行的路段上，重新铺设为与其精确平行：手绘的人行道、轨道和车行道由此对齐。各自保留类型、方向和链接
+none (select a spline first)	无（请先选择一条Spline线）
+Reference:	参考：
+The spline selected first stays as it is; the others line up with it	第一个选中的Spline线保持不变；其余的与它对齐
+Keep distances	保持距离
+Each stays about as far from the reference as it is now, made exactly parallel	每条与参考的距离大致保持现状，并变为精确平行
+At steps	按步长
+On each side, one after another at the gap given from the reference and from each other	在每一侧依次排列，与参考及彼此之间都保持给定的间距
+Equal gaps	等间距
+The farthest on each side stays where it is; those between are spread at equal gaps	每侧最远的一条保持不动；中间的按相等间距分布
+The gap from the reference to the first on each side, and between the next ones	从参考到每侧第一条的间距，以及后续各条之间的间距
+Gaps are the free space between the splines' edges	间距为Spline线边缘之间的空隙
+Gaps are the distances between the splines' centre lines	间距为Spline线中心线之间的距离
+Take the reference's heights	采用参考的高度
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	每条位于旁边参考的高度，并延续其横向倾斜；关闭时，每条保持其高于或低于参考的高度差
+Show where they go	显示放置位置
+Draw the splines as they would be, in blue, before you make them so	在应用前用蓝色画出Spline线将会的样子
+To line up:	待对齐：
+How far each will lie right of the reference (negative: left), the way the reference runs	每条将位于参考右侧多远（负值：左侧），按参考的走向
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	按所示将其他所选Spline线重新铺设到参考旁边；一次撤销即可恢复
+Made parallel:	已设为平行：
+Gaps measured	间距基准
+edge to edge	边缘到边缘
+centre to centre	中心线到中心线

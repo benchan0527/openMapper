@@ -5141,3 +5141,82 @@ Remove the objects afterwards	Кейін нысандарды жою
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Қосулы: жер олардың пішінін алғанда нысандар жойылады. Өшірулі: олар орнында қалады (жерде тұрған нысан өз биіктігін сақтайды)
 Turn into ground	Жерге айналдыру
 The picked objects become the ground, as set above. One undo step	Таңдалған нысандар жоғарыда берілгендей жерге айналады. Бір болдырмау қадамы
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Бұрылыс ішкі жағындағы қатарлар үшін тым тік: оны кеңірек сызыңыз немесе қатарларды жақындатыңыз
+Add the spline types of the set first (pick one in the catalogue, then Add)	Алдымен жиынтықтың сплайн түрлерін қосыңыз (каталогтан біреуін таңдап, «Қосу» басыңыз)
+Splines laid side by side:	Қатар салынған сплайндар:
+The set leaves the map: add tiles there first	Жиынтық картадан шығып кетеді: алдымен сол жерге тайлдар қосыңыз
+Build splines side by side	Сплайндарды қатар салу
+Select the reference spline first, then the others	Алдымен тірек сплайнды, сосын қалғандарын таңдаңыз
+Make parallel	Параллель ету
+No room between the reference and the farthest spline for those between	Тірек пен ең алыс сплайн арасында ортадағыларға орын жоқ
+The reference spline is not selected	Тірек сплайн таңдалмаған
+Select the reference and at least one other road that is not linked to it	Тіректі және онымен байланыспаған кемінде бір басқа жолды таңдаңыз
+A selected spline lies on the reference: move it to one side first	Таңдалған сплайн тіректің үстінде жатыр: алдымен оны бір жаққа жылжытыңыз
+A selected spline runs across the reference, not along it	Таңдалған сплайн тіректің бойымен емес, көлденеңінен өтеді
+A bend of the reference is too tight for a spline that far on its inner side	Тіректің бұрылысы ішкі жағында соншалықты алыс жатқан сплайн үшін тым тік
+The spline would leave the map: add tiles there first	Сплайн картадан шығып кетер еді: алдымен сол жерге тайлдар қосыңыз
+A set needs two rows or more	Жиынтыққа екі не одан көп қатар керек
+The rows alone are wider than that	Қатарлардың өзі одан кеңірек
+Multi-Spline Tool	«Бірнеше сплайн» құралы
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Бірнеше сплайнды бірден қатар сызыңыз (тротуар, жол, трамвай жолы, тротуар): сплайн түрлерін солдан оңға қарай араларындағы аралықтармен тізіп, жиынтық басталатын және баратын жерді басыңыз. Әр қатар сызылған сызыққа дәл параллель, бұрылыстарда да, сол биіктіктерде салынады; жолдың бос ұшына түскен ұштар оған жалғанады. Бір болдырмау бүкіл жиынтықты алып тастайды
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Жиынтық басталатын және баратын жерді басыңыз; жолды жалғастыру үшін оның бос ұшынан бастаңыз. Shift: тура. Оң жақпен басу немесе Esc тоқтатады
+Sets kept by name	Атпен сақталған жиынтықтар
+No sets kept yet	Сақталған жиынтықтар әзірге жоқ
+Kept sets…	Сақталған жиынтықтар…
+Put a set kept before in place of the one shown	Көрсетілгеннің орнына бұрын сақталған жиынтықты қою
+The name the set is kept under	Жиынтық сақталатын атау
+Keep this set under the name (one of that name is replaced)	Жиынтықты осы атпен сақтау (сол аттағысы ауыстырылады)
+Forget the set of this name	Осы аттағы жиынтықты жою
+No content folder	Контент қалтасы жоқ
+Set kept:	Жиынтық сақталды:
+Set forgotten:	Жиынтық жойылды:
+The sets could not be written:	Жиынтықтарды жазу мүмкін болмады:
+Splines from left to right across the way you draw:	Сызу бағытына көлденең, солдан оңға сплайндар:
+Free space between this row's edge and the edge of the row before it	Осы қатардың шеті мен алдыңғы қатардың шеті арасындағы бос орын
+Distance from the centre line of the row before it to this one's	Алдыңғы қатардың орталық сызығынан осы қатардың орталық сызығына дейінгі қашықтық
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Айна: сол және оң жағы ауыстырылған (тротуар жиегі жолға қаратылған)
+Runs against the way you draw (the other carriageway, the other track)	Сызу бағытына қарсы жүреді (қарсы жүріс бөлігі, екінші жол)
+One place to the left	Бір орын солға
+One place to the right	Бір орын оңға
+Make it the type chosen in the catalogue	Каталогта таңдалған түрге ауыстыру
+Take this row out of the set	Бұл қатарды жиынтықтан алып тастау
+Add the chosen type	Таңдалған түрді қосу
+Add the spline type chosen in the catalogue as a new row on the right of the set	Каталогта таңдалған сплайн түрін жиынтықтың оң жағына жаңа қатар етіп қосу
+Pick a spline type in the catalogue first	Алдымен каталогтан сплайн түрін таңдаңыз
+Each gap is the free space from one row's edge to the next one's	Әр аралық: бір қатардың шетінен келесісінің шетіне дейінгі бос орын
+Each gap is the distance from one row's centre line to the next one's	Әр аралық: бір қатардың орталық сызығынан келесісінің орталық сызығына дейінгі қашықтық
+Line drawn	Сызылатын сызық
+middle of the set	жиынтық ортасы
+row	қатар
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Тінтуірмен сызатын сызығыңыз: бүкіл жиынтықтың ортасы немесе бір қатардың орталық сызығы
+Same gap for all	Барлығына бірдей аралық
+The gap to give every row	Әр қатарға берілетін аралық
+Give every row this gap	Барлық қатарға осы аралықты беру
+Total width	Жалпы ені
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Бүкіл жиынтықтың ені қандай болуы керек: сыртқы шетінен сыртқы шетіне дейін (шеттер арасындағы аралықтар) немесе бірінші орталық сызықтан соңғысына дейін
+Make the gaps equal so the set is this wide	Жиынтық осы енде болатындай аралықтарды теңестіру
+Width of the set:	Жиынтық ені:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Басқа таңдалған жолдар мен сплайндар бірінші таңдалғанға (тірекке) дәл параллель етіп, оның қасымен өтетін бөлігінде қайта салынады: қолмен сызылған тротуарлар, рельстер мен жүріс бөліктері түзеледі. Әрқайсысы өз түрін, бағытын және байланыстарын сақтайды
+none (select a spline first)	жоқ (алдымен сплайнды таңдаңыз)
+Reference:	Тірек:
+The spline selected first stays as it is; the others line up with it	Бірінші таңдалған сплайн өзгермейді; қалғандары оған қарай түзеледі
+Keep distances	Қашықтықтарды сақтау
+Each stays about as far from the reference as it is now, made exactly parallel	Әрқайсысы тіректен қазіргідей шамамен сол қашықтықта қалады, бірақ дәл параллель болады
+At steps	Қадаммен
+On each side, one after another at the gap given from the reference and from each other	Әр жақта бірінен соң бірі, тіректен де, бір-бірінен де берілген аралықпен
+Equal gaps	Тең аралықтар
+The farthest on each side stays where it is; those between are spread at equal gaps	Әр жақтағы ең алысы орнында қалады; ортадағылары тең аралықпен орналастырылады
+The gap from the reference to the first on each side, and between the next ones	Тіректен әр жақтағы біріншісіне дейінгі және келесілерінің арасындағы аралық
+Gaps are the free space between the splines' edges	Аралықтар: сплайндардың шеттері арасындағы бос орын
+Gaps are the distances between the splines' centre lines	Аралықтар: сплайндардың орталық сызықтары арасындағы қашықтық
+Take the reference's heights	Тіректің биіктіктерін алу
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Әрқайсысы қасындағы тіректің биіктігінде жатады, тіректің көлденең еңкеюі оған дейін жалғасады; өшірулі болса, әрқайсысы тіректен қаншалықты жоғары не төмен жатқанын сақтайды
+Show where they go	Қайда түсетінін көрсету
+Draw the splines as they would be, in blue, before you make them so	Сплайндарды қолданбас бұрын қандай болатынын көкпен көрсету
+To line up:	Түзелетіндер:
+How far each will lie right of the reference (negative: left), the way the reference runs	Әрқайсысы тіректің оң жағына қанша қашықтықта жатады (теріс: сол жағына), тіректің бағыты бойынша
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Басқа таңдалған сплайндарды көрсетілгендей тіректің қасына қайта салу; бір болдырмау оларды қайтарады
+Made parallel:	Параллель етілді:
+Gaps measured	Аралық өлшемі
+edge to edge	шетінен шетіне дейін
+centre to centre	орталық сызықтан орталық сызыққа дейін

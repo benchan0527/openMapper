@@ -5141,3 +5141,82 @@ Remove the objects afterwards	後でオブジェクトを削除
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	オン：地面がその形になったらオブジェクトを削除します。オフ：そのまま残ります（地面に立っているものは高さを保ちます）
 Turn into ground	地面に変換
 The picked objects become the ground, as set above. One undo step	選んだオブジェクトを上の設定で地面にします。元に戻す1回分
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	内側の列にはカーブがきつすぎます：もっと大きく描くか、列の間隔を詰めてください
+Add the spline types of the set first (pick one in the catalogue, then Add)	先にセットのスプラインタイプを追加してください（カタログでタイプを選び、「追加」）
+Splines laid side by side:	並べて敷いたスプライン：
+The set leaves the map: add tiles there first	セットがマップの外に出ます：先にタイルを追加してください
+Build splines side by side	スプラインを並べて作成
+Select the reference spline first, then the others	先に基準スプラインを選択し、次にほかのスプラインを選択してください
+Make parallel	平行にする
+No room between the reference and the farthest spline for those between	基準と最も遠いスプラインの間に、その間に入るスプラインを置く余地がありません
+The reference spline is not selected	基準スプラインが選択されていません
+Select the reference and at least one other road that is not linked to it	基準の道路と、それにリンクしていないほかの道路を1本以上選択してください
+A selected spline lies on the reference: move it to one side first	選択したスプラインが基準に重なっています：先に横へずらしてください
+A selected spline runs across the reference, not along it	選択したスプラインが基準に沿わず、横切っています
+A bend of the reference is too tight for a spline that far on its inner side	基準のカーブがきつすぎて、内側にそれほど離れたスプラインを置けません
+The spline would leave the map: add tiles there first	スプラインがマップの外に出ます：先にタイルを追加してください
+A set needs two rows or more	セットには2列以上が必要です
+The rows alone are wider than that	列だけでもそれより幅があります
+Multi-Spline Tool	マルチスプラインツール
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	複数のスプラインを一度に並べて描きます（歩道、道路、路面電車の線路、歩道）：スプラインタイプを左から右へ、間の間隔とともに並べ、セットの始点と進む先をクリックします。各列は描いた線と正確に平行に、カーブも含めて同じ高さで敷かれます。道路の空いた端に着いた端はその道路につながります。元に戻す1回でセット全体が消えます
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	セットの始点と進む先をクリックします。道路の空いた端から始めるとその道路を延長します。Shift：直進。右クリックまたは Esc で終了
+Sets kept by name	名前を付けて保存したセット
+No sets kept yet	保存したセットはまだありません
+Kept sets…	保存したセット…
+Put a set kept before in place of the one shown	以前保存したセットを、表示中のセットの代わりに読み込みます
+The name the set is kept under	セットを保存する名前
+Keep this set under the name (one of that name is replaced)	このセットをこの名前で保存（同じ名前のセットは置き換えられます）
+Forget the set of this name	この名前で保存したセットを削除
+No content folder	コンテンツフォルダがありません
+Set kept:	セットを保存しました：
+Set forgotten:	セットを削除しました：
+The sets could not be written:	セットを書き込めませんでした：
+Splines from left to right across the way you draw:	描く方向に対して左から右へ並ぶスプライン：
+Free space between this row's edge and the edge of the row before it	この列の端と前の列の端との間の空き
+Distance from the centre line of the row before it to this one's	前の列の中心線からこの列の中心線までの距離
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	ミラー：左右を入れ替えます（歩道の縁石を道路側に向けるなど）
+Runs against the way you draw (the other carriageway, the other track)	描く方向と逆向きに進みます（反対側の車道、もう一方の線路）
+One place to the left	1つ左へ
+One place to the right	1つ右へ
+Make it the type chosen in the catalogue	カタログで選択したタイプに変更
+Take this row out of the set	この列をセットから外す
+Add the chosen type	選択したタイプを追加
+Add the spline type chosen in the catalogue as a new row on the right of the set	カタログで選択したスプラインタイプを、セットの右端に新しい列として追加します
+Pick a spline type in the catalogue first	先にカタログでスプラインタイプを選んでください
+Each gap is the free space from one row's edge to the next one's	各間隔は、ある列の端から次の列の端までの空きです
+Each gap is the distance from one row's centre line to the next one's	各間隔は、ある列の中心線から次の列の中心線までの距離です
+Line drawn	描く線
+middle of the set	セットの中央
+row	列
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	マウスで描く線：セット全体の中央、またはいずれかの列の中心線
+Same gap for all	すべて同じ間隔
+The gap to give every row	すべての列に設定する間隔
+Give every row this gap	すべての列にこの間隔を設定
+Total width	全幅
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	セット全体の幅：外側の端から外側の端まで（端の間で間隔を測る場合）、または最初の中心線から最後の中心線まで
+Make the gaps equal so the set is this wide	セットがこの幅になるよう間隔を均等にする
+Width of the set:	セットの幅：
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	選択したほかの道路とスプラインを、最初に選択したもの（基準）と並んで走る区間で、基準と正確に平行になるよう敷き直します。手で描いた歩道、線路、車道がそろいます。タイプ、方向、リンクはそれぞれそのままです
+none (select a spline first)	なし（先にスプラインを選択）
+Reference:	基準：
+The spline selected first stays as it is; the others line up with it	最初に選択したスプラインはそのまま残り、ほかはそれに合わせてそろいます
+Keep distances	距離を保つ
+Each stays about as far from the reference as it is now, made exactly parallel	それぞれ基準から今とほぼ同じ距離のまま、正確に平行になります
+At steps	一定間隔
+On each side, one after another at the gap given from the reference and from each other	各側で、基準から、また互いに指定の間隔で順に並べます
+Equal gaps	均等間隔
+The farthest on each side stays where it is; those between are spread at equal gaps	各側で最も遠いものはそのまま、その間のものを均等な間隔で配置します
+The gap from the reference to the first on each side, and between the next ones	基準から各側の最初のものまでの間隔、およびその次以降の間の間隔
+Gaps are the free space between the splines' edges	間隔はスプラインの端と端の間の空きです
+Gaps are the distances between the splines' centre lines	間隔はスプラインの中心線間の距離です
+Take the reference's heights	基準の高さに合わせる
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	それぞれ隣にある基準の高さに置かれ、基準の横断勾配を引き継ぎます。オフの場合は、基準より高い・低い分をそのまま保ちます
+Show where they go	配置先を表示
+Draw the splines as they would be, in blue, before you make them so	適用する前に、スプラインを適用後の姿で青く表示します
+To line up:	そろえる対象：
+How far each will lie right of the reference (negative: left), the way the reference runs	それぞれが基準の右に置かれる距離（負の値：左）。基準の進む方向に対して
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	選択したほかのスプラインを、表示どおり基準の横に敷き直します。元に戻す1回で元に戻ります
+Made parallel:	平行にしました：
+Gaps measured	間隔の測り方
+edge to edge	端から端
+centre to centre	中心線から中心線

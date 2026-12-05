@@ -5141,3 +5141,82 @@ Remove the objects afterwards	बाद में ऑब्जेक्ट ह�
 On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	चालू: ज़मीन के उनका आकार ले लेने पर ऑब्जेक्ट हट जाते हैं। बंद: वे अपनी जगह रहते हैं (ज़मीन पर खड़ा ऑब्जेक्ट अपनी ऊँचाई बनाए रखता है)
 Turn into ground	ज़मीन में बदलें
 The picked objects become the ground, as set above. One undo step	चुने गए ऑब्जेक्ट ऊपर की सेटिंग के अनुसार ज़मीन बन जाते हैं। एक अनडू स्टेप
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	मोड़ अपनी भीतरी ओर की पंक्तियों के लिए बहुत तीखा है: उसे और चौड़ा बनाएँ या पंक्तियों को पास लाएँ
+Add the spline types of the set first (pick one in the catalogue, then Add)	पहले सेट के स्प्लाइन प्रकार जोड़ें (कैटलॉग में एक चुनें, फिर "जोड़ें")
+Splines laid side by side:	साथ-साथ बिछाए गए स्प्लाइन:
+The set leaves the map: add tiles there first	सेट मैप से बाहर जाता है: पहले वहाँ टाइलें जोड़ें
+Build splines side by side	स्प्लाइन साथ-साथ बनाना
+Select the reference spline first, then the others	पहले संदर्भ स्प्लाइन चुनें, फिर बाकी
+Make parallel	समानांतर बनाएँ
+No room between the reference and the farthest spline for those between	संदर्भ और सबसे दूर वाले स्प्लाइन के बीच, बीच वालों के लिए जगह नहीं है
+The reference spline is not selected	संदर्भ स्प्लाइन चुना नहीं गया है
+Select the reference and at least one other road that is not linked to it	संदर्भ और उससे न जुड़ी कम से कम एक और सड़क चुनें
+A selected spline lies on the reference: move it to one side first	एक चुना स्प्लाइन संदर्भ पर ही पड़ा है: पहले उसे एक तरफ़ खिसकाएँ
+A selected spline runs across the reference, not along it	एक चुना स्प्लाइन संदर्भ के साथ-साथ नहीं, उसके आर-पार जाता है
+A bend of the reference is too tight for a spline that far on its inner side	संदर्भ का एक मोड़ भीतरी ओर इतनी दूर के स्प्लाइन के लिए बहुत तीखा है
+The spline would leave the map: add tiles there first	स्प्लाइन मैप से बाहर चला जाएगा: पहले वहाँ टाइलें जोड़ें
+A set needs two rows or more	सेट में दो या ज़्यादा पंक्तियाँ चाहिए
+The rows alone are wider than that	सिर्फ़ पंक्तियाँ ही इससे चौड़ी हैं
+Multi-Spline Tool	मल्टी-स्प्लाइन टूल
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	कई स्प्लाइन एक ही बार में साथ-साथ बनाएँ (फ़ुटपाथ, सड़क, ट्राम ट्रैक, फ़ुटपाथ): स्प्लाइन प्रकारों को बाएँ से दाएँ उनके बीच के अंतर के साथ सूची में रखें, फिर क्लिक करें कि सेट कहाँ से शुरू होता है और कहाँ जाता है। हर पंक्ति बनाई गई रेखा के ठीक समानांतर बिछती है, मोड़ों सहित, उन्हीं ऊँचाइयों पर; जो सिरे किसी सड़क के खाली सिरे पर पड़ते हैं, वे उससे जुड़ जाते हैं। एक बार पूर्ववत करने से पूरा सेट हट जाता है
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	क्लिक करें कि सेट कहाँ से शुरू होता है और कहाँ जाता है; किसी सड़क को आगे बढ़ाने के लिए उसके खाली सिरे से शुरू करें। Shift: सीधे आगे। राइट-क्लिक या Esc रोकता है
+Sets kept by name	नाम से रखे सेट
+No sets kept yet	अभी कोई सेट नहीं रखा गया
+Kept sets…	रखे गए सेट…
+Put a set kept before in place of the one shown	दिखाए गए सेट की जगह पहले रखा कोई सेट लगाएँ
+The name the set is kept under	वह नाम जिससे सेट रखा जाता है
+Keep this set under the name (one of that name is replaced)	इस सेट को इस नाम से रखें (उसी नाम वाला बदल दिया जाता है)
+Forget the set of this name	इस नाम का सेट हटाएँ
+No content folder	कोई कंटेंट फ़ोल्डर नहीं
+Set kept:	सेट रखा गया:
+Set forgotten:	सेट हटाया गया:
+The sets could not be written:	सेट लिखे नहीं जा सके:
+Splines from left to right across the way you draw:	बनाने की दिशा के आर-पार, बाएँ से दाएँ स्प्लाइन:
+Free space between this row's edge and the edge of the row before it	इस पंक्ति के किनारे और पिछली पंक्ति के किनारे के बीच खाली जगह
+Distance from the centre line of the row before it to this one's	पिछली पंक्ति की मध्य रेखा से इस पंक्ति की मध्य रेखा तक की दूरी
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	मिरर: इसका बायाँ और दायाँ आपस में बदला गया (फ़ुटपाथ का कर्ब सड़क की ओर)
+Runs against the way you draw (the other carriageway, the other track)	बनाने की दिशा के उलटे चलता है (दूसरी कैरिजवे, दूसरा ट्रैक)
+One place to the left	एक जगह बाएँ
+One place to the right	एक जगह दाएँ
+Make it the type chosen in the catalogue	इसे कैटलॉग में चुने प्रकार का बनाएँ
+Take this row out of the set	इस पंक्ति को सेट से निकालें
+Add the chosen type	चुना प्रकार जोड़ें
+Add the spline type chosen in the catalogue as a new row on the right of the set	कैटलॉग में चुने स्प्लाइन प्रकार को सेट के दाईं ओर नई पंक्ति के रूप में जोड़ें
+Pick a spline type in the catalogue first	पहले कैटलॉग में स्प्लाइन प्रकार चुनें
+Each gap is the free space from one row's edge to the next one's	हर अंतर एक पंक्ति के किनारे से अगली पंक्ति के किनारे तक की खाली जगह है
+Each gap is the distance from one row's centre line to the next one's	हर अंतर एक पंक्ति की मध्य रेखा से अगली पंक्ति की मध्य रेखा तक की दूरी है
+Line drawn	बनाई जाने वाली रेखा
+middle of the set	सेट का बीच
+row	पंक्ति
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	माउस से बनाई जाने वाली रेखा: पूरे सेट का बीच या किसी एक पंक्ति की मध्य रेखा
+Same gap for all	सबके लिए एक जैसा अंतर
+The gap to give every row	हर पंक्ति को दिया जाने वाला अंतर
+Give every row this gap	हर पंक्ति को यह अंतर दें
+Total width	कुल चौड़ाई
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	पूरा सेट कितना चौड़ा हो: बाहरी किनारे से बाहरी किनारे तक (किनारों के बीच अंतर), या पहली मध्य रेखा से आख़िरी तक
+Make the gaps equal so the set is this wide	अंतर बराबर करें ताकि सेट इतना चौड़ा हो
+Width of the set:	सेट की चौड़ाई:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	बाकी चुनी सड़कें और स्प्लाइन पहले चुने गए (संदर्भ) के ठीक समानांतर दोबारा बिछाए जाते हैं, उस हिस्से पर जहाँ वे उसके साथ-साथ चलते हैं: हाथ से बने फ़ुटपाथ, ट्रैक और कैरिजवे सीध में आ जाते हैं। हर एक अपना प्रकार, दिशा और लिंक बनाए रखता है
+none (select a spline first)	कोई नहीं (पहले स्प्लाइन चुनें)
+Reference:	संदर्भ:
+The spline selected first stays as it is; the others line up with it	पहले चुना स्प्लाइन जैसा है वैसा रहता है; बाकी उसकी सीध में आते हैं
+Keep distances	दूरियाँ बनाए रखें
+Each stays about as far from the reference as it is now, made exactly parallel	हर एक संदर्भ से लगभग उतनी ही दूर रहता है जितना अभी है, ठीक समानांतर होकर
+At steps	कदमों में
+On each side, one after another at the gap given from the reference and from each other	हर तरफ़, एक के बाद एक, संदर्भ से और आपस में दिए गए अंतर पर
+Equal gaps	बराबर अंतर
+The farthest on each side stays where it is; those between are spread at equal gaps	हर तरफ़ का सबसे दूर वाला अपनी जगह रहता है; बीच वाले बराबर अंतर पर फैलाए जाते हैं
+The gap from the reference to the first on each side, and between the next ones	संदर्भ से हर तरफ़ के पहले तक का अंतर, और आगे वालों के बीच का
+Gaps are the free space between the splines' edges	अंतर स्प्लाइनों के किनारों के बीच की खाली जगह है
+Gaps are the distances between the splines' centre lines	अंतर स्प्लाइनों की मध्य रेखाओं के बीच की दूरियाँ हैं
+Take the reference's heights	संदर्भ की ऊँचाइयाँ लें
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	हर एक अपने बगल में संदर्भ की ऊँचाई पर रहता है, संदर्भ का आर-पार झुकाव उस तक बढ़ाया जाता है; बंद होने पर हर एक बनाए रखता है कि वह संदर्भ से कितना ऊपर या नीचे है
+Show where they go	दिखाएँ कि वे कहाँ जाएँगे
+Draw the splines as they would be, in blue, before you make them so	लागू करने से पहले स्प्लाइनों को नीले रंग में वैसा दिखाएँ जैसे वे बनेंगे
+To line up:	सीध में लाए जाएँगे:
+How far each will lie right of the reference (negative: left), the way the reference runs	हर एक संदर्भ के कितना दाईं ओर होगा (ऋणात्मक: बाईं ओर), संदर्भ की दिशा के अनुसार
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	बाकी चुने स्प्लाइनों को दिखाए अनुसार संदर्भ के बगल में दोबारा बिछाएँ; एक बार पूर्ववत करने से वे वापस आ जाते हैं
+Made parallel:	समानांतर बनाए गए:
+Gaps measured	अंतर कैसे मापें
+edge to edge	किनारे से किनारे तक
+centre to centre	मध्य रेखा से मध्य रेखा तक

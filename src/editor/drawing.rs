@@ -51,6 +51,7 @@ impl Editor {
         x.lanes_drawn = self.tool == Tool::Logic || self.show_lanes;
         x.hide = self.hide;
         self.preset_extras(&mut x, cam, assets);
+        self.align_extras(&mut x);
         // (the crossing being edited draws its own paths below, not the file's)
         let draft = self.crossing_draft.as_ref().map(|d| (d.0, d.1));
         // the AI's lanes: arrows the way traffic goes, ends green where joined, red where not
@@ -421,6 +422,10 @@ impl Editor {
                 }
             }
             Tool::Roads => {
+                // a set of splines being drawn side by side
+                if self.multi.on && !self.drawing_paths() {
+                    self.multi_extras(&mut x, cam, w, dw);
+                }
                 // a bus bay where it would go
                 if self.bus_pocket && !self.drawing_paths() {
                     self.bay_extras(&mut x, cam, w);

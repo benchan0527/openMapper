@@ -688,6 +688,10 @@ impl App {
                         if let Ok(p) = std::env::var("OPENMAPPER_POCKET") {
                             self.demo_pocket(&p);
                         }
+                        // OPENMAPPER_MULTI: a set of splines drawn side by side (`multi_check`)
+                        if let Ok(m) = std::env::var("OPENMAPPER_MULTI") {
+                            self.demo_multi(&m);
+                        }
                         self.save();
                     } else if d == "RING" {
                         self.demo_ring();
