@@ -3965,8 +3965,6 @@ Save the .sli under another name	.sli를 다른 이름으로 저장
 Save, then lay this road on the map with the Roads tool	저장한 뒤 도로 도구로 이 도로를 지도에 배치
 Insert .sli…	.sli 삽입…
 Bring another spline's faces, textures and lanes in, beside this one on the right	다른 스플라인의 면, 텍스처, 차선을 이 스플라인 오른쪽에 가져오기
-Undo (Ctrl+Z)	실행 취소 (Ctrl+Z)
-Redo (Ctrl+Y)	다시 실행 (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	단면과 3D 도로를 나란히 표시
 Only the cross-section	단면만
@@ -4011,7 +4009,6 @@ Length · slope	길이 · 경사
 The angle the buttons turn by	버튼으로 회전하는 각도
 Turn the selection anticlockwise about its middle	선택을 중심을 기준으로 반시계 방향으로 회전
 Turn the selection clockwise about its middle	선택을 중심을 기준으로 시계 방향으로 회전
-Up	위
 Scale the selection about its middle by these factors	선택을 중심을 기준으로 이 배율로 크기 조절
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	선택의 복사본을 오른쪽 옆에 만들기 (Ctrl+D). 차선은 끝에 추가되므로 지도의 참조는 유지됩니다
 Mirror the selection in place, about its middle (M)	선택을 중심을 기준으로 제자리에서 대칭
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	단면 전체 보기 (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	텍스처의 어떤 그림을 표시할지: OMSI는 계절 그림을 옆의 Winter, WinterSnow, WinterSnowfall 폴더에서 가져옵니다
 How long a stretch of the road the view shows (only the view)	뷰에 보이는 도로 구간의 길이 (뷰에만 적용)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	이 반지름으로 구간을 휘어 곡선에서의 단면 보기: 오른쪽이 양수, 0은 직선 (뷰에만 적용)
-Front	정면
 Look along the road from its start	도로를 시작점에서 따라 보기
 Two neighbouring arms are almost parallel: their kerbs are joined straight	이웃한 두 접속부가 거의 평행합니다: 연석을 직선으로 잇습니다
 A junction needs at least two arms	교차로에는 접속부가 최소 두 개 필요합니다
@@ -4199,7 +4195,6 @@ Apply the changes	변경 적용
 Build the junction	교차로 만들기
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	교차로를 차선과 보도를 포함한 하나의 오브젝트로 지도에 놓습니다: 지도의 도로는 접속부까지 잘리거나 이어지고, 도로가 없는 접속부에는 이어갈 20 m 도로가 생기며, 지면이 교차로에 맞춰집니다. 한 단계이므로 Ctrl+Z로 되돌립니다
 Put right what is marked red first (every arm needs a road type)	먼저 빨간색으로 표시된 곳을 고치세요(모든 접속부에 도로 유형이 필요합니다)
-Discard	버리기
 Forget this junction without building it (the map stays as it is)	이 교차로를 만들지 않고 버립니다(지도는 그대로입니다)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	뷰에서: 노란 선은 차선, 파란 선은 보도, 점은 접속부의 끝입니다.
 This arm goes; a road of the map it joined stays as it is	이 접속부는 사라집니다. 연결된 지도의 도로는 그대로 남습니다
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	들어오는 �
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	선택한 항목 삭제 (Del): 통과 경로는 제거되고, 모서리는 둥근 모서리로 돌아갑니다
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	선택한 항목 복제 (Ctrl+D): 교통섬, 횡단보도, 차선, 접속부
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	대칭 (M): 선택한 교통섬과 횡단보도를 그 중심 기준으로; 선택한 것이 없으면 교차로 전체를 동서로
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	평면도와 3D 교차로를 나란히 표시
 Only the plan	평면도만
 Only the junction in 3D	3D 교차로만
 Show the traffic's ways through	차량 통과 경로 표시
 Show the footways' paths	보행 경로 표시
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	스냅: 점은 0.25 m 단위, 방향은 정수 도 단위 (드래그 중 Alt: 반대로)
-Back to a window	창으로 되돌리기
-Fill the screen	전체 화면
 put it on the map to build it	건설하려면 맵에 놓으세요
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	건설됨: 맵에서 한 단계, 거기서 Ctrl+Z로 되돌립니다. 여기서 바꾸고 다시 적용하거나 이 창을 닫으세요.
 No road ends there: every arm gets a new road	그곳에는 도로 끝이 없습니다: 모든 접속부에 새 도로가 생깁니다
 Picked	선택됨
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	개 선택됨: Del 삭제, Ctrl+D 복제, M 대칭
 The junction	교차로
-lanes	차선
  · road	 · 도로
 A new arm halfway round the widest gap, of its neighbour's road type	가장 넓은 틈의 가운데에 이웃 접속부의 도로 유형으로 새 접속부 추가
 Spread evenly	고르게 펼치기
@@ -4344,7 +4335,6 @@ Goes	방향
 In	진입
 Traffic on it comes into the junction	이 차선의 차량이 교차로로 들어옵니다
 Traffic on it leaves the junction	이 차선의 차량이 교차로에서 나갑니다
-Across	가로 방향
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	그 가운데는 바깥을 볼 때 접속부 중심선의 오른쪽 (또는 평면도에서 드래그)
 How wide it is (or drag its edge's handle in the plan)	폭 (또는 평면도에서 가장자리 핸들을 드래그)
 Arrows: the ways traffic may go from it	화살표: 이 차선에서 갈 수 있는 방향
@@ -4397,7 +4387,6 @@ Its corners rounded this much	모서리를 이만큼 둥글립니다
 Corner	모서리
 East of the centre	중심에서 동쪽
 North of the centre	중심에서 북쪽
-corners	개의 모서리
 drag them in the plan; Del removes the picked ones	평면도에서 드래그; Del로 선택한 것을 제거
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	양 끝이 그 위에 놓인 보도나 교통섬(3 m 이내)에 연결됩니다: 평면도에서 드래그하세요.
 Way through	통과 경로
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	나가는 차선까지 얼마나 �
 As drawn by itself	스스로 그려진 대로
 Forget the bend: the smooth turn again	구부림 잊기: 다시 부드러운 회전
 Drag its two handles in the plan to bend it (round an island, say)	평면도에서 두 핸들을 드래그해 구부리세요 (예: 교통섬을 돌아서)
-Take it away	경로 제거
 No traffic goes this way (Del)	이 경로로는 차량이 가지 않습니다 (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	교통섬의 모서리를 클릭; 첫 모서리를 다시 클릭, 더블클릭 또는 Enter로 닫습니다. Backspace: 마지막 모서리 취소, Esc: 중지
 Drag from one footway or island across the road to the other: a zebra crossing	한 보도나 교통섬에서 도로 건너 다른 쪽으로 드래그: 횡단보도
@@ -4597,7 +4585,6 @@ Place preset	프리셋 놓기
 put down:	놓음:
 the rest is off the map	나머지는 맵 밖
 joined to roads:	도로에 연결:
-Save as preset…	프리셋으로 저장…
 Toolbox…	도구 상자…
 Crossings	횡단보도
 Nature	자연
@@ -4953,3 +4940,42 @@ Editing	편집
 Rotation fields, dragged	회전 칸 드래그
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	X, Y, Z 칸 위에서 마우스가 1픽셀 움직일 때마다 오브젝트의 회전이 몇 도 바뀌는지입니다. 직접 입력한 숫자는 항상 정확합니다.
 The default	기본값
+Edit in spline editor…	스플라인 편집기에서 편집…
+Open this spline's .sli in the spline editor	이 스플라인의 .sli를 스플라인 편집기에서 열기
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	새 스플라인으로 스플라인 편집기 열기: 단면을 그리고 텍스처와 차로를 주고 저장한 뒤 그것으로 건설
+Edit…	편집…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	이 도로 유형을 스플라인 편집기에서 열기: 면, 텍스처, 차로, 높이 (OMSI 2 설치의 스플라인은 콘텐츠 폴더에 저장됩니다)
+Draw roads of this type with the Roads tool	이 유형의 도로를 도로 도구로 그리기
+Pick a road type on the left, or start a new spline.	왼쪽에서 도로 유형을 고르거나 새 스플라인을 시작하세요.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	이 도로 유형에 가장 먼저 제안되는 교차로 부품: 설치에 있는 것 또는 openMapper가 치수에 맞춰 만드는 것
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	끔: 이 유형의 도로는 교차로 없이 다른 도로 위를 지나갑니다 (다리, 고속도로)
+How large the kerb's curve is at this road type's junction corners	이 도로 유형의 교차로 모서리에서 연석 곡선의 크기
+Its junctions get traffic lights and their program when they are made	교차로를 만들 때 신호등과 그 프로그램을 받습니다
+Its junctions get a zebra crossing with its paths on each road coming in	교차로의 들어오는 각 도로에 경로가 있는 횡단보도를 받습니다
+Preview of the road type	도로 유형 미리 보기
+Pick a road type in the list below to see it here.	여기서 보려면 아래 목록에서 도로 유형을 고르세요.
+tracks	선로
+no lanes	차로 없음
+Could not read the spline's file	스플라인 파일을 읽을 수 없습니다
+Drag to turn the road round	끌어서 도로 돌리기
+Nothing drawn: a spline only the AI uses	보이는 것 없음: AI 전용 스플라인
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	그림이 있는 목록에서 콘텐츠의 스플라인 고르기 (또는 아무 곳의 .sli 파일)
+Search by name or folder	이름이나 폴더로 검색
+Letters of the spline's name or of its folder	스플라인 이름이나 폴더의 글자
+Clear the search	검색 지우기
+Every spline	모든 스플라인
+Which splines to list: roads, tracks, footpaths, fences or every one	표시할 스플라인: 도로, 선로, 보도, 울타리 또는 전부
+Mine	내 것
+Only the content folder's own splines: mods, imports and those made in the spline editor	콘텐츠 폴더 자체의 스플라인만: 모드, 가져온 것, 스플라인 편집기에서 만든 것
+Nothing found: try fewer letters, or every spline	찾지 못했습니다: 글자를 줄이거나 모든 스플라인을 시도하세요
+Open a spline	스플라인 열기
+Pick a spline on the left to see it here.	여기서 보려면 왼쪽에서 스플라인을 고르세요.
+Open the picked spline in the spline editor (a double click on it does the same)	고른 스플라인을 스플라인 편집기에서 열기 (두 번 클릭해도 같습니다)
+From a file…	파일에서…
+Choose a .sli file anywhere on the disk	디스크 아무 곳의 .sli 파일 고르기
+Close without opening anything	아무것도 열지 않고 닫기
+Click: show it · double-click: open it · right-click: more	클릭: 보기 · 두 번 클릭: 열기 · 오른쪽 클릭: 더 보기
+Starred splines are listed first	즐겨찾기 스플라인이 먼저 나열됩니다
+along	정방향
+against	역방향
+both ways	양방향

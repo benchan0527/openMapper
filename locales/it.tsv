@@ -3965,8 +3965,6 @@ Save the .sli under another name	Salva il .sli con un altro nome
 Save, then lay this road on the map with the Roads tool	Salva, poi posa questa strada sulla mappa con lo strumento Strade
 Insert .sli…	Inserisci .sli…
 Bring another spline's faces, textures and lanes in, beside this one on the right	Porta facce, texture e corsie di un'altra spline, accanto a questa, a destra
-Undo (Ctrl+Z)	Annulla (Ctrl+Z)
-Redo (Ctrl+Y)	Ripeti (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	La sezione trasversale e la strada in 3D affiancate
 Only the cross-section	Solo la sezione trasversale
@@ -4011,7 +4009,6 @@ Length · slope	Lunghezza · pendenza
 The angle the buttons turn by	L'angolo di cui girano i pulsanti
 Turn the selection anticlockwise about its middle	Ruota la selezione in senso antiorario attorno al suo centro
 Turn the selection clockwise about its middle	Ruota la selezione in senso orario attorno al suo centro
-Up	Su
 Scale the selection about its middle by these factors	Scala la selezione attorno al suo centro con questi fattori
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	Una copia della selezione accanto, alla sua destra (Ctrl+D). Le corsie si aggiungono in fondo, così le mappe mantengono le loro
 Mirror the selection in place, about its middle (M)	Specchia la selezione sul posto, attorno al suo centro (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	Mostra l'intera sezione trasversale (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	Quali immagini delle texture mostrare: OMSI prende quelle di una stagione dalle cartelle Winter, WinterSnow e WinterSnowfall accanto ad esse
 How long a stretch of the road the view shows (only the view)	Quanto tratto di strada mostra la vista (solo la vista)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	Curva il tratto con questo raggio per vedere la sezione trasversale in una curva: positivo a destra, 0 rettilineo (solo la vista)
-Front	Frontale
 Look along the road from its start	Guarda lungo la strada dal suo inizio
 Two neighbouring arms are almost parallel: their kerbs are joined straight	Due accessi vicini sono quasi paralleli: i loro cordoli sono uniti in linea retta
 A junction needs at least two arms	Un incrocio ha bisogno di almeno due accessi
@@ -4199,7 +4195,6 @@ Apply the changes	Applica le modifiche
 Build the junction	Costruisci l'incrocio
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	Mette l'incrocio sulla mappa come un unico oggetto con corsie e marciapiedi: le strade della mappa vengono accorciate o prolungate fino ai suoi accessi, gli accessi senza strada ricevono una strada di 20 m da cui proseguire, il terreno viene adattato. Un solo passo: Ctrl+Z lo annulla
 Put right what is marked red first (every arm needs a road type)	Prima correggi ciò che è segnato in rosso (ogni accesso ha bisogno di un tipo di strada)
-Discard	Scarta
 Forget this junction without building it (the map stays as it is)	Dimentica questo incrocio senza costruirlo (la mappa resta com'è)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	Nella vista: le linee gialle sono le corsie del traffico, quelle blu i marciapiedi, i punti le estremità degli accessi.
 This arm goes; a road of the map it joined stays as it is	Questo accesso viene tolto; la strada della mappa a cui era collegato resta com'è
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	Traccia un perc
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	Elimina la selezione (Del): un percorso viene tolto, un angolo torna rotondo
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	Duplica la selezione (Ctrl+D): isole, attraversamenti, corsie, accessi
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	Specchia (M): le isole e gli attraversamenti scelti rispetto al loro centro; se non ne è scelto nessuno, l'intero incrocio da est a ovest
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	La pianta e l'incrocio in 3D affiancati
 Only the plan	Solo la pianta
 Only the junction in 3D	Solo l'incrocio in 3D
 Show the traffic's ways through	Mostra i percorsi del traffico
 Show the footways' paths	Mostra i percorsi pedonali
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	Aggancio: punti al quarto di metro, direzioni ai gradi interi (Alt durante il trascinamento: il contrario)
-Back to a window	Torna alla finestra
-Fill the screen	Schermo intero
 put it on the map to build it	mettilo sulla mappa per costruirlo
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	Costruito: un passo sulla mappa, Ctrl+Z lì lo annulla. Modificalo qui e applica di nuovo, oppure chiudi questa finestra.
 No road ends there: every arm gets a new road	Lì non finisce nessuna strada: ogni accesso riceve una strada nuova
 Picked	Scelto
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	oggetti scelti: Del li elimina, Ctrl+D li duplica, M li specchia
 The junction	L'incrocio
-lanes	corsie
  · road	 · strada
 A new arm halfway round the widest gap, of its neighbour's road type	Un nuovo accesso a metà dello spazio più largo, con il tipo di strada del vicino
 Spread evenly	Distribuisci in modo uniforme
@@ -4344,7 +4335,6 @@ Goes	Va
 In	Entra
 Traffic on it comes into the junction	Il traffico su di essa entra nell'incrocio
 Traffic on it leaves the junction	Il traffico su di essa esce dall'incrocio
-Across	Trasversale
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	Il suo centro, a destra della linea mediana dell'accesso guardando verso l'esterno (o trascinalo nella pianta)
 How wide it is (or drag its edge's handle in the plan)	Quanto è larga (o trascina la maniglia del suo bordo nella pianta)
 Arrows: the ways traffic may go from it	Frecce: dove si può andare da essa
@@ -4397,7 +4387,6 @@ Its corners rounded this much	I suoi angoli sono arrotondati di tanto
 Corner	Angolo
 East of the centre	A est del centro
 North of the centre	A nord del centro
-corners	angoli
 drag them in the plan; Del removes the picked ones	trascinali nella pianta; Del toglie quelli scelti
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	Le sue estremità si collegano al marciapiede o all'isola su cui si trovano (entro 3 m): trascinale nella pianta.
 Way through	Percorso
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	Quanto arriva dritto alla corsia in
 As drawn by itself	Come tracciato da solo
 Forget the bend: the smooth turn again	Dimentica la curvatura: di nuovo la svolta dolce
 Drag its two handles in the plan to bend it (round an island, say)	Trascina le sue due maniglie nella pianta per curvarlo (per esempio attorno a un'isola)
-Take it away	Togli
 No traffic goes this way (Del)	Nessun traffico passa di qui (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	Fai clic sugli angoli dell'isola; clic sul primo, doppio clic o Enter la chiudono. Backspace: toglie l'ultimo angolo, Esc: interrompi
 Drag from one footway or island across the road to the other: a zebra crossing	Trascina da un marciapiede o un'isola all'altro attraverso la strada: delle strisce pedonali
@@ -4597,7 +4585,6 @@ Place preset	Posiziona preimpostazione
 put down:	posizionati:
 the rest is off the map	il resto è fuori dalla mappa
 joined to roads:	collegati alle strade:
-Save as preset…	Salva come preimpostazione…
 Toolbox…	Cassetta degli attrezzi…
 Crossings	Attraversamenti
 Nature	Natura
@@ -4953,3 +4940,42 @@ Editing	Modifica
 Rotation fields, dragged	Campi di rotazione, trascinando
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Di quanti gradi cambia la rotazione di un oggetto per ogni pixel che il mouse percorre sul suo campo X, Y o Z. Un numero digitato è sempre esatto.
 The default	Predefinito
+Edit in spline editor…	Modifica nell’editor spline…
+Open this spline's .sli in the spline editor	Apri il .sli di questo spline nell’editor spline
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Apri l’editor spline su un nuovo spline: disegnane la sezione, dagli texture e corsie, salvalo e costruisci con esso
+Edit…	Modifica…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Apri questo tipo di strada nell’editor spline: facce, texture, corsie e altezze (uno spline dell’installazione di OMSI 2 viene salvato nella cartella dei contenuti)
+Draw roads of this type with the Roads tool	Disegna strade di questo tipo con lo strumento Strade
+Pick a road type on the left, or start a new spline.	Scegli un tipo di strada a sinistra o inizia un nuovo spline.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Il pezzo di incrocio offerto per primo per questo tipo di strada: uno dell’installazione o uno che openMapper fa su misura
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Disattivato: le strade di questo tipo passano sopra le altre senza incrocio (un ponte, un’autostrada)
+How large the kerb's curve is at this road type's junction corners	Quanto è ampia la curva del cordolo agli angoli degli incroci di questo tipo di strada
+Its junctions get traffic lights and their program when they are made	I suoi incroci ricevono semafori e il loro programma quando vengono creati
+Its junctions get a zebra crossing with its paths on each road coming in	I suoi incroci ricevono un attraversamento pedonale con i suoi percorsi su ogni strada in arrivo
+Preview of the road type	Anteprima del tipo di strada
+Pick a road type in the list below to see it here.	Scegli un tipo di strada nell’elenco qui sotto per vederlo qui.
+tracks	binari
+no lanes	nessuna corsia
+Could not read the spline's file	Impossibile leggere il file dello spline
+Drag to turn the road round	Trascina per ruotare la strada
+Nothing drawn: a spline only the AI uses	Niente di visibile: uno spline solo per l’IA
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Scegli uno spline dei contenuti da un elenco con immagini (o un file .sli ovunque)
+Search by name or folder	Cerca per nome o cartella
+Letters of the spline's name or of its folder	Lettere del nome dello spline o della sua cartella
+Clear the search	Cancella la ricerca
+Every spline	Tutti gli spline
+Which splines to list: roads, tracks, footpaths, fences or every one	Quali spline mostrare: strade, binari, marciapiedi, recinzioni o tutti
+Mine	Miei
+Only the content folder's own splines: mods, imports and those made in the spline editor	Solo gli spline propri della cartella dei contenuti: mod, importazioni e quelli fatti nell’editor spline
+Nothing found: try fewer letters, or every spline	Nessun risultato: prova con meno lettere o con tutti gli spline
+Open a spline	Apri uno spline
+Pick a spline on the left to see it here.	Scegli uno spline a sinistra per vederlo qui.
+Open the picked spline in the spline editor (a double click on it does the same)	Apri lo spline scelto nell’editor spline (un doppio clic su di esso fa lo stesso)
+From a file…	Da un file…
+Choose a .sli file anywhere on the disk	Scegli un file .sli ovunque sul disco
+Close without opening anything	Chiudi senza aprire nulla
+Click: show it · double-click: open it · right-click: more	Clic: mostralo · doppio clic: aprilo · clic destro: altro
+Starred splines are listed first	Gli spline preferiti sono elencati per primi
+along	nel senso
+against	in senso opposto
+both ways	in entrambi i sensi

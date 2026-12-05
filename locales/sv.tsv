@@ -3965,8 +3965,6 @@ Save the .sli under another name	Spara .sli under ett annat namn
 Save, then lay this road on the map with the Roads tool	Spara och lägg sedan den här vägen på kartan med Väg-verktyget
 Insert .sli…	Infoga .sli…
 Bring another spline's faces, textures and lanes in, beside this one on the right	Hämta in en annan splines ytor, texturer och körfält, bredvid den här till höger
-Undo (Ctrl+Z)	Ångra (Ctrl+Z)
-Redo (Ctrl+Y)	Gör om (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	Tvärsnittet och vägen i 3D sida vid sida
 Only the cross-section	Bara tvärsnittet
@@ -4011,7 +4009,6 @@ Length · slope	Längd · lutning
 The angle the buttons turn by	Vinkeln som knapparna vrider med
 Turn the selection anticlockwise about its middle	Vrid markeringen moturs runt dess mitt
 Turn the selection clockwise about its middle	Vrid markeringen medurs runt dess mitt
-Up	Upp
 Scale the selection about its middle by these factors	Skala markeringen runt dess mitt med de här faktorerna
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	En kopia av markeringen bredvid, till höger (Ctrl+D). Körfält läggs till sist, så kartor behåller sina
 Mirror the selection in place, about its middle (M)	Spegla markeringen på plats, runt dess mitt (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	Visa hela tvärsnittet (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	Vilka bilder av texturerna som visas: OMSI tar en säsongs från mapparna Winter, WinterSnow och WinterSnowfall bredvid dem
 How long a stretch of the road the view shows (only the view)	Hur långt vägstycke vyn visar (bara vyn)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	Böj stycket till den här radien för att se tvärsnittet i en kurva: positivt åt höger, 0 rakt (bara vyn)
-Front	Framifrån
 Look along the road from its start	Titta längs vägen från dess början
 Two neighbouring arms are almost parallel: their kerbs are joined straight	Två grannarmar är nästan parallella: deras trottoarkanter förbinds rakt
 A junction needs at least two arms	En korsning behöver minst två armar
@@ -4199,7 +4195,6 @@ Apply the changes	Verkställ ändringarna
 Build the junction	Bygg korsningen
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	Lägger korsningen på kartan som ett objekt med körfält och gångbanor: vägarna på kartan kortas eller förlängs till armarna, armar utan väg får en 20 m lång väg att fortsätta från, marken anpassas efter den. Ett steg: Ctrl+Z ångrar det
 Put right what is marked red first (every arm needs a road type)	Rätta först det som är rödmarkerat (varje arm behöver en vägtyp)
-Discard	Förkasta
 Forget this junction without building it (the map stays as it is)	Glöm den här korsningen utan att bygga den (kartan förblir som den är)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	I vyn: gula linjer är trafikens körfält, blå gångbanorna, prickarna armarnas ändar.
 This arm goes; a road of the map it joined stays as it is	Den här armen tas bort; en väg på kartan som den var ansluten till förblir som den är
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	Dra en färdvä
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	Ta bort det markerade (Del): en färdväg tas bort, ett hörn blir runt igen
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	Duplicera det markerade (Ctrl+D): refuger, övergångsställen, körfält, armar
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	Spegla (M): de markerade refugerna och övergångsställena kring sin mitt; om inget av dem är markerat, hela korsningen från öster till väster
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	Planen och korsningen i 3D sida vid sida
 Only the plan	Bara planen
 Only the junction in 3D	Bara korsningen i 3D
 Show the traffic's ways through	Visa trafikens färdvägar
 Show the footways' paths	Visa gångvägarna
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	Fäst: punkter till en kvarts meter, riktningar till hela grader (Alt under dragning: tvärtom)
-Back to a window	Tillbaka till ett fönster
-Fill the screen	Fyll skärmen
 put it on the map to build it	placera den på kartan för att bygga den
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	Byggd: ett steg på kartan, Ctrl+Z där ångrar. Ändra här och tillämpa igen, eller stäng det här fönstret.
 No road ends there: every arm gets a new road	Ingen väg slutar där: varje arm får en ny väg
 Picked	Markerat
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	objekt markerade: Del tar bort dem, Ctrl+D duplicerar, M speglar
 The junction	Korsningen
-lanes	körfält
  · road	 · väg
 A new arm halfway round the widest gap, of its neighbour's road type	En ny arm halvvägs i det bredaste mellanrummet, med grannens vägtyp
 Spread evenly	Fördela jämnt
@@ -4344,7 +4335,6 @@ Goes	Körriktning
 In	In
 Traffic on it comes into the junction	Trafiken på det kommer in i korsningen
 Traffic on it leaves the junction	Trafiken på det lämnar korsningen
-Across	Tvärs
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	Dess mitt, till höger om armens mittlinje sett utåt (eller dra den i planen)
 How wide it is (or drag its edge's handle in the plan)	Hur bred det är (eller dra handtaget på dess kant i planen)
 Arrows: the ways traffic may go from it	Pilar: vart trafiken får köra härifrån
@@ -4397,7 +4387,6 @@ Its corners rounded this much	Dess hörn rundade så här mycket
 Corner	Hörn
 East of the centre	Öster om mitten
 North of the centre	Norr om mitten
-corners	hörn
 drag them in the plan; Del removes the picked ones	dra dem i planen; Del tar bort de markerade
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	Dess ändar ansluts till trottoaren eller refugen de ligger på (inom 3 m): dra dem i planen.
 Way through	Färdväg
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	Hur långt den kommer in rakt till 
 As drawn by itself	Som den ritar sig själv
 Forget the bend: the smooth turn again	Glöm böjen: den mjuka svängen igen
 Drag its two handles in the plan to bend it (round an island, say)	Dra dess två handtag i planen för att böja den (runt en refug, till exempel)
-Take it away	Ta bort
 No traffic goes this way (Del)	Ingen trafik går den här vägen (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	Klicka på refugens hörn; klicka på det första igen, dubbelklicka eller tryck Enter för att stänga den. Backspace: det sista hörnet tillbaka, Esc: avbryt
 Drag from one footway or island across the road to the other: a zebra crossing	Dra från en trottoar eller refug över vägen till den andra: ett övergångsställe
@@ -4597,7 +4585,6 @@ Place preset	Placera förval
 put down:	placerat:
 the rest is off the map	resten ligger utanför kartan
 joined to roads:	anslutet till vägar:
-Save as preset…	Spara som förval…
 Toolbox…	Verktygslåda…
 Crossings	Övergångsställen
 Nature	Natur
@@ -4953,3 +4940,42 @@ Editing	Redigering
 Rotation fields, dragged	Rotationsfält vid dragning
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Hur många grader ett objekts rotation ändras för varje pixel musen rör sig över dess X-, Y- eller Z-fält. Ett inskrivet tal är alltid exakt.
 The default	Standard
+Edit in spline editor…	Redigera i spline-editorn…
+Open this spline's .sli in the spline editor	Öppna den här splinens .sli i spline-editorn
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Öppna spline-editorn med en ny spline: rita dess tvärsnitt, ge den texturer och körfält, spara den och bygg med den
+Edit…	Redigera…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Öppna den här vägtypen i spline-editorn: ytor, texturer, körfält och höjder (en spline från OMSI 2-installationen sparas i innehållsmappen)
+Draw roads of this type with the Roads tool	Rita vägar av den här typen med verktyget Vägar
+Pick a road type on the left, or start a new spline.	Välj en vägtyp till vänster eller börja en ny spline.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Korsningsdelen som erbjuds först för den här vägtypen: en från installationen eller en som openMapper gör på mått
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Av: vägar av den här typen går över andra utan korsning (en bro, en motorväg)
+How large the kerb's curve is at this road type's junction corners	Hur stor kantstenens kurva är i korsningshörnen för den här vägtypen
+Its junctions get traffic lights and their program when they are made	Dess korsningar får trafikljus och deras program när de görs
+Its junctions get a zebra crossing with its paths on each road coming in	Dess korsningar får ett övergångsställe med sina vägar på varje inkommande väg
+Preview of the road type	Förhandsvisning av vägtypen
+Pick a road type in the list below to see it here.	Välj en vägtyp i listan nedan för att se den här.
+tracks	spår
+no lanes	inga körfält
+Could not read the spline's file	Splinens fil kunde inte läsas
+Drag to turn the road round	Dra för att vrida vägen
+Nothing drawn: a spline only the AI uses	Inget syns: en spline bara för AI:n
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Välj en spline ur innehållet i en lista med bilder (eller en .sli-fil var som helst)
+Search by name or folder	Sök på namn eller mapp
+Letters of the spline's name or of its folder	Bokstäver ur splinens namn eller dess mapp
+Clear the search	Rensa sökningen
+Every spline	Alla splines
+Which splines to list: roads, tracks, footpaths, fences or every one	Vilka splines som visas: vägar, spår, gångvägar, staket eller alla
+Mine	Mina
+Only the content folder's own splines: mods, imports and those made in the spline editor	Bara innehållsmappens egna splines: moddar, importer och de som gjorts i spline-editorn
+Nothing found: try fewer letters, or every spline	Inget hittades: prova färre bokstäver eller alla splines
+Open a spline	Öppna en spline
+Pick a spline on the left to see it here.	Välj en spline till vänster för att se den här.
+Open the picked spline in the spline editor (a double click on it does the same)	Öppna den valda splinen i spline-editorn (ett dubbelklick på den gör samma sak)
+From a file…	Från en fil…
+Choose a .sli file anywhere on the disk	Välj en .sli-fil var som helst på disken
+Close without opening anything	Stäng utan att öppna något
+Click: show it · double-click: open it · right-click: more	Klick: visa · dubbelklick: öppna · högerklick: mer
+Starred splines are listed first	Favoritsplines visas först
+along	med
+against	mot
+both ways	i båda riktningarna

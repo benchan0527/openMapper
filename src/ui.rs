@@ -95,6 +95,8 @@ pub enum Action {
     RoadTypes,
     /// The native `.sli` Spline Editor window (optionally opening a specific spline rel path).
     SplineEditor(Option<String>),
+    /// The spline editor open on a new spline.
+    SplineNew,
     /// A `.sli` spline was saved on disk by the Spline Editor: reload it in the map view.
     SplineSaved(PathBuf),
     /// Reload the spline library and pick this saved `.sli` immediately in the Roads tool.
@@ -297,6 +299,8 @@ pub struct UiState {
     /// The preferences' starred and recently used assets, for the catalogue.
     pub favourites: Vec<String>,
     pub recent_assets: Vec<String>,
+    /// The Roads tool's preview of the road type built with.
+    pub road_look: crate::ui_spline::look::Look,
     /// The preferences' sets of path rules kept under a name.
     pub rule_presets: Vec<crate::path_rules::Preset>,
     /// The selected object's file and whether its textures' PBR maps were made here.
@@ -376,6 +380,7 @@ impl Default for UiState {
             favourites: Vec::new(),
             rule_presets: Vec::new(),
             recent_assets: Vec::new(),
+            road_look: Default::default(),
             pbr_made: None,
             obj_info: None,
             parent_lights: None,

@@ -3965,8 +3965,6 @@ Save the .sli under another name	Simpan .sli dengan nama lain
 Save, then lay this road on the map with the Roads tool	Simpan, kemudian letakkan jalan ini pada peta dengan alat Jalan
 Insert .sli…	Sisip .sli…
 Bring another spline's faces, textures and lanes in, beside this one on the right	Bawa muka, tekstur dan lorong splin lain ke sini, di sebelah kanan splin ini
-Undo (Ctrl+Z)	Buat asal (Ctrl+Z)
-Redo (Ctrl+Y)	Buat semula (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	Keratan rentas dan jalan dalam 3D bersebelahan
 Only the cross-section	Keratan rentas sahaja
@@ -4011,7 +4009,6 @@ Length · slope	Panjang · cerun
 The angle the buttons turn by	Sudut putaran setiap butang
 Turn the selection anticlockwise about its middle	Putar pilihan lawan jam pada tengahnya
 Turn the selection clockwise about its middle	Putar pilihan ikut jam pada tengahnya
-Up	Atas
 Scale the selection about its middle by these factors	Skala pilihan pada tengahnya dengan faktor ini
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	Salinan pilihan di sebelah kanannya (Ctrl+D). Lorong ditambah di hujung, jadi peta mengekalkan lorongnya
 Mirror the selection in place, about its middle (M)	Cerminkan pilihan di tempat, pada tengahnya (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	Tunjukkan keseluruhan keratan rentas (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	Gambar tekstur yang mana ditunjukkan: OMSI mengambil gambar sesuatu musim daripada folder Winter, WinterSnow dan WinterSnowfall di sebelahnya
 How long a stretch of the road the view shows (only the view)	Sepanjang mana bahagian jalan yang ditunjukkan paparan (paparan sahaja)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	Bengkokkan bahagian ini kepada jejari ini untuk melihat keratan rentas dalam lengkung: positif ke kanan, 0 lurus (paparan sahaja)
-Front	Hadapan
 Look along the road from its start	Lihat sepanjang jalan dari permulaannya
 Two neighbouring arms are almost parallel: their kerbs are joined straight	Dua lengan bersebelahan hampir selari: kerbnya disambung lurus
 A junction needs at least two arms	Persimpangan memerlukan sekurang-kurangnya dua lengan
@@ -4199,7 +4195,6 @@ Apply the changes	Guna perubahan
 Build the junction	Bina persimpangan
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	Meletakkan persimpangan pada peta sebagai satu objek dengan lorong dan kaki limanya: jalan pada peta dipotong atau disambung hingga ke lengannya, lengan tanpa jalan mendapat jalan 20 m untuk diteruskan, tanah diselaraskan dengannya. Satu langkah: Ctrl+Z membuat asal
 Put right what is marked red first (every arm needs a road type)	Betulkan dahulu yang ditanda merah (setiap lengan memerlukan jenis jalan)
-Discard	Buang
 Forget this junction without building it (the map stays as it is)	Lupakan persimpangan ini tanpa membinanya (peta kekal seperti asal)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	Dalam paparan: garisan kuning ialah lorong lalu lintas, biru kaki lima, titik hujung lengan.
 This arm goes; a road of the map it joined stays as it is	Lengan ini dibuang; jalan pada peta yang bercantum dengannya kekal seperti asal
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	Lukis laluan me
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	Padam yang dipilih (Del): laluan merentas dibuang, bucu kembali bulat
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	Gandakan yang dipilih (Ctrl+D): pulau, lintasan, lorong, lengan
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	Cermin (M): pulau dan lintasan yang dipilih terhadap tengahnya; jika tiada dipilih, seluruh simpang dari timur ke barat
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	Pelan dan simpang dalam 3D bersebelahan
 Only the plan	Pelan sahaja
 Only the junction in 3D	Simpang dalam 3D sahaja
 Show the traffic's ways through	Tunjuk laluan merentas lalu lintas
 Show the footways' paths	Tunjuk laluan pejalan kaki
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	Lekap: titik setiap suku meter, arah setiap darjah penuh (Alt semasa menyeret: sebaliknya)
-Back to a window	Kembali ke tetingkap
-Fill the screen	Skrin penuh
 put it on the map to build it	letakkan pada peta untuk membinanya
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	Dibina: satu langkah pada peta, Ctrl+Z di situ membatalkannya. Ubah di sini dan guna semula, atau tutup tetingkap ini.
 No road ends there: every arm gets a new road	Tiada hujung jalan di situ: setiap lengan mendapat jalan baharu
 Picked	Dipilih
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	perkara dipilih: Del memadam, Ctrl+D menggandakan, M mencerminkan
 The junction	Simpang
-lanes	lorong
  · road	 · jalan
 A new arm halfway round the widest gap, of its neighbour's road type	Lengan baharu di tengah jurang terluas, dengan jenis jalan jirannya
 Spread evenly	Sebar sekata
@@ -4344,7 +4335,6 @@ Goes	Arah
 In	Masuk
 Traffic on it comes into the junction	Lalu lintas padanya masuk ke simpang
 Traffic on it leaves the junction	Lalu lintas padanya keluar dari simpang
-Across	Melintang
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	Tengahnya, di kanan garis tengah lengan menghadap keluar (atau seret pada pelan)
 How wide it is (or drag its edge's handle in the plan)	Selebar mana (atau seret pemegang tepinya pada pelan)
 Arrows: the ways traffic may go from it	Anak panah: arah yang boleh dituju dari lorong ini
@@ -4397,7 +4387,6 @@ Its corners rounded this much	Bucunya dibulatkan sebanyak ini
 Corner	Bucu
 East of the centre	Timur pusat
 North of the centre	Utara pusat
-corners	bucu
 drag them in the plan; Del removes the picked ones	seret pada pelan; Del membuang yang dipilih
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	Hujungnya bercantum dengan laluan pejalan kaki atau pulau tempat ia terletak (dalam 3 m): seret pada pelan.
 Way through	Laluan merentas
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	Sejauh mana ia masuk lurus ke loron
 As drawn by itself	Seperti dilukis sendiri
 Forget the bend: the smooth turn again	Lupakan bengkokan: kembali ke belokan licin
 Drag its two handles in the plan to bend it (round an island, say)	Seret dua pemegangnya pada pelan untuk membengkokkannya (mengelilingi pulau, misalnya)
-Take it away	Buang laluan
 No traffic goes this way (Del)	Tiada lalu lintas melalui sini (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	Klik bucu pulau; klik bucu pertama sekali lagi, klik dua kali atau tekan Enter untuk menutupnya. Backspace: undur satu bucu, Esc: berhenti
 Drag from one footway or island across the road to the other: a zebra crossing	Seret dari satu laluan pejalan kaki atau pulau merentasi jalan ke yang lain: lintasan kuda belang
@@ -4597,7 +4585,6 @@ Place preset	Letak pratetap
 put down:	diletakkan:
 the rest is off the map	selebihnya di luar peta
 joined to roads:	dicantum ke jalan:
-Save as preset…	Simpan sebagai pratetap…
 Toolbox…	Kotak alat…
 Crossings	Lintasan
 Nature	Alam semula jadi
@@ -4953,3 +4940,42 @@ Editing	Penyuntingan
 Rotation fields, dragged	Medan putaran, semasa diseret
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Berapa darjah putaran objek berubah bagi setiap piksel tetikus bergerak di atas medan X, Y atau Z. Nombor yang ditaip sentiasa tepat.
 The default	Lalai
+Edit in spline editor…	Sunting dalam editor spline…
+Open this spline's .sli in the spline editor	Buka .sli spline ini dalam editor spline
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Buka editor spline dengan spline baharu: lukis keratan rentasnya, beri tekstur dan lorong, simpan, dan bina dengannya
+Edit…	Sunting…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Buka jenis jalan ini dalam editor spline: muka, tekstur, lorong dan ketinggiannya (spline daripada pemasangan OMSI 2 disimpan ke folder kandungan)
+Draw roads of this type with the Roads tool	Lukis jalan jenis ini dengan alat Jalan
+Pick a road type on the left, or start a new spline.	Pilih jenis jalan di sebelah kiri, atau mulakan spline baharu.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Bahagian simpang yang ditawarkan dahulu untuk jenis jalan ini: satu daripada pemasangan, atau yang dibuat openMapper mengikut ukuran
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Mati: jalan jenis ini melintas di atas jalan lain tanpa simpang (jambatan, lebuh raya)
+How large the kerb's curve is at this road type's junction corners	Sebesar mana lengkung bebendul di sudut simpang jenis jalan ini
+Its junctions get traffic lights and their program when they are made	Simpangnya mendapat lampu isyarat dan programnya apabila dibuat
+Its junctions get a zebra crossing with its paths on each road coming in	Simpangnya mendapat lintasan zebra dengan laluannya pada setiap jalan yang masuk
+Preview of the road type	Pratonton jenis jalan
+Pick a road type in the list below to see it here.	Pilih jenis jalan dalam senarai di bawah untuk melihatnya di sini.
+tracks	landasan
+no lanes	tiada lorong
+Could not read the spline's file	Fail spline tidak dapat dibaca
+Drag to turn the road round	Seret untuk memusingkan jalan
+Nothing drawn: a spline only the AI uses	Tiada yang kelihatan: spline untuk AI sahaja
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Pilih spline daripada kandungan dalam senarai bergambar (atau fail .sli di mana-mana)
+Search by name or folder	Cari mengikut nama atau folder
+Letters of the spline's name or of its folder	Huruf daripada nama spline atau foldernya
+Clear the search	Kosongkan carian
+Every spline	Semua spline
+Which splines to list: roads, tracks, footpaths, fences or every one	Spline mana yang disenaraikan: jalan, landasan, laluan pejalan kaki, pagar atau semuanya
+Mine	Milik saya
+Only the content folder's own splines: mods, imports and those made in the spline editor	Hanya spline milik folder kandungan: mod, import dan yang dibuat dalam editor spline
+Nothing found: try fewer letters, or every spline	Tiada ditemui: cuba kurangkan huruf, atau semua spline
+Open a spline	Buka spline
+Pick a spline on the left to see it here.	Pilih spline di sebelah kiri untuk melihatnya di sini.
+Open the picked spline in the spline editor (a double click on it does the same)	Buka spline yang dipilih dalam editor spline (dwiklik padanya pun sama)
+From a file…	Daripada fail…
+Choose a .sli file anywhere on the disk	Pilih fail .sli di mana-mana pada cakera
+Close without opening anything	Tutup tanpa membuka apa-apa
+Click: show it · double-click: open it · right-click: more	Klik: tunjuk · dwiklik: buka · klik kanan: lagi
+Starred splines are listed first	Spline kegemaran disenaraikan dahulu
+along	sehala
+against	bertentangan
+both ways	dua hala

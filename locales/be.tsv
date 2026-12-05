@@ -3965,8 +3965,6 @@ Save the .sli under another name	Захаваць .sli пад іншай наз�
 Save, then lay this road on the map with the Roads tool	Захаваць і пракладаць гэту дарогу інструментам «Дарогі»
 Insert .sli…	Уставіць .sli…
 Bring another spline's faces, textures and lanes in, beside this one on the right	Дадаць грані, тэкстуры і паласы іншага сплайна справа ад гэтага
-Undo (Ctrl+Z)	Адрабіць (Ctrl+Z)
-Redo (Ctrl+Y)	Паўтарыць (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	Сячэнне і дарога ў 3D побач
 Only the cross-section	Толькі сячэнне
@@ -4011,7 +4009,6 @@ Length · slope	Даўжыня · ухіл
 The angle the buttons turn by	Вугал, на які паварочваюць кнопкі
 Turn the selection anticlockwise about its middle	Павярнуць выдзяленне супраць гадзіннікавай стрэлкі вакол сярэдзіны
 Turn the selection clockwise about its middle	Павярнуць выдзяленне па гадзіннікавай стрэлцы вакол сярэдзіны
-Up	Уверх
 Scale the selection about its middle by these factors	Маштабаваць выдзяленне вакол сярэдзіны на гэтыя множнікі
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	Копія выдзялення побач, справа (Ctrl+D). Паласы дадаюцца ў канец, таму карты захоўваюць свае
 Mirror the selection in place, about its middle (M)	Адлюстраваць выдзяленне на месцы, адносна яго сярэдзіны (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	Паказаць усё сячэнне (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	Якія карцінкі тэкстур паказваць: OMSI бярэ карцінкі сезона з папак Winter, WinterSnow і WinterSnowfall побач з імі
 How long a stretch of the road the view shows (only the view)	Якой даўжыні ўчастак дарогі паказаны (толькі від)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	Выгнуць участак з гэтым радыусам, каб убачыць сячэнне ў павароце: станоўчы ўправа, 0 прама (толькі від)
-Front	Спераду
 Look along the road from its start	Глядзець уздоўж дарогі з яе пачатку
 Two neighbouring arms are almost parallel: their kerbs are joined straight	Два суседнія ўезды амаль паралельныя: іх бардзюры злучаны прама
 A junction needs at least two arms	Скрыжаванню патрэбныя хаця б два ўезды
@@ -4199,7 +4195,6 @@ Apply the changes	Ужыць змены
 Build the junction	Пабудаваць скрыжаванне
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	Ставіць скрыжаванне на карту адным аб'ектам з палосамі і тратуарамі: дарогі карты абразаюцца або падаўжаюцца да ўездаў, уезды без дарогі атрымліваюць дарогу 20 м, грунт падганяецца. Адзін крок: Ctrl+Z адрабляе
 Put right what is marked red first (every arm needs a road type)	Спачатку выпраўце пазначанае чырвоным (кожнаму ўезду патрэбны тып дарогі)
-Discard	Адкінуць
 Forget this junction without building it (the map stays as it is)	Адкінуць гэтае скрыжаванне, не будуючы яго (карта не мяняецца)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	У акне выгляду: жоўтыя лініі: палосы руху, блакітныя: тратуары, кропкі: канцы ўездаў.
 This arm goes; a road of the map it joined stays as it is	Гэты ўезд прыбіраецца; дарога карты, да якой ён далучаны, застаецца як ёсць
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	Правесц�
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	Выдаліць выбранае (Del): шлях прыбіраецца, кут становіцца звычайным закругленым
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	Дубліраваць выбранае (Ctrl+D): выспы, пераходы, паласы, уезды
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	Люстраваць (M): выбраныя выспы і пераходы адносна іх сярэдзіны; калі іх не выбрана, усё скрыжаванне са ўсходу на захад
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	План і скрыжаванне ў 3D побач
 Only the plan	Толькі план
 Only the junction in 3D	Толькі скрыжаванне ў 3D
 Show the traffic's ways through	Паказваць шляхі транспарту
 Show the footways' paths	Паказваць пешаходныя шляхі
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	Прывязка: кропкі да чвэрці метра, кірункі да цэлых градусаў (Alt пры перацягванні: наадварот)
-Back to a window	Вярнуць акно
-Fill the screen	На ўвесь экран
 put it on the map to build it	пастаўце на карту, каб пабудаваць
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	Пабудавана: адзін крок на карце, Ctrl+Z там адмяняе. Змяняйце тут і ўжывайце зноў або закрыйце акно.
 No road ends there: every arm gets a new road	Там не канчаюцца дарогі: кожны ўезд атрымае новую дарогу
 Picked	Выбрана
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	аб'ектаў выбрана: Del выдаляе, Ctrl+D дублюе, M люструе
 The junction	Скрыжаванне
-lanes	палос
  · road	 · дарога
 A new arm halfway round the widest gap, of its neighbour's road type	Новы ўезд пасярэдзіне самага шырокага прамежку, з тыпам дарогі суседа
 Spread evenly	Раскласці раўнамерна
@@ -4344,7 +4335,6 @@ Goes	Кірунак руху
 In	Уезд
 Traffic on it comes into the junction	Рух па ёй уязджае на скрыжаванне
 Traffic on it leaves the junction	Рух па ёй выязджае са скрыжавання
-Across	Папярок
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	Яе сярэдзіна правей сярэдняй лініі ўезда, гледзячы вонкі (або цягніце на плане)
 How wide it is (or drag its edge's handle in the plan)	Якая яна шырокая (або цягніце ручку яе краю на плане)
 Arrows: the ways traffic may go from it	Стрэлкі: куды можна ехаць з яе
@@ -4397,7 +4387,6 @@ Its corners rounded this much	Наколькі закруглены яе кут�
 Corner	Кут
 East of the centre	На ўсход ад цэнтра
 North of the centre	На поўнач ад цэнтра
-corners	кутоў
 drag them in the plan; Del removes the picked ones	цягніце іх на плане; Del прыбірае выбраныя
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	Яго канцы злучаюцца з тратуарам або выспай, на якіх ляжаць (у межах 3 м): цягніце іх на плане.
 Way through	Шлях праз скрыжаванне
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	Як далёка ён падыхо
 As drawn by itself	Як пабудаваны сам
 Forget the bend: the smooth turn again	Забыць выгін: зноў плаўны паварот
 Drag its two handles in the plan to bend it (round an island, say)	Цягніце дзве яго ручкі на плане, каб выгнуць (напрыклад, вакол выспы)
-Take it away	Прыбраць шлях
 No traffic goes this way (Del)	Транспарт гэтым шляхам не едзе (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	Пстрыкайце па кутах выспы; пстрычка па першым, двайная пстрычка або Enter замыкаюць яе. Backspace: прыбраць апошні кут, Esc: адмена
 Drag from one footway or island across the road to the other: a zebra crossing	Правядзіце ад тратуара або выспы праз дарогу да другога: пешаходны пераход
@@ -4597,7 +4585,6 @@ Place preset	Устаноўка прэсэта
 put down:	пастаўлена:
 the rest is off the map	астатняе за картай
 joined to roads:	далучана да дарог:
-Save as preset…	Захаваць як прэсэт…
 Toolbox…	Інструментарый…
 Crossings	Пераходы
 Nature	Прырода
@@ -4953,3 +4940,42 @@ Editing	Рэдагаванне
 Rotation fields, dragged	Палі павароту пры перацягванні
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	На колькі градусаў мяняецца паварот аб'екта за кожны піксель руху мышы па полі X, Y або Z. Уведзены лік заўсёды дакладны.
 The default	Па змаўчанні
+Edit in spline editor…	Правіць у рэдактары сплайнаў…
+Open this spline's .sli in the spline editor	Адкрыць .sli гэтага сплайна ў рэдактары сплайнаў
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Адкрыць рэдактар сплайнаў на новым сплайне: намаляваць разрэз, даць тэкстуры і палосы, захаваць і будаваць ім
+Edit…	Правіць…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Адкрыць гэты тып дарогі ў рэдактары сплайнаў: грані, тэкстуры, палосы і вышыні (сплайн з усталёўкі OMSI 2 захоўваецца ў папку кантэнту)
+Draw roads of this type with the Roads tool	Маляваць дарогі гэтага тыпу інструментам «Дарогі»
+Pick a road type on the left, or start a new spline.	Выберыце тып дарогі злева або пачніце новы сплайн.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Элемент скрыжавання, які прапануецца першым для гэтага тыпу дарогі: з усталёўкі або зроблены openMapper па мерцы
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Выкл.: дарогі гэтага тыпу праходзяць над іншымі без скрыжавання (мост, аўтамагістраль)
+How large the kerb's curve is at this road type's junction corners	Наколькі вялікі выгіб бардзюра на вуглах скрыжаванняў гэтага тыпу дарогі
+Its junctions get traffic lights and their program when they are made	Яго скрыжаванні пры стварэнні атрымліваюць светафоры з праграмай
+Its junctions get a zebra crossing with its paths on each road coming in	Яго скрыжаванні атрымліваюць зебру са шляхамі на кожнай дарозе, што ўваходзіць
+Preview of the road type	Прагляд тыпу дарогі
+Pick a road type in the list below to see it here.	Выберыце тып дарогі ў спісе ніжэй, каб убачыць яго тут.
+tracks	каляіны
+no lanes	без палос
+Could not read the spline's file	Не ўдалося прачытаць файл сплайна
+Drag to turn the road round	Цягніце, каб павярнуць дарогу
+Nothing drawn: a spline only the AI uses	Нічога не відаць: сплайн толькі для ШІ
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Выбраць сплайн кантэнту са спісу з карцінкамі (або файл .sli дзе заўгодна)
+Search by name or folder	Пошук па назве або папцы
+Letters of the spline's name or of its folder	Літары назвы сплайна або яго папкі
+Clear the search	Ачысціць пошук
+Every spline	Усе сплайны
+Which splines to list: roads, tracks, footpaths, fences or every one	Якія сплайны паказваць: дарогі, каляіны, тратуары, платы або ўсе
+Mine	Мае
+Only the content folder's own splines: mods, imports and those made in the spline editor	Толькі ўласныя сплайны папкі кантэнту: моды, імпарт і зробленыя ў рэдактары сплайнаў
+Nothing found: try fewer letters, or every spline	Нічога не знойдзена: паспрабуйце менш літар або ўсе сплайны
+Open a spline	Адкрыць сплайн
+Pick a spline on the left to see it here.	Выберыце сплайн злева, каб убачыць яго тут.
+Open the picked spline in the spline editor (a double click on it does the same)	Адкрыць выбраны сплайн у рэдактары сплайнаў (падвойны клік па ім робіць тое ж)
+From a file…	З файла…
+Choose a .sli file anywhere on the disk	Выбраць файл .sli дзе заўгодна на дыску
+Close without opening anything	Закрыць, нічога не адкрываючы
+Click: show it · double-click: open it · right-click: more	Клік: паказаць · падвойны клік: адкрыць · правы клік: яшчэ
+Starred splines are listed first	Абраныя сплайны паказваюцца першымі
+along	па ходзе
+against	супраць
+both ways	у абодва бакі

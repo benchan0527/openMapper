@@ -108,7 +108,7 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Terrain, "Terrain", "Рельеф", "tool raise lower smooth flatten hill инструмент поднять опустить сгладить холм", "5", |_, ed, _| ed.set_tool(Tool::Terrain)),
         cmd!(Icon::Paint, "Paint", "Покраска", "tool ground texture инструмент текстура земли", "6", |_, ed, _| ed.set_tool(Tool::Paint)),
         cmd!(Icon::Tiles, "Tiles", "Тайлы", "tool add remove grow инструмент добавить удалить", "7", |_, ed, _| ed.set_tool(Tool::Tiles)),
-        cmd!(Icon::Road, "Road types and junctions…", "Типы дорог и перекрёстки…", "road maker lanes width полосы ширина", "", |_, _, a| a.push(Action::RoadTypes)),
+        cmd!(Icon::Road, "Road types and junctions…", "Типы дорог и перекрёстки…", "road types spline editor preview junctions сплайн редактор просмотр", "", |_, _, a| a.push(Action::RoadTypes)),
         cmd!(Icon::Crossing, "Crossing editor…", "Редактор перекрёстков…", "crossing paths lights blocks object перекрёсток пути светофор блокировки объект", "", |_, _, a| a.push(Action::CrossingPaths)),
         cmd!(Icon::Junction, "Complex junction editor…", "Редактор сложных перекрёстков…", "custom junction top view splines markings кастомный перекрёсток вид сверху разметка", "", |_, _, a| a.push(Action::ComplexJunctions)),
         cmd!(Icon::Texture, "PBR maps for a picture…", "PBR-карты для картинки…", "normal roughness нормали", "", |_, _, a| a.push(Action::PbrMaker)),

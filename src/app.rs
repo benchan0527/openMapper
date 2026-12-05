@@ -322,6 +322,10 @@ impl App {
         if let Some(p) = std::env::var_os("OPENMAPPER_SPLINE") {
             app.spline_ed.open_path(std::path::Path::new(&p));
         }
+        // OPENMAPPER_SPLINE_LIST=1: the spline editor's list of splines (its Open…) open
+        if std::env::var_os("OPENMAPPER_SPLINE_LIST").is_some() {
+            app.spline_ed.show_picker(app.roots.as_ref());
+        }
         // OPENMAPPER_MULTIPLAYER: File > Multiplayer open at the start
         app.ed.apply_snap_settings(app.prefs.snap);
         app.ed.apply_plant_settings(&app.prefs.plant);
@@ -357,6 +361,7 @@ impl App {
         self.maps_scan = Some(rx);
         self.ui.favourites = self.prefs.favourites.clone();
         self.ui.recent_assets = self.prefs.recent_assets.clone();
+        self.ui.road_look.roots = Some(roots.clone());
         self.ui.rule_presets = self.prefs.rule_presets.clone();
         self.scan_textures(&roots);
         self.ed.content_dir = Some(roots.content.clone());

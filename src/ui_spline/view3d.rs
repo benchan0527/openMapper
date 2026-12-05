@@ -243,9 +243,15 @@ fn faces(ed: &mut SplineEditor, ui: &egui::Ui, p: &egui::Painter, eye: &Eye, roo
             path.and_then(|path| ed.pics.get(&ctx, &path))
         })
         .collect();
-    let doc = &ed.doc;
-    let cam = &ed.v3;
-    let picked = edit::faces(doc, &ed.sel);
+    let picked = edit::faces(&ed.doc, &ed.sel);
+    paint_faces(p, &ed.doc, eye, &texs, &picked, hover);
+}
+
+/// The faces of `doc` with their pictures `texs`, cut into small pieces and painted far to
+/// near (the picked ones red, the one under the pointer lighter). The editor's view and the
+/// picker's preview both draw a road this way.
+pub(crate) fn paint_faces(p: &egui::Painter, doc: &crate::sli::Sli, eye: &Eye, texs: &[Option<egui::TextureId>], picked: &std::collections::BTreeSet<(usize, usize)>, hover: Option<Item>) {
+    let cam = &eye.cam;
     let ss = slices(cam);
     let light = Vec3::new(0.35, 0.9, -0.3).normalize();
     let mut quads: Vec<Quad> = Vec::new();
@@ -326,7 +332,7 @@ fn scale(c: Color32, f: f32) -> Color32 {
 }
 
 /// A line along the road at a place of the cross-section.
-fn along(eye: &Eye, x: f64, h: f64) -> Vec<Pos2> {
+pub(crate) fn along(eye: &Eye, x: f64, h: f64) -> Vec<Pos2> {
     slices(&eye.cam).iter().filter_map(|s| eye.project(world(&eye.cam, x, h, *s)).map(|q| q.0)).collect()
 }
 

@@ -3961,8 +3961,6 @@ Save the .sli under another name	将 .sli 另存为其他名称
 Save, then lay this road on the map with the Roads tool	先保存，再用“道路”工具把这条道路铺到地图上
 Insert .sli…	插入 .sli…
 Bring another spline's faces, textures and lanes in, beside this one on the right	把另一条样条的面、纹理和车道带入，放在此样条右侧
-Undo (Ctrl+Z)	撤销 (Ctrl+Z)
-Redo (Ctrl+Y)	重做 (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	横截面与 3D 道路并排显示
 Only the cross-section	仅横截面
@@ -4007,7 +4005,6 @@ Length · slope	长度 · 坡度
 The angle the buttons turn by	按钮每次旋转的角度
 Turn the selection anticlockwise about its middle	将所选内容绕其中心逆时针旋转
 Turn the selection clockwise about its middle	将所选内容绕其中心顺时针旋转
-Up	上
 Scale the selection about its middle by these factors	按这些系数绕中心缩放所选内容
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	在所选内容右侧复制一份 (Ctrl+D)。车道添加在末尾，所以地图中的引用不变
 Mirror the selection in place, about its middle (M)	将所选内容绕其中心就地镜像 (M)
@@ -4148,7 +4145,6 @@ Show the whole cross-section (F)	显示整个横截面 (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	显示纹理的哪些图片：OMSI 从其旁的 Winter、WinterSnow 和 WinterSnowfall 文件夹取季节图片
 How long a stretch of the road the view shows (only the view)	视图显示多长一段道路（仅视图）
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	将该段弯成此半径，以在弯道中查看横截面：向右为正，0 为直（仅视图）
-Front	正面
 Look along the road from its start	从起点沿道路向前看
 Two neighbouring arms are almost parallel: their kerbs are joined straight	两个相邻入口几乎平行：其路缘以直线相连
 A junction needs at least two arms	路口至少需要两个入口
@@ -4195,7 +4191,6 @@ Apply the changes	应用更改
 Build the junction	建造路口
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	将路口作为一个带车道和人行道的物体放到地图上：地图上的道路被截短或延长到其入口，没有道路的入口会获得一段 20 m 的道路以便接续，地面会贴合路口。只算一步：Ctrl+Z 可撤销
 Put right what is marked red first (every arm needs a road type)	请先修正标红的部分（每个入口都需要道路类型）
-Discard	放弃
 Forget this junction without building it (the map stays as it is)	不建造，放弃此路口（地图保持不变）
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	视图中：黄线为车道，蓝线为人行道，圆点为入口端点。
 This arm goes; a road of the map it joined stays as it is	此入口将被删除；它所连接的地图道路保持不变
@@ -4283,22 +4278,18 @@ Draw a way through from a lane coming in to a lane going out (L)	绘制从驶入
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	删除所选内容 (Del)：通行路径会被移除，转角恢复为圆角
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	复制所选内容 (Ctrl+D)：交通岛、人行横道、车道、入口
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	镜像 (M)：所选的交通岛和人行横道绕其中心镜像；未选这些时，整个路口东西镜像
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	平面图和 3D 路口并排显示
 Only the plan	仅平面图
 Only the junction in 3D	仅 3D 路口
 Show the traffic's ways through	显示车辆通行路径
 Show the footways' paths	显示行人路径
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	吸附：点吸附到四分之一米，方向吸附到整数度（拖动时按 Alt：反之）
-Back to a window	恢复为窗口
-Fill the screen	全屏
 put it on the map to build it	放到地图上才能建造
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	已建造：在地图上算一步，在那里按 Ctrl+Z 可撤销。可在此修改后再次应用，或关闭此窗口。
 No road ends there: every arm gets a new road	那里没有道路端点：每个入口都会生成新道路
 Picked	已选择
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	个对象已选择：Del 删除，Ctrl+D 复制，M 镜像
 The junction	路口
-lanes	条车道
  · road	 · 道路
 A new arm halfway round the widest gap, of its neighbour's road type	在最宽空隙的正中添加新入口，道路类型与相邻入口相同
 Spread evenly	均匀分布
@@ -4340,7 +4331,6 @@ Goes	方向
 In	驶入
 Traffic on it comes into the junction	其上的车辆驶入路口
 Traffic on it leaves the junction	其上的车辆驶出路口
-Across	横向
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	其中心位于入口中线右侧（朝外看）（或在平面图中拖动）
 How wide it is (or drag its edge's handle in the plan)	它的宽度（或在平面图中拖动其边缘的手柄）
 Arrows: the ways traffic may go from it	箭头：从此车道可以行驶的方向
@@ -4393,7 +4383,6 @@ Its corners rounded this much	其转角圆化的程度
 Corner	转角
 East of the centre	中心以东
 North of the centre	中心以北
-corners	个转角
 drag them in the plan; Del removes the picked ones	在平面图中拖动；Del 移除所选的转角
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	其两端会连接到所在的人行道或交通岛（3 m 以内）：请在平面图中拖动。
 Way through	通行路径
@@ -4406,7 +4395,6 @@ How far it comes in straight to the lane out	直行进入驶出车道多远
 As drawn by itself	按其自身绘制
 Forget the bend: the smooth turn again	忘掉弯曲：恢复平滑转弯
 Drag its two handles in the plan to bend it (round an island, say)	在平面图中拖动它的两个手柄来弯曲它（例如绕过交通岛）
-Take it away	移除路径
 No traffic goes this way (Del)	没有车辆走这条路径 (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	点击交通岛的各个转角；再次点击第一个、双击或按 Enter 即可闭合。Backspace：撤回上一个转角，Esc：停止
 Drag from one footway or island across the road to the other: a zebra crossing	从一条人行道或交通岛横过道路拖到另一侧：人行横道
@@ -4593,7 +4581,6 @@ Place preset	放置预设
 put down:	已放置：
 the rest is off the map	其余超出地图范围
 joined to roads:	已连接到道路：
-Save as preset…	保存为预设…
 Toolbox…	工具箱…
 Crossings	人行横道
 Nature	自然
@@ -4949,3 +4936,42 @@ Editing	编辑
 Rotation fields, dragged	旋转栏位，拖动时
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	鼠标在 X、Y 或 Z 栏位上每移动一个像素，物体的旋转会改变多少度。输入的数字始终准确。
 The default	默认
+Edit in spline editor…	在样条编辑器中编辑…
+Open this spline's .sli in the spline editor	在样条编辑器中打开此样条的 .sli
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	用新样条打开样条编辑器：绘制其横断面，赋予纹理和车道，保存后用它建造
+Edit…	编辑…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	在样条编辑器中打开此道路类型：面、纹理、车道和高度（OMSI 2 安装中的样条会保存到内容文件夹）
+Draw roads of this type with the Roads tool	用道路工具绘制此类型的道路
+Pick a road type on the left, or start a new spline.	在左侧选择道路类型，或新建一个样条。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	此道路类型首先推荐的路口部件：安装中的某一个，或由 openMapper 按尺寸制作的
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	关闭：此类型的道路从其他道路上方经过，不形成路口（桥梁、高速公路）
+How large the kerb's curve is at this road type's junction corners	此道路类型路口转角处路缘弧线的大小
+Its junctions get traffic lights and their program when they are made	其路口在创建时获得信号灯及其程序
+Its junctions get a zebra crossing with its paths on each road coming in	其路口在每条驶入道路上获得带路径的斑马线
+Preview of the road type	道路类型预览
+Pick a road type in the list below to see it here.	在下方列表中选择道路类型以在此查看。
+tracks	轨道
+no lanes	无车道
+Could not read the spline's file	无法读取样条文件
+Drag to turn the road round	拖动以旋转道路
+Nothing drawn: a spline only the AI uses	看不到任何东西：仅供 AI 使用的样条
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	从带图片的列表中选择内容里的样条（或任意位置的 .sli 文件）
+Search by name or folder	按名称或文件夹搜索
+Letters of the spline's name or of its folder	样条名称或其文件夹中的字母
+Clear the search	清除搜索
+Every spline	所有样条
+Which splines to list: roads, tracks, footpaths, fences or every one	列出哪些样条：道路、轨道、人行道、围栏或全部
+Mine	我的
+Only the content folder's own splines: mods, imports and those made in the spline editor	仅内容文件夹自有的样条：模组、导入的以及在样条编辑器中制作的
+Nothing found: try fewer letters, or every spline	未找到：试试更少的字母，或所有样条
+Open a spline	打开样条
+Pick a spline on the left to see it here.	在左侧选择样条以在此查看。
+Open the picked spline in the spline editor (a double click on it does the same)	在样条编辑器中打开所选样条（双击它效果相同）
+From a file…	从文件…
+Choose a .sli file anywhere on the disk	选择磁盘上任意位置的 .sli 文件
+Close without opening anything	关闭且不打开任何内容
+Click: show it · double-click: open it · right-click: more	单击：显示 · 双击：打开 · 右键：更多
+Starred splines are listed first	收藏的样条排在最前
+along	顺向
+against	逆向
+both ways	双向

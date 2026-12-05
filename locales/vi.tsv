@@ -3965,8 +3965,6 @@ Save the .sli under another name	Lưu .sli dưới tên khác
 Save, then lay this road on the map with the Roads tool	Lưu, rồi đặt con đường này lên bản đồ bằng công cụ Đường
 Insert .sli…	Chèn .sli…
 Bring another spline's faces, textures and lanes in, beside this one on the right	Đưa mặt, texture và làn của spline khác vào, bên phải spline này
-Undo (Ctrl+Z)	Hoàn tác (Ctrl+Z)
-Redo (Ctrl+Y)	Làm lại (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	Mặt cắt ngang và con đường ở 3D cạnh nhau
 Only the cross-section	Chỉ mặt cắt ngang
@@ -4011,7 +4009,6 @@ Length · slope	Độ dài · độ dốc
 The angle the buttons turn by	Góc mà các nút xoay mỗi lần
 Turn the selection anticlockwise about its middle	Xoay vùng chọn ngược chiều kim đồng hồ quanh tâm
 Turn the selection clockwise about its middle	Xoay vùng chọn theo chiều kim đồng hồ quanh tâm
-Up	Lên
 Scale the selection about its middle by these factors	Đổi cỡ vùng chọn quanh tâm theo các hệ số này
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	Bản sao của vùng chọn ngay bên phải (Ctrl+D). Làn được thêm vào cuối, nên bản đồ giữ nguyên làn của chúng
 Mirror the selection in place, about its middle (M)	Lật vùng chọn tại chỗ, quanh tâm (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	Hiện toàn bộ mặt cắt ngang (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	Hiện ảnh nào của texture: OMSI lấy ảnh của mùa từ các thư mục Winter, WinterSnow và WinterSnowfall cạnh chúng
 How long a stretch of the road the view shows (only the view)	Khung nhìn hiện một đoạn đường dài bao nhiêu (chỉ khung nhìn)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	Uốn đoạn đường theo bán kính này để xem mặt cắt ngang trong khúc cua: dương sang phải, 0 là thẳng (chỉ khung nhìn)
-Front	Trước
 Look along the road from its start	Nhìn dọc con đường từ điểm đầu
 Two neighbouring arms are almost parallel: their kerbs are joined straight	Hai nhánh kề nhau gần như song song: lề đường của chúng được nối thẳng
 A junction needs at least two arms	Nút giao cần ít nhất hai nhánh
@@ -4199,7 +4195,6 @@ Apply the changes	Áp dụng thay đổi
 Build the junction	Xây nút giao
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	Đặt nút giao lên bản đồ thành một đối tượng cùng các làn và vỉa hè: đường trên bản đồ được cắt ngắn hoặc kéo dài tới nhánh, nhánh không có đường được thêm một đoạn đường 20 m để nối tiếp, mặt đất được san cho khớp. Một bước: Ctrl+Z hoàn tác
 Put right what is marked red first (every arm needs a road type)	Hãy sửa phần tô đỏ trước (mỗi nhánh cần một loại đường)
-Discard	Bỏ
 Forget this junction without building it (the map stays as it is)	Bỏ nút giao này mà không xây (bản đồ giữ nguyên)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	Trong khung nhìn: đường vàng là làn xe, đường xanh là vỉa hè, các chấm là đầu nhánh.
 This arm goes; a road of the map it joined stays as it is	Nhánh này bị bỏ; đường trên bản đồ mà nó nối vẫn giữ nguyên
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	Vẽ một lố
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	Xóa mục đã chọn (Del): lối đi qua bị bỏ, góc trở lại dạng bo tròn
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	Nhân đôi mục đã chọn (Ctrl+D): đảo, vạch qua đường, làn, nhánh
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	Đối xứng (M): đảo và vạch qua đường đã chọn quanh tâm của chúng; nếu không chọn gì, lật cả nút giao từ đông sang tây
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	Sơ đồ và nút giao dạng 3D cạnh nhau
 Only the plan	Chỉ sơ đồ
 Only the junction in 3D	Chỉ nút giao dạng 3D
 Show the traffic's ways through	Hiện các lối đi qua của xe
 Show the footways' paths	Hiện đường đi của vỉa hè
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	Bắt dính: điểm theo một phần tư mét, hướng theo độ nguyên (giữ Alt khi kéo: ngược lại)
-Back to a window	Về dạng cửa sổ
-Fill the screen	Toàn màn hình
 put it on the map to build it	hãy đặt lên bản đồ để xây
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	Đã xây: một bước trên bản đồ, Ctrl+Z ở đó sẽ hoàn tác. Sửa ở đây rồi áp dụng lại, hoặc đóng cửa sổ này.
 No road ends there: every arm gets a new road	Ở đó không có đầu đường: mỗi nhánh sẽ có đường mới
 Picked	Đã chọn
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	mục đã chọn: Del xóa, Ctrl+D nhân đôi, M đối xứng
 The junction	Nút giao
-lanes	làn
  · road	 · đường
 A new arm halfway round the widest gap, of its neighbour's road type	Nhánh mới ở giữa khoảng trống rộng nhất, với loại đường của nhánh bên cạnh
 Spread evenly	Dàn đều
@@ -4344,7 +4335,6 @@ Goes	Hướng
 In	Vào
 Traffic on it comes into the junction	Xe trên làn này đi vào nút giao
 Traffic on it leaves the junction	Xe trên làn này đi ra khỏi nút giao
-Across	Ngang
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	Giữa của nó, bên phải đường giữa của nhánh khi nhìn ra ngoài (hoặc kéo trên sơ đồ)
 How wide it is (or drag its edge's handle in the plan)	Rộng bao nhiêu (hoặc kéo tay cầm ở mép của nó trên sơ đồ)
 Arrows: the ways traffic may go from it	Mũi tên: các hướng xe có thể đi từ làn này
@@ -4397,7 +4387,6 @@ Its corners rounded this much	Các góc của nó được bo tròn chừng này
 Corner	Góc
 East of the centre	Phía đông của tâm
 North of the centre	Phía bắc của tâm
-corners	góc
 drag them in the plan; Del removes the picked ones	kéo chúng trên sơ đồ; Del xóa các góc đã chọn
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	Hai đầu của nó nối với vỉa hè hoặc đảo mà chúng nằm trên (trong vòng 3 m): kéo chúng trên sơ đồ.
 Way through	Lối đi qua
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	Nó đi vào thẳng tới làn ra 
 As drawn by itself	Như tự vẽ
 Forget the bend: the smooth turn again	Bỏ chỗ uốn: trở lại khúc rẽ mượt
 Drag its two handles in the plan to bend it (round an island, say)	Kéo hai tay cầm của nó trên sơ đồ để uốn (ví dụ vòng qua đảo)
-Take it away	Bỏ lối đi
 No traffic goes this way (Del)	Không xe nào đi lối này (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	Nhấp vào các góc của đảo; nhấp lại góc đầu, nhấp đúp hoặc nhấn Enter để khép kín. Backspace: lùi góc cuối, Esc: dừng
 Drag from one footway or island across the road to the other: a zebra crossing	Kéo từ một vỉa hè hoặc đảo qua đường tới cái kia: vạch qua đường
@@ -4597,7 +4585,6 @@ Place preset	Đặt mẫu đặt sẵn
 put down:	đã đặt:
 the rest is off the map	phần còn lại nằm ngoài bản đồ
 joined to roads:	đã nối vào đường:
-Save as preset…	Lưu thành mẫu đặt sẵn…
 Toolbox…	Hộp công cụ…
 Crossings	Vạch qua đường
 Nature	Thiên nhiên
@@ -4953,3 +4940,42 @@ Editing	Chỉnh sửa
 Rotation fields, dragged	Ô xoay, khi kéo
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Góc xoay của vật thể thay đổi bao nhiêu độ cho mỗi điểm ảnh chuột di chuyển trên ô X, Y hoặc Z. Số được nhập luôn chính xác.
 The default	Mặc định
+Edit in spline editor…	Sửa trong trình chỉnh sửa spline…
+Open this spline's .sli in the spline editor	Mở tệp .sli của spline này trong trình chỉnh sửa spline
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Mở trình chỉnh sửa spline với một spline mới: vẽ mặt cắt, gán vân bề mặt và làn, lưu lại và xây dựng bằng nó
+Edit…	Sửa…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Mở loại đường này trong trình chỉnh sửa spline: các mặt, vân bề mặt, làn và độ cao (spline của bản cài OMSI 2 được lưu vào thư mục nội dung)
+Draw roads of this type with the Roads tool	Vẽ đường loại này bằng công cụ Đường
+Pick a road type on the left, or start a new spline.	Chọn một loại đường ở bên trái, hoặc bắt đầu một spline mới.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Mảnh nút giao được đề xuất trước tiên cho loại đường này: một mảnh của bản cài, hoặc mảnh openMapper làm theo kích thước
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Tắt: đường loại này đi qua trên các đường khác mà không có nút giao (cầu, đường cao tốc)
+How large the kerb's curve is at this road type's junction corners	Độ lớn của đường cong bó vỉa ở các góc nút giao của loại đường này
+Its junctions get traffic lights and their program when they are made	Các nút giao của nó có đèn giao thông và chương trình đèn khi được tạo
+Its junctions get a zebra crossing with its paths on each road coming in	Các nút giao của nó có vạch qua đường cùng lối đi trên mỗi đường đi vào
+Preview of the road type	Xem trước loại đường
+Pick a road type in the list below to see it here.	Chọn một loại đường trong danh sách bên dưới để xem ở đây.
+tracks	đường ray
+no lanes	không có làn
+Could not read the spline's file	Không đọc được tệp của spline
+Drag to turn the road round	Kéo để xoay con đường
+Nothing drawn: a spline only the AI uses	Không thấy gì: spline chỉ dành cho AI
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Chọn một spline của nội dung từ danh sách có hình (hoặc một tệp .sli ở bất kỳ đâu)
+Search by name or folder	Tìm theo tên hoặc thư mục
+Letters of the spline's name or of its folder	Chữ cái trong tên spline hoặc thư mục của nó
+Clear the search	Xóa tìm kiếm
+Every spline	Mọi spline
+Which splines to list: roads, tracks, footpaths, fences or every one	Hiện những spline nào: đường, đường ray, vỉa hè, hàng rào hoặc tất cả
+Mine	Của tôi
+Only the content folder's own splines: mods, imports and those made in the spline editor	Chỉ các spline riêng của thư mục nội dung: mod, mục nhập và những spline làm trong trình chỉnh sửa spline
+Nothing found: try fewer letters, or every spline	Không tìm thấy: thử ít chữ hơn, hoặc mọi spline
+Open a spline	Mở một spline
+Pick a spline on the left to see it here.	Chọn một spline ở bên trái để xem ở đây.
+Open the picked spline in the spline editor (a double click on it does the same)	Mở spline đã chọn trong trình chỉnh sửa spline (nhấp đúp vào nó cũng vậy)
+From a file…	Từ tệp…
+Choose a .sli file anywhere on the disk	Chọn một tệp .sli ở bất kỳ đâu trên ổ đĩa
+Close without opening anything	Đóng mà không mở gì
+Click: show it · double-click: open it · right-click: more	Nhấp: hiện · nhấp đúp: mở · nhấp phải: thêm
+Starred splines are listed first	Spline yêu thích được liệt kê trước
+along	cùng chiều
+against	ngược chiều
+both ways	hai chiều

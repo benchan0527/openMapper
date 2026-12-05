@@ -3965,8 +3965,6 @@ Save the .sli under another name	Desa el .sli amb un altre nom
 Save, then lay this road on the map with the Roads tool	Desa i després col·loca aquesta carretera al mapa amb l'eina Carreteres
 Insert .sli…	Insereix .sli…
 Bring another spline's faces, textures and lanes in, beside this one on the right	Porta les cares, textures i carrils d'un altre spline, al costat d'aquest, a la dreta
-Undo (Ctrl+Z)	Desfés (Ctrl+Z)
-Redo (Ctrl+Y)	Refés (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	La secció transversal i la carretera en 3D, una al costat de l'altra
 Only the cross-section	Només la secció transversal
@@ -4011,7 +4009,6 @@ Length · slope	Longitud · pendent
 The angle the buttons turn by	L'angle en què giren els botons
 Turn the selection anticlockwise about its middle	Gira la selecció en sentit antihorari entorn del seu centre
 Turn the selection clockwise about its middle	Gira la selecció en sentit horari entorn del seu centre
-Up	Amunt
 Scale the selection about its middle by these factors	Escala la selecció entorn del seu centre amb aquests factors
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	Una còpia de la selecció al seu costat, a la dreta (Ctrl+D). Els carrils s'afegeixen al final, perquè els mapes conservin els seus
 Mirror the selection in place, about its middle (M)	Emmiralla la selecció al seu lloc, entorn del seu centre (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	Mostra tota la secció transversal (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	Quines imatges de les textures mostrar: OMSI pren les d'una estació de les carpetes Winter, WinterSnow i WinterSnowfall al costat d'elles
 How long a stretch of the road the view shows (only the view)	Quin tram de la carretera mostra la vista (només la vista)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	Corba el tram amb aquest radi per veure la secció transversal en un revolt: positiu a la dreta, 0 recte (només la vista)
-Front	Frontal
 Look along the road from its start	Mira al llarg de la carretera des del seu inici
 Two neighbouring arms are almost parallel: their kerbs are joined straight	Dos braços veïns són gairebé paral·lels: les seves vorades s'uneixen en línia recta
 A junction needs at least two arms	Un encreuament necessita almenys dos braços
@@ -4199,7 +4195,6 @@ Apply the changes	Aplica els canvis
 Build the junction	Construeix l'encreuament
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	Posa l'encreuament al mapa com un sol objecte amb els seus carrils i voreres: les carreteres del mapa es retallen o es perllonguen fins als seus braços, els braços sense carretera reben una carretera de 20 m per continuar, el terreny s'hi ajusta. Un sol pas: Ctrl+Z el desfà
 Put right what is marked red first (every arm needs a road type)	Primer corregeix el que està marcat en vermell (cada braç necessita un tipus de carretera)
-Discard	Descarta
 Forget this junction without building it (the map stays as it is)	Oblida aquest encreuament sense construir-lo (el mapa es queda com està)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	A la vista: les línies grogues són els carrils del trànsit, les blaves les voreres, els punts els extrems dels braços.
 This arm goes; a road of the map it joined stays as it is	Aquest braç es treu; la carretera del mapa a què estava unit es queda com està
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	Traça un recor
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	Elimina el que s'ha triat (Del): un recorregut es treu, una cantonada torna a ser rodona
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	Duplica el que s'ha triat (Ctrl+D): illes, passos, carrils, entrades
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	Emmiralla (M): les illes i passos triats respecte al seu centre; si no n'hi ha cap de triat, tot el creuament d'est a oest
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	El plànol i el creuament en 3D un al costat de l'altre
 Only the plan	Només el plànol
 Only the junction in 3D	Només el creuament en 3D
 Show the traffic's ways through	Mostra els recorreguts del trànsit
 Show the footways' paths	Mostra els recorreguts de vianants
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	Ajust: punts al quart de metre, direccions a graus sencers (Alt en arrossegar: al revés)
-Back to a window	Torna a la finestra
-Fill the screen	Pantalla completa
 put it on the map to build it	poseu-lo al mapa per construir-lo
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	Construït: un pas al mapa, Ctrl+Z allà el desfà. Canvieu-lo aquí i apliqueu de nou, o tanqueu aquesta finestra.
 No road ends there: every arm gets a new road	Allà no acaba cap carretera: cada entrada rep una carretera nova
 Picked	Triat
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	objectes triats: Del els elimina, Ctrl+D els duplica, M els emmiralla
 The junction	El creuament
-lanes	carrils
  · road	 · carretera
 A new arm halfway round the widest gap, of its neighbour's road type	Una entrada nova enmig de l'espai més ample, amb el tipus de carretera del veí
 Spread evenly	Reparteix per igual
@@ -4344,7 +4335,6 @@ Goes	Va
 In	Entra
 Traffic on it comes into the junction	El trànsit per ell entra al creuament
 Traffic on it leaves the junction	El trànsit per ell surt del creuament
-Across	Transversal
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	El seu centre, a la dreta de la línia central de l'entrada mirant cap enfora (o arrossegueu-lo al plànol)
 How wide it is (or drag its edge's handle in the plan)	Quant d'ample és (o arrossegueu el tirador de la seva vora al plànol)
 Arrows: the ways traffic may go from it	Fletxes: cap a on es pot anar des d'ell
@@ -4397,7 +4387,6 @@ Its corners rounded this much	Les seves cantonades s'arrodoneixen tant
 Corner	Cantonada
 East of the centre	A l'est del centre
 North of the centre	Al nord del centre
-corners	cantonades
 drag them in the plan; Del removes the picked ones	arrossegueu-les al plànol; Del treu les triades
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	Els seus extrems s'uneixen a la vorera o illa sobre la qual són (a menys de 3 m): arrossegueu-los al plànol.
 Way through	Recorregut
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	Fins on arriba recte al carril de s
 As drawn by itself	Com es va traçar sol
 Forget the bend: the smooth turn again	Oblida la corba: de nou el gir suau
 Drag its two handles in the plan to bend it (round an island, say)	Arrossegueu els seus dos tiradors al plànol per corbar-lo (per exemple, al voltant d'una illa)
-Take it away	Treu
 No traffic goes this way (Del)	Cap trànsit va per aquí (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	Feu clic a les cantonades de l'illa; clic a la primera, doble clic o Enter la tanquen. Backspace: treu l'última cantonada, Esc: atura
 Drag from one footway or island across the road to the other: a zebra crossing	Arrossegueu d'una vorera o illa a l'altra a través de la carretera: un pas de vianants
@@ -4597,7 +4585,6 @@ Place preset	Col·loca el predefinit
 put down:	posats:
 the rest is off the map	la resta queda fora del mapa
 joined to roads:	units a carreteres:
-Save as preset…	Desa com a predefinit…
 Toolbox…	Caixa d'eines…
 Crossings	Passos de vianants
 Nature	Natura
@@ -4953,3 +4940,42 @@ Editing	Edició
 Rotation fields, dragged	Camps de rotació, en arrossegar
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Quants graus canvia la rotació d'un objecte per cada píxel que el ratolí es mou sobre el camp X, Y o Z. Un número escrit sempre és exacte.
 The default	Per defecte
+Edit in spline editor…	Edita a l’editor d’splines…
+Open this spline's .sli in the spline editor	Obre el .sli d’aquesta spline a l’editor d’splines
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Obre l’editor d’splines amb una spline nova: dibuixa’n la secció, dona-li textures i carrils, desa-la i construeix-hi
+Edit…	Edita…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Obre aquest tipus de carretera a l’editor d’splines: cares, textures, carrils i alçades (una spline de la instal·lació d’OMSI 2 es desa a la carpeta de contingut)
+Draw roads of this type with the Roads tool	Dibuixa carreteres d’aquest tipus amb l’eina Carreteres
+Pick a road type on the left, or start a new spline.	Tria un tipus de carretera a l’esquerra o comença una spline nova.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	La peça de creuament que s’ofereix primer per a aquest tipus de carretera: una de la instal·lació o una que openMapper fa a mida
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Desactivat: les carreteres d’aquest tipus passen per sobre de les altres sense creuament (un pont, una autopista)
+How large the kerb's curve is at this road type's junction corners	Com de gran és la corba de la vorada als angles dels creuaments d’aquest tipus de carretera
+Its junctions get traffic lights and their program when they are made	Els seus creuaments reben semàfors i el seu programa quan es fan
+Its junctions get a zebra crossing with its paths on each road coming in	Els seus creuaments reben un pas de vianants amb els seus camins a cada carretera que hi arriba
+Preview of the road type	Previsualització del tipus de carretera
+Pick a road type in the list below to see it here.	Tria un tipus de carretera a la llista de sota per veure’l aquí.
+tracks	vies
+no lanes	sense carrils
+Could not read the spline's file	No s’ha pogut llegir el fitxer de l’spline
+Drag to turn the road round	Arrossega per girar la carretera
+Nothing drawn: a spline only the AI uses	No es veu res: una spline només per a la IA
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Tria una spline del contingut d’una llista amb imatges (o un fitxer .sli a qualsevol lloc)
+Search by name or folder	Cerca per nom o carpeta
+Letters of the spline's name or of its folder	Lletres del nom de l’spline o de la seva carpeta
+Clear the search	Esborra la cerca
+Every spline	Totes les splines
+Which splines to list: roads, tracks, footpaths, fences or every one	Quines splines es mostren: carreteres, vies, voreres, tanques o totes
+Mine	Meves
+Only the content folder's own splines: mods, imports and those made in the spline editor	Només les splines pròpies de la carpeta de contingut: mods, importacions i les fetes a l’editor d’splines
+Nothing found: try fewer letters, or every spline	No s’ha trobat res: prova amb menys lletres o amb totes les splines
+Open a spline	Obre una spline
+Pick a spline on the left to see it here.	Tria una spline a l’esquerra per veure-la aquí.
+Open the picked spline in the spline editor (a double click on it does the same)	Obre l’spline triada a l’editor d’splines (un doble clic a sobre fa el mateix)
+From a file…	D’un fitxer…
+Choose a .sli file anywhere on the disk	Tria un fitxer .sli a qualsevol lloc del disc
+Close without opening anything	Tanca sense obrir res
+Click: show it · double-click: open it · right-click: more	Clic: mostra-la · doble clic: obre-la · clic dret: més
+Starred splines are listed first	Les splines preferides surten primer
+along	a favor
+against	en contra
+both ways	en tots dos sentits

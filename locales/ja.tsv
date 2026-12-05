@@ -3965,8 +3965,6 @@ Save the .sli under another name	.sli を別名で保存
 Save, then lay this road on the map with the Roads tool	保存してから、道路ツールでこの道路をマップに配置
 Insert .sli…	.sli を挿入…
 Bring another spline's faces, textures and lanes in, beside this one on the right	別のスプラインの面、テクスチャ、車線を、このスプラインの右側に取り込む
-Undo (Ctrl+Z)	元に戻す (Ctrl+Z)
-Redo (Ctrl+Y)	やり直し (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	断面と3Dの道路を並べて表示
 Only the cross-section	断面のみ
@@ -4011,7 +4009,6 @@ Length · slope	長さ · 勾配
 The angle the buttons turn by	ボタンで回転させる角度
 Turn the selection anticlockwise about its middle	選択をその中心を軸に反時計回りに回転
 Turn the selection clockwise about its middle	選択をその中心を軸に時計回りに回転
-Up	上
 Scale the selection about its middle by these factors	選択をその中心を基準にこの倍率で拡大縮小
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	選択の複製を右隣に作成 (Ctrl+D)。車線は末尾に追加されるので、マップの参照は変わりません
 Mirror the selection in place, about its middle (M)	選択をその中心を軸にその場でミラー (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	断面全体を表示 (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	テクスチャのどの画像を表示するか：OMSI は季節の画像を隣の Winter、WinterSnow、WinterSnowfall フォルダーから取ります
 How long a stretch of the road the view shows (only the view)	ビューに表示する道路の長さ (表示のみ)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	この半径に曲げて、カーブでの断面を確認：右が正、0は直線 (表示のみ)
-Front	前面
 Look along the road from its start	道路を始点から見る
 Two neighbouring arms are almost parallel: their kerbs are joined straight	隣り合う2本のアームがほぼ平行です：縁石は直線でつながります
 A junction needs at least two arms	交差点には少なくとも2本のアームが必要です
@@ -4199,7 +4195,6 @@ Apply the changes	変更を適用
 Build the junction	交差点を作成
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	交差点を車線と歩道を含む1つのオブジェクトとしてマップに配置します：マップの道路はアームまで切り詰めるか延長され、道路のないアームには続きとなる20 mの道路が付き、地面は交差点に合わせられます。1ステップなので Ctrl+Z で元に戻せます
 Put right what is marked red first (every arm needs a road type)	先に赤く表示された箇所を直してください（各アームに道路タイプが必要です）
-Discard	破棄
 Forget this junction without building it (the map stays as it is)	この交差点を作成せずに破棄します（マップはそのまま）
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	ビューでは：黄色の線は車線、青い線は歩道、点はアームの端です。
 This arm goes; a road of the map it joined stays as it is	このアームは削除されます。接続していたマップの道路はそのまま残ります
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	流入する車
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	選択したものを削除 (Del)：通過経路は取り除かれ、角は丸い角に戻ります
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	選択したものを複製 (Ctrl+D)：交通島、横断歩道、車線、アーム
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	反転 (M)：選択した交通島と横断歩道をその中心で反転。何も選択していなければ交差点全体を東西に反転
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	平面図と3Dの交差点を並べて表示
 Only the plan	平面図のみ
 Only the junction in 3D	3Dの交差点のみ
 Show the traffic's ways through	車両の通過経路を表示
 Show the footways' paths	歩行者の経路を表示
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	スナップ：点は0.25 m単位、向きは整数の度単位（ドラッグ中の Alt：逆の動作）
-Back to a window	ウィンドウに戻す
-Fill the screen	全画面表示
 put it on the map to build it	作成するにはマップに置いてください
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	作成しました：マップ上で1ステップ、そこで Ctrl+Z を押すと元に戻せます。ここで変更して再度適用するか、このウィンドウを閉じてください。
 No road ends there: every arm gets a new road	そこに道路の端はありません：各アームは新しい道路になります
 Picked	選択中
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	個を選択中：Del で削除、Ctrl+D で複製、M で反転
 The junction	交差点
-lanes	車線
  · road	 · 道路
 A new arm halfway round the widest gap, of its neighbour's road type	最も広い隙間の中央に、隣のアームと同じ道路タイプで新しいアームを追加
 Spread evenly	等間隔に配置
@@ -4344,7 +4335,6 @@ Goes	向き
 In	流入
 Traffic on it comes into the junction	この車線の交通は交差点に入ります
 Traffic on it leaves the junction	この車線の交通は交差点から出ます
-Across	横方向
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	その中心は、外向きに見てアームの中心線の右側（または平面図でドラッグ）
 How wide it is (or drag its edge's handle in the plan)	その幅（または平面図でその端のハンドルをドラッグ）
 Arrows: the ways traffic may go from it	矢印：この車線から進める方向
@@ -4397,7 +4387,6 @@ Its corners rounded this much	角をこの分だけ丸める
 Corner	角
 East of the centre	中心の東
 North of the centre	中心の北
-corners	個の角
 drag them in the plan; Del removes the picked ones	平面図でドラッグ。Del で選択した角を削除
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	その端は、上にある歩道または交通島（3 m以内）に接続されます：平面図でドラッグしてください。
 Way through	通過経路
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	流出する車線にどこまで�
 As drawn by itself	単独で描いた形のまま
 Forget the bend: the smooth turn again	曲がりを破棄：なめらかなカーブに戻します
 Drag its two handles in the plan to bend it (round an island, say)	平面図で2つのハンドルをドラッグして曲げます（交通島を避けるなど）
-Take it away	経路を取り除く
 No traffic goes this way (Del)	この経路は通行しません (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	交通島の角をクリック。最初の角をもう一度クリック、ダブルクリック、または Enter で閉じます。Backspace：直前の角を戻す、Esc：中止
 Drag from one footway or island across the road to the other: a zebra crossing	歩道または交通島から道路を横切って反対側へドラッグ：横断歩道
@@ -4597,7 +4585,6 @@ Place preset	プリセットを配置
 put down:	配置済み：
 the rest is off the map	残りはマップの外
 joined to roads:	道路と接続：
-Save as preset…	プリセットとして保存…
 Toolbox…	ツールボックス…
 Crossings	横断歩道
 Nature	自然
@@ -4953,3 +4940,42 @@ Editing	編集
 Rotation fields, dragged	回転欄のドラッグ
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	X・Y・Z 欄の上でマウスを 1 ピクセル動かすごとに、オブジェクトの回転が何度変わるか。入力した数値は常に正確です。
 The default	既定
+Edit in spline editor…	スプラインエディターで編集…
+Open this spline's .sli in the spline editor	このスプラインの .sli をスプラインエディターで開く
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	新しいスプラインでスプラインエディターを開く：断面を描き、テクスチャと車線を付け、保存してそれで建設する
+Edit…	編集…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	この道路タイプをスプラインエディターで開く：面、テクスチャ、車線、高さ（OMSI 2 インストールのスプラインはコンテンツフォルダーに保存されます）
+Draw roads of this type with the Roads tool	このタイプの道路を道路ツールで描く
+Pick a road type on the left, or start a new spline.	左で道路タイプを選ぶか、新しいスプラインを始めてください。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	この道路タイプに最初に提案される交差点パーツ：インストールのもの、または openMapper が寸法に合わせて作るもの
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	オフ：このタイプの道路は交差点なしで他の道路の上を通る（橋、高速道路）
+How large the kerb's curve is at this road type's junction corners	この道路タイプの交差点の角での縁石のカーブの大きさ
+Its junctions get traffic lights and their program when they are made	作成時に交差点へ信号機とそのプログラムを付ける
+Its junctions get a zebra crossing with its paths on each road coming in	交差点の各流入路に、経路付きの横断歩道を付ける
+Preview of the road type	道路タイプのプレビュー
+Pick a road type in the list below to see it here.	ここに表示するには、下のリストで道路タイプを選んでください。
+tracks	線路
+no lanes	車線なし
+Could not read the spline's file	スプラインのファイルを読み込めませんでした
+Drag to turn the road round	ドラッグで道路を回転
+Nothing drawn: a spline only the AI uses	何も見えません：AI 専用のスプライン
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	コンテンツのスプラインを画像付きのリストから選ぶ（または任意の場所の .sli ファイル）
+Search by name or folder	名前またはフォルダーで検索
+Letters of the spline's name or of its folder	スプラインの名前またはフォルダーの文字
+Clear the search	検索をクリア
+Every spline	すべてのスプライン
+Which splines to list: roads, tracks, footpaths, fences or every one	表示するスプライン：道路、線路、歩道、フェンス、またはすべて
+Mine	自分の
+Only the content folder's own splines: mods, imports and those made in the spline editor	コンテンツフォルダー独自のスプラインのみ：MOD、インポート、スプラインエディターで作ったもの
+Nothing found: try fewer letters, or every spline	見つかりません：文字を減らすか、すべてのスプラインを試してください
+Open a spline	スプラインを開く
+Pick a spline on the left to see it here.	ここに表示するには、左でスプラインを選んでください。
+Open the picked spline in the spline editor (a double click on it does the same)	選んだスプラインをスプラインエディターで開く（ダブルクリックでも同じ）
+From a file…	ファイルから…
+Choose a .sli file anywhere on the disk	ディスク上の任意の .sli ファイルを選ぶ
+Close without opening anything	何も開かずに閉じる
+Click: show it · double-click: open it · right-click: more	クリック：表示 · ダブルクリック：開く · 右クリック：その他
+Starred splines are listed first	お気に入りのスプラインが先頭に表示されます
+along	順方向
+against	逆方向
+both ways	両方向

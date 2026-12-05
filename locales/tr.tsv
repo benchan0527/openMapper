@@ -3965,8 +3965,6 @@ Save the .sli under another name	.sli'yi başka adla kaydet
 Save, then lay this road on the map with the Roads tool	Kaydet, sonra bu yolu Yollar aracıyla haritaya yerleştir
 Insert .sli…	.sli ekle…
 Bring another spline's faces, textures and lanes in, beside this one on the right	Başka bir spline'ın yüzlerini, dokularını ve şeritlerini bunun sağına getir
-Undo (Ctrl+Z)	Geri al (Ctrl+Z)
-Redo (Ctrl+Y)	Yinele (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	Kesit ve yol yan yana 3D'de
 Only the cross-section	Yalnızca kesit
@@ -4011,7 +4009,6 @@ Length · slope	Uzunluk · eğim
 The angle the buttons turn by	Düğmelerin döndürdüğü açı
 Turn the selection anticlockwise about its middle	Seçimi ortası etrafında saat yönünün tersine döndür
 Turn the selection clockwise about its middle	Seçimi ortası etrafında saat yönünde döndür
-Up	Yukarı
 Scale the selection about its middle by these factors	Seçimi ortası etrafında bu çarpanlarla ölçekle
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	Seçimin yanında, sağında bir kopyası (Ctrl+D). Şeritler sona eklenir, böylece haritalar kendi şeritlerini korur
 Mirror the selection in place, about its middle (M)	Seçimi yerinde, ortasına göre yansıt (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	Tüm kesiti göster (F)
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	Dokuların hangi resimleri gösterilsin: OMSI bir mevsimin resimlerini yanlarındaki Winter, WinterSnow ve WinterSnowfall klasörlerinden alır
 How long a stretch of the road the view shows (only the view)	Yolun ne kadar uzun bir kısmı gösterilir (yalnızca görünüm)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	Kesiti virajda görmek için kısmı bu yarıçapla eğ: pozitif sağa, 0 düz (yalnızca görünüm)
-Front	Önden
 Look along the road from its start	Yola başından boyunca bak
 Two neighbouring arms are almost parallel: their kerbs are joined straight	İki komşu kol neredeyse paralel: kaldırım kenarları düz birleştirilir
 A junction needs at least two arms	Bir kavşağın en az iki kolu olmalı
@@ -4199,7 +4195,6 @@ Apply the changes	Değişiklikleri uygula
 Build the junction	Kavşağı yap
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	Kavşağı şeritleri ve kaldırımlarıyla tek bir nesne olarak haritaya koyar: haritadaki yollar kollarına kadar kısaltılır veya uzatılır, yolu olmayan kollar 20 m'lik bir yol alır, zemin ona uydurulur. Tek adım: Ctrl+Z geri alır
 Put right what is marked red first (every arm needs a road type)	Önce kırmızı işaretli olanı düzeltin (her kolun bir yol türü olmalı)
-Discard	Vazgeç
 Forget this junction without building it (the map stays as it is)	Bu kavşağı yapmadan bırak (harita olduğu gibi kalır)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	Görünümde: sarı çizgiler trafik şeritleri, maviler kaldırımlar, noktalar kolların uçlarıdır.
 This arm goes; a road of the map it joined stays as it is	Bu kol kaldırılır; bağlı olduğu haritadaki yol olduğu gibi kalır
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	Gelen bir şeri
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	Seçileni sil (Del): geçiş yolu kaldırılır, köşe yine yuvarlak olur
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	Seçileni çoğalt (Ctrl+D): adalar, geçitler, şeritler, kollar
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	Aynala (M): seçili adalar ve geçitler kendi ortalarına göre; hiçbiri seçili değilse tüm kavşak doğudan batıya
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	Plan ve kavşak 3D olarak yan yana
 Only the plan	Yalnızca plan
 Only the junction in 3D	Yalnızca 3D kavşak
 Show the traffic's ways through	Trafiğin geçiş yollarını göster
 Show the footways' paths	Yaya yollarını göster
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	Yakalama: noktalar çeyrek metreye, yönler tam derecelere (sürüklerken Alt: tersi)
-Back to a window	Pencereye dön
-Fill the screen	Ekranı kapla
 put it on the map to build it	inşa etmek için haritaya koyun
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	İnşa edildi: haritada tek adım, orada Ctrl+Z geri alır. Burada değiştirip tekrar uygulayın ya da bu pencereyi kapatın.
 No road ends there: every arm gets a new road	Orada hiçbir yol bitmiyor: her kol yeni yol alır
 Picked	Seçili
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	nesne seçili: Del siler, Ctrl+D çoğaltır, M aynalar
 The junction	Kavşak
-lanes	şerit
  · road	 · yol
 A new arm halfway round the widest gap, of its neighbour's road type	En geniş boşluğun ortasında yeni bir kol, komşusunun yol türüyle
 Spread evenly	Eşit dağıt
@@ -4344,7 +4335,6 @@ Goes	Gidiş yönü
 In	Giriş
 Traffic on it comes into the junction	Üzerindeki trafik kavşağa girer
 Traffic on it leaves the junction	Üzerindeki trafik kavşaktan çıkar
-Across	Enine
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	Ortası, dışarı bakarken kolun orta çizgisinin sağında (veya planda sürükleyin)
 How wide it is (or drag its edge's handle in the plan)	Ne kadar geniş olduğu (veya planda kenarının tutamacını sürükleyin)
 Arrows: the ways traffic may go from it	Oklar: buradan trafiğin gidebileceği yönler
@@ -4397,7 +4387,6 @@ Its corners rounded this much	Köşeleri bu kadar yuvarlatılır
 Corner	Köşe
 East of the centre	Merkezin doğusunda
 North of the centre	Merkezin kuzeyinde
-corners	köşe
 drag them in the plan; Del removes the picked ones	bunları planda sürükleyin; Del seçilenleri kaldırır
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	Uçları üzerinde durdukları kaldırıma veya adaya bağlanır (3 m içinde): bunları planda sürükleyin.
 Way through	Geçiş yolu
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	Giden şeride düz ne kadar girdiğ
 As drawn by itself	Kendi kendine çizildiği gibi
 Forget the bend: the smooth turn again	Bükümü unut: yine yumuşak dönüş
 Drag its two handles in the plan to bend it (round an island, say)	Bükmek için planda iki tutamacını sürükleyin (örneğin bir adanın etrafından)
-Take it away	Kaldır
 No traffic goes this way (Del)	Trafik bu yoldan gitmez (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	Adanın köşelerine tıklayın; kapatmak için ilkine tekrar tıklayın, çift tıklayın veya Enter'a basın. Backspace: son köşeyi geri al, Esc: bırak
 Drag from one footway or island across the road to the other: a zebra crossing	Bir kaldırımdan veya adadan yolun karşısına diğerine sürükleyin: yaya geçidi
@@ -4597,7 +4585,6 @@ Place preset	Hazır ayar yerleştir
 put down:	yerleştirilen:
 the rest is off the map	kalanı haritanın dışında
 joined to roads:	yollara bağlanan:
-Save as preset…	Hazır ayar olarak kaydet…
 Toolbox…	Araç kutusu…
 Crossings	Yaya geçitleri
 Nature	Doğa
@@ -4953,3 +4940,42 @@ Editing	Düzenleme
 Rotation fields, dragged	Döndürme alanları, sürüklerken
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Fare X, Y veya Z alanı üzerinde her piksel hareket ettiğinde nesnenin dönüşü kaç derece değişir. Yazılan sayı her zaman tamdır.
 The default	Varsayılan
+Edit in spline editor…	Spline düzenleyicide düzenle…
+Open this spline's .sli in the spline editor	Bu spline'ın .sli dosyasını spline düzenleyicide aç
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Spline düzenleyiciyi yeni bir spline ile aç: kesitini çiz, doku ve şerit ver, kaydet ve onunla inşa et
+Edit…	Düzenle…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Bu yol türünü spline düzenleyicide aç: yüzeyleri, dokuları, şeritleri ve yükseklikleri (OMSI 2 kurulumundaki bir spline içerik klasörüne kaydedilir)
+Draw roads of this type with the Roads tool	Bu türdeki yolları Yollar aracıyla çiz
+Pick a road type on the left, or start a new spline.	Soldan bir yol türü seç ya da yeni bir spline başlat.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Bu yol türü için ilk önerilen kavşak parçası: kurulumdakilerden biri ya da openMapper'ın ölçüye göre yaptığı
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Kapalı: bu türdeki yollar diğerlerinin üzerinden kavşaksız geçer (köprü, otoyol)
+How large the kerb's curve is at this road type's junction corners	Bu yol türünün kavşak köşelerinde bordür kavisinin ne kadar büyük olduğu
+Its junctions get traffic lights and their program when they are made	Kavşakları yapılırken trafik ışıkları ve programlarını alır
+Its junctions get a zebra crossing with its paths on each road coming in	Kavşakları gelen her yolda yollarıyla birlikte bir yaya geçidi alır
+Preview of the road type	Yol türünün önizlemesi
+Pick a road type in the list below to see it here.	Burada görmek için aşağıdaki listeden bir yol türü seç.
+tracks	raylar
+no lanes	şerit yok
+Could not read the spline's file	Spline dosyası okunamadı
+Drag to turn the road round	Yolu döndürmek için sürükle
+Nothing drawn: a spline only the AI uses	Görünen bir şey yok: yalnızca yapay zekâ için bir spline
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	İçerikten resimli bir listeden spline seç (ya da herhangi bir yerdeki .sli dosyası)
+Search by name or folder	Ada veya klasöre göre ara
+Letters of the spline's name or of its folder	Spline'ın adından veya klasöründen harfler
+Clear the search	Aramayı temizle
+Every spline	Tüm spline'lar
+Which splines to list: roads, tracks, footpaths, fences or every one	Hangi spline'lar listelensin: yollar, raylar, kaldırımlar, çitler ya da hepsi
+Mine	Benimkiler
+Only the content folder's own splines: mods, imports and those made in the spline editor	Yalnızca içerik klasörünün kendi spline'ları: modlar, içe aktarılanlar ve spline düzenleyicide yapılanlar
+Nothing found: try fewer letters, or every spline	Bir şey bulunamadı: daha az harf ya da tüm spline'ları dene
+Open a spline	Bir spline aç
+Pick a spline on the left to see it here.	Burada görmek için soldan bir spline seç.
+Open the picked spline in the spline editor (a double click on it does the same)	Seçili spline'ı spline düzenleyicide aç (üzerine çift tıklamak da aynısını yapar)
+From a file…	Dosyadan…
+Choose a .sli file anywhere on the disk	Diskte herhangi bir yerden .sli dosyası seç
+Close without opening anything	Hiçbir şey açmadan kapat
+Click: show it · double-click: open it · right-click: more	Tıkla: göster · çift tıkla: aç · sağ tıkla: daha fazla
+Starred splines are listed first	Favori spline'lar önce listelenir
+along	yönünde
+against	ters yönde
+both ways	iki yönlü

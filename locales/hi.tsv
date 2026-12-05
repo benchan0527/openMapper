@@ -3965,8 +3965,6 @@ Save the .sli under another name	.sli को दूसरे नाम से �
 Save, then lay this road on the map with the Roads tool	सेव करें, फिर सड़क टूल से इस सड़क को मैप पर बिछाएँ
 Insert .sli…	.sli डालें…
 Bring another spline's faces, textures and lanes in, beside this one on the right	दूसरे स्प्लाइन के फ़ेस, टेक्सचर और लेन इसके दाईं ओर ले आएँ
-Undo (Ctrl+Z)	पूर्ववत करें (Ctrl+Z)
-Redo (Ctrl+Y)	फिर करें (Ctrl+Y)
 2D + 3D	2D + 3D
 The cross-section and the road in 3D side by side	क्रॉस-सेक्शन और 3D में सड़क, साथ-साथ
 Only the cross-section	सिर्फ़ क्रॉस-सेक्शन
@@ -4011,7 +4009,6 @@ Length · slope	लंबाई · ढलान
 The angle the buttons turn by	बटन जितने कोण से घुमाते हैं
 Turn the selection anticlockwise about its middle	चयन को उसके बीच के चारों ओर वामावर्त घुमाएँ
 Turn the selection clockwise about its middle	चयन को उसके बीच के चारों ओर दक्षिणावर्त घुमाएँ
-Up	ऊपर
 Scale the selection about its middle by these factors	चयन को उसके बीच के चारों ओर इन गुणकों से स्केल करें
 A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	चयन की एक कॉपी उसके दाईं ओर (Ctrl+D)। लेन अंत में जुड़ती हैं, ताकि मैप की लेन वैसी ही रहें
 Mirror the selection in place, about its middle (M)	चयन को उसके बीच के सापेक्ष वहीं मिरर करें (M)
@@ -4152,7 +4149,6 @@ Show the whole cross-section (F)	पूरा क्रॉस-सेक्शन
 Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	टेक्सचर की कौन सी तस्वीरें दिखानी हैं: OMSI मौसम की तस्वीर उनके पास के Winter, WinterSnow और WinterSnowfall फ़ोल्डर से लेता है
 How long a stretch of the road the view shows (only the view)	सड़क का कितना हिस्सा व्यू में दिखे (सिर्फ़ व्यू)
 Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	क्रॉस-सेक्शन को मोड़ में देखने के लिए हिस्से को इस त्रिज्या में मोड़ें: दाईं ओर धनात्मक, 0 सीधा (सिर्फ़ व्यू)
-Front	सामने
 Look along the road from its start	सड़क को उसकी शुरुआत से देखें
 Two neighbouring arms are almost parallel: their kerbs are joined straight	दो पड़ोसी आर्म लगभग समानांतर हैं: उनके कर्ब सीधे जोड़े जाते हैं
 A junction needs at least two arms	जंक्शन में कम से कम दो आर्म चाहिए
@@ -4199,7 +4195,6 @@ Apply the changes	बदलाव लागू करें
 Build the junction	जंक्शन बनाएँ
 Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	जंक्शन को उसकी लेनों और फ़ुटपाथों के साथ एक ऑब्जेक्ट के रूप में नक्शे पर रखता है: नक्शे की सड़कें उसके आर्म तक काटी या बढ़ाई जाती हैं, बिना सड़क वाले आर्म को आगे जुड़ने के लिए 20 m की सड़क मिलती है, ज़मीन उसके अनुसार की जाती है। एक कदम: Ctrl+Z इसे पूर्ववत करता है
 Put right what is marked red first (every arm needs a road type)	पहले लाल चिह्नित चीज़ें ठीक करें (हर आर्म को सड़क प्रकार चाहिए)
-Discard	छोड़ें
 Forget this junction without building it (the map stays as it is)	इस जंक्शन को बनाए बिना भूल जाएँ (नक्शा जैसा है वैसा रहता है)
 In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	व्यू में: पीली रेखाएँ ट्रैफ़िक की लेन हैं, नीली फ़ुटपाथ, बिंदु आर्म के सिरे।
 This arm goes; a road of the map it joined stays as it is	यह आर्म हटता है; जिस नक्शे की सड़क से यह जुड़ा था वह जैसी है वैसी रहती है
@@ -4287,22 +4282,18 @@ Draw a way through from a lane coming in to a lane going out (L)	आती ह�
 Delete what is picked (Del): a way through is taken away, a corner goes back to round	चुना हुआ हटाएँ (Del): पथ हट जाता है, कोना फिर गोल हो जाता है
 Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	चुना हुआ डुप्लिकेट करें (Ctrl+D): आइलैंड, क्रॉसिंग, लेन, आर्म
 Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	दर्पण (M): चुने हुए आइलैंड और क्रॉसिंग उनके बीच के हिसाब से; कुछ न चुना हो तो पूरा जंक्शन पूर्व से पश्चिम
-2D + 3D	2D + 3D
 The plan and the junction in 3D side by side	प्लान और जंक्शन 3D में, साथ-साथ
 Only the plan	सिर्फ़ प्लान
 Only the junction in 3D	सिर्फ़ 3D में जंक्शन
 Show the traffic's ways through	ट्रैफ़िक के पथ दिखाएँ
 Show the footways' paths	फ़ुटपाथ के पथ दिखाएँ
 Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	स्नैप: बिंदु पाव मीटर तक, दिशाएँ पूरे डिग्री तक (खींचते समय Alt: उल्टा)
-Back to a window	विंडो में वापस
-Fill the screen	पूरी स्क्रीन
 put it on the map to build it	इसे बनाने के लिए मैप पर रखें
 Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	बन गया: मैप पर एक स्टेप, वहाँ Ctrl+Z इसे वापस ले लेता है। यहाँ बदलें और फिर लागू करें, या यह विंडो बंद करें।
 No road ends there: every arm gets a new road	वहाँ कोई सड़क का सिरा नहीं: हर आर्म को नई सड़क मिलेगी
 Picked	चुना गया
 things picked: Del deletes them, Ctrl+D duplicates, M mirrors	चीज़ें चुनी गईं: Del हटाता है, Ctrl+D डुप्लिकेट करता है, M दर्पण बनाता है
 The junction	जंक्शन
-lanes	लेन
  · road	 · सड़क
 A new arm halfway round the widest gap, of its neighbour's road type	सबसे चौड़े अंतराल के ठीक बीच में नया आर्म, पड़ोसी के सड़क प्रकार का
 Spread evenly	बराबर फैलाएँ
@@ -4344,7 +4335,6 @@ Goes	दिशा
 In	अंदर
 Traffic on it comes into the junction	इस पर ट्रैफ़िक जंक्शन में आता है
 Traffic on it leaves the junction	इस पर ट्रैफ़िक जंक्शन से निकलता है
-Across	आर-पार
 Its middle, right of the arm's middle line looking out (or drag it in the plan)	इसका बीच, बाहर देखते हुए आर्म की बीच की रेखा के दाईं ओर (या प्लान पर खींचें)
 How wide it is (or drag its edge's handle in the plan)	यह कितनी चौड़ी है (या प्लान पर इसके किनारे का हैंडल खींचें)
 Arrows: the ways traffic may go from it	तीर: इससे ट्रैफ़िक किन दिशाओं में जा सकता है
@@ -4397,7 +4387,6 @@ Its corners rounded this much	इसके कोने इतने गोल �
 Corner	कोना
 East of the centre	केंद्र के पूर्व में
 North of the centre	केंद्र के उत्तर में
-corners	कोने
 drag them in the plan; Del removes the picked ones	इन्हें प्लान पर खींचें; Del चुने हुए कोने हटाता है
 Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	इसके सिरे उस फ़ुटपाथ या आइलैंड से जुड़ते हैं जिस पर वे हैं (3 m के भीतर): इन्हें प्लान पर खींचें।
 Way through	जंक्शन से होकर पथ
@@ -4410,7 +4399,6 @@ How far it comes in straight to the lane out	यह जाती हुई ल�
 As drawn by itself	अपने आप जैसा बना
 Forget the bend: the smooth turn again	मोड़ भुला दें: फिर से सहज मोड़
 Drag its two handles in the plan to bend it (round an island, say)	इसे मोड़ने के लिए प्लान पर इसके दो हैंडल खींचें (जैसे आइलैंड के चारों ओर)
-Take it away	हटाएँ
 No traffic goes this way (Del)	इस रास्ते कोई ट्रैफ़िक नहीं जाता (Del)
 Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	आइलैंड के कोनों पर क्लिक करें; इसे बंद करने के लिए पहले कोने पर फिर क्लिक करें, डबल-क्लिक करें या Enter दबाएँ। Backspace: पिछला कोना हटाएँ, Esc: रोकें
 Drag from one footway or island across the road to the other: a zebra crossing	एक फ़ुटपाथ या आइलैंड से सड़क पार दूसरे तक खींचें: ज़ेब्रा क्रॉसिंग
@@ -4597,7 +4585,6 @@ Place preset	प्रीसेट लगाएँ
 put down:	रखे गए:
 the rest is off the map	बाकी मैप से बाहर है
 joined to roads:	सड़कों से जुड़े:
-Save as preset…	प्रीसेट के रूप में सेव करें…
 Toolbox…	टूलबॉक्स…
 Crossings	क्रॉसिंग
 Nature	प्रकृति
@@ -4953,3 +4940,42 @@ Editing	संपादन
 Rotation fields, dragged	घुमाव फ़ील्ड, खींचने पर
 How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	माउस के X, Y या Z फ़ील्ड पर हर पिक्सेल चलने पर वस्तु का घुमाव कितने डिग्री बदलता है। टाइप की गई संख्या हमेशा सटीक होती है।
 The default	डिफ़ॉल्ट
+Edit in spline editor…	स्प्लाइन संपादक में संपादित करें…
+Open this spline's .sli in the spline editor	इस स्प्लाइन की .sli स्प्लाइन संपादक में खोलें
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	स्प्लाइन संपादक को नई स्प्लाइन पर खोलें: उसका क्रॉस-सेक्शन बनाएँ, टेक्सचर और लेन दें, सहेजें और उससे बनाएँ
+Edit…	संपादित करें…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	इस सड़क प्रकार को स्प्लाइन संपादक में खोलें: इसकी सतहें, टेक्सचर, लेन और ऊँचाइयाँ (OMSI 2 इंस्टॉलेशन की स्प्लाइन कंटेंट फ़ोल्डर में सहेजी जाती है)
+Draw roads of this type with the Roads tool	इस प्रकार की सड़कें सड़क टूल से बनाएँ
+Pick a road type on the left, or start a new spline.	बाईं ओर एक सड़क प्रकार चुनें, या नई स्प्लाइन शुरू करें।
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	इस सड़क प्रकार के लिए सबसे पहले सुझाया जाने वाला जंक्शन हिस्सा: इंस्टॉलेशन का कोई एक, या openMapper द्वारा नाप से बना
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	बंद: इस प्रकार की सड़कें बिना जंक्शन के दूसरी सड़कों के ऊपर से गुज़रती हैं (पुल, एक्सप्रेसवे)
+How large the kerb's curve is at this road type's junction corners	इस सड़क प्रकार के जंक्शन कोनों पर कर्ब का घुमाव कितना बड़ा है
+Its junctions get traffic lights and their program when they are made	इसके जंक्शन बनते समय ट्रैफ़िक लाइट और उनका प्रोग्राम पाते हैं
+Its junctions get a zebra crossing with its paths on each road coming in	इसके जंक्शन हर आने वाली सड़क पर अपने रास्तों के साथ ज़ेब्रा क्रॉसिंग पाते हैं
+Preview of the road type	सड़क प्रकार का पूर्वावलोकन
+Pick a road type in the list below to see it here.	यहाँ देखने के लिए नीचे की सूची में एक सड़क प्रकार चुनें।
+tracks	पटरियाँ
+no lanes	कोई लेन नहीं
+Could not read the spline's file	स्प्लाइन की फ़ाइल पढ़ी नहीं जा सकी
+Drag to turn the road round	सड़क घुमाने के लिए खींचें
+Nothing drawn: a spline only the AI uses	कुछ नहीं दिखता: केवल AI के लिए स्प्लाइन
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	कंटेंट की स्प्लाइन चित्रों वाली सूची से चुनें (या कहीं भी कोई .sli फ़ाइल)
+Search by name or folder	नाम या फ़ोल्डर से खोजें
+Letters of the spline's name or of its folder	स्प्लाइन के नाम या उसके फ़ोल्डर के अक्षर
+Clear the search	खोज साफ़ करें
+Every spline	सभी स्प्लाइन
+Which splines to list: roads, tracks, footpaths, fences or every one	कौन-सी स्प्लाइन दिखाएँ: सड़कें, पटरियाँ, फुटपाथ, बाड़ या सभी
+Mine	मेरी
+Only the content folder's own splines: mods, imports and those made in the spline editor	केवल कंटेंट फ़ोल्डर की अपनी स्प्लाइन: मॉड, इम्पोर्ट और स्प्लाइन संपादक में बनी
+Nothing found: try fewer letters, or every spline	कुछ नहीं मिला: कम अक्षर या सभी स्प्लाइन आज़माएँ
+Open a spline	स्प्लाइन खोलें
+Pick a spline on the left to see it here.	यहाँ देखने के लिए बाईं ओर एक स्प्लाइन चुनें।
+Open the picked spline in the spline editor (a double click on it does the same)	चुनी हुई स्प्लाइन स्प्लाइन संपादक में खोलें (उस पर डबल-क्लिक भी यही करता है)
+From a file…	फ़ाइल से…
+Choose a .sli file anywhere on the disk	डिस्क पर कहीं से भी .sli फ़ाइल चुनें
+Close without opening anything	कुछ खोले बिना बंद करें
+Click: show it · double-click: open it · right-click: more	क्लिक: दिखाएँ · डबल-क्लिक: खोलें · राइट-क्लिक: और
+Starred splines are listed first	पसंदीदा स्प्लाइन पहले दिखती हैं
+along	साथ की दिशा में
+against	उलटी दिशा में
+both ways	दोनों दिशाओं में
