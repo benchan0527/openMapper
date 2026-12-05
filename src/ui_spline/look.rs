@@ -98,15 +98,22 @@ impl Look {
     /// Read `rel` when it is another spline than the one shown, or its file was written since.
     fn load(&mut self, rel: &str) {
         let stamp = |p: &PathBuf| std::fs::metadata(p).and_then(|m| m.modified()).ok();
-        if self.rel.eq_ignore_ascii_case(rel) && self.path.as_ref().map(stamp).unwrap_or(None) == self.stamp {
+        // (found anew: a stock spline saved from the spline editor goes to the content folder,
+        // and that copy is the one to show from then on)
+        let path = self.roots.as_ref().map(|r| r.resolve(rel));
+        if self.rel.eq_ignore_ascii_case(rel) && path == self.path && self.path.as_ref().map(stamp).unwrap_or(None) == self.stamp {
             return;
         }
+        let same = self.rel.eq_ignore_ascii_case(rel);
         self.rel = rel.to_string();
         self.files.changed();
-        self.path = self.roots.as_ref().map(|r| r.resolve(rel));
+        self.path = path;
         self.stamp = self.path.as_ref().and_then(stamp);
         self.doc = self.path.as_ref().and_then(|p| std::fs::read(p).ok()).map(|b| Sli::from_bytes(&b));
-        self.turn = 0.0;
+        // (the same spline read again keeps the way it was turned)
+        if !same {
+            self.turn = 0.0;
+        }
     }
 
     /// The spline `rel` shown in `width` × about `height` pixels: the road in 3D, its

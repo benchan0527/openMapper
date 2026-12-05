@@ -64,6 +64,9 @@ pub struct Multi {
     /// show the section this frame).
     pub align_ghost: Vec<MapSpline>,
     pub align_shown: Cell<bool>,
+    /// The spline that was selected alone when others were Shift-clicked to it: the reference
+    /// of Make parallel (the properties show the one clicked last).
+    pub align_first: Option<(TileKey, i64)>,
     /// Half the width each spline type draws (lower-case path), read from its model: the
     /// catalogue may not know it yet.
     widths: std::collections::HashMap<String, f64>,
@@ -328,10 +331,13 @@ impl Editor {
         self.history.touch_global(doc);
         let follow = self.follow_ground && self.auto_terrain && !self.keep_height && !self.snap_surface;
         let mut count = 0;
-        for (i, row) in layout.rows.iter().enumerate() {
+        for (i, row) in layout.rows.iter().enumerate().take(plan.rows.len().min(links.len())) {
             let (laid, profile) = row_laid(plan, i, row.reverse);
             let (first, last) = if row.reverse { (links[i].1, links[i].0) } else { (links[i].0, links[i].1) };
             let at = |l: Option<(TileKey, i64, bool)>| Anchor { spline: l, ..Default::default() };
+            // (going on from a spline of its own type, the row takes that one's mirror, which
+            // already has the row's: turned again it would flip on every other stretch)
+            let inherits = first.and_then(|(k, id, _)| self.doc.as_ref()?.spline(k, id)).is_some_and(|s| s.file.eq_ignore_ascii_case(&row.file));
             let Some(made) = self.lay_road_with(assets, &row.file, &laid, 0.0, 0.0, at(first), Some(at(last)), row.half, Some(profile)) else { continue };
             let doc = self.doc.as_mut()?;
             let mut curves = Vec::new();
@@ -340,7 +346,9 @@ impl Editor {
                 if let Some(s) = doc.tiles.get_mut(&k).and_then(|t| t.tile.splines.iter_mut().find(|s| s.id == id)) {
                     s.grad_start *= f;
                     s.grad_end *= f;
-                    s.mirror ^= row.mirror;
+                    if !inherits {
+                        s.mirror ^= row.mirror;
+                    }
                     curves.push(omsi_geometry::SplineCurve::from_map(s, tile_origin(k)));
                 }
             }
@@ -366,7 +374,8 @@ impl Editor {
         }
         let Some(plan) = &self.multi.plan else { return };
         let tint = if plan.problem.is_some() { [0.95, 0.3, 0.25, 0.3] } else { [0.35, 0.85, 0.45, 0.25] };
-        for (i, row) in self.multi.layout.rows.iter().enumerate() {
+        // (the plan's rows: the layout may have a row more or less until it is planned again)
+        for (i, row) in self.multi.layout.rows.iter().enumerate().take(plan.rows.len()) {
             if plan.rows[i].is_empty() {
                 continue;
             }
@@ -395,11 +404,21 @@ impl Editor {
 
     // ------------------------------------------------------------ making parallel
 
+    /// The reference of Make parallel: the spline selected first, if it still is, else the one
+    /// in the properties.
+    pub fn align_reference(&self) -> Option<(TileKey, i64)> {
+        let sels = self.selection();
+        self.multi.align_first.filter(|&(k, id)| sels.contains(&Sel::Spline(k, id))).or(match self.selected {
+            Some(Sel::Spline(k, id)) => Some((k, id)),
+            _ => None,
+        })
+    }
+
     /// The selected chains laid again parallel to the selected spline (the reference), as the
     /// settings say.
     pub fn align_plan(&self, lib: &Library) -> Result<Vec<align::Moved>, &'static str> {
         let Some(doc) = self.doc.as_ref() else { return Err("") };
-        let Some(Sel::Spline(k, id)) = self.selected else {
+        let Some((k, id)) = self.align_reference() else {
             return Err(tr("Select the reference spline first, then the others", "Сначала выделите опорный сплайн, затем остальные"));
         };
         let half = |f: &str| self.multi.widths.get(&f.to_lowercase()).copied().or_else(|| lib.find(f).map(|a| a.half_width as f64)).unwrap_or(0.0);

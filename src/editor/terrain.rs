@@ -75,7 +75,11 @@ impl Editor {
         // (embankment sides reach out as far as their slope takes them to the ground)
         let rise = (self.terrain_x.embank_slope as f64).clamp(1.0, 89.0).to_radians().tan();
         let embank = self.terrain_x.embank;
-        self.touch_around(&pts, if embank { half + 12.0 + crate::terrain_shape::embank_reach(rise) } else { half + 12.0 });
+        let drop = crate::terrain_shape::embank_drop(doc, curves.iter().flat_map(|c| {
+            let n = (c.length / 4.0).ceil().max(1.0) as usize;
+            (0..=n).map(move |i| c.point_at(c.length * i as f64 / n as f64))
+        }));
+        self.touch_around(&pts, if embank { half + 12.0 + crate::terrain_shape::embank_reach(rise, drop) } else { half + 12.0 });
         let Some(doc) = self.doc.as_mut() else { return 0 };
         if embank {
             super::terrain_tools::embank_ground(doc, &curves, half, rise);
@@ -288,8 +292,9 @@ impl Editor {
         // their slope until they meet the ground, as far as that is)
         let rise = (self.terrain_x.embank_slope as f64).clamp(1.0, 89.0).to_radians().tan();
         let embank = self.terrain_x.embank;
-        let r = if embank { core + crate::terrain_shape::embank_reach(rise) } else { r };
         let Some(doc) = self.doc.as_mut() else { return 0.0 };
+        let drop = crate::terrain_shape::embank_drop(doc, (0..=32).map(|i| a.lerp(b, i as f64 / 32.0)));
+        let r = if embank { core + crate::terrain_shape::embank_reach(rise, drop) } else { r };
         let (a2, b2) = (a.truncate(), b.truncate());
         let len = (b2 - a2).length();
         let cell = tile_size() / (TERRAIN_SAMPLES - 1) as f64;

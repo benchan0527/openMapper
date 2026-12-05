@@ -151,7 +151,13 @@ fn clearable(doc: &Document, assets: &mut Assets, k: TileKey, mix: &[String], sc
             EraseScope::Everything => {
                 let held = doc.global.entry_points.iter().any(|e| e.object_id == o.id)
                     || t.tile.objects.iter().chain(&t.tile.attach_objects).any(|x| x.var_parent == Some(o.id) || x.parent_id == Some(o.id))
-                    || assets.object(&o.file).map(|m| !m.paths.is_empty()).unwrap_or(false);
+                    // (a model not read yet is waited for, and kept if it is still not read: it
+                    // may be a stop or a car park whose paths cannot be seen yet. One whose file
+                    // is missing has no paths in the game either)
+                    || match assets.object_wait(&o.file, 2000) {
+                        Some(m) => !m.paths.is_empty(),
+                        None => !assets.object_failed(&o.file),
+                    };
                 !held
             }
         };

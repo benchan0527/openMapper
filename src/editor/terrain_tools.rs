@@ -143,12 +143,14 @@ impl Editor {
         // (the objects kept that stand on the ground: the ground at their foot, so they can be
         // kept where they are when it moves)
         let mut feet: Vec<(TileKey, i64, DVec2, f64)> = Vec::new();
+        // (the ones that gave the ground its shape: only those are removed after)
+        let mut gave: Vec<Sel> = Vec::new();
         for s in &sels {
             let before = tris.len();
             match *s {
                 Sel::Object(k, id) => {
                     let Some(ob) = doc.object(k, id) else { continue };
-                    let Some(model) = assets.object(&ob.file) else { continue };
+                    let Some(model) = assets.object_wait(&ob.file, 2000) else { continue };
                     let world = doc.object_world(k, ob, model.abs_height);
                     tris.extend(crate::ed_surface::upward_faces(crate::place::Pose::of_object(world, ob.rot), &model));
                     if !model.abs_height {
@@ -158,7 +160,7 @@ impl Editor {
                 Sel::Attached(k, id) => {
                     let Some(t) = doc.tiles.get(&k) else { continue };
                     let Some(a) = t.tile.spline_attachments.iter().find(|a| a.id == id) else { continue };
-                    let Some(model) = assets.object(&a.file) else { continue };
+                    let Some(model) = assets.object_wait(&a.file, 2000) else { continue };
                     let rows = crate::place::row_index(doc);
                     for ro in crate::place::row_objects(a, &t.tile.splines, tile_origin(k), &rows) {
                         tris.extend(crate::ed_surface::upward_faces(ro.pose, &model));
@@ -168,6 +170,7 @@ impl Editor {
             }
             if tris.len() > before {
                 used += 1;
+                gave.push(*s);
             }
         }
         if tris.is_empty() {
@@ -242,7 +245,7 @@ impl Editor {
         }
         self.history.commit();
         if set.remove {
-            self.set_selection(sels);
+            self.set_selection(gave);
             self.delete_selected();
         }
         self.history.merge_since(mark, label);
@@ -290,6 +293,14 @@ impl Editor {
     }
 }
 
+/// Points along the curves, about every 4 m.
+fn line_points(curves: &[omsi_geometry::SplineCurve]) -> impl Iterator<Item = DVec3> + '_ {
+    curves.iter().flat_map(|c| {
+        let n = (c.length / 4.0).ceil().max(1.0) as usize;
+        (0..=n).map(move |i| c.point_at(c.length * i as f64 / n as f64))
+    })
+}
+
 /// `conform_ground` with embankment sides: level with the road (just under it) within its
 /// half width, and from there sides at `rise` metres per metre down or up to the ground as it
 /// was. Never above the road within a cell's diagonal of its edge (see `conform_ground`).
@@ -309,7 +320,8 @@ pub(super) fn embank_ground(doc: &mut Document, curves: &[omsi_geometry::SplineC
     if line.is_empty() {
         return;
     }
-    let reach = core.max(below) + terrain_shape::embank_reach(rise);
+    let drop = terrain_shape::embank_drop(doc, line_points(curves));
+    let reach = core.max(below) + terrain_shape::embank_reach(rise, drop);
     let (lo, hi) = line.bounds(reach);
     let mut dummy = History::default();
     for gy in (lo.y / cell).floor() as i64..=(hi.y / cell).ceil() as i64 {

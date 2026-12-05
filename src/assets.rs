@@ -474,9 +474,13 @@ impl Assets {
         objects
     }
 
-    /// The file an object or spline was read from (found anew if it never was).
+    /// The file an object or spline is read from: found anew each time, so that a copy put in
+    /// the content folder over the installation's (a stock spline saved from the spline
+    /// editor) is read, and the installation's again once that copy is gone; the file it was
+    /// read from before is kept when it is the same one (its spelling of the name).
     fn read_from(&self, id: Id, rel: &str) -> PathBuf {
-        self.reads.get(&id).map(|r| r.path.clone()).filter(|p| !p.as_os_str().is_empty()).unwrap_or_else(|| self.resolve(rel))
+        let fresh = self.resolve(rel);
+        self.reads.get(&id).map(|r| r.path.clone()).filter(|p| !p.as_os_str().is_empty() && norm_path(p) == norm_path(&fresh)).unwrap_or(fresh)
     }
 
     fn model_touched(&self, scope: Scope, id: Id, key: &str) -> bool {

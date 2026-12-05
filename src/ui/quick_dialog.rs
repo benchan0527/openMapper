@@ -6,6 +6,7 @@
 use super::quick_bar::{is_on, layout_name, short_name};
 use super::*;
 use crate::quick::{shift, Item};
+use egui::UiBuilder;
 use crate::ui_palette::{self as palette, Cat, Command};
 
 /// The window's own state (the layouts themselves are `UiState::quick`).
@@ -314,7 +315,9 @@ fn command_item(ui: &mut egui::Ui, st: &mut UiState, at: usize, id: &str, text: 
     let c = cmds.iter().find(|c| c.id == id);
     let dragged = st.quick_edit.drag == Some((None, at));
     let (mut gone, mut name_flip) = (false, false);
-    let rect = row(ui, dragged, |ui| {
+    // (the row's own click, for its right-click menu, set up before what is in it: set up
+    // after, it lay over the remove and name buttons and took their clicks)
+    let scope = ui.scope_builder(UiBuilder::new().id_salt(("quick row", at)).sense(Sense::click()), |ui| row(ui, dragged, |ui| {
         handle(ui, st, None, at);
         match c {
             Some(c) => {
@@ -338,9 +341,9 @@ fn command_item(ui: &mut egui::Ui, st: &mut UiState, at: usize, id: &str, text: 
                 }
             }
         });
-    });
+    }));
+    let (rect, r) = (scope.inner, scope.response);
     // (right-click: into a group)
-    let r = ui.interact(rect, Id::new(("quick row", at)), Sense::click());
     let groups: Vec<(usize, String)> = items.iter().enumerate().filter_map(|(i, it)| if let Item::Group { name, .. } = it { Some((i, name.clone())) } else { None }).collect();
     let mut into = None;
     r.context_menu(|ui| {

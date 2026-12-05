@@ -177,6 +177,10 @@ impl Editor {
     /// Shift-click: in the selection if it was not, out if it was.
     pub fn toggle_selected(&mut self, s: Sel) {
         let mut v = self.selection();
+        // (the spline selected alone before is the one others are made parallel to)
+        if let [Sel::Spline(k, id)] = v[..] {
+            self.multi.align_first = Some((k, id));
+        }
         // (a group comes and goes as one)
         let whole = if self.ctrl_held { vec![s] } else { self.with_groups(vec![s]) };
         if v.contains(&s) {

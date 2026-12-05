@@ -222,9 +222,15 @@ pub fn embanked(old: f64, d: f64, z: f64, core: f64, rise: f64) -> f64 {
 }
 
 /// How far an embankment's sides may reach past its top: as far as sides at `rise` need to
-/// climb or fall 30 m, within 5 to 150 m.
-pub fn embank_reach(rise: f64) -> f64 {
-    (30.0 / rise.max(1e-3)).clamp(5.0, 150.0)
+/// climb or fall the most the top stands above or below the ground (`drop`), with 10 m to
+/// spare for ground falling away beside it, and 30 m at least; within 5 to 1000 m.
+pub fn embank_reach(rise: f64, drop: f64) -> f64 {
+    ((drop.max(0.0) + 10.0).max(30.0) / rise.max(1e-3)).clamp(5.0, 1000.0)
+}
+
+/// The most the points' heights stand above or below the ground under them.
+pub fn embank_drop(doc: &crate::doc::Document, pts: impl IntoIterator<Item = glam::DVec3>) -> f64 {
+    pts.into_iter().map(|p| (p.z - doc.ground(p.truncate())).abs()).filter(|d| d.is_finite()).fold(0.0, f64::max)
 }
 
 /// Points along a middle line, each with its height, kept in buckets so the nearest one to a

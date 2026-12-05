@@ -441,10 +441,22 @@ pub fn model(tris: &[Tri], asphalt: Option<&Path>) -> (openmapper_mesh::Model, V
             return *m;
         }
         let texture = file.as_ref().and_then(|f| {
-            let name = f.file_name()?.to_string_lossy().to_string();
-            if !files.iter().any(|(_, n)| n.eq_ignore_ascii_case(&name)) {
-                files.push((f.clone(), name.clone()));
+            // (the same picture once; another picture of the same name, from another pack, under
+            // a name of its own: under one name both corners showed the first, grass on a
+            // pavement)
+            let same = |a: &Path| a.to_string_lossy().eq_ignore_ascii_case(&f.to_string_lossy());
+            if let Some((_, n)) = files.iter().find(|(src, _)| same(src)) {
+                return Some(n.clone());
             }
+            let name = f.file_name()?.to_string_lossy().to_string();
+            let taken = |n: &str| files.iter().any(|(_, m)| m.eq_ignore_ascii_case(n));
+            let name = if !taken(&name) {
+                name
+            } else {
+                let (stem, ext) = name.rsplit_once('.').map(|(a, b)| (a.to_string(), format!(".{b}"))).unwrap_or((name.clone(), String::new()));
+                (2..).map(|i| format!("{stem}_{i}{ext}")).find(|n| !taken(n)).unwrap_or(name)
+            };
+            files.push((f.clone(), name.clone()));
             Some(name)
         });
         materials.push(openmapper_mesh::Material { name: key.clone(), color: colour, texture, ..Default::default() });
@@ -504,5 +516,17 @@ mod tests {
         assert!(m.materials.iter().any(|x| x.texture.as_deref() == Some("asphalt.dds")));
         assert_eq!(m.parts[0].mesh.faces.len(), tris.len());
         assert!(j.helper_lines(&plan).matches("[splinehelper]").count() == 4);
+    }
+
+    #[test]
+    fn two_packs_pictures_of_one_name_both_go_with_the_junction() {
+        let foot = |f: &str| Stuff::Walk(Some(super::super::FootTex { file: PathBuf::from(f), u_kerb: 0.0, u_outer: 1.0, u_top: 0.0, u_foot: 0.1, v_per_m: 0.2 }));
+        let tri = |stuff| Tri { p: [DVec3::ZERO, DVec3::X, DVec3::Y], uv: [DVec2::ZERO; 3], stuff };
+        let tris = [tri(foot("/a/Marcel/texture/str_side1.bmp")), tri(foot("/b/Other/texture/STR_SIDE1.bmp")), tri(foot("/a/Marcel/texture/str_side1.bmp"))];
+        let (m, files) = model(&tris, None);
+        assert_eq!(files.len(), 2, "{files:?}");
+        assert!(!files[0].1.eq_ignore_ascii_case(&files[1].1), "{files:?}");
+        let names: Vec<_> = m.materials.iter().filter_map(|x| x.texture.clone()).collect();
+        assert_eq!(names, vec![files[0].1.clone(), files[1].1.clone()]);
     }
 }

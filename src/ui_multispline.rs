@@ -53,6 +53,8 @@ pub fn tool_options(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library) {
         spacing(ui, ed, lib);
         if ed.multi.layout != before {
             ed.multi.layout.fix_guide();
+            // (the plan of the old rows dropped now: drawn this frame it would not match them)
+            ed.multi.plan = None;
             ed.replan = true;
         }
         ui.label(RichText::new(tr("Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops", "Кликните, где набор начинается и куда идёт; начните на свободном конце дороги, чтобы продолжить её. Shift: прямо. Правый клик или Esc завершает")).small().color(pal().text_dim));
@@ -263,10 +265,7 @@ pub fn align_section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library) {
     }
     egui::Frame::new().inner_margin(Margin::symmetric(8, 4)).show(ui, |ui| {
         ui.label(RichText::new(tr("Make parallel", "Сделать параллельными")).strong()).on_hover_text(tr("The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links", "Остальные выделенные дороги и сплайны укладываются заново точно параллельно выделенному первым (опорному) на том участке, где они идут рядом: тротуары, пути и полосы, нарисованные от руки, выравниваются. Каждый сохраняет свой тип, направление и связи"));
-        let reference = match ed.selected {
-            Some(Sel::Spline(k, id)) => ed.doc.as_ref().and_then(|d| d.spline(k, id)).map(|s| name_of(lib, &s.file)),
-            _ => None,
-        };
+        let reference = ed.align_reference().and_then(|(k, id)| ed.doc.as_ref().and_then(|d| d.spline(k, id)).map(|s| name_of(lib, &s.file)));
         let reference = reference.unwrap_or_else(|| tr("none (select a spline first)", "нет (сначала выделите сплайн)").to_string());
         ui.label(RichText::new(format!("{} {reference}", tr("Reference:", "Опорный:"))).small().color(pal().text_dim)).on_hover_text(tr("The spline selected first stays as it is; the others line up with it", "Сплайн, выделенный первым, остаётся как есть; остальные выравниваются по нему"));
         let p = &mut ed.multi.align;

@@ -304,8 +304,20 @@ impl Editor {
             }
         };
         let stop_file = plan.stop.and_then(|_| self.object_type.clone().filter(|t| lib.find(t).map(|a| a.is_bus_stop).unwrap_or(false)).or_else(|| lib.find("Sceneryobjects\\Generic\\bus_stop.sco").map(|a| a.rel.clone())).or_else(|| lib.assets.iter().find(|a| a.is_bus_stop).map(|a| a.rel.clone())));
-        let Some(doc) = self.doc.as_mut() else { return };
+        if self.doc.is_none() {
+            return;
+        }
+        let follow = self.auto_terrain && self.follow_ground;
+        let curves: Vec<omsi_geometry::SplineCurve> = if follow { plan.pieces.iter().filter(|p| p.0 == Part::Footway).map(|(_, p)| omsi_geometry::SplineCurve::from_map(p, DVec2::ZERO)).collect() } else { Vec::new() };
         self.history.begin(tr("Bus bay", "Автобусный карман"));
+        // (the ground is changed as far as the footway's reach, in tiles beside the road's
+        // own too: kept in the step, so that undo puts it back)
+        let foot: Vec<DVec2> = curves.iter().flat_map(|c| {
+            let n = (c.length / 4.0).ceil().max(1.0) as usize;
+            (0..=n).map(move |i| c.point_at(c.length * i as f64 / n as f64).truncate())
+        }).collect();
+        self.touch_around(&foot, plan.footway_w + 12.0);
+        let Some(doc) = self.doc.as_mut() else { return };
         for k in &plan.tiles {
             self.history.touch_tile(doc, *k);
         }
@@ -320,8 +332,7 @@ impl Editor {
                         None => note = Some(tr("No bus stop in the catalogue: the bay is laid without one", "В каталоге нет остановки: карман сделан без неё")),
                     }
                 }
-                if self.auto_terrain && self.follow_ground {
-                    let curves: Vec<omsi_geometry::SplineCurve> = plan.pieces.iter().filter(|p| p.0 == Part::Footway).map(|(_, p)| omsi_geometry::SplineCurve::from_map(p, DVec2::ZERO)).collect();
+                if follow {
                     // (the ground under the moved footway: as high as the road beside it)
                     if !curves.is_empty() {
                         conform_ground(doc, &curves, plan.footway_w);

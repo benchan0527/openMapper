@@ -908,6 +908,8 @@ impl Server {
         self.ed.set_tool(Tool::Roads);
         self.ed.roundabout = false;
         self.ed.bus_pocket = false;
+        // (the road asked for, not the Multi-Spline set or a fork the window has on)
+        let tools = (std::mem::replace(&mut self.ed.multi.on, false), std::mem::replace(&mut self.ed.fork_tool, false));
         self.ed.road_type = Some(rel.clone());
         // `shape: "osm"`: laid as the OpenStreetMap import lays a way: straights, its corners
         // rounded into arcs (`corner` radius in metres, else the class's: 10 m service, 20 m
@@ -925,6 +927,7 @@ impl Server {
             let (n, j) = self.ed.build_osm(&mut self.assets, &[road], &[(class, rel.clone())], None);
             self.ed.osm_keep_overlaps = keep;
             self.restore(old);
+            (self.ed.multi.on, self.ed.fork_tool) = tools;
             return Ok(json!({ "type": rel, "built": n, "junctions": j }));
         }
         let keep = std::mem::replace(&mut self.ed.keep_drawing, true);
@@ -945,6 +948,7 @@ impl Server {
         }
         self.ed.keep_drawing = keep;
         self.restore(old);
+        (self.ed.multi.on, self.ed.fork_tool) = tools;
         Ok(json!({ "type": rel }))
     }
 
