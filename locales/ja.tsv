@@ -5027,3 +5027,64 @@ In the panels	パネル内
 Keyboard commands	キーボードコマンド
 Hide objects	オブジェクトを非表示
 Hide roads and splines	道路とスプラインを非表示
+Plant along a line	線に沿って植える
+Avenue	並木道
+Scrub on slopes	斜面の低木
+Wood	森
+Put the palette's items down	パレットの項目を配置
+Take items away; what goes is chosen below	項目を取り除く。何を取り除くかは下で選びます
+Paint with the mouse held down; Shift+wheel: size	マウスを押したまま描く。Shift+ホイール：サイズ
+Along a line	線に沿って
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	クリックで線を引きます（並木道、生け垣、杭の列）。Enter または最後の点をクリックすると、線に沿って項目を配置します
+How far the items stand from one another: the less, the denser	項目同士の間隔：小さいほど密になります
+Falloff	減衰
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	円の外側（破線の輪がその始まりを示します）は、まばらに植え、ゆっくり消去します
+Flow	流量
+How fast the brush fills or clears while held: at 100 % it clears at once	押している間にブラシが埋める・消去する速さ：100 % で即座に消去します
+None kept yet	まだありません
+keeps the palette	パレットはそのまま
+in the palette	個がパレット内
+Brushes kept under a name: the palette and every setting	名前を付けて保存したブラシ：パレットとすべての設定
+Keep the brush as a preset…	ブラシをプリセットとして保存…
+Throw a preset away	プリセットを削除
+Name of the preset	プリセット名
+Keep (a preset of this name is replaced)	保存（同じ名前のプリセットは置き換えられます）
+Preset kept	プリセットを保存しました
+Only the palette	パレットのみ
+Trees and the palette	樹木とパレット
+Every object	すべてのオブジェクト
+Takes:	対象：
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	「すべてのオブジェクト」でも、開始地点、他のオブジェクトが取り付いているオブジェクト、交通経路を持つオブジェクト（停留所、駐車場）は残します
+How often it is picked against the others; 0: never	他と比べて選ばれる頻度。0：選ばれない
+Along the line	線に沿って
+From the line	線からの距離
+Rows this far from the line; 0: on the line itself	線からこの距離に列を置きます。0：線の上
+Sideways	横ずれ
+Each item shifted sideways at random up to this far	各項目を最大この距離までランダムに横へずらします
+Rows on both sides	両側に列
+A row either side of the line (else only on its right)	線の両側に1列ずつ（それ以外は右側のみ）
+Turned along the line	線の向きに合わせる
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	各項目は線の方向を向き、左側の列は逆向きになります（R で回転を加算）。それ以外は下の回転設定に従います
+How items stand	項目の置き方
+Turn ±	回転 ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	各項目を向きから左右へ最大この角度までランダムに回転します（R で回転）。180°：任意の向き
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	各項目のサイズはこの範囲でランダム、0.1 刻み：各サイズはオブジェクトのファイルを拡大縮小したコピーです
+Lean	傾き
+Each item leant at random up to this far	各項目を最大この角度までランダムに傾けます
+Tilted with the slope	斜面に合わせて傾ける
+Items lean as the ground under them does (else they stand upright: trees grow upright)	項目は下の地面に合わせて傾きます（それ以外は垂直に立ちます。木は垂直に育ちます）
+Where items go	項目を置く場所
+Not on roads, nor within	道路上とその周囲を避ける
+Keeps off roads, rails and paths, and this far round them	道路、線路、小道とその周囲この距離までは置きません
+Not in water	水中を避ける
+Keeps off where a tile's water covers the ground	タイルの水が地面を覆う場所には置きません
+Not on objects, nor within	オブジェクト上とその周囲を避ける
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	他のオブジェクト（建物、停留所、柵）の敷地とその周囲この距離までは置きません
+Not where the ground is steeper than this; 90°: anywhere	地面がこれより急な場所には置きません。90°：どこでも
+Only between heights	高さの範囲内のみ
+Only where the ground is between these heights (above the sea, as the map gives them)	地面がこの高さの間にある場所のみ（マップ上の海抜）
+Only on these ground textures:	次の地面テクスチャ上のみ：
+None ticked: on any ground. A texture shows where it is painted over half	チェックなし：どの地面でも可。テクスチャは半分以上塗られている場所で判定します
+The map has no ground textures	マップに地面テクスチャがありません
+not on this map (left out)	個はこのマップにありません（除外）
+Forget them	リストから外す

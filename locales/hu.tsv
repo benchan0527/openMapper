@@ -5027,3 +5027,64 @@ In the panels	A panelekben
 Keyboard commands	Billentyűparancsok
 Hide objects	Objektumok elrejtése
 Hide roads and splines	Utak és spline-ok elrejtése
+Plant along a line	Ültetés vonal mentén
+Avenue	Fasor
+Scrub on slopes	Bozót lejtőkön
+Wood	Erdő
+Put the palette's items down	A paletta elemeinek lerakása
+Take items away; what goes is chosen below	Elemek eltávolítása; hogy mi tűnik el, lent választható
+Paint with the mouse held down; Shift+wheel: size	Festés lenyomott egérgombbal; Shift+görgő: méret
+Along a line	Vonal mentén
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Kattints ki egy vonalat (fasor, sövény, oszlopsor); az Enter vagy egy kattintás az utolsó pontjára lerakja mentén az elemeket
+How far the items stand from one another: the less, the denser	Milyen messze állnak egymástól az elemek: minél kevesebb, annál sűrűbb
+Falloff	Lecsengés
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	A kör külső része (a szaggatott gyűrű mutatja, hol kezdődik) ritkábban ültet és lassabban töröl
+Flow	Áramlás
+How fast the brush fills or clears while held: at 100 % it clears at once	Milyen gyorsan tölt vagy töröl a kefe nyomva tartva: 100 %-nál azonnal töröl
+None kept yet	Még nincs mentve egy sem
+keeps the palette	megtartja a palettát
+in the palette	a palettán
+Brushes kept under a name: the palette and every setting	Név alatt mentett kefék: a paletta és minden beállítás
+Keep the brush as a preset…	Kefe mentése készletként…
+Throw a preset away	Készlet eldobása
+Name of the preset	A készlet neve
+Keep (a preset of this name is replaced)	Mentés (az ilyen nevű készlet felülíródik)
+Preset kept	Készlet mentve
+Only the palette	Csak a paletta
+Trees and the palette	Fák és a paletta
+Every object	Minden objektum
+Takes:	Eltávolít:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	A „Minden objektum” meghagyja a kezdőpontokat, azokat az objektumokat, amelyekre mások csatlakoznak, és a forgalmi útvonalas objektumokat (megállók, parkolók)
+How often it is picked against the others; 0: never	Milyen gyakran választódik a többihez képest; 0: soha
+Along the line	A vonal mentén
+From the line	A vonaltól
+Rows this far from the line; 0: on the line itself	Sorok ilyen messze a vonaltól; 0: magán a vonalon
+Sideways	Oldalra
+Each item shifted sideways at random up to this far	Minden elem véletlenszerűen oldalra tolva legfeljebb ennyivel
+Rows on both sides	Sorok mindkét oldalon
+A row either side of the line (else only on its right)	Egy-egy sor a vonal mindkét oldalán (különben csak a jobb oldalán)
+Turned along the line	A vonal mentén forgatva
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Minden elem a vonal mentén néz, a bal oldali sor ellenkező irányba (az R forgatást ad hozzá); különben az alábbi forgatás szerint
+How items stand	Hogyan állnak az elemek
+Turn ±	Forgatás ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Minden elem véletlenszerűen elforgatva legfeljebb ennyivel az iránytól bármelyik oldalra (az R forgatja); 180°: bármerre
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Minden elem véletlenszerű méretű e kettő között, 0.1-es lépésekben: minden méret az objektum fájljának méretezett másolata
+Lean	Dőlés
+Each item leant at random up to this far	Minden elem véletlenszerűen megdöntve legfeljebb ennyivel
+Tilted with the slope	Dőlés a lejtővel
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Az elemek úgy dőlnek, mint az alattuk lévő talaj (különben egyenesen állnak: a fák egyenesen nőnek)
+Where items go	Hová kerülnek az elemek
+Not on roads, nor within	Ne utakon, és ne ennyin belül
+Keeps off roads, rails and paths, and this far round them	Távol marad az utaktól, sínektől és ösvényektől, és ennyire körülöttük
+Not in water	Ne vízben
+Keeps off where a tile's water covers the ground	Távol marad onnan, ahol egy csempe vize borítja a talajt
+Not on objects, nor within	Ne objektumokon, és ne ennyin belül
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Távol marad más objektumok (házak, megállók, kerítések) alaprajzától, és ennyire körülötte
+Not where the ground is steeper than this; 90°: anywhere	Ne ott, ahol a talaj ennél meredekebb; 90°: bárhol
+Only between heights	Csak magasságok között
+Only where the ground is between these heights (above the sea, as the map gives them)	Csak ott, ahol a talaj e magasságok között van (tengerszint felett, ahogy a térkép megadja)
+Only on these ground textures:	Csak ezeken a talajtextúrákon:
+None ticked: on any ground. A texture shows where it is painted over half	Ha semmi sincs bejelölve: bármilyen talajon. Egy textúra ott számít, ahol több mint félig rá van festve
+The map has no ground textures	A térképnek nincsenek talajtextúrái
+not on this map (left out)	nincs ezen a térképen (kihagyva)
+Forget them	Elfelejtés

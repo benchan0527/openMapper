@@ -150,6 +150,14 @@ pub struct PlantSettings {
     pub area: bool,
     #[serde(default)]
     pub erase: bool,
+    /// The brush's options (falloff, turns, sizes, where it may not go…).
+    #[serde(default)]
+    pub opts: crate::scatter::Options,
+    #[serde(default)]
+    pub line: bool,
+    /// The brushes kept under a name (None: never kept any, the starter ones are offered).
+    #[serde(default)]
+    pub presets: Option<Vec<crate::scatter::Preset>>,
 }
 
 fn default_plant_spacing() -> f64 {
@@ -162,7 +170,7 @@ fn default_plant_radius() -> f32 {
 
 impl Default for PlantSettings {
     fn default() -> Self {
-        Self { mix: Vec::new(), spacing: 6.0, radius: 25.0, area: false, erase: false }
+        Self { mix: Vec::new(), spacing: 6.0, radius: 25.0, area: false, erase: false, opts: Default::default(), line: false, presets: None }
     }
 }
 
@@ -600,5 +608,20 @@ mod tests {
         assert!((ed2.plant_spacing - 12.5).abs() < 1e-6);
         assert!((ed2.brush_radius - 42.0).abs() < 1e-6);
         assert!(ed2.plant_area);
+        // the brush's options and presets come back too; prefs of 0.3.2 read with defaults
+        ed.scatter.falloff = 0.9;
+        ed.scatter.erase = crate::scatter::EraseScope::Everything;
+        ed.plant_presets.retain(|p| p.name.is_empty());
+        let mut prefs = Prefs::default();
+        prefs.plant = ed.plant_settings(&prefs.plant);
+        let loaded: Prefs = serde_json::from_str(&serde_json::to_string(&prefs).unwrap()).unwrap();
+        let mut ed3 = crate::editor::Editor::default();
+        ed3.apply_plant_settings(&loaded.plant);
+        assert_eq!(ed3.scatter, ed.scatter);
+        assert!(ed3.plant_presets.is_empty());
+        let old: PlantSettings = serde_json::from_str(r#"{"mix":["a.sco"],"spacing":5.0,"radius":20.0,"area":false,"erase":false}"#).unwrap();
+        ed3.apply_plant_settings(&old);
+        assert_eq!(ed3.scatter, crate::scatter::Options::default());
+        assert_eq!(ed3.plant_presets.len(), crate::scatter::starter_presets().len());
     }
 }

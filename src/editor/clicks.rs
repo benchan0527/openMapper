@@ -244,10 +244,14 @@ impl Editor {
                     self.poly_pts.push(c);
                 }
             }
-            Tool::Objects if self.tool == Tool::Objects && self.plant_brush && self.plant_area => {
+            Tool::Objects if self.tool == Tool::Objects && self.plant_brush && (self.plant_area || self.plant_line) => {
                 let Some(c) = self.cursor else { return };
-                // (a click on the first corner closes the outline)
-                let close = self.plant_outline.len() >= 3 && (self.plant_outline[0] - c.truncate()).length() < self.close_radius();
+                // (a click on the first corner closes the outline; on the last one, ends the line)
+                let close = if self.plant_line {
+                    self.plant_outline.len() >= 2 && (self.plant_outline[self.plant_outline.len() - 1] - c.truncate()).length() < self.close_radius()
+                } else {
+                    self.plant_outline.len() >= 3 && (self.plant_outline[0] - c.truncate()).length() < self.close_radius()
+                };
                 if close {
                     self.finish_plant_outline(assets);
                 } else {
@@ -255,8 +259,7 @@ impl Editor {
                 }
             }
             Tool::Objects if self.tool == Tool::Objects && self.plant_brush => {
-                self.history.begin(if self.plant_erase { tr("Clear plants", "Убрать растения") } else { tr("Plant", "Посадка") });
-                self.drag = Drag::Brush;
+                self.begin_plant_stroke();
             }
             Tool::Objects => {
                 self.place_object(lib, shift);

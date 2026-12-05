@@ -5027,3 +5027,64 @@ In the panels	En los paneles
 Keyboard commands	Comandos de teclado
 Hide objects	Ocultar objetos
 Hide roads and splines	Ocultar carreteras y splines
+Plant along a line	Plantar a lo largo de una línea
+Avenue	Avenida
+Scrub on slopes	Matorral en laderas
+Wood	Bosque
+Put the palette's items down	Colocar los elementos de la paleta
+Take items away; what goes is chosen below	Quitar elementos; lo que se quita se elige abajo
+Paint with the mouse held down; Shift+wheel: size	Pintar con el botón del ratón pulsado; Shift+rueda: tamaño
+Along a line	A lo largo de una línea
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Marca una línea con clics (una avenida, un seto, una fila de postes); Enter o un clic en su último punto coloca los elementos a lo largo de ella
+How far the items stand from one another: the less, the denser	Distancia entre los elementos: cuanto menos, más denso
+Falloff	Atenuación
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	La parte exterior del círculo (el anillo discontinuo muestra dónde empieza) siembra más disperso y borra más despacio
+Flow	Flujo
+How fast the brush fills or clears while held: at 100 % it clears at once	Qué tan rápido el pincel llena o borra mientras se mantiene: al 100 % borra de golpe
+None kept yet	Ninguno guardado aún
+keeps the palette	conserva la paleta
+in the palette	en la paleta
+Brushes kept under a name: the palette and every setting	Pinceles guardados con un nombre: la paleta y todos los ajustes
+Keep the brush as a preset…	Guardar el pincel como preajuste…
+Throw a preset away	Borrar un preajuste
+Name of the preset	Nombre del preajuste
+Keep (a preset of this name is replaced)	Guardar (se reemplaza el preajuste con este nombre)
+Preset kept	Preajuste guardado
+Only the palette	Solo la paleta
+Trees and the palette	Árboles y la paleta
+Every object	Todos los objetos
+Takes:	Quita:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	«Todos los objetos» deja los puntos de inicio, los objetos de los que cuelgan otros y los objetos con rutas de tráfico (paradas, aparcamientos)
+How often it is picked against the others; 0: never	Con qué frecuencia se elige frente a los demás; 0: nunca
+Along the line	A lo largo de la línea
+From the line	Desde la línea
+Rows this far from the line; 0: on the line itself	Filas a esta distancia de la línea; 0: sobre la propia línea
+Sideways	De lado
+Each item shifted sideways at random up to this far	Cada elemento desplazado de lado al azar hasta esta distancia
+Rows on both sides	Filas a ambos lados
+A row either side of the line (else only on its right)	Una fila a cada lado de la línea (si no, solo a su derecha)
+Turned along the line	Girados a lo largo de la línea
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Cada elemento mira a lo largo de la línea, la fila de la izquierda al revés (R añade un giro); si no, según el giro de abajo
+How items stand	Cómo quedan los elementos
+Turn ±	Giro ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Cada elemento girado al azar hasta este ángulo a cada lado del rumbo (R lo gira); 180°: en cualquier dirección
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Cada elemento con un tamaño al azar entre estos, en pasos de 0.1: cada tamaño es una copia escalada del archivo del objeto
+Lean	Inclinación
+Each item leant at random up to this far	Cada elemento inclinado al azar hasta este ángulo
+Tilted with the slope	Inclinados con la pendiente
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Los elementos se inclinan como el suelo bajo ellos (si no, quedan rectos: los árboles crecen rectos)
+Where items go	Dónde van los elementos
+Not on roads, nor within	Ni en carreteras ni a menos de
+Keeps off roads, rails and paths, and this far round them	Evita carreteras, vías y caminos, y esta distancia a su alrededor
+Not in water	No en el agua
+Keeps off where a tile's water covers the ground	Evita donde el agua de un tile cubre el suelo
+Not on objects, nor within	Ni en objetos ni a menos de
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Evita la planta de otros objetos (casas, paradas, vallas) y esta distancia a su alrededor
+Not where the ground is steeper than this; 90°: anywhere	No donde el suelo es más empinado que esto; 90°: en cualquier sitio
+Only between heights	Solo entre alturas
+Only where the ground is between these heights (above the sea, as the map gives them)	Solo donde el suelo está entre estas alturas (sobre el mar, como las da el mapa)
+Only on these ground textures:	Solo en estas texturas de suelo:
+None ticked: on any ground. A texture shows where it is painted over half	Ninguna marcada: en cualquier suelo. Una textura cuenta donde está pintada en más de la mitad
+The map has no ground textures	El mapa no tiene texturas de suelo
+not on this map (left out)	no está en este mapa (se omite)
+Forget them	Olvidarlas

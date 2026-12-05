@@ -5027,3 +5027,64 @@ In the panels	Als panells
 Keyboard commands	Ordres de teclat
 Hide objects	Amaga els objectes
 Hide roads and splines	Amaga les carreteres i les splines
+Plant along a line	Planta al llarg d'una línia
+Avenue	Avinguda
+Scrub on slopes	Matoll als pendents
+Wood	Bosc
+Put the palette's items down	Col·loca els elements de la paleta
+Take items away; what goes is chosen below	Treu elements; què es treu es tria a sota
+Paint with the mouse held down; Shift+wheel: size	Pinta amb el botó del ratolí premut; Shift+roda: mida
+Along a line	Al llarg d'una línia
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Marca una línia amb clics (una avinguda, una bardissa, una filera de pals); Enter o un clic al seu darrer punt hi col·loca els elements al llarg
+How far the items stand from one another: the less, the denser	Distància entre els elements: com menys, més dens
+Falloff	Atenuació
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	La part exterior del cercle (l'anell discontinu mostra on comença) sembra més espars i esborra més a poc a poc
+Flow	Flux
+How fast the brush fills or clears while held: at 100 % it clears at once	Com de ràpid omple o esborra el pinzell mentre es manté premut: al 100 % esborra de cop
+None kept yet	Encara cap de desat
+keeps the palette	conserva la paleta
+in the palette	a la paleta
+Brushes kept under a name: the palette and every setting	Pinzells desats amb un nom: la paleta i tots els ajustos
+Keep the brush as a preset…	Desa el pinzell com a predefinit…
+Throw a preset away	Elimina un predefinit
+Name of the preset	Nom del predefinit
+Keep (a preset of this name is replaced)	Desa (es reemplaça el predefinit amb aquest nom)
+Preset kept	Predefinit desat
+Only the palette	Només la paleta
+Trees and the palette	Arbres i la paleta
+Every object	Tots els objectes
+Takes:	Treu:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	«Tots els objectes» respecta els punts d'inici, els objectes dels quals en pengen d'altres i els objectes amb camins de trànsit (parades, aparcaments)
+How often it is picked against the others; 0: never	Amb quina freqüència es tria respecte als altres; 0: mai
+Along the line	Al llarg de la línia
+From the line	Des de la línia
+Rows this far from the line; 0: on the line itself	Fileres a aquesta distància de la línia; 0: sobre la mateixa línia
+Sideways	De costat
+Each item shifted sideways at random up to this far	Cada element desplaçat de costat a l'atzar fins a aquesta distància
+Rows on both sides	Fileres a banda i banda
+A row either side of the line (else only on its right)	Una filera a cada banda de la línia (si no, només a la dreta)
+Turned along the line	Girats al llarg de la línia
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Cada element mira al llarg de la línia, la filera de l'esquerra en sentit contrari (R hi afegeix un gir); si no, segons el gir de sota
+How items stand	Com queden els elements
+Turn ±	Gir ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Cada element girat a l'atzar fins a aquest angle a banda i banda de la direcció (R el gira); 180°: en qualsevol sentit
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Cada element d'una mida a l'atzar entre aquestes, en passos de 0.1: cada mida és una còpia escalada del fitxer de l'objecte
+Lean	Inclinació
+Each item leant at random up to this far	Cada element inclinat a l'atzar fins a aquest angle
+Tilted with the slope	Inclinats amb el pendent
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Els elements s'inclinen com el terra de sota (si no, queden drets: els arbres creixen drets)
+Where items go	On van els elements
+Not on roads, nor within	Ni a carreteres ni a menys de
+Keeps off roads, rails and paths, and this far round them	Evita carreteres, vies i camins, i aquesta distància al voltant
+Not in water	No a l'aigua
+Keeps off where a tile's water covers the ground	Evita on l'aigua d'una tessel·la cobreix el terra
+Not on objects, nor within	Ni sobre objectes ni a menys de
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Evita la planta d'altres objectes (cases, parades, tanques) i aquesta distància al voltant
+Not where the ground is steeper than this; 90°: anywhere	No on el terra és més costerut que això; 90°: a tot arreu
+Only between heights	Només entre altures
+Only where the ground is between these heights (above the sea, as the map gives them)	Només on el terra és entre aquestes altures (sobre el mar, com les dona el mapa)
+Only on these ground textures:	Només en aquestes textures de terra:
+None ticked: on any ground. A texture shows where it is painted over half	Cap de marcada: a qualsevol terra. Una textura compta on està pintada més de la meitat
+The map has no ground textures	El mapa no té textures de terra
+not on this map (left out)	no és en aquest mapa (s'ometen)
+Forget them	Oblida-les

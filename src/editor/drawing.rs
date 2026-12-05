@@ -331,8 +331,9 @@ impl Editor {
                 }
             }
         }
-        // a plant outline being clicked round, closed to the cursor
-        if self.tool == Tool::Objects && self.plant_brush && self.plant_area {
+        // a plant outline being clicked round, closed to the cursor (a line: open, with a dot
+        // where each item will go)
+        if self.tool == Tool::Objects && self.plant_brush && (self.plant_area || self.plant_line) {
             let color = if self.plant_erase { [1.0, 0.4, 0.4, 1.0] } else { [0.45, 0.9, 0.45, 1.0] };
             let on = |p: DVec2| DVec3::new(p.x, p.y, doc.ground(p) + 0.3);
             let mut pts: Vec<DVec2> = self.plant_outline.clone();
@@ -349,8 +350,16 @@ impl Editor {
             for seg in pts.windows(2) {
                 edge(&mut x, seg[0], seg[1], w, color);
             }
-            if pts.len() >= 3 {
+            if pts.len() >= 3 && !self.plant_line {
                 edge(&mut x, pts[pts.len() - 1], pts[0], w * 0.6, [color[0], color[1], color[2], 0.5]);
+            }
+            if self.plant_line && pts.len() >= 2 {
+                let opts = crate::scatter::Options { line_jitter: 0.0, ..self.scatter.clone() };
+                let spots = crate::scatter::line::spots(&pts, self.plant_spacing, &opts, &mut crate::plants::Rng::new(1));
+                // (a long line shows its first thousand)
+                for (p, _) in spots.iter().take(1000) {
+                    disc(&mut x.overlay, cam, on(*p), dw * 1.6, [0.95, 0.95, 0.6, 0.9]);
+                }
             }
             for (i, p) in self.plant_outline.iter().enumerate() {
                 disc(&mut x.overlay, cam, on(*p), dw * if i == 0 { 4.0 } else { 2.5 }, color);
@@ -375,11 +384,26 @@ impl Editor {
             }
         }
         match self.acts_as() {
-            Tool::Objects if self.tool == Tool::Objects && self.plant_brush && self.plant_area => {}
+            Tool::Objects if self.tool == Tool::Objects && self.plant_brush && (self.plant_area || self.plant_line) => {}
             Tool::Objects if self.tool == Tool::Objects && self.plant_brush && self.cursor_in_view => {
                 if let Some(c) = self.cursor {
                     let color = if self.plant_erase { [1.0, 0.4, 0.4, 1.0] } else { [0.45, 0.9, 0.45, 1.0] };
                     x.brush = Some(Brush { centre: c.truncate(), radius: self.brush_radius, color });
+                    // the falloff: a fainter ring where the brush starts to thin out
+                    let f = self.scatter.falloff.clamp(0.0, 1.0) as f64;
+                    if f > 0.02 && f < 0.98 {
+                        let (c, r) = (c.truncate(), self.brush_radius as f64 * (1.0 - f));
+                        let n = ((r * std::f64::consts::TAU / 3.0).ceil() as usize).clamp(24, 160);
+                        let at = |i: usize| {
+                            let a = i as f64 / n as f64 * std::f64::consts::TAU;
+                            let p = c + DVec2::new(a.cos(), a.sin()) * r;
+                            DVec3::new(p.x, p.y, doc.ground(p) + 0.3)
+                        };
+                        // (dashed: every other piece)
+                        for i in (0..n).step_by(2) {
+                            line(&mut x.overlay, cam, at(i), at(i + 1), w * 0.5, [color[0], color[1], color[2], 0.7]);
+                        }
+                    }
                 }
             }
             Tool::Terrain | Tool::Paint if self.cursor_in_view => {

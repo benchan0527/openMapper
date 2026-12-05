@@ -5027,3 +5027,64 @@ In the panels	V panelech
 Keyboard commands	Příkazy kláves
 Hide objects	Skrýt objekty
 Hide roads and splines	Skrýt silnice a splajny
+Plant along a line	Sázení podél čáry
+Avenue	Alej
+Scrub on slopes	Křoví na svazích
+Wood	Les
+Put the palette's items down	Pokládat předměty z palety
+Take items away; what goes is chosen below	Odebírat předměty; co zmizí, se volí níže
+Paint with the mouse held down; Shift+wheel: size	Malujte se stisknutým tlačítkem myši; Shift+kolečko: velikost
+Along a line	Podél čáry
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Naklikejte čáru (alej, živý plot, řadu sloupků); Enter nebo klik na její poslední bod rozmístí předměty podél ní
+How far the items stand from one another: the less, the denser	Jak daleko od sebe předměty stojí: čím méně, tím hustěji
+Falloff	Útlum
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	Vnější část kruhu (čárkovaný kroužek ukazuje, kde začíná) sází řidčeji a maže pomaleji
+Flow	Tok
+How fast the brush fills or clears while held: at 100 % it clears at once	Jak rychle štětec při držení plní nebo maže: při 100 % maže hned
+None kept yet	Zatím žádné uložené
+keeps the palette	ponechá paletu
+in the palette	v paletě
+Brushes kept under a name: the palette and every setting	Štětce uložené pod názvem: paleta a všechna nastavení
+Keep the brush as a preset…	Uložit štětec jako předvolbu…
+Throw a preset away	Zahodit předvolbu
+Name of the preset	Název předvolby
+Keep (a preset of this name is replaced)	Uložit (předvolba s tímto názvem se nahradí)
+Preset kept	Předvolba uložena
+Only the palette	Jen paletu
+Trees and the palette	Stromy a paletu
+Every object	Všechny objekty
+Takes:	Odebírá:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	„Všechny objekty“ nechává startovní body, objekty, na kterých visí jiné, a objekty s dopravními cestami (zastávky, parkoviště)
+How often it is picked against the others; 0: never	Jak často se vybírá oproti ostatním; 0: nikdy
+Along the line	Podél čáry
+From the line	Od čáry
+Rows this far from the line; 0: on the line itself	Řady v této vzdálenosti od čáry; 0: přímo na čáře
+Sideways	Do strany
+Each item shifted sideways at random up to this far	Každý předmět náhodně posunut do strany nejvýše o tolik
+Rows on both sides	Řady na obou stranách
+A row either side of the line (else only on its right)	Řada na každé straně čáry (jinak jen vpravo od ní)
+Turned along the line	Otočené podél čáry
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Každý předmět hledí podél čáry, levá řada opačně (R přidá otočení); jinak podle otočení níže
+How items stand	Jak předměty stojí
+Turn ±	Otočení ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Každý předmět náhodně otočen nejvýše o tolik na obě strany od směru (R ho otočí); 180°: libovolně
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Každý předmět náhodné velikosti mezi těmito, v krocích po 0.1: každá velikost je škálovaná kopie souboru objektu
+Lean	Náklon
+Each item leant at random up to this far	Každý předmět náhodně nakloněn nejvýše o tolik
+Tilted with the slope	Naklonit podle svahu
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Předměty se naklánějí jako země pod nimi (jinak stojí rovně: stromy rostou rovně)
+Where items go	Kam předměty přijdou
+Not on roads, nor within	Ne na silnicích ani blíž než
+Keeps off roads, rails and paths, and this far round them	Vyhýbá se silnicím, kolejím a cestám a této vzdálenosti kolem nich
+Not in water	Ne ve vodě
+Keeps off where a tile's water covers the ground	Vyhýbá se místům, kde zemi zakrývá voda dlaždice
+Not on objects, nor within	Ne na objektech ani blíž než
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Vyhýbá se půdorysu jiných objektů (domy, zastávky, ploty) a této vzdálenosti kolem něj
+Not where the ground is steeper than this; 90°: anywhere	Ne tam, kde je země strmější než toto; 90°: kdekoli
+Only between heights	Jen mezi výškami
+Only where the ground is between these heights (above the sea, as the map gives them)	Jen tam, kde je země mezi těmito výškami (nad mořem, jak je udává mapa)
+Only on these ground textures:	Jen na těchto texturách země:
+None ticked: on any ground. A texture shows where it is painted over half	Nic nezaškrtnuto: na jakékoli zemi. Textura se počítá tam, kde je namalovaná z více než poloviny
+The map has no ground textures	Mapa nemá textury země
+not on this map (left out)	nejsou na této mapě (vynechány)
+Forget them	Zapomenout je

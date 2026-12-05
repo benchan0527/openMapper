@@ -5027,3 +5027,64 @@ In the panels	Di panel
 Keyboard commands	Perintah papan ketik
 Hide objects	Sembunyikan objek
 Hide roads and splines	Sembunyikan jalan dan spline
+Plant along a line	Tanam di sepanjang garis
+Avenue	Jalan berpohon
+Scrub on slopes	Semak di lereng
+Wood	Hutan
+Put the palette's items down	Letakkan item palet
+Take items away; what goes is chosen below	Ambil item; yang diambil dipilih di bawah
+Paint with the mouse held down; Shift+wheel: size	Lukis sambil menahan tombol mouse; Shift+roda: ukuran
+Along a line	Di sepanjang garis
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Klik sebuah garis (jalan berpohon, pagar tanaman, deretan tiang); Enter atau klik pada titik terakhirnya menata item di sepanjang garis itu
+How far the items stand from one another: the less, the denser	Seberapa jauh jarak antar item: makin kecil, makin rapat
+Falloff	Redaman
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	Bagian luar lingkaran (cincin putus-putus menunjukkan awalnya) menabur lebih jarang dan menghapus lebih lambat
+Flow	Aliran
+How fast the brush fills or clears while held: at 100 % it clears at once	Seberapa cepat kuas mengisi atau menghapus saat ditahan: pada 100 % langsung menghapus
+None kept yet	Belum ada yang disimpan
+keeps the palette	mempertahankan palet
+in the palette	di palet
+Brushes kept under a name: the palette and every setting	Kuas yang disimpan dengan nama: palet dan semua pengaturan
+Keep the brush as a preset…	Simpan kuas sebagai preset…
+Throw a preset away	Buang preset
+Name of the preset	Nama preset
+Keep (a preset of this name is replaced)	Simpan (preset dengan nama ini diganti)
+Preset kept	Preset disimpan
+Only the palette	Hanya palet
+Trees and the palette	Pohon dan palet
+Every object	Semua objek
+Takes:	Mengambil:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	"Semua objek" membiarkan titik awal, objek tempat objek lain bergantung, dan objek dengan jalur lalu lintas (halte, tempat parkir)
+How often it is picked against the others; 0: never	Seberapa sering dipilih dibanding yang lain; 0: tidak pernah
+Along the line	Di sepanjang garis
+From the line	Dari garis
+Rows this far from the line; 0: on the line itself	Deretan sejauh ini dari garis; 0: tepat di garis
+Sideways	Ke samping
+Each item shifted sideways at random up to this far	Tiap item digeser ke samping secara acak hingga sejauh ini
+Rows on both sides	Deretan di kedua sisi
+A row either side of the line (else only on its right)	Satu deretan di tiap sisi garis (jika tidak, hanya di kanannya)
+Turned along the line	Diputar searah garis
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Tiap item menghadap searah garis, deretan kiri ke arah sebaliknya (R menambah putaran); jika tidak, sesuai putaran di bawah
+How items stand	Cara item berdiri
+Turn ±	Putar ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Tiap item diputar acak hingga sejauh ini ke kedua sisi arahnya (R memutarnya); 180°: ke arah mana saja
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Tiap item berukuran acak di antara nilai ini, dengan langkah 0.1: tiap ukuran adalah salinan berskala dari file objek
+Lean	Miring
+Each item leant at random up to this far	Tiap item dimiringkan acak hingga sejauh ini
+Tilted with the slope	Miring mengikuti lereng
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Item miring seperti tanah di bawahnya (jika tidak, berdiri tegak: pohon tumbuh tegak)
+Where items go	Tempat item diletakkan
+Not on roads, nor within	Tidak di jalan, juga tidak dalam jarak
+Keeps off roads, rails and paths, and this far round them	Menjauhi jalan, rel, dan jalan setapak, serta sejauh ini di sekitarnya
+Not in water	Tidak di air
+Keeps off where a tile's water covers the ground	Menjauhi tempat air tile menutupi tanah
+Not on objects, nor within	Tidak di objek, juga tidak dalam jarak
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Menjauhi denah dasar objek lain (rumah, halte, pagar) dan sejauh ini di sekitarnya
+Not where the ground is steeper than this; 90°: anywhere	Tidak di tempat tanah lebih curam dari ini; 90°: di mana saja
+Only between heights	Hanya di antara ketinggian
+Only where the ground is between these heights (above the sea, as the map gives them)	Hanya di tempat tanah berada di antara ketinggian ini (di atas laut, seperti yang diberikan peta)
+Only on these ground textures:	Hanya pada tekstur tanah ini:
+None ticked: on any ground. A texture shows where it is painted over half	Tidak ada yang dicentang: di tanah mana pun. Tekstur dihitung di tempat lebih dari separuhnya dicat
+The map has no ground textures	Peta tidak punya tekstur tanah
+not on this map (left out)	tidak ada di peta ini (dilewati)
+Forget them	Lupakan

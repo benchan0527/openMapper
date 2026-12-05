@@ -344,12 +344,14 @@ fn menus() -> Vec<Command> {
             ed.set_tool(Tool::Objects);
             ed.plant_brush = true;
             ed.plant_area = false;
+            ed.plant_line = false;
             ed.toast(tr("Pick a tree in the catalogue, then paint", "Выберите дерево в каталоге и ведите кистью"));
         }),
         cmd!(Icon::Tree, "Plant a wood or a park", "Засадить лес или парк", "forest area outline fill лес участок контур заполнить", "", |_, ed, _| {
             ed.set_tool(Tool::Objects);
             ed.plant_brush = true;
             ed.plant_area = true;
+            ed.plant_line = false;
             ed.toast(tr("Pick a tree in the catalogue, then click round the area", "Выберите дерево в каталоге и обведите участок кликами"));
         }),
         cmd!(Icon::Roundabout, "Roundabout", "Кольцо", "circle ring круговое движение", "", |_, ed, _| {

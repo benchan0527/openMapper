@@ -274,6 +274,9 @@ impl Editor {
             radius: if self.plant_brush { self.brush_radius } else { prev.radius },
             area: self.plant_area,
             erase: self.plant_erase,
+            opts: self.scatter.clone(),
+            line: self.plant_line,
+            presets: Some(self.plant_presets.clone()),
         }
     }
 
@@ -283,10 +286,32 @@ impl Editor {
         self.plant_spacing = s.spacing.clamp(1.0, 40.0);
         self.plant_area = s.area;
         self.plant_erase = s.erase;
+        self.plant_line = s.line && !s.area;
+        self.scatter = s.opts.clone();
+        self.plant_presets = s.presets.clone().unwrap_or_else(crate::scatter::starter_presets);
         self.brush_radius = s.radius.clamp(3.0, 150.0);
         if self.object_type.is_none() {
             self.object_type = s.mix.first().cloned();
         }
+    }
+
+    /// The brush as it is now, kept under `name` (in place of one of that name).
+    pub fn keep_plant_preset(&mut self, name: &str) {
+        let p = crate::scatter::Preset { name: name.trim().to_string(), mix: self.plant_mix.clone(), spacing: self.plant_spacing, radius: self.brush_radius, opts: self.scatter.clone() };
+        crate::scatter::keep_preset(&mut self.plant_presets, p);
+    }
+
+    /// The brush set as a preset keeps it (one without a palette keeps the palette chosen).
+    pub fn use_plant_preset(&mut self, i: usize) {
+        let Some(p) = self.plant_presets.get(i).cloned() else { return };
+        if !p.mix.is_empty() {
+            self.plant_mix = p.mix.clone();
+            self.object_type = p.mix.first().cloned();
+        }
+        self.plant_spacing = p.spacing.clamp(0.5, 60.0);
+        self.brush_radius = p.radius.clamp(3.0, 150.0);
+        self.scatter = p.opts;
+        self.plant_brush = true;
     }
 
     /// The ruler on or off.

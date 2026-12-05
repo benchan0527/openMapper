@@ -5479,3 +5479,49 @@ fn test_edge_to_edge_snap() {
     assert!((o.pos[2] - 0.0).abs() < 1e-4);
     assert!((o.rot[0] - 270.0).abs() < 1e-4);
 }
+
+/// A stroke of the plant brush is one undo step, the sizes it gave made in it (the step waits
+/// for the app to make them); a line clicked out sets its rows out at once, one step too.
+#[test]
+fn a_plant_stroke_is_one_step_and_a_line_sets_its_rows_out() {
+    let mut ed = Editor::default();
+    ed.open(flat_map(2));
+    let mut assets = Assets::new(std::path::PathBuf::new(), std::path::PathBuf::new());
+    let lib = Library::default();
+    ed.set_tool(Tool::Objects);
+    ed.plant_brush = true;
+    ed.plant_mix = vec!["Sceneryobjects\\Trees\\a.sco".into()];
+    ed.scatter = crate::scatter::Options { scale_min: 0.8, scale_max: 1.2, flow: 1.0, ..Default::default() };
+    ed.brush_radius = 30.0;
+    let count = |ed: &Editor| ed.doc.as_ref().unwrap().tiles.values().map(|t| t.tile.objects.len()).sum::<usize>();
+    ed.cursor = Some(DVec3::new(150.0, 150.0, 0.0));
+    ed.left_press(&mut assets, &lib, false);
+    for i in 0..10 {
+        ed.cursor = Some(DVec3::new(150.0 + i as f64 * 10.0, 150.0, 0.0));
+        ed.tick(&mut assets, 0.05, true);
+    }
+    ed.tick(&mut assets, 0.0, false);
+    let n = count(&ed);
+    assert!(n > 20, "{n}");
+    assert!(!ed.scale_requests.is_empty() && ed.history.is_open(), "the sizes are made in the stroke's step");
+    ed.scale_requests.clear();
+    ed.history.commit();
+    ed.undo();
+    assert_eq!(count(&ed), 0, "one step");
+    // a line of two rows 5 m either side, every 10 m along 100 m
+    ed.scatter = crate::scatter::Options { line_offset: 5.0, line_both: true, ..Default::default() };
+    ed.plant_line = true;
+    ed.plant_spacing = 10.0;
+    ed.plant_outline = vec![DVec2::new(20.0, 150.0), DVec2::new(120.0, 150.0)];
+    assert_eq!(ed.plant_outline_estimate(), Some(22));
+    assert_eq!(ed.finish_plant_outline(&mut assets), 22);
+    assert!(!ed.history.is_open());
+    let d = ed.doc.as_ref().unwrap();
+    let objs: Vec<&omsi_map::MapObject> = d.tiles.values().flat_map(|t| &t.tile.objects).collect();
+    assert!(objs.iter().all(|o| (o.pos[1] - 145.0).abs() < 1e-6 || (o.pos[1] - 155.0).abs() < 1e-6));
+    // (turned along the line: east, the left row west)
+    assert!(objs.iter().all(|o| (o.rot[0] - 90.0).abs() < 1e-6 || (o.rot[0] - 270.0).abs() < 1e-6));
+    // the same line again puts nothing on top of them
+    ed.plant_outline = vec![DVec2::new(20.0, 150.0), DVec2::new(120.0, 150.0)];
+    assert_eq!(ed.finish_plant_outline(&mut assets), 0);
+}

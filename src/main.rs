@@ -75,6 +75,7 @@ mod presets;
 mod plan;
 mod plants;
 mod quick;
+mod scatter;
 mod render;
 mod reshape;
 mod road_maker;

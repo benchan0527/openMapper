@@ -5022,3 +5022,64 @@ In the panels	面板中
 Keyboard commands	鍵盤指令
 Hide objects	隱藏物件
 Hide roads and splines	隱藏道路與Spline
+Plant along a line	沿線種植
+Avenue	林蔭大道
+Scrub on slopes	山坡灌木
+Wood	樹林
+Put the palette's items down	放下調色板中的物件
+Take items away; what goes is chosen below	移除物件；移除哪些在下方選擇
+Paint with the mouse held down; Shift+wheel: size	按住滑鼠繪製；Shift+滾輪：大小
+Along a line	沿線
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	點出一條線（林蔭大道、樹籬、一排柱）；按 Enter 或點擊最後一點，物件便會沿線排放
+How far the items stand from one another: the less, the denser	物件之間相隔多遠：越小越密
+Falloff	衰減
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	圓形的外圈（虛線環顯示其起點）種得較疏、清除得較慢
+Flow	流量
+How fast the brush fills or clears while held: at 100 % it clears at once	按住時筆刷填充或清除的速度：100 % 時立即清除
+None kept yet	尚未保存任何預設集
+keeps the palette	保留調色板
+in the palette	項在調色板中
+Brushes kept under a name: the palette and every setting	以名稱保存的筆刷：調色板及所有設定
+Keep the brush as a preset…	將筆刷保存為預設集…
+Throw a preset away	丟棄一個預設集
+Name of the preset	預設集名稱
+Keep (a preset of this name is replaced)	保存（同名的預設集會被取代）
+Preset kept	預設集已保存
+Only the palette	只限調色板
+Trees and the palette	樹木及調色板
+Every object	所有物件
+Takes:	清除範圍：
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	「所有物件」會保留起點、其他物件依附的物件，以及有交通路徑的物件（站牌、停車場）
+How often it is picked against the others; 0: never	相對其他項目被選中的頻率；0：永不
+Along the line	沿線
+From the line	離線距離
+Rows this far from the line; 0: on the line itself	各排與線的距離；0：就在線上
+Sideways	側向偏移
+Each item shifted sideways at random up to this far	每件物件隨機向側移，最多這麼遠
+Rows on both sides	兩側成排
+A row either side of the line (else only on its right)	線的兩側各一排（否則只在右側）
+Turned along the line	沿線轉向
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	每件物件沿線朝向，左側一排朝相反方向（R 加一次旋轉）；否則依下方的旋轉
+How items stand	物件擺放方式
+Turn ±	旋轉 ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	每件物件在朝向兩側隨機旋轉，最多這麼多（R 旋轉它）；180°：任何方向
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	每件物件在兩者之間隨機取大小，以 0.1 為一級：每個大小都是物件檔案的縮放副本
+Lean	傾斜
+Each item leant at random up to this far	每件物件隨機傾斜，最多這麼多
+Tilted with the slope	隨斜坡傾斜
+Items lean as the ground under them does (else they stand upright: trees grow upright)	物件順著其下的地面傾斜（否則直立：樹木都是直立生長）
+Where items go	物件放在哪裡
+Not on roads, nor within	不放在道路上，亦不在其範圍內
+Keeps off roads, rails and paths, and this far round them	避開道路、軌道及小徑，以及其周圍這麼遠的範圍
+Not in water	不放在水中
+Keeps off where a tile's water covers the ground	避開圖塊的水面覆蓋地面的地方
+Not on objects, nor within	不放在物件上，亦不在其範圍內
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	避開其他物件的佔地範圍（房屋、站牌、圍欄），以及其周圍這麼遠的範圍
+Not where the ground is steeper than this; 90°: anywhere	不放在比此更陡的地面；90°：任何地方
+Only between heights	只限在高度之間
+Only where the ground is between these heights (above the sea, as the map gives them)	只限地面高度介乎這兩者之間的地方（海拔，以地圖的數值為準）
+Only on these ground textures:	只限這些地面貼圖：
+None ticked: on any ground. A texture shows where it is painted over half	未勾選：任何地面皆可。貼圖在繪製超過一半的地方才計算
+The map has no ground textures	地圖沒有地面貼圖
+not on this map (left out)	不在此地圖中（已略去）
+Forget them	移除它們

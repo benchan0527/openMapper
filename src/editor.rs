@@ -720,6 +720,17 @@ pub struct Editor {
     pub plant_spacing: f64,
     /// What the brush sows, picked at random (empty: the catalogue's choice).
     pub plant_mix: Vec<String>,
+    /// How the brush sows and clears: the palette's weights, the falloff, turns, sizes,
+    /// tilts, where it may not go (`crate::scatter`).
+    pub scatter: crate::scatter::Options,
+    /// Brushes kept under a name.
+    pub plant_presets: Vec<crate::scatter::Preset>,
+    /// The brush sets items out along a line clicked out (`plant_outline` holds its corners).
+    pub plant_line: bool,
+    /// The ground round the stroke being painted (its roads read once), and the sizes its
+    /// items are to be made when it ends (in its undo step).
+    plant_ground: Option<crate::scatter::ground::Ground>,
+    plant_scales: Vec<(Sel, DVec3)>,
     /// How the ground is painted along the selected roads (their properties).
     pub paint_along: crate::roadpaint::Along,
     /// Roads from OpenStreetMap built even where they run along roads the map has (an
@@ -958,6 +969,11 @@ impl Default for Editor {
             plant_erase: false,
             plant_spacing: 6.0,
             plant_mix: Vec::new(),
+            scatter: Default::default(),
+            plant_presets: crate::scatter::starter_presets(),
+            plant_line: false,
+            plant_ground: None,
+            plant_scales: Vec::new(),
             paint_along: Default::default(),
             osm_keep_overlaps: false,
             ramp_start: None,

@@ -5027,3 +5027,64 @@ In the panels	Trong các bảng
 Keyboard commands	Lệnh bàn phím
 Hide objects	Ẩn đối tượng
 Hide roads and splines	Ẩn đường và spline
+Plant along a line	Trồng theo đường
+Avenue	Hàng cây ven đường
+Scrub on slopes	Bụi cây trên dốc
+Wood	Rừng
+Put the palette's items down	Đặt các vật trong bảng đối tượng xuống
+Take items away; what goes is chosen below	Lấy vật đi; những gì bị lấy đi được chọn bên dưới
+Paint with the mouse held down; Shift+wheel: size	Sơn khi giữ chuột; Shift+con lăn: kích thước
+Along a line	Theo đường
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Nhấp tạo một đường (hàng cây ven đường, hàng rào cây, hàng cột); Enter hoặc nhấp vào điểm cuối sẽ đặt các vật dọc theo nó
+How far the items stand from one another: the less, the denser	Các vật cách nhau bao xa: càng nhỏ càng dày
+Falloff	Giảm dần
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	Phần ngoài của vòng tròn (vòng nét đứt cho thấy chỗ bắt đầu) gieo thưa hơn và xóa chậm hơn
+Flow	Lưu lượng
+How fast the brush fills or clears while held: at 100 % it clears at once	Cọ lấp đầy hoặc xóa nhanh đến đâu khi giữ: ở 100 % xóa ngay lập tức
+None kept yet	Chưa giữ cái nào
+keeps the palette	giữ bảng đối tượng
+in the palette	trong bảng đối tượng
+Brushes kept under a name: the palette and every setting	Cọ được giữ dưới một tên: bảng đối tượng và mọi thiết lập
+Keep the brush as a preset…	Giữ cọ thành mẫu đặt sẵn…
+Throw a preset away	Bỏ một mẫu đặt sẵn
+Name of the preset	Tên mẫu đặt sẵn
+Keep (a preset of this name is replaced)	Giữ (mẫu đặt sẵn cùng tên sẽ bị thay)
+Preset kept	Đã giữ mẫu đặt sẵn
+Only the palette	Chỉ bảng đối tượng
+Trees and the palette	Cây và bảng đối tượng
+Every object	Mọi đối tượng
+Takes:	Lấy đi:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	Mọi đối tượng chừa lại điểm xuất phát, đối tượng mà đối tượng khác gắn vào và đối tượng có làn giao thông (điểm dừng, bãi đỗ xe)
+How often it is picked against the others; 0: never	Tần suất được chọn so với các cái khác; 0: không bao giờ
+Along the line	Dọc theo đường
+From the line	Cách đường
+Rows this far from the line; 0: on the line itself	Các hàng cách đường chừng này; 0: ngay trên đường
+Sideways	Lệch ngang
+Each item shifted sideways at random up to this far	Mỗi vật lệch ngang ngẫu nhiên tối đa chừng này
+Rows on both sides	Hàng ở hai bên
+A row either side of the line (else only on its right)	Mỗi bên đường một hàng (nếu không thì chỉ bên phải)
+Turned along the line	Xoay theo đường
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Mỗi vật hướng dọc theo đường, hàng bên trái hướng ngược lại (R thêm một góc xoay); nếu không thì theo góc xoay bên dưới
+How items stand	Cách vật đứng
+Turn ±	Xoay ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Mỗi vật xoay ngẫu nhiên tối đa chừng này về mỗi phía của hướng (R xoay nó); 180°: hướng bất kỳ
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Mỗi vật có kích thước ngẫu nhiên giữa các giá trị này, theo bước 0.1: mỗi kích thước là một bản sao đổi cỡ của tệp đối tượng
+Lean	Nghiêng
+Each item leant at random up to this far	Mỗi vật nghiêng ngẫu nhiên tối đa chừng này
+Tilted with the slope	Nghiêng theo dốc
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Vật nghiêng theo mặt đất bên dưới (nếu không thì đứng thẳng: cây mọc thẳng)
+Where items go	Vật đặt ở đâu
+Not on roads, nor within	Không trên đường, cũng không trong vòng
+Keeps off roads, rails and paths, and this far round them	Tránh đường, đường ray và lối đi, và chừng này quanh chúng
+Not in water	Không trong nước
+Keeps off where a tile's water covers the ground	Tránh nơi nước của ô phủ mặt đất
+Not on objects, nor within	Không trên đối tượng, cũng không trong vòng
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Tránh mặt bằng của các đối tượng khác (nhà, điểm dừng, hàng rào) và chừng này quanh đó
+Not where the ground is steeper than this; 90°: anywhere	Không đặt nơi mặt đất dốc hơn mức này; 90°: ở bất kỳ đâu
+Only between heights	Chỉ giữa các độ cao
+Only where the ground is between these heights (above the sea, as the map gives them)	Chỉ nơi mặt đất nằm giữa các độ cao này (trên mực nước biển, như bản đồ cho)
+Only on these ground textures:	Chỉ trên các texture mặt đất này:
+None ticked: on any ground. A texture shows where it is painted over half	Không đánh dấu cái nào: trên mọi mặt đất. Một texture được tính ở nơi nó được sơn quá một nửa
+The map has no ground textures	Bản đồ không có texture mặt đất
+not on this map (left out)	không có trên bản đồ này (bỏ qua)
+Forget them	Quên chúng

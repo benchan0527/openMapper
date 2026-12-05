@@ -516,23 +516,40 @@ impl App {
             self.ed.select_all();
             self.ed.lay_selected_on_ground();
         }
-        // OPENMAPPER_PLANT=<plant>;x,y;x,y;…[;open]: the plant brush's outline clicked round
-        // there and filled (left open with `open`)
+        // OPENMAPPER_PLANT=<plant>[,<plant>…];x,y;x,y;…[;line|stroke][;open]: the plant
+        // brush's outline clicked round there and filled (set out along the line with `line`,
+        // painted along it with `stroke`; left open with `open`), the brush's options from
+        // OPENMAPPER_PLANT_OPTS (JSON, as the prefs keep them) if given
         if let Ok(a) = std::env::var("OPENMAPPER_PLANT") {
             let mut parts = a.split(';');
             self.ed.set_tool(Tool::Objects);
             self.ed.plant_brush = true;
             self.ed.plant_area = true;
-            self.ed.object_type = parts.next().map(str::to_string);
-            let mut open = false;
+            self.ed.plant_mix = parts.next().unwrap_or("").split(',').filter(|f| !f.is_empty()).map(str::to_string).collect();
+            self.ed.object_type = self.ed.plant_mix.first().cloned();
+            if let Some(o) = std::env::var("OPENMAPPER_PLANT_OPTS").ok().and_then(|j| serde_json::from_str(&j).map_err(|e| log::warn!("OPENMAPPER_PLANT_OPTS: {e}")).ok()) {
+                self.ed.scatter = o;
+            }
+            let (mut open, mut stroke) = (false, false);
             for p in parts {
                 let v: Vec<f64> = p.split(',').filter_map(|x| x.trim().parse().ok()).collect();
                 match v[..] {
                     [x, y] => self.ed.plant_outline.push(DVec2::new(x, y)),
+                    _ if p == "line" => {
+                        // (`line`: along the corners, not round them)
+                        self.ed.plant_area = false;
+                        self.ed.plant_line = true;
+                    }
+                    _ if p == "stroke" => stroke = true,
                     _ => open |= p == "open",
                 }
             }
-            if let (false, Some(assets)) = (open, self.assets.as_mut()) {
+            if let (true, Some(assets)) = (stroke, self.assets.as_mut()) {
+                self.ed.plant_area = false;
+                let path = std::mem::take(&mut self.ed.plant_outline);
+                self.ed.paint_plants(assets, &path);
+                log::info!("plant stroke: {} to make at other sizes", self.ed.scale_requests.len());
+            } else if let (false, Some(assets)) = (open, self.assets.as_mut()) {
                 let n = self.ed.finish_plant_outline(assets);
                 log::info!("plant outline: {n} planted");
             }

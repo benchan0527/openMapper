@@ -667,6 +667,7 @@ mod left_panel;
 mod quick_bar;
 mod quick_dialog;
 mod right_panel;
+mod scatter_panel;
 mod welcome;
 pub use dialogs::*;
 pub use editor_view::*;

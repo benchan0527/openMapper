@@ -5025,3 +5025,64 @@ In the panels	У панелях
 Keyboard commands	Команди клавіш
 Hide objects	Сховати об'єкти
 Hide roads and splines	Сховати дороги й сплайни
+Plant along a line	Саджати вздовж лінії
+Avenue	Алея
+Scrub on slopes	Чагарник на схилах
+Wood	Ліс
+Put the palette's items down	Ставить предмети з палітри
+Take items away; what goes is chosen below	Прибирає предмети; що саме — вибирається нижче
+Paint with the mouse held down; Shift+wheel: size	Малюйте, тримаючи кнопку миші; Shift+колесо: розмір
+Along a line	Уздовж лінії
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Наклацайте лінію (алею, живопліт, ряд стовпчиків); Enter або клац на її останній точці розставляє предмети вздовж неї
+How far the items stand from one another: the less, the denser	Як далеко предмети стоять один від одного: що менше, то густіше
+Falloff	Спад
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	Зовнішня частина кола (пунктирне кільце показує, де вона починається) засаджується рідше й прибирається повільніше
+Flow	Потік
+How fast the brush fills or clears while held: at 100 % it clears at once	Як швидко пензель заповнює чи прибирає, поки його тримають: при 100 % прибирає одразу
+None kept yet	Поки жодного
+keeps the palette	палітра лишається
+in the palette	у палітрі
+Brushes kept under a name: the palette and every setting	Пензлі, збережені під назвою: палітра й усі налаштування
+Keep the brush as a preset…	Зберегти пензель як набір…
+Throw a preset away	Викинути набір
+Name of the preset	Назва набору
+Keep (a preset of this name is replaced)	Зберегти (набір із такою назвою буде замінено)
+Preset kept	Набір збережено
+Only the palette	Лише палітру
+Trees and the palette	Дерева й палітру
+Every object	Усі об'єкти
+Takes:	Прибирає:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	«Усі об'єкти» лишає точки старту, об'єкти, на яких тримаються інші, та об'єкти зі шляхами руху (зупинки, парковки)
+How often it is picked against the others; 0: never	Як часто його вибирають порівняно з іншими; 0: ніколи
+Along the line	Уздовж лінії
+From the line	Від лінії
+Rows this far from the line; 0: on the line itself	Ряди на такій відстані від лінії; 0: на самій лінії
+Sideways	Убік
+Each item shifted sideways at random up to this far	Кожен предмет випадково зсувається вбік не далі за це
+Rows on both sides	Ряди з обох боків
+A row either side of the line (else only on its right)	По ряду з кожного боку лінії (інакше лише праворуч)
+Turned along the line	Повернуті вздовж лінії
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Кожен предмет дивиться вздовж лінії, лівий ряд — у зворотний бік (R додає поворот); інакше як каже поворот нижче
+How items stand	Як стоять предмети
+Turn ±	Поворот ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Кожен предмет випадково повертається до цього кута в обидва боки від напрямку (R повертає його); 180°: будь-як
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Кожен предмет випадкового розміру між цими, з кроком 0.1: кожен розмір — масштабована копія файлу об'єкта
+Lean	Нахил
+Each item leant at random up to this far	Кожен предмет випадково нахиляється до цього кута
+Tilted with the slope	Нахилені за схилом
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Предмети нахиляються, як земля під ними (інакше стоять прямо: дерева ростуть прямо)
+Where items go	Де стоять предмети
+Not on roads, nor within	Не на дорогах і не ближче
+Keeps off roads, rails and paths, and this far round them	Не ставить на дороги, рейки й стежки та на такій відстані від них
+Not in water	Не у воді
+Keeps off where a tile's water covers the ground	Не ставить там, де вода тайла вкриває землю
+Not on objects, nor within	Не на об'єктах і не ближче
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Не ставить на план інших об'єктів (будинки, зупинки, паркани) та на такій відстані від нього
+Not where the ground is steeper than this; 90°: anywhere	Не там, де земля крутіша за це; 90°: будь-де
+Only between heights	Лише між висотами
+Only where the ground is between these heights (above the sea, as the map gives them)	Лише там, де земля між цими висотами (над рівнем моря, як їх дає карта)
+Only on these ground textures:	Лише на цих текстурах землі:
+None ticked: on any ground. A texture shows where it is painted over half	Жодної не відмічено: на будь-якій землі. Текстура рахується там, де вона намальована більш ніж наполовину
+The map has no ground textures	На карті немає текстур землі
+not on this map (left out)	немає на цій карті (не враховуються)
+Forget them	Забути їх

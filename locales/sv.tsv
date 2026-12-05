@@ -5027,3 +5027,64 @@ In the panels	I panelerna
 Keyboard commands	Tangentkommandon
 Hide objects	Dölj objekt
 Hide roads and splines	Dölj vägar och splines
+Plant along a line	Plantera längs en linje
+Avenue	Allé
+Scrub on slopes	Buskar på sluttningar
+Wood	Skog
+Put the palette's items down	Sätt ut palettens objekt
+Take items away; what goes is chosen below	Ta bort objekt; vad som försvinner väljs nedan
+Paint with the mouse held down; Shift+wheel: size	Måla med musknappen nedtryckt; Shift+hjul: storlek
+Along a line	Längs en linje
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Klicka ut en linje (en allé, en häck, en rad stolpar); Enter eller ett klick på dess sista punkt sätter ut objekten längs den
+How far the items stand from one another: the less, the denser	Hur långt objekten står från varandra: ju mindre, desto tätare
+Falloff	Avtoning
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	Cirkelns yttre del (den streckade ringen visar var den börjar) sår glesare och rensar långsammare
+Flow	Flöde
+How fast the brush fills or clears while held: at 100 % it clears at once	Hur snabbt penseln fyller eller rensar medan den hålls nere: vid 100 % rensar den direkt
+None kept yet	Inga sparade än
+keeps the palette	behåller paletten
+in the palette	i paletten
+Brushes kept under a name: the palette and every setting	Penslar sparade under ett namn: paletten och varje inställning
+Keep the brush as a preset…	Spara penseln som förval…
+Throw a preset away	Släng ett förval
+Name of the preset	Förvalets namn
+Keep (a preset of this name is replaced)	Spara (ett förval med samma namn ersätts)
+Preset kept	Förval sparat
+Only the palette	Bara paletten
+Trees and the palette	Träd och paletten
+Every object	Alla objekt
+Takes:	Tar:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	Alla objekt lämnar kvar startpunkter, objekt som andra hänger på och objekt med trafikvägar (hållplatser, parkeringar)
+How often it is picked against the others; 0: never	Hur ofta det väljs jämfört med de andra; 0: aldrig
+Along the line	Längs linjen
+From the line	Från linjen
+Rows this far from the line; 0: on the line itself	Rader så här långt från linjen; 0: på själva linjen
+Sideways	I sidled
+Each item shifted sideways at random up to this far	Varje objekt flyttas slumpvis i sidled upp till så här långt
+Rows on both sides	Rader på båda sidor
+A row either side of the line (else only on its right)	En rad på var sida om linjen (annars bara till höger)
+Turned along the line	Vridna längs linjen
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Varje objekt vänds längs linjen, raden till vänster åt andra hållet (R lägger till en vridning); annars som vridningen nedan anger
+How items stand	Hur objekten står
+Turn ±	Vrid ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Varje objekt vrids slumpvis upp till så här långt åt båda hållen från riktningen (R vrider den); 180°: hur som helst
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Varje objekt får en slumpvis storlek mellan dessa, i steg om 0.1: varje storlek är en skalad kopia av objektets fil
+Lean	Luta
+Each item leant at random up to this far	Varje objekt lutas slumpvis upp till så här långt
+Tilted with the slope	Lutad med sluttningen
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Objekten lutar som marken under dem (annars står de upprätt: träd växer upprätt)
+Where items go	Var objekten hamnar
+Not on roads, nor within	Inte på vägar, inte heller inom
+Keeps off roads, rails and paths, and this far round them	Håller sig borta från vägar, spår och stigar, och så här långt runt dem
+Not in water	Inte i vatten
+Keeps off where a tile's water covers the ground	Håller sig borta där en kartrutas vatten täcker marken
+Not on objects, nor within	Inte på objekt, inte heller inom
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Håller sig borta från andra objekts grundplan (hus, hållplatser, staket) och så här långt runt den
+Not where the ground is steeper than this; 90°: anywhere	Inte där marken är brantare än så här; 90°: var som helst
+Only between heights	Bara mellan höjder
+Only where the ground is between these heights (above the sea, as the map gives them)	Bara där marken ligger mellan dessa höjder (över havet, som kartan anger dem)
+Only on these ground textures:	Bara på dessa marktexturer:
+None ticked: on any ground. A texture shows where it is painted over half	Ingen markerad: på all mark. En textur räknas där den är målad över mer än hälften
+The map has no ground textures	Kartan har inga marktexturer
+not on this map (left out)	finns inte på den här kartan (utelämnas)
+Forget them	Glöm dem
