@@ -1127,6 +1127,7 @@ pub(crate) fn read_frame(gpu: &Gpu, tex: &wgpu::Texture) -> anyhow::Result<image
 // (App's methods, by what they do)
 mod actions;
 mod frame;
+mod terrain_hook;
 mod input;
 
 #[cfg(test)]

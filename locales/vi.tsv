@@ -4949,3 +4949,56 @@ main road	đường chính
 give way	nhường
 never green	không bao giờ xanh
 green in stage	xanh ở pha
+Objects turned into ground:	Đối tượng đã thành mặt đất:
+Turn into ground…	Biến thành mặt đất…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Chế độ Đối tượng thành mặt đất của công cụ Địa hình cho phần đã chọn: mặt đất lấy hình phần trên của nó và được sơn bên dưới
+Slope limit	Giới hạn độ dốc
+Stamp	Dập hình
+Objects to ground	Đối tượng thành mặt đất
+Choose a picture for the stamp first	Hãy chọn hình ảnh cho dập hình trước
+Flatten to	San phẳng tới
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Hãy chọn đối tượng trước: nhấp vào chúng trong chế độ này (Shift để thêm), hoặc chọn bằng công cụ Chọn
+Nothing to do: turn on shaping the ground or painting it	Không có gì để làm: hãy bật tạo hình mặt đất hoặc sơn mặt đất
+The picked objects have no top to take: no model, or no face that looks up	Các đối tượng đã chọn không có phần trên để lấy: không có mô hình, hoặc không có mặt nào hướng lên
+The objects are too large to turn into ground at once	Các đối tượng quá lớn để biến thành mặt đất một lần
+The objects' top covers no ground	Phần trên của các đối tượng không phủ lên mặt đất nào
+Hill	Đồi
+Plateau	Cao nguyên
+Crater	Miệng hố
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Một ngọn đồi tròn rộng bằng cọ, cao nhất ở giữa; độ cao dưới 0 tạo một chỗ trũng
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Một đỉnh phẳng trên nửa cọ, các cạnh thoải dần xuống mặt đất: một bậc thềm hoặc một khoảng sân phẳng trên dốc. Đỉnh là độ cao mặt đất ở giữa cộng độ cao dập hình
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Một lòng chảo đào sâu bằng độ cao, có gờ nhô lên quanh nó (hố ao, mỏ đá)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Một hình ảnh xám ấn vào mặt đất, rộng bằng cọ: trắng là độ cao tối đa, đen là không đổi. Xoay bằng góc
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Kéo cọ: mặt đất dốc hơn độ dốc đã đặt sẽ sụt về độ dốc đó, phần trên hạ xuống còn chân dốc được lấp đầy, như đất tơi. Giữ lâu hơn để mạnh hơn
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Nhấp để ấn một hình rộng bằng cọ vào mặt đất: đồi, cao nguyên, miệng hố hoặc hình ảnh xám. Mỗi lần nhấp là một bước hoàn tác
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Biến đối tượng thành mặt đất: nhấp vào chúng (Shift để thêm) hoặc chọn bằng công cụ Chọn. Mặt đất lấy hình phần trên của chúng và được sơn một lớp mặt đất bên dưới; có thể xóa các đối tượng
+Steepest slope	Độ dốc lớn nhất
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Độ dốc lớn nhất mà mặt đất dưới cọ có thể giữ; đất dốc hơn sẽ sụt về độ dốc này. 30° là đất tơi, 45° là đất chắc, 15° là bờ thoải
+Embankment sides	Mái taluy
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Bật: nền đường phẳng theo chiều ngang, mái taluy đi xuống (đắp) hoặc đi lên (đào) theo độ dốc đã đặt cho tới khi gặp mặt đất, dù xa đến đâu. Tắt: mặt đất thoải dần trở lại ở mép cọ
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Độ dốc mái taluy: 33.7° là 1 : 1.5 thường dùng cho nền đắp đường, 26.6° là 1 : 2
+Pick a height	Lấy độ cao
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Nhấp vào đây, rồi nhấp mặt đất trong khung nhìn: San phẳng sẽ san tới độ cao ở đó (Esc để hủy)
+Click the ground whose height to take	Nhấp vào mặt đất cần lấy độ cao
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Mức dập hình nâng mặt đất ở chỗ cao nhất (dưới 0 thì đào). Đỉnh cao nguyên cao hơn mặt đất ở giữa đúng mức này; miệng hố được đào sâu đúng mức này
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Hình ảnh xám (PNG, TIFF, BMP, JPEG): trắng là độ cao tối đa, đen là không đổi; ảnh 16-bit cho mặt đất mịn nhất
+The picture turned anticlockwise; the square it fills is drawn on the ground	Góc xoay ngược chiều kim đồng hồ của hình ảnh; hình vuông nó chiếm được vẽ trên mặt đất
+The line over the ground shows the shape the next click leaves.	Đường kẻ trên mặt đất cho thấy hình mà lần nhấp tiếp theo để lại.
+A picture for the stamp	Hình ảnh cho dập hình
+Objects picked:	Đối tượng đã chọn:
+Shape the ground	Tạo hình mặt đất
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Mặt đất dưới các đối tượng lấy độ cao phần trên của chúng (các mặt hướng lên), và xung quanh thoải dần về độ cao vốn có
+Height offset	Độ lệch độ cao
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Cộng vào độ cao phần trên: hơi dưới 0 giúp bề mặt của đối tượng được giữ lại vẫn lộ trên mặt đất
+Blend width	Độ rộng chuyển tiếp
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Khoảng cách quanh đối tượng mà mặt đất thoải dần từ mép chúng về độ cao vốn có (0: một bậc ở mép)
+Paint the ground	Sơn mặt đất
+The ground under the objects is painted with the ground layer chosen	Mặt đất dưới các đối tượng được sơn bằng lớp mặt đất đã chọn
+Material	Vật liệu
+One of the map's ground layers (the Paint tool adds more)	Một trong các lớp mặt đất của bản đồ (công cụ Sơn thêm lớp mới)
+Paint edge	Mép sơn
+How far out the paint fades round the objects' edge (0: a sharp edge)	Khoảng cách lớp sơn mờ dần ra ngoài mép đối tượng (0: mép sắc nét)
+Remove the objects afterwards	Xóa đối tượng sau đó
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Bật: đối tượng bị xóa khi mặt đất đã có hình của chúng. Tắt: chúng ở nguyên chỗ (đối tượng đứng trên mặt đất giữ độ cao của nó)
+Turn into ground	Biến thành mặt đất
+The picked objects become the ground, as set above. One undo step	Các đối tượng đã chọn trở thành mặt đất theo cài đặt ở trên. Một bước hoàn tác

@@ -4947,3 +4947,56 @@ main road	principale
 give way	cédez
 never green	jamais vert
 green in stage	vert en phase
+Objects turned into ground:	Objets transformés en sol :
+Turn into ground…	Transformer en sol…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	« Objets en sol » de l'outil Terrain sur la sélection : le sol prend la forme de son dessus et est peint dessous
+Slope limit	Limite de pente
+Stamp	Tampon
+Objects to ground	Objets en sol
+Choose a picture for the stamp first	Choisissez d'abord une image pour le tampon
+Flatten to	Aplanir à
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Choisissez d'abord les objets : cliquez-les dans ce mode (Shift en ajoute) ou sélectionnez-les avec l'outil Sélection
+Nothing to do: turn on shaping the ground or painting it	Rien à faire : activez le modelage du sol ou sa peinture
+The picked objects have no top to take: no model, or no face that looks up	Les objets choisis n'ont pas de dessus à reprendre : pas de modèle, ou aucune face tournée vers le haut
+The objects are too large to turn into ground at once	Les objets sont trop grands pour être transformés en sol d'un coup
+The objects' top covers no ground	Le dessus des objets ne recouvre aucun sol
+Hill	Colline
+Plateau	Plateau
+Crater	Cratère
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Une colline ronde aussi large que le pinceau, plus haute au centre ; une hauteur négative creuse une cuvette
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Un dessus plat sur la moitié du pinceau, aux flancs descendant en douceur jusqu'au sol : une terrasse ou une cour plane sur une pente. Le dessus est à la hauteur du sol au centre plus la hauteur du tampon
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Une cuvette creusée aussi profond que la hauteur, entourée d'un bord surélevé (creux d'étang, carrière)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Une image en gris pressée dans le sol, aussi large que le pinceau : le blanc donne toute la hauteur, le noir rien. Tournez-la avec l'angle
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Faites glisser le pinceau : le sol plus raide que la pente réglée s'y affaisse, son sommet descendant tandis que son pied se remplit, comme de la terre meuble. Maintenez plus longtemps pour un effet plus fort
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Cliquez pour presser dans le sol une forme aussi large que le pinceau : colline, plateau, cratère ou image en gris. Chaque clic est une étape d'annulation
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Transformer des objets en sol : cliquez-les (Shift en ajoute) ou sélectionnez-les avec l'outil Sélection. Le sol prend la forme de leur dessus et est peint d'une couche de sol sous eux ; les objets peuvent être retirés
+Steepest slope	Pente maximale
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	La pente maximale que peut avoir le sol sous le pinceau ; un sol plus raide s'y affaisse. 30° pour de la terre meuble, 45° pour un sol ferme, 15° pour un talus doux
+Embankment sides	Talus latéraux
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Activé : la plateforme est plane en travers, et ses côtés descendent (remblai) ou montent (déblai) selon la pente réglée jusqu'à rejoindre le sol, aussi loin soit-il. Désactivé : le sol revient en douceur au-delà du bord du pinceau
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Pente des talus : 33,7° correspond au 1 : 1,5 habituel d'un remblai routier, 26,6° à 1 : 2
+Pick a height	Prendre une hauteur
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Cliquez ici, puis sur le sol dans la vue : Aplanir nivelle à la hauteur de cet endroit (Esc annule)
+Click the ground whose height to take	Cliquez sur le sol dont la hauteur est à prendre
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	De combien le tampon élève le sol au maximum (en dessous de zéro, il creuse). Le dessus d'un plateau est à cette hauteur au-dessus du sol en son centre ; un cratère est creusé à cette profondeur
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Une image en gris (PNG, TIFF, BMP, JPEG) : le blanc donne toute la hauteur, le noir rien ; une image 16-bit donne le sol le plus lisse
+The picture turned anticlockwise; the square it fills is drawn on the ground	L'image tournée dans le sens antihoraire ; le carré qu'elle couvre est dessiné sur le sol
+The line over the ground shows the shape the next click leaves.	La ligne au-dessus du sol montre la forme que laissera le prochain clic.
+A picture for the stamp	Une image pour le tampon
+Objects picked:	Objets choisis :
+Shape the ground	Modeler le sol
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Le sol sous les objets prend la hauteur de leur dessus (les faces tournées vers le haut) et, autour, revient en douceur à sa propre hauteur
+Height offset	Décalage de hauteur
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Ajouté à la hauteur du dessus : un peu en dessous de zéro garde visible au-dessus du sol la surface d'un objet qui reste
+Blend width	Largeur de fondu
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Distance autour des objets sur laquelle le sol passe de leur bord à sa propre hauteur (0 : une marche au bord)
+Paint the ground	Peindre le sol
+The ground under the objects is painted with the ground layer chosen	Le sol sous les objets est peint avec la couche de sol choisie
+Material	Matériau
+One of the map's ground layers (the Paint tool adds more)	Une des couches de sol de la carte (l'outil Peinture en ajoute d'autres)
+Paint edge	Bord de peinture
+How far out the paint fades round the objects' edge (0: a sharp edge)	Distance sur laquelle la peinture s'estompe autour du bord des objets (0 : un bord net)
+Remove the objects afterwards	Retirer les objets ensuite
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Activé : les objets disparaissent une fois que le sol a pris leur forme. Désactivé : ils restent en place (un objet posé sur le sol garde sa hauteur)
+Turn into ground	Transformer en sol
+The picked objects become the ground, as set above. One undo step	Les objets choisis deviennent le sol, selon les réglages ci-dessus. Une seule étape d'annulation

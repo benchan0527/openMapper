@@ -4949,3 +4949,56 @@ main road	főút
 give way	elsőbbséget ad
 never green	soha zöld
 green in stage	zöld a fázisban
+Objects turned into ground:	Talajjá alakított objektumok:
+Turn into ground…	Talajjá alakítás…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	A Terep eszköz „Objektumok talajjá” módja a kijelölésre: a talaj felveszi a teteje formáját, és alatta befestődik
+Slope limit	Lejtéskorlát
+Stamp	Bélyegző
+Objects to ground	Objektumok talajjá
+Choose a picture for the stamp first	Előbb válassz képet a bélyegzőhöz
+Flatten to	Elsimítási magasság:
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Előbb válaszd ki az objektumokat: kattints rájuk ebben a módban (a Shift továbbiakat ad hozzá), vagy jelöld ki őket a Kijelölés eszközzel
+Nothing to do: turn on shaping the ground or painting it	Nincs mit tenni: kapcsold be a talaj formálását vagy festését
+The picked objects have no top to take: no model, or no face that looks up	A kiválasztott objektumoknak nincs felvehető teteje: nincs modell, vagy nincs felfelé néző lap
+The objects are too large to turn into ground at once	Az objektumok túl nagyok ahhoz, hogy egyszerre talajjá alakuljanak
+The objects' top covers no ground	Az objektumok teteje nem fed le talajt
+Hill	Domb
+Plateau	Fennsík
+Crater	Kráter
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Kerek domb a kefe szélességében, középen a legmagasabb; nulla alatti magasság mélyedést készít
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Sík tető a kefe felén, oldalai lágyan ereszkednek a talajig: terasz vagy sík udvar lejtőn. A tető a talaj középső magassága plusz a bélyegző magassága
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	A magasságnyi mélyre ásott tál, körülötte megemelt peremmel (tómeder, kőfejtő)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	A talajba nyomott szürke kép a kefe szélességében: a fehér a teljes magasság, a fekete semmi. A szöggel forgatható
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Húzd a kefét: a beállított lejtésnél meredekebb talaj arra roskad; a teteje lejjebb kerül, a lába feltöltődik, ahogy a laza földé. Tartsd tovább az erősebb hatásért
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Kattints, hogy egy kefe szélességű formát a talajba nyomj: dombot, fennsíkot, krátert vagy szürke képet. Minden kattintás egy visszavonási lépés
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Objektumok talajjá alakítása: kattints rájuk (a Shift továbbiakat ad hozzá), vagy jelöld ki őket a Kijelölés eszközzel. A talaj felveszi a tetejük formáját, és alattuk egy talajréteggel befestődik; az objektumok eltávolíthatók
+Steepest slope	Legmeredekebb lejtés
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Milyen meredek lehet a talaj a kefe alatt; a meredekebb talaj erre roskad. 30° laza föld, 45° tömör talaj, 15° enyhe rézsű
+Embankment sides	Töltésrézsűk
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Be: a pálya keresztben vízszintes, az oldalai a beállított lejtéssel lefelé (töltés) vagy felfelé (bevágás) haladnak, amíg el nem érik a talajt, bármilyen messze is van. Ki: a talaj a kefe peremén lágyan visszatér
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	A rézsűk lejtése: 33,7° az úttöltések szokásos 1 : 1,5 aránya, 26,6° az 1 : 2
+Pick a height	Magasság felvétele
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Kattints erre, majd a talajra a nézetben: az Elsimítás az ottani magasságra simít (Esc megszakítja)
+Click the ground whose height to take	Kattints a talajra, amelynek a magasságát fel akarod venni
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Milyen magasra emeli a bélyegző a talajt a legmagasabb pontján (nulla alatt ás). A fennsík teteje ennyivel van a talaj fölött a közepén; a kráter ilyen mélyre ásódik
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Szürke kép (PNG, TIFF, BMP, JPEG): a fehér a teljes magasság, a fekete semmi; egy 16-bit kép adja a legsimább talajt
+The picture turned anticlockwise; the square it fills is drawn on the ground	A kép az óramutató járásával ellentétesen elforgatva; a lefedett négyzet a talajra rajzolódik
+The line over the ground shows the shape the next click leaves.	A talaj fölötti vonal mutatja a formát, amelyet a következő kattintás hagy.
+A picture for the stamp	Kép a bélyegzőhöz
+Objects picked:	Kiválasztott objektumok:
+Shape the ground	Talaj formálása
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Az objektumok alatti talaj felveszi a tetejük (a felfelé néző lapok) magasságát, körülöttük pedig lágyan visszatér a saját magasságára
+Height offset	Magasságeltolás
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	A tető magasságához adódik: kicsit nulla alatt a megmaradó objektum felülete látszik a talaj fölött
+Blend width	Átmenet szélessége
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Milyen messze az objektumok körül tér vissza a talaj a peremüktől a saját magasságára (0: lépcső a peremen)
+Paint the ground	Talaj festése
+The ground under the objects is painted with the ground layer chosen	Az objektumok alatti talaj a választott talajréteggel festődik be
+Material	Anyag
+One of the map's ground layers (the Paint tool adds more)	A térkép egyik talajrétege (a Festés eszköz továbbiakat ad hozzá)
+Paint edge	Festés pereme
+How far out the paint fades round the objects' edge (0: a sharp edge)	Milyen messze halványul el a festés az objektumok pereme körül (0: éles perem)
+Remove the objects afterwards	Objektumok eltávolítása utána
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Be: az objektumok eltűnnek, amint a talaj felvette a formájukat. Ki: a helyükön maradnak (a talajon álló megtartja a magasságát)
+Turn into ground	Talajjá alakítás
+The picked objects become the ground, as set above. One undo step	A kiválasztott objektumok talajjá válnak, a fenti beállítások szerint. Egy visszavonási lépés

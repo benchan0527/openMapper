@@ -4949,3 +4949,56 @@ main road	негізгі
 give way	жол бер
 never green	жасыл жоқ
 green in stage	фазадағы жасыл
+Objects turned into ground:	Жерге айналдырылған нысандар:
+Turn into ground…	Жерге айналдыру…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	«Жер бедері» құралының таңдалғанға арналған «Нысандар жерге» режимі: жер оның үстіңгі бетінің пішінін алады және астында боялады
+Slope limit	Еңіс шегі
+Stamp	Штамп
+Objects to ground	Нысандар жерге
+Choose a picture for the stamp first	Алдымен штампқа сурет таңдаңыз
+Flatten to	Теңестіру биіктігі
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Алдымен нысандарды таңдаңыз: оларды осы режимде басыңыз (Shift қосады) немесе «Таңдау» құралымен белгілеңіз
+Nothing to do: turn on shaping the ground or painting it	Істейтін ештеңе жоқ: жер пішінін немесе бояуды қосыңыз
+The picked objects have no top to take: no model, or no face that looks up	Таңдалған нысандардың үстіңгі беті жоқ: модель жоқ немесе жоғары қараған беттер жоқ
+The objects are too large to turn into ground at once	Нысандар бірден жерге айналдыру үшін тым үлкен
+The objects' top covers no ground	Нысандардың үстіңгі беті жерді жаппайды
+Hill	Төбе
+Plateau	Үстірт
+Crater	Кратер
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Қылқаламдай кең дөңгелек төбе, ортасында ең биік; нөлден төмен биіктік ойпаң жасайды
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Қылқаламның жартысындай тегіс алаң, шеттері жерге біртіндеп түседі: еңістегі терраса немесе тегіс аула. Үсті: ортадағы жер биіктігі қосу штамп биіктігі
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Штамп биіктігіндей терең шұңқыр, айналасында көтерілген жиегі бар (тоған шұңқыры, карьер)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Жерге басылған, қылқаламдай кең сұр сурет: ақ толық биіктік, қара өзгеріссіз. Бұрышпен бұрылады
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Қылқаламды жүргізіңіз: берілген еңістен тік жер соған дейін шөгеді, үсті төмендейді, етегі толады, борпылдақ топырақтағыдай. Ұзағырақ ұстасаңыз, күштірек
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Басу жерге қылқаламдай кең пішінді басады: төбе, үстірт, кратер немесе сұр сурет. Әр басу: бір болдырмау қадамы
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Нысандарды жерге айналдыру: оларды басыңыз (Shift қосады) немесе «Таңдау» құралымен белгілеңіз. Жер олардың үстіңгі бетінің пішінін алады және астында жер қабатымен боялады; нысандарды алып тастауға болады
+Steepest slope	Ең үлкен еңіс
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Қылқалам астындағы жердің ең тік еңісі; одан тік жер соған дейін шөгеді. 30°: борпылдақ топырақ, 45°: тығыз топырақ, 15°: жайпақ құлама
+Embankment sides	Үйме құламалары
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Қосулы: төсем көлденеңінен тегіс, ал құламалар берілген еңіспен төмен (үйме) немесе жоғары (ойма) жерге жеткенше барады, қаншалықты алыс болса да. Өшірулі: жер қылқалам жиегінде біртіндеп қайтады
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Құламалар еңісі: 33,7° (жол үймесінің әдеттегі 1 : 1,5), 26,6° (1 : 2)
+Pick a height	Биіктікті алу
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Мұны басыңыз, содан кейін көріністегі жерді басыңыз: «Теңестіру» сол жердегі биіктікке теңестіреді (Esc бас тартады)
+Click the ground whose height to take	Биіктігі алынатын жерді басыңыз
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Штамп жерді ең биік жерінде қаншалықты көтереді (нөлден төмен: қазады). Үстірттің үсті ортадағы жерден осынша биік; кратер осынша терең қазылады
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Сұр сурет (PNG, TIFF, BMP, JPEG): ақ толық биіктік, қара өзгеріссіз; 16-биттік сурет ең тегіс бедер береді
+The picture turned anticlockwise; the square it fills is drawn on the ground	Суреттің сағат тіліне қарсы бұрылуы; ол алатын шаршы жерде сызылады
+The line over the ground shows the shape the next click leaves.	Жердің үстіндегі сызық келесі басу қалдыратын пішінді көрсетеді.
+A picture for the stamp	Штамп суреті
+Objects picked:	Таңдалған нысандар:
+Shape the ground	Жерге пішін беру
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Нысандар астындағы жер олардың үстіңгі бетінің (жоғары қараған беттердің) биіктігін алады, ал айналасында өз биіктігіне біртіндеп қайтады
+Height offset	Биіктік ығысуы
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Үстіңгі бет биіктігіне қосылады: нөлден сәл төмен болса, қалдырылған нысанның беті жердің үстінде көрінеді
+Blend width	Өту ені
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Нысандардың айналасында жер олардың шетінен өз биіктігіне қаншалықты алысқа дейін біртіндеп өтеді (0: шетте баспалдақ)
+Paint the ground	Жерді бояу
+The ground under the objects is painted with the ground layer chosen	Нысандар астындағы жер таңдалған жер қабатымен боялады
+Material	Материал
+One of the map's ground layers (the Paint tool adds more)	Картаның жер қабаттарының бірі («Бояу» құралы жаңасын қосады)
+Paint edge	Бояу жиегі
+How far out the paint fades round the objects' edge (0: a sharp edge)	Бояу нысандардың шетінен қаншалықты алысқа дейін сөнеді (0: өткір жиек)
+Remove the objects afterwards	Кейін нысандарды жою
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Қосулы: жер олардың пішінін алғанда нысандар жойылады. Өшірулі: олар орнында қалады (жерде тұрған нысан өз биіктігін сақтайды)
+Turn into ground	Жерге айналдыру
+The picked objects become the ground, as set above. One undo step	Таңдалған нысандар жоғарыда берілгендей жерге айналады. Бір болдырмау қадамы

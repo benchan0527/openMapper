@@ -4944,3 +4944,56 @@ main road	主要道路
 give way	讓行
 never green	無綠燈
 green in stage	燈號階段綠燈
+Objects turned into ground:	已轉為地面的物件：
+Turn into ground…	轉為地面…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	對選取的內容使用「地形」工具的「物件轉地面」：地面取其頂部形狀，並在其下方上色
+Slope limit	斜度限制
+Stamp	圖章
+Objects to ground	物件轉地面
+Choose a picture for the stamp first	請先為圖章選取圖片
+Flatten to	整平至
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	請先選取物件：在此模式下點擊它們（Shift 為加選），或用「選取」工具選取
+Nothing to do: turn on shaping the ground or painting it	無事可做：請開啟塑造地面或地面上色
+The picked objects have no top to take: no model, or no face that looks up	所選物件沒有可取的頂部：沒有模型，或沒有朝上的面
+The objects are too large to turn into ground at once	物件太大，無法一次轉為地面
+The objects' top covers no ground	物件頂部沒有蓋住任何地面
+Hill	山丘
+Plateau	台地
+Crater	環形坑
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	與筆刷同闊的圓形山丘，中間最高；高度低於零則形成窪地
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	覆蓋筆刷一半範圍的平頂，邊緣平緩降至地面：可作斜坡上的平台或平整的院子。頂部高度為中心處地面高度加圖章高度
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	按高度挖出的碗形坑，四周有隆起的坑邊（池塘的坑、石礦場）
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	以筆刷闊度壓入地面的灰階圖片：白色為最大高度，黑色不變。可用角度旋轉
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	拖動筆刷：比設定斜度更陡的地面會坍落至該斜度，像鬆土一樣上部下降、坡腳填高。按住越久效果越強
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	點擊即可將與筆刷同闊的形狀壓入地面：山丘、台地、環形坑或灰階圖片。每次點擊為一次復原
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	將物件轉為地面：點擊它們（Shift 為加選）或用「選取」工具選取。地面取其頂部形狀，並在其下方塗上地面圖層；物件可以移除
+Steepest slope	最大斜度
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	筆刷下地面容許的最陡斜度；更陡的地面會坍落至此斜度。30° 為鬆土，45° 為堅實地面，15° 為平緩土坡
+Embankment sides	路堤邊坡
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	開啟：路基橫向水平，邊坡按設定斜度向下（填土）或向上（挖土）延伸，直至與地面相交，無論多遠。關閉：地面在筆刷邊緣平緩回復原狀
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	邊坡斜度：33.7° 為道路填土常用的 1 : 1.5，26.6° 為 1 : 2
+Pick a height	取得高度
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	點擊此按鈕，再點擊視圖中的地面：「整平」會整平至該處的高度（Esc 取消）
+Click the ground whose height to take	點擊要取得其高度的地面
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	圖章在最高處抬高地面的幅度（低於零則下挖）。台地頂部比中心處地面高出此值；環形坑挖至此深度
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	灰階圖片（PNG, TIFF, BMP, JPEG）：白色為最大高度，黑色不變；16-bit 圖片得出最平滑的地面
+The picture turned anticlockwise; the square it fills is drawn on the ground	圖片逆時針旋轉的角度；其覆蓋的正方形會畫在地面上
+The line over the ground shows the shape the next click leaves.	地面上方的線顯示下一次點擊留下的形狀。
+A picture for the stamp	圖章圖片
+Objects picked:	已選取物件：
+Shape the ground	塑造地面
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	物件下方的地面取其頂部（朝上的面）的高度，四周平緩回復原有高度
+Height offset	高度偏移
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	加到頂部高度上：略低於零可讓保留的物件表面露出地面
+Blend width	過渡闊度
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	地面由物件邊緣平緩回復原有高度的範圍（0：邊緣為台階）
+Paint the ground	地面上色
+The ground under the objects is painted with the ground layer chosen	以所選地面圖層為物件下方的地面上色
+Material	材質
+One of the map's ground layers (the Paint tool adds more)	地圖的地面圖層之一（「繪製地表」工具可新增更多）
+Paint edge	上色邊緣
+How far out the paint fades round the objects' edge (0: a sharp edge)	上色在物件邊緣外漸淡的範圍（0：銳利邊緣）
+Remove the objects afterwards	完成後移除物件
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	開啟：地面取得物件形狀後移除物件。關閉：物件留在原處（立在地面上的物件保持其高度）
+Turn into ground	轉為地面
+The picked objects become the ground, as set above. One undo step	所選物件按以上設定變為地面。一次復原

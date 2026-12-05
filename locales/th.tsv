@@ -4949,3 +4949,56 @@ main road	สายหลัก
 give way	ให้ทาง
 never green	ไม่เคยเขียว
 green in stage	เขียวในเฟส
+Objects turned into ground:	วัตถุที่แปลงเป็นพื้นดินแล้ว:
+Turn into ground…	แปลงเป็นพื้นดิน…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	โหมด "วัตถุเป็นพื้นดิน" ของเครื่องมือภูมิประเทศกับสิ่งที่เลือก: พื้นดินมีรูปทรงตามด้านบนของมันและถูกทาสีใต้มัน
+Slope limit	จำกัดความลาด
+Stamp	แสตมป์
+Objects to ground	วัตถุเป็นพื้นดิน
+Choose a picture for the stamp first	เลือกรูปภาพสำหรับแสตมป์ก่อน
+Flatten to	ปรับระดับถึง
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	เลือกวัตถุก่อน: คลิกที่วัตถุในโหมดนี้ (Shift เพื่อเพิ่ม) หรือเลือกด้วยเครื่องมือเลือก
+Nothing to do: turn on shaping the ground or painting it	ไม่มีอะไรให้ทำ: เปิดการขึ้นรูปพื้นดินหรือการทาสี
+The picked objects have no top to take: no model, or no face that looks up	วัตถุที่เลือกไม่มีด้านบนให้ใช้: ไม่มีโมเดล หรือไม่มีหน้าที่หันขึ้น
+The objects are too large to turn into ground at once	วัตถุใหญ่เกินกว่าจะแปลงเป็นพื้นดินในครั้งเดียว
+The objects' top covers no ground	ด้านบนของวัตถุไม่ได้คลุมพื้นดินเลย
+Hill	เนิน
+Plateau	ที่ราบสูง
+Crater	หลุม
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	เนินกลมกว้างเท่าแปรง สูงที่สุดตรงกลาง; ความสูงต่ำกว่าศูนย์จะกลายเป็นแอ่ง
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	ยอดราบกว้างครึ่งแปรง ขอบลาดลงสู่พื้นดินอย่างนุ่มนวล: ขั้นบันไดหรือลานราบบนเนิน ยอดคือความสูงของพื้นดินตรงกลางบวกความสูงของแสตมป์
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	แอ่งที่ขุดลึกเท่าความสูง มีขอบยกรอบ ๆ (แอ่งบ่อน้ำ, บ่อหิน)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	รูปภาพสีเทากดลงบนพื้นดิน กว้างเท่าแปรง: สีขาวคือความสูงเต็ม สีดำคือไม่เปลี่ยน หมุนได้ด้วยมุม
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	ลากแปรง: พื้นดินที่ชันกว่าความลาดที่ตั้งไว้จะทรุดลงจนเท่ากัน ด้านบนลดลงขณะที่ตีนลาดถูกเติม เหมือนดินร่วน กดค้างนานขึ้นเพื่อผลมากขึ้น
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	คลิกเพื่อกดรูปทรงกว้างเท่าแปรงลงบนพื้นดิน: เนิน ที่ราบสูง หลุม หรือรูปภาพสีเทา แต่ละคลิกเลิกทำได้หนึ่งขั้น
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	แปลงวัตถุเป็นพื้นดิน: คลิกที่วัตถุ (Shift เพื่อเพิ่ม) หรือเลือกด้วยเครื่องมือเลือก พื้นดินมีรูปทรงตามด้านบนของวัตถุและถูกทาสีด้วยชั้นพื้นดินใต้วัตถุ; ลบวัตถุออกได้
+Steepest slope	ความลาดชันสูงสุด
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	ความชันสูงสุดที่พื้นดินใต้แปรงจะอยู่ได้; พื้นดินที่ชันกว่าจะทรุดลงมาเท่านี้ 30° คือดินร่วน, 45° ดินแน่น, 15° ตลิ่งลาดเล็กน้อย
+Embankment sides	ลาดคันทาง
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	เปิด: พื้นทางราบในแนวขวาง และลาดด้านข้างลงไป (ถมดิน) หรือขึ้นไป (ตัดดิน) ตามความลาดที่ตั้งไว้จนบรรจบพื้นดิน ไม่ว่าจะไกลแค่ไหน ปิด: พื้นดินค่อย ๆ กลับคืนที่ขอบแปรง
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	ความลาดของลาดข้าง: 33.7° คือ 1 : 1.5 ที่ใช้ทั่วไปกับคันทาง, 26.6° คือ 1 : 2
+Pick a height	เก็บความสูง
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	คลิกปุ่มนี้ แล้วคลิกพื้นดินในมุมมอง: ปรับระดับจะปรับไปที่ความสูงตรงนั้น (Esc ยกเลิก)
+Click the ground whose height to take	คลิกพื้นดินที่จะเก็บความสูง
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	แสตมป์ยกพื้นดินได้สูงสุดเท่าไร (ต่ำกว่าศูนย์คือขุด) ยอดที่ราบสูงสูงกว่าพื้นดินตรงกลางเท่านี้; หลุมขุดลึกเท่านี้
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	รูปภาพสีเทา (PNG, TIFF, BMP, JPEG): สีขาวคือความสูงเต็ม สีดำคือไม่เปลี่ยน; ภาพ 16-bit ให้พื้นดินเรียบที่สุด
+The picture turned anticlockwise; the square it fills is drawn on the ground	การหมุนรูปภาพทวนเข็มนาฬิกา; สี่เหลี่ยมที่รูปภาพครอบคลุมจะแสดงบนพื้นดิน
+The line over the ground shows the shape the next click leaves.	เส้นเหนือพื้นดินแสดงรูปทรงที่การคลิกครั้งถัดไปจะทิ้งไว้
+A picture for the stamp	รูปภาพสำหรับแสตมป์
+Objects picked:	วัตถุที่เลือก:
+Shape the ground	ขึ้นรูปพื้นดิน
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	พื้นดินใต้วัตถุจะสูงเท่าด้านบนของวัตถุ (หน้าที่หันขึ้น) และรอบ ๆ จะค่อย ๆ กลับสู่ความสูงเดิม
+Height offset	ระยะเลื่อนความสูง
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	บวกเพิ่มกับความสูงของด้านบน: ต่ำกว่าศูนย์เล็กน้อยจะทำให้พื้นผิวของวัตถุที่ยังคงอยู่โผล่เหนือพื้นดิน
+Blend width	ความกว้างการผสาน
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	ระยะรอบวัตถุที่พื้นดินค่อย ๆ เปลี่ยนจากขอบวัตถุกลับสู่ความสูงเดิม (0: เป็นขั้นที่ขอบ)
+Paint the ground	ทาสีพื้นดิน
+The ground under the objects is painted with the ground layer chosen	พื้นดินใต้วัตถุจะถูกทาสีด้วยชั้นพื้นดินที่เลือก
+Material	วัสดุ
+One of the map's ground layers (the Paint tool adds more)	หนึ่งในชั้นพื้นดินของแผนที่ (เครื่องมือระบายสีเพิ่มได้อีก)
+Paint edge	ขอบสี
+How far out the paint fades round the objects' edge (0: a sharp edge)	ระยะที่สีจางลงรอบขอบวัตถุ (0: ขอบคม)
+Remove the objects afterwards	ลบวัตถุภายหลัง
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	เปิด: วัตถุจะถูกลบเมื่อพื้นดินได้รูปทรงของวัตถุแล้ว ปิด: วัตถุอยู่ที่เดิม (วัตถุที่ตั้งบนพื้นดินคงความสูงไว้)
+Turn into ground	แปลงเป็นพื้นดิน
+The picked objects become the ground, as set above. One undo step	วัตถุที่เลือกกลายเป็นพื้นดินตามที่ตั้งไว้ด้านบน เลิกทำได้หนึ่งขั้น

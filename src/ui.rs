@@ -183,6 +183,8 @@ pub enum Action {
     BuildRoad,
     /// Tilt selected objects to match the nearest object or spline surface underneath.
     LeanToSurface,
+    /// The selected objects turned into ground (the Terrain tool's Objects to ground).
+    ObjectsToGround,
     /// Move the camera over this point (the overview map).
     LookAt(glam::DVec2),
     AddGroundTexture(String),
@@ -652,6 +654,7 @@ mod dialogs;
 mod editor_view;
 mod left_panel;
 mod right_panel;
+mod terrain_more;
 mod welcome;
 pub use dialogs::*;
 pub use editor_view::*;

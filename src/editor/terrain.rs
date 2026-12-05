@@ -72,9 +72,16 @@ impl Editor {
             let n = (c.length / 4.0).ceil().max(1.0) as usize;
             (0..=n).map(move |i| c.point_at(c.length * i as f64 / n as f64).truncate())
         }).collect();
-        self.touch_around(&pts, half + 12.0);
+        // (embankment sides reach out as far as their slope takes them to the ground)
+        let rise = (self.terrain_x.embank_slope as f64).clamp(1.0, 89.0).to_radians().tan();
+        let embank = self.terrain_x.embank;
+        self.touch_around(&pts, if embank { half + 12.0 + crate::terrain_shape::embank_reach(rise) } else { half + 12.0 });
         let Some(doc) = self.doc.as_mut() else { return 0 };
-        conform_ground(doc, &curves, half);
+        if embank {
+            super::terrain_tools::embank_ground(doc, &curves, half, rise);
+        } else {
+            conform_ground(doc, &curves, half);
+        }
         self.history.commit();
         self.toast(tr("The ground follows the spline", "Земля повторяет сплайн"));
         curves.len()
@@ -129,8 +136,9 @@ impl Editor {
                     // (towards a fixed pattern of rolls, the same wherever the brush goes, so
                     // holding it longer shapes them more and does not make noise of noise)
                     TerrainMode::Roughen => h + rolls(p) * strength * 3.0 * dt * w,
-                    // (clicked from end to end, not brushed)
-                    TerrainMode::Ramp | TerrainMode::AlongSpline => h,
+                    // (clicked from end to end, or clicked, not brushed; the slope limit has a
+                    // brush of its own)
+                    TerrainMode::Ramp | TerrainMode::AlongSpline | TerrainMode::Stamp | TerrainMode::FromObjects | TerrainMode::SlopeLimit => h,
                     TerrainMode::ToSurface => crate::ed_surface::lowest_surface(&cover, p, h, surface_offset).map(|z| z - 0.12 + surface_offset).unwrap_or(h),
                     // (dug towards the bed, never filled; the banks ease out with the brush's rim)
                     TerrainMode::Water => {
@@ -274,9 +282,14 @@ impl Editor {
     /// `b`, as wide as the brush (fully within 60 % of its radius, easing out to its rim);
     /// one undo step. Its gradient (%).
     pub fn ramp(&mut self, a: DVec3, b: DVec3) -> f64 {
-        let Some(doc) = self.doc.as_mut() else { return 0.0 };
         let r = self.brush_radius as f64;
         let core = r * 0.6;
+        // (with embankment sides the ramp's bed is the brush's core, and its sides go out at
+        // their slope until they meet the ground, as far as that is)
+        let rise = (self.terrain_x.embank_slope as f64).clamp(1.0, 89.0).to_radians().tan();
+        let embank = self.terrain_x.embank;
+        let r = if embank { core + crate::terrain_shape::embank_reach(rise) } else { r };
+        let Some(doc) = self.doc.as_mut() else { return 0.0 };
         let (a2, b2) = (a.truncate(), b.truncate());
         let len = (b2 - a2).length();
         let cell = tile_size() / (TERRAIN_SAMPLES - 1) as f64;
@@ -294,6 +307,10 @@ impl Editor {
                 }
                 let Some(h) = world_sample(doc, gx, gy, n) else { continue };
                 let target = a.z + (b.z - a.z) * t;
+                if embank {
+                    changes.push((gx, gy, crate::terrain_shape::embanked(h as f64, d, target, core, rise) as f32));
+                    continue;
+                }
                 let w = if d <= core {
                     1.0
                 } else {

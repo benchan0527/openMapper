@@ -113,6 +113,8 @@ pub enum Do {
     OntoRoad,
     OffRoad,
     LevelUnder,
+    /// The Terrain tool's Objects to ground, on the selection.
+    ToGround,
     CrossingEditor,
     Reveal(String),
     // a road
@@ -179,6 +181,7 @@ impl Do {
             Do::OffRoad => Icon::LinkOff,
             Do::ResetScale => Icon::Scale,
             Do::LevelUnder | Do::Level(_) => Icon::Flatten,
+            Do::ToGround => Icon::Ground,
             Do::CrossingEditor => Icon::Crossing,
             Do::Reveal(_) => Icon::Folder,
             Do::Reverse => Icon::Reverse,
@@ -238,6 +241,7 @@ impl Do {
             Do::OntoRoad => tr("Put on the nearest road", "Поставить на ближайшую дорогу").into(),
             Do::OffRoad => tr("Detach from the spline", "Отделить от сплайна").into(),
             Do::LevelUnder => tr("Level the ground under it", "Выровнять землю под ним").into(),
+            Do::ToGround => tr("Turn into ground…", "Превратить в землю…").into(),
             Do::CrossingEditor => tr("Crossing editor…", "Редактор перекрёстка…").into(),
             Do::Reveal(_) => tr("Open its folder", "Открыть его папку").into(),
             Do::WholeRoad => tr("The whole road", "Всю дорогу").into(),
@@ -329,6 +333,7 @@ impl Do {
             Do::OntoRoad => tr("It becomes part of the nearest road's objects and follows the road from then on", "Становится объектом ближайшей дороги и дальше следует за ней"),
             Do::OffRoad => tr("It becomes a free object where it stands. A row of several copies becomes one object; an object at an absolute height keeps the height above the ground there.", "Он становится свободным объектом там, где стоит. Ряд из нескольких копий станет одним объектом; объект с абсолютной высотой сохранит высоту над землёй там."),
             Do::LevelUnder => tr("The ground under it made level with its foot, blending in 3 m round it (a house on a slope)", "Земля под ним: ровно на уровне основания, с плавным переходом 3 м вокруг (дом на склоне)"),
+            Do::ToGround => tr("The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it", "Режим «Объекты в землю» инструмента «Рельеф» для выделенного: земля принимает форму его верха и красится под ним"),
             Do::CrossingEditor => tr("The paths of a crossing or junction object, its blocking and its traffic light program, edited on the map", "Пути объекта перекрёстка, блокировки и программа светофора правятся на карте"),
             Do::Reveal(_) => tr("Its file shown in the file manager", "Его файл показывается в файловом менеджере"),
             Do::WholeRoad => tr("Every piece linked on from this one (or double-click the road)", "Все куски, связанные с этим (или двойной клик по дороге)"),
@@ -530,6 +535,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                     v.push(ok(Do::OntoRoad));
                 }
                 v.push(on(Do::LevelUnder, unless(!f.tree && !f.hanging, tr("Not under a tree or a hanging object", "Не под деревом и не под подвешенным объектом"))));
+                v.push(ok(Do::ToGround));
             } else {
                 v.push(Item::Sub(tr("Replace with", "Заменить на"), Icon::Swap, tr("Another object in its place: search the catalogue", "Другой объект на его место: поиск по каталогу"), vec![Item::Panel(Panel::Replace(f.category.unwrap_or(Category::Objects)))]));
                 v.push(ok(Do::LeanSurface));
@@ -593,6 +599,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             if f.objects > 0 {
                 v.push(Item::Sub(tr("Align", "Выровнять"), Icon::LineUp, tr("Turn, lean and line up", "Повернуть, наклонить и выстроить"), align_many(f)));
                 v.push(Item::Sub(tr("Replace with", "Заменить на"), Icon::Swap, tr("Another object in its place: search the catalogue", "Другой объект на его место: поиск по каталогу"), vec![Item::Panel(Panel::Replace(Category::Objects))]));
+                v.push(ok(Do::ToGround));
             }
             if f.splines > 0 {
                 let mut roads = vec![ok(Do::Reverse), ok(Do::LayOnGround), on(Do::EvenSlope, unless(f.splines > 1, tr("Needs two or more roads in one chain", "Нужны две или больше дорог одной цепочкой"))), ok(Do::CompleteTo), ok(Do::PolygonFromSplines)];

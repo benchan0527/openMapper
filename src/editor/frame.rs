@@ -90,6 +90,10 @@ impl Editor {
                 }
             }
             Tool::Objects => self.plan_object(assets, _lib),
+            // (Objects to ground picks objects with a click)
+            Tool::Terrain if self.terrain_mode == TerrainMode::FromObjects && self.drag == Drag::None => {
+                self.hover = self.pick(assets, o, d, g).filter(|s| !matches!(s, Sel::Spline(..)));
+            }
             _ => {}
         }
     }
@@ -192,6 +196,7 @@ impl Editor {
         let Some(c) = self.cursor else { return };
         match self.drag {
             Drag::Brush => match self.tool {
+                Tool::Terrain if self.terrain_mode == TerrainMode::SlopeLimit => self.brush_slopes(assets, c.truncate(), dt),
                 Tool::Terrain => self.brush_terrain(assets, c.truncate(), dt),
                 Tool::Paint => self.brush_paint(c.truncate(), dt),
                 Tool::Objects => self.brush_plants(assets, c.truncate(), dt),

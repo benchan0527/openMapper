@@ -4947,3 +4947,56 @@ main road	Hauptstraße
 give way	Vorfahrt gewähren
 never green	nie grün
 green in stage	grün in Phase
+Objects turned into ground:	In Boden verwandelte Objekte:
+Turn into ground…	In Boden verwandeln…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	„Objekte zu Boden“ des Gelände-Werkzeugs für die Auswahl: Der Boden nimmt die Form ihrer Oberseite an und wird darunter bemalt
+Slope limit	Neigungsgrenze
+Stamp	Stempel
+Objects to ground	Objekte zu Boden
+Choose a picture for the stamp first	Zuerst ein Bild für den Stempel wählen
+Flatten to	Einebnen auf
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Zuerst die Objekte wählen: in diesem Modus anklicken (Umschalt fügt weitere hinzu) oder mit dem Auswahl-Werkzeug auswählen
+Nothing to do: turn on shaping the ground or painting it	Nichts zu tun: Boden formen oder Boden bemalen einschalten
+The picked objects have no top to take: no model, or no face that looks up	Die gewählten Objekte haben keine Oberseite: kein Modell oder keine nach oben zeigende Fläche
+The objects are too large to turn into ground at once	Die Objekte sind zu groß, um sie auf einmal in Boden zu verwandeln
+The objects' top covers no ground	Die Oberseite der Objekte liegt über keinem Boden
+Hill	Hügel
+Plateau	Plateau
+Crater	Krater
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Ein runder Hügel so breit wie der Pinsel, in der Mitte am höchsten; eine Höhe unter null ergibt eine Mulde
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Eine ebene Fläche über die halbe Pinselbreite, deren Seiten sanft zum Boden abfallen: eine Terrasse oder ein ebener Hof am Hang. Die Fläche liegt auf der Bodenhöhe in der Mitte plus der Stempelhöhe
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Eine Mulde, so tief gegraben wie die Höhe, mit einem erhöhten Rand ringsum (Teichmulde, Steinbruch)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Ein Graustufenbild, so breit wie der Pinsel in den Boden gedrückt: Weiß ist die volle Höhe, Schwarz keine. Mit dem Winkel drehen
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Den Pinsel ziehen: Boden, der steiler als die eingestellte Neigung ist, sackt auf sie ab – oben trägt er sich ab, unten füllt er sich auf, wie lockere Erde. Länger halten für mehr Wirkung
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Klicken, um eine Form so breit wie der Pinsel in den Boden zu drücken: Hügel, Plateau, Krater oder Graustufenbild. Jeder Klick ist ein Rückgängig-Schritt
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Objekte in Boden verwandeln: anklicken (Umschalt fügt weitere hinzu) oder mit dem Auswahl-Werkzeug auswählen. Der Boden nimmt die Form ihrer Oberseite an und wird darunter mit einer Bodenebene bemalt; die Objekte können entfernt werden
+Steepest slope	Größte Neigung
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Die größte Neigung, die der Boden unter dem Pinsel haben darf; steilerer Boden sackt auf sie ab. 30° ist lockere Erde, 45° fester Boden, 15° eine sanfte Böschung
+Embankment sides	Böschungen
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Ein: Das Bett ist quer eben, und seine Seiten fallen (Damm) oder steigen (Einschnitt) mit der eingestellten Neigung, bis sie den Boden treffen, egal wie weit. Aus: Der Boden geht über den Pinselrand sanft zurück
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Neigung der Böschungen: 33,7° ist das übliche 1 : 1,5 eines Straßendamms, 26,6° ist 1 : 2
+Pick a height	Höhe aufnehmen
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Hierauf klicken, dann auf den Boden in der Ansicht: Einebnen übernimmt die Höhe dort (Esc bricht ab)
+Click the ground whose height to take	Auf den Boden klicken, dessen Höhe übernommen werden soll
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Wie hoch der Stempel den Boden an der höchsten Stelle anhebt (unter null gräbt er). Die Fläche eines Plateaus liegt so viel über dem Boden in seiner Mitte; ein Krater wird so tief gegraben
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Ein Graustufenbild (PNG, TIFF, BMP, JPEG): Weiß ist die volle Höhe, Schwarz keine; ein 16-bit-Bild ergibt den glattesten Boden
+The picture turned anticlockwise; the square it fills is drawn on the ground	Das Bild gegen den Uhrzeigersinn gedreht; das Quadrat, das es füllt, wird auf den Boden gezeichnet
+The line over the ground shows the shape the next click leaves.	Die Linie über dem Boden zeigt die Form, die der nächste Klick hinterlässt.
+A picture for the stamp	Ein Bild für den Stempel
+Objects picked:	Gewählte Objekte:
+Shape the ground	Boden formen
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Der Boden unter den Objekten nimmt die Höhe ihrer Oberseite an (der nach oben zeigenden Flächen) und geht ringsum sanft auf seine eigene Höhe zurück
+Height offset	Höhenversatz
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Wird zur Höhe der Oberseite addiert: etwas unter null hält die Oberfläche eines stehenbleibenden Objekts über dem Boden sichtbar
+Blend width	Übergangsbreite
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Wie weit um die Objekte herum der Boden von ihrem Rand auf seine eigene Höhe zurückgeht (0: eine Stufe am Rand)
+Paint the ground	Boden bemalen
+The ground under the objects is painted with the ground layer chosen	Der Boden unter den Objekten wird mit der gewählten Bodenebene bemalt
+Material	Material
+One of the map's ground layers (the Paint tool adds more)	Eine der Bodenebenen der Karte (das Mal-Werkzeug fügt weitere hinzu)
+Paint edge	Malrand
+How far out the paint fades round the objects' edge (0: a sharp edge)	Wie weit die Farbe um den Rand der Objekte ausläuft (0: eine scharfe Kante)
+Remove the objects afterwards	Objekte danach entfernen
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Ein: Die Objekte verschwinden, sobald der Boden ihre Form hat. Aus: Sie bleiben, wo sie sind (eines, das auf dem Boden steht, behält seine Höhe)
+Turn into ground	In Boden verwandeln
+The picked objects become the ground, as set above. One undo step	Die gewählten Objekte werden zum Boden, wie oben eingestellt. Ein Rückgängig-Schritt

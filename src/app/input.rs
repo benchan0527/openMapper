@@ -368,7 +368,7 @@ impl App {
     }
 
     pub(super) fn ed_has_pending(&self) -> bool {
-        self.ed.selected.is_some() || !self.ed.plant_outline.is_empty() || self.ed.ramp_start.is_some()
+        self.ed.selected.is_some() || !self.ed.plant_outline.is_empty() || self.ed.ramp_start.is_some() || self.ed.terrain_x.picking_height
     }
 
     /// The camera moves like a fly-through (Unity / Unreal) rather than over a map.

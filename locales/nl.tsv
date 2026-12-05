@@ -4950,3 +4950,56 @@ main road	hoofdweg
 give way	voorrang geven
 never green	nooit groen
 green in stage	groen in fase
+Objects turned into ground:	Objecten omgezet in grond:
+Turn into ground…	Omzetten in grond…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Objecten naar grond van het gereedschap Terrein, op de selectie: de grond neemt de vorm van de bovenkant aan en wordt eronder geverfd
+Slope limit	Hellingsgrens
+Stamp	Stempel
+Objects to ground	Objecten naar grond
+Choose a picture for the stamp first	Kies eerst een afbeelding voor de stempel
+Flatten to	Egaliseren tot
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Kies eerst de objecten: klik erop in deze modus (Shift voegt meer toe) of selecteer ze met het gereedschap Selecteren
+Nothing to do: turn on shaping the ground or painting it	Niets te doen: zet het vormen of het verven van de grond aan
+The picked objects have no top to take: no model, or no face that looks up	De gekozen objecten hebben geen bovenkant: geen model, of geen vlak dat naar boven kijkt
+The objects are too large to turn into ground at once	De objecten zijn te groot om in één keer in grond om te zetten
+The objects' top covers no ground	De bovenkant van de objecten bedekt geen grond
+Hill	Heuvel
+Plateau	Plateau
+Crater	Krater
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Een ronde heuvel zo breed als de kwast, het hoogst in het midden; een hoogte onder nul maakt een kuil
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Een vlakke top over de halve kwast, met zijkanten die zacht aflopen naar de grond: een terras of een vlak erf op een helling. De top ligt op de grondhoogte in het midden plus de hoogte van de stempel
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Een kom zo diep als de hoogte, met een verhoogde rand eromheen (de kuil van een vijver, een groeve)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Een grijze afbeelding in de grond gedrukt, zo breed als de kwast: wit is de volle hoogte, zwart niets. Draai haar met de hoek
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Sleep de kwast: grond die steiler is dan de ingestelde helling zakt daartoe in; de top zakt en de voet vult zich, zoals bij losse aarde. Langer vasthouden voor meer
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Klik om een vorm zo breed als de kwast in de grond te drukken: een heuvel, een plateau, een krater of een grijze afbeelding. Elke klik is één stap ongedaan maken
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Objecten omzetten in grond: klik erop (Shift voegt meer toe) of selecteer ze met het gereedschap Selecteren. De grond neemt de vorm van hun bovenkant aan en wordt eronder geverfd met een grondlaag; de objecten kunnen verdwijnen
+Steepest slope	Steilste helling
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Hoe steil de grond onder de kwast mag staan; steilere grond zakt hiertoe in. 30° is losse aarde, 45° vaste grond, 15° een flauw talud
+Embankment sides	Taluds
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Aan: de bedding is dwars vlak en de taluds lopen omlaag (ophoging) of omhoog (ingraving) met de ingestelde helling tot ze de grond raken, hoe ver dat ook is. Uit: de grond loopt zacht terug over de rand van de kwast
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Helling van de taluds: 33,7° is de gebruikelijke 1 : 1,5 van een wegophoging, 26,6° is 1 : 2
+Pick a height	Hoogte kiezen
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Klik hierop en dan op de grond in het beeld: Egaliseren egaliseert tot de hoogte daar (Esc annuleert)
+Click the ground whose height to take	Klik op de grond waarvan je de hoogte wilt nemen
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Hoe hoog de stempel de grond op het hoogste punt verhoogt (onder nul graaft hij). De top van een plateau ligt zoveel boven de grond in het midden; een krater wordt zo diep gegraven
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Een grijze afbeelding (PNG, TIFF, BMP, JPEG): wit is de volle hoogte, zwart niets; een 16-bit afbeelding geeft de gladste grond
+The picture turned anticlockwise; the square it fills is drawn on the ground	De afbeelding tegen de klok in gedraaid; het vierkant dat ze vult wordt op de grond getekend
+The line over the ground shows the shape the next click leaves.	De lijn boven de grond toont de vorm die de volgende klik achterlaat.
+A picture for the stamp	Een afbeelding voor de stempel
+Objects picked:	Gekozen objecten:
+Shape the ground	Grond vormen
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	De grond onder de objecten krijgt de hoogte van hun bovenkant (de vlakken die naar boven kijken) en loopt eromheen zacht terug naar zijn eigen hoogte
+Height offset	Hoogteverschuiving
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Opgeteld bij de hoogte van de bovenkant: iets onder nul houdt het oppervlak van een object dat blijft staan zichtbaar boven de grond
+Blend width	Overgangsbreedte
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Hoe ver rond de objecten de grond van hun rand zacht terugloopt naar zijn eigen hoogte (0: een trede aan de rand)
+Paint the ground	Grond verven
+The ground under the objects is painted with the ground layer chosen	De grond onder de objecten wordt geverfd met de gekozen grondlaag
+Material	Materiaal
+One of the map's ground layers (the Paint tool adds more)	Een van de grondlagen van de kaart (het gereedschap Verven voegt er meer toe)
+Paint edge	Verfrand
+How far out the paint fades round the objects' edge (0: a sharp edge)	Hoe ver de verf rond de rand van de objecten uitvloeit (0: een scherpe rand)
+Remove the objects afterwards	Objecten daarna verwijderen
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Aan: de objecten verdwijnen zodra de grond hun vorm heeft. Uit: ze blijven waar ze zijn (een object dat op de grond staat houdt zijn hoogte)
+Turn into ground	Omzetten in grond
+The picked objects become the ground, as set above. One undo step	De gekozen objecten worden grond, zoals hierboven ingesteld. Eén stap ongedaan maken

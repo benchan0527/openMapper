@@ -4949,3 +4949,56 @@ main road	huvudväg
 give way	lämnar företräde
 never green	aldrig grönt
 green in stage	grönt i fas
+Objects turned into ground:	Objekt omvandlade till mark:
+Turn into ground…	Gör om till mark…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Terräng-verktygets Objekt till mark, på det markerade: marken tar formen av dess ovansida och målas under det
+Slope limit	Lutningsgräns
+Stamp	Stämpel
+Objects to ground	Objekt till mark
+Choose a picture for the stamp first	Välj först en bild för stämpeln
+Flatten to	Jämna ut till
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Välj objekten först: klicka på dem i detta läge (Shift lägger till fler) eller markera dem med Markera-verktyget
+Nothing to do: turn on shaping the ground or painting it	Inget att göra: slå på formning eller målning av marken
+The picked objects have no top to take: no model, or no face that looks up	De valda objekten har ingen ovansida att ta: ingen modell, eller ingen yta som pekar uppåt
+The objects are too large to turn into ground at once	Objekten är för stora för att göras om till mark på en gång
+The objects' top covers no ground	Objektens ovansida täcker ingen mark
+Hill	Kulle
+Plateau	Platå
+Crater	Krater
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	En rund kulle lika bred som penseln, högst i mitten; en höjd under noll gör en sänka
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	En plan topp över halva penseln, med sidor som sluttar mjukt ner mot marken: en terrass eller en plan gård i en sluttning. Toppen ligger på markens höjd i mitten plus stämpelns höjd
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	En skål grävd lika djup som höjden, med en upphöjd kant runt om (en dammgrop, ett stenbrott)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	En grå bild som pressas in i marken, lika bred som penseln: vitt är full höjd, svart ingen. Vrid den med vinkeln
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Dra penseln: mark som är brantare än den inställda lutningen sjunker ihop till den; toppen sänks medan foten fylls upp, som lös jord gör. Håll längre för mer
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Klicka för att trycka in en form lika bred som penseln i marken: en kulle, en platå, en krater eller en grå bild. Varje klick är ett ångra-steg
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Gör om objekt till mark: klicka på dem (Shift lägger till fler) eller markera dem med Markera-verktyget. Marken tar formen av deras ovansida och målas med ett marklager under dem; objekten kan tas bort
+Steepest slope	Brantaste lutning
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Hur brant marken under penseln får stå; brantare mark sjunker ihop till detta. 30° är lös jord, 45° fast mark, 15° en svag slänt
+Embankment sides	Slänter
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	På: bädden är plan tvärs över och slänterna går ner (bank) eller upp (skärning) med den inställda lutningen tills de möter marken, hur långt det än är. Av: marken återgår mjukt vid penselns kant
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Slänternas lutning: 33,7° är den vanliga 1 : 1,5 för en vägbank, 26,6° är 1 : 2
+Pick a height	Hämta höjd
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Klicka här och sedan på marken i vyn: Jämna ut jämnar till höjden där (Esc avbryter)
+Click the ground whose height to take	Klicka på marken vars höjd ska hämtas
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Hur högt stämpeln höjer marken som mest (under noll gräver den). En platås topp ligger så mycket över marken i mitten; en krater grävs så djup
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	En grå bild (PNG, TIFF, BMP, JPEG): vitt är full höjd, svart ingen; en bild i 16-bit ger jämnast mark
+The picture turned anticlockwise; the square it fills is drawn on the ground	Bilden vriden moturs; kvadraten den fyller ritas på marken
+The line over the ground shows the shape the next click leaves.	Linjen över marken visar formen som nästa klick lämnar.
+A picture for the stamp	En bild för stämpeln
+Objects picked:	Valda objekt:
+Shape the ground	Forma marken
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Marken under objekten får höjden av deras ovansida (ytorna som pekar uppåt) och återgår runt dem mjukt till sin egen höjd
+Height offset	Höjdförskjutning
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Läggs till ovansidans höjd: lite under noll låter ytan på ett objekt som står kvar synas över marken
+Blend width	Övergångsbredd
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Hur långt runt objekten marken återgår mjukt från deras kant till sin egen höjd (0: ett steg vid kanten)
+Paint the ground	Måla marken
+The ground under the objects is painted with the ground layer chosen	Marken under objekten målas med det valda marklagret
+Material	Material
+One of the map's ground layers (the Paint tool adds more)	Ett av kartans marklager (Måla-verktyget lägger till fler)
+Paint edge	Målningskant
+How far out the paint fades round the objects' edge (0: a sharp edge)	Hur långt ut färgen tonar bort runt objektens kant (0: en skarp kant)
+Remove the objects afterwards	Ta bort objekten efteråt
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	På: objekten försvinner när marken har fått deras form. Av: de stannar där de är (ett som står på marken behåller sin höjd)
+Turn into ground	Gör om till mark
+The picked objects become the ground, as set above. One undo step	De valda objekten blir mark, enligt inställningarna ovan. Ett ångra-steg

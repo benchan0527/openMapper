@@ -591,6 +591,7 @@ pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
             TerrainMode::Water => tr("Paint a lake or a river: the ground is dug to a bed under the water's level (where you start the stroke, or the tile's water) and the tile gets water at that level. Water in OMSI is one level for a whole tile: another low place on the same tile shows it too", "Рисуйте озеро или реку: земля копается до дна под уровнем воды (там, где начали мазок, или водой тайла), и тайл получает воду на этом уровне. Вода в OMSI одного уровня на весь тайл: другое низкое место на том же тайле тоже её покажет"),
             TerrainMode::Ramp => tr("Click where it starts, then where it ends: the ground between becomes one even slope as wide as the brush (an embankment, a ramp, a level bed)", "Клик в начале, затем в конце: земля между ними станет ровным склоном шириной с кисть (насыпь, пандус, ровное полотно)"),
             TerrainMode::AlongSpline => tr("Click a spline: the ground under it, as wide as the brush either side, is brought to the spline's height, and the pieces joined to it come with it", "Клик по сплайну: земля под ним, шириной с кисть в обе стороны, приводится к его высоте, и соединённые с ним куски тоже"),
+            TerrainMode::SlopeLimit | TerrainMode::Stamp | TerrainMode::FromObjects => super::terrain_more::mode_help(m).unwrap_or_default(),
             TerrainMode::ToSurface => tr("Drag the brush: where an object or a spline covers the ground, it is brought to just under the lowest of them. Ground that was higher is lowered, so it never stands above them. A place with neither, and everything outside the brush, stays as it is.", "Проведите кисть: где объект или сплайн закрывает землю, она становится чуть ниже самого низкого из них. Более высокая земля опускается и не выступает над ними. Где их нет, и за пределами кисти, земля не меняется."),
         };
         help(st, &r, h);
@@ -609,7 +610,7 @@ pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
             }
         }
     }
-    if matches!(ed.terrain_mode, TerrainMode::Raise | TerrainMode::Smooth | TerrainMode::Flatten | TerrainMode::Roughen) {
+    if matches!(ed.terrain_mode, TerrainMode::Raise | TerrainMode::Smooth | TerrainMode::Flatten | TerrainMode::Roughen | TerrainMode::SlopeLimit) {
         let r = check(ui, &mut ed.keep_ground_under_roads, tr("Keep the ground under roads", "Держать землю под дорогами"));
         help(st, &r, tr("On: the brush does not raise the ground through a road. Off: it shapes the ground under and beside roads as freely as anywhere else", "Включено: кисть не поднимает землю сквозь дорогу. Выключено: земля под дорогами и рядом с ними меняется так же свободно, как и везде"));
     }
@@ -642,6 +643,7 @@ pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
             }
         });
     }
+    super::terrain_more::options(ui, st, ed, actions);
     let water_by_hand = ed.terrain_mode == TerrainMode::Water && ed.water_shape != WaterShape::Brush;
     if ed.terrain_mode == TerrainMode::Water {
         ui.horizontal(|ui| {
@@ -680,13 +682,16 @@ pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
     if water_by_hand {
         return st.heightmap.panel(ui, ed);
     }
-    ui.add_space(6.0);
-    ui.label(RichText::new(tr("Brush", "Кисть")).strong());
-    if ed.terrain_mode == TerrainMode::AlongSpline {
-        ui.label(tr("Size", "Размер"));
-        ui.add(egui::Slider::new(&mut ed.brush_radius, 3.0..=150.0).suffix(" m").logarithmic(true));
-    } else {
-        brush_grid(ui, ed);
+    // (objects to ground has no brush; a click of the stamp or along a spline has no strength)
+    if ed.terrain_mode != TerrainMode::FromObjects {
+        ui.add_space(6.0);
+        ui.label(RichText::new(tr("Brush", "Кисть")).strong());
+        if matches!(ed.terrain_mode, TerrainMode::AlongSpline | TerrainMode::Stamp) {
+            ui.label(tr("Size", "Размер"));
+            ui.add(egui::Slider::new(&mut ed.brush_radius, 3.0..=150.0).suffix(" m").logarithmic(true));
+        } else {
+            brush_grid(ui, ed);
+        }
     }
     ui.add_space(6.0);
     if ui.button(icons::labelled(Icon::Terrain, tr("Flatten the whole terrain", "Убрать рельеф со всей карты"))).on_hover_text(tr("Every tile's ground levelled to the map's mean height; the roads, the AI paths and the junctions follow it. One undo step brings the relief back. (The satellite picture: View > Satellite overlay.)", "Земля всех тайлов выравнивается до средней высоты карты; дороги, пути ИИ и перекрёстки подстраиваются. Один шаг отмены вернёт рельеф. (Спутниковая картинка: Вид > Спутниковая подложка.)")).clicked() {

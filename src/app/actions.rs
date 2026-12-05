@@ -1513,6 +1513,15 @@ impl App {
                     }
                 }
             }
+            Action::ObjectsToGround => {
+                if let Some(assets) = self.assets.as_mut() {
+                    match self.ed.objects_to_ground(assets) {
+                        Ok((n, _)) => self.ed.toast(format!("{} {n}", tr("Objects turned into ground:", "Объектов превращено в землю:"))),
+                        Err(e) if !e.is_empty() => self.ed.toast(e),
+                        Err(_) => {}
+                    }
+                }
+            }
             Action::FlattenTerrain => {
                 let n = self.ed.flatten_terrain();
                 self.ed.toast(format!("{} {n}", tr("Terrain flattened; splines laid on it:", "Рельеф убран; сплайнов уложено:")));
