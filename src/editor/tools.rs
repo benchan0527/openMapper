@@ -112,6 +112,11 @@ impl Editor {
             self.make_water();
             return;
         }
+        if self.acts_as() == Tool::Roads && self.multi.on && self.multi.drawing() {
+            self.plan_road(assets);
+            self.multi_click(assets);
+            return;
+        }
         if self.acts_as() == Tool::Roads && self.road_start.is_some() {
             self.plan_road(assets);
             self.road_click(assets, lib);

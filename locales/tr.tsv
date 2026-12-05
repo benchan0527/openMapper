@@ -4949,3 +4949,82 @@ main road	ana yol
 give way	yol verir
 never green	hiç yeşil yok
 green in stage	evrede yeşil
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Bir viraj, iç tarafındaki sıralar için fazla keskin: daha geniş çizin ya da sıraları yaklaştırın
+Add the spline types of the set first (pick one in the catalogue, then Add)	Önce takımın spline türlerini ekleyin (katalogdan birini seçip Ekle'ye basın)
+Splines laid side by side:	Yan yana döşenen spline'lar:
+The set leaves the map: add tiles there first	Takım haritadan çıkıyor: önce oraya karo ekleyin
+Build splines side by side	Spline'ları yan yana döşe
+Select the reference spline first, then the others	Önce referans spline'ı, sonra diğerlerini seçin
+Make parallel	Paralel yap
+No room between the reference and the farthest spline for those between	Referans ile en uzak spline arasında aradakiler için yer yok
+The reference spline is not selected	Referans spline seçili değil
+Select the reference and at least one other road that is not linked to it	Referansı ve ona bağlı olmayan en az bir başka yolu seçin
+A selected spline lies on the reference: move it to one side first	Seçili bir spline referansın üzerinde duruyor: önce onu bir yana kaydırın
+A selected spline runs across the reference, not along it	Seçili bir spline referans boyunca değil, onu enine kesiyor
+A bend of the reference is too tight for a spline that far on its inner side	Referansın bir virajı, iç tarafında o kadar uzaktaki bir spline için fazla keskin
+The spline would leave the map: add tiles there first	Spline haritadan çıkacak: önce oraya karo ekleyin
+A set needs two rows or more	Bir takım için iki veya daha fazla sıra gerekir
+The rows alone are wider than that	Yalnızca sıralar bile bundan geniş
+Multi-Spline Tool	Çoklu Spline Aracı
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Birkaç spline'ı tek seferde yan yana çizin (kaldırım, yol, tramvay yolu, kaldırım): spline türlerini aralarındaki boşluklarla soldan sağa sıralayın, sonra takımın başladığı ve gittiği yere tıklayın. Her sıra, çizilen çizginin virajlar dahil tam paraleli olarak aynı yüksekliklerde döşenir; bir yolun boştaki ucuna denk gelen uçlar ona bağlanır. Tek geri alma bütün takımı kaldırır
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Takımın başladığı ve gittiği yere tıklayın; bir yoldan devam etmek için boştaki ucundan başlayın. Shift: düz devam. Sağ tık veya Esc bitirir
+Sets kept by name	Adla saklanan takımlar
+No sets kept yet	Henüz saklı takım yok
+Kept sets…	Saklı takımlar…
+Put a set kept before in place of the one shown	Gösterilenin yerine önceden saklanmış bir takım koy
+The name the set is kept under	Takımın saklanacağı ad
+Keep this set under the name (one of that name is replaced)	Bu takımı bu adla sakla (aynı adlı takımın yerine geçer)
+Forget the set of this name	Bu adlı takımı unut
+No content folder	İçerik klasörü yok
+Set kept:	Takım saklandı:
+Set forgotten:	Takım unutuldu:
+The sets could not be written:	Takımlar yazılamadı:
+Splines from left to right across the way you draw:	Çizim yönüne dik, soldan sağa spline'lar:
+Free space between this row's edge and the edge of the row before it	Bu sıranın kenarı ile önceki sıranın kenarı arasındaki boş alan
+Distance from the centre line of the row before it to this one's	Önceki sıranın orta çizgisinden bu sıranınkine olan uzaklık
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Aynalı: sol ve sağ yer değiştirir (kaldırımın bordürü yola dönük)
+Runs against the way you draw (the other carriageway, the other track)	Çizim yönünün tersine gider (karşı taşıt yolu, diğer ray)
+One place to the left	Bir yer sola
+One place to the right	Bir yer sağa
+Make it the type chosen in the catalogue	Katalogda seçilen türe çevir
+Take this row out of the set	Bu sırayı takımdan çıkar
+Add the chosen type	Seçilen türü ekle
+Add the spline type chosen in the catalogue as a new row on the right of the set	Katalogda seçilen spline türünü takımın sağına yeni bir sıra olarak ekle
+Pick a spline type in the catalogue first	Önce katalogdan bir spline türü seçin
+Each gap is the free space from one row's edge to the next one's	Her boşluk, bir sıranın kenarından sonrakinin kenarına kadar olan boş alandır
+Each gap is the distance from one row's centre line to the next one's	Her boşluk, bir sıranın orta çizgisinden sonrakinin orta çizgisine olan uzaklıktır
+Line drawn	Çizilen çizgi
+middle of the set	takımın ortası
+row	sıra
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Fareyle çizdiğiniz çizgi: tüm takımın ortası ya da bir sıranın orta çizgisi
+Same gap for all	Hepsine aynı boşluk
+The gap to give every row	Her sıraya verilecek boşluk
+Give every row this gap	Her sıraya bu boşluğu ver
+Total width	Toplam genişlik
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Tüm takım ne kadar geniş olacak: dış kenardan dış kenara (kenarlar arası boşluklar) ya da ilk orta çizgiden sonuncusuna
+Make the gaps equal so the set is this wide	Takım bu genişlikte olsun diye boşlukları eşitle
+Width of the set:	Takımın genişliği:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Seçili diğer yollar ve spline'lar, ilk seçilenin (referansın) yanından geçtikleri kısımda onun tam paraleli olarak yeniden döşenir: elle çizilmiş kaldırımlar, raylar ve taşıt yolları hizalanır. Her biri türünü, yönünü ve bağlantılarını korur
+none (select a spline first)	yok (önce bir spline seçin)
+Reference:	Referans:
+The spline selected first stays as it is; the others line up with it	İlk seçilen spline olduğu gibi kalır; diğerleri ona göre hizalanır
+Keep distances	Mesafeleri koru
+Each stays about as far from the reference as it is now, made exactly parallel	Her biri referanstan aşağı yukarı şimdiki kadar uzakta kalır, tam paralel yapılır
+At steps	Adımlarla
+On each side, one after another at the gap given from the reference and from each other	Her iki yanda, referanstan ve birbirinden verilen boşlukla art arda
+Equal gaps	Eşit boşluklar
+The farthest on each side stays where it is; those between are spread at equal gaps	Her yandaki en uzak olan yerinde kalır; aradakiler eşit boşluklarla dağıtılır
+The gap from the reference to the first on each side, and between the next ones	Referanstan her yandaki ilkine ve sonrakiler arasındaki boşluk
+Gaps are the free space between the splines' edges	Boşluklar, spline'ların kenarları arasındaki boş alandır
+Gaps are the distances between the splines' centre lines	Boşluklar, spline'ların orta çizgileri arasındaki uzaklıklardır
+Take the reference's heights	Referansın yüksekliklerini al
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Her biri yanındaki referansın yüksekliğinde durur, referansın yan eğimi ona kadar uzatılır; kapalıyken her biri referansın ne kadar üstünde ya da altında olduğunu korur
+Show where they go	Nereye gideceklerini göster
+Draw the splines as they would be, in blue, before you make them so	Spline'ları uygulamadan önce olacakları gibi mavi çiz
+To line up:	Hizalanacaklar:
+How far each will lie right of the reference (negative: left), the way the reference runs	Her birinin referansın ne kadar sağında duracağı (eksi: solunda), referansın yönüne göre
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Seçili diğer spline'ları gösterildiği gibi referansın yanına yeniden döşe; tek geri alma onları geri getirir
+Made parallel:	Paralel yapıldı:
+Gaps measured	Boşluk ölçüsü
+edge to edge	kenardan kenara
+centre to centre	orta çizgiden orta çizgiye

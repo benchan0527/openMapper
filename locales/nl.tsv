@@ -4950,3 +4950,82 @@ main road	hoofdweg
 give way	voorrang geven
 never green	nooit groen
 green in stage	groen in fase
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Een bocht is te krap voor de rijen aan de binnenkant: teken hem ruimer of zet de rijen dichter bij elkaar
+Add the spline types of the set first (pick one in the catalogue, then Add)	Voeg eerst de splinetypes van de set toe (kies er een in de catalogus, dan Toevoegen)
+Splines laid side by side:	Splines naast elkaar gelegd:
+The set leaves the map: add tiles there first	De set gaat buiten de kaart: voeg daar eerst tegels toe
+Build splines side by side	Splines naast elkaar bouwen
+Select the reference spline first, then the others	Selecteer eerst de referentiespline, dan de andere
+Make parallel	Parallel maken
+No room between the reference and the farthest spline for those between	Geen ruimte tussen de referentie en de verste spline voor die ertussen
+The reference spline is not selected	De referentiespline is niet geselecteerd
+Select the reference and at least one other road that is not linked to it	Selecteer de referentie en minstens één andere weg die er niet mee gekoppeld is
+A selected spline lies on the reference: move it to one side first	Een geselecteerde spline ligt op de referentie: schuif hem eerst opzij
+A selected spline runs across the reference, not along it	Een geselecteerde spline loopt dwars over de referentie, niet erlangs
+A bend of the reference is too tight for a spline that far on its inner side	Een bocht van de referentie is te krap voor een spline zo ver aan de binnenkant
+The spline would leave the map: add tiles there first	De spline zou buiten de kaart gaan: voeg daar eerst tegels toe
+A set needs two rows or more	Een set heeft twee rijen of meer nodig
+The rows alone are wider than that	Alleen de rijen zijn al breder dan dat
+Multi-Spline Tool	Multi-spline-gereedschap
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Teken meerdere splines tegelijk naast elkaar (een trottoir, de weg, een tramspoor, een trottoir): zet de splinetypes van links naar rechts op een rij met de tussenruimtes ertussen, klik dan waar de set begint en waar hij heen gaat. Elke rij wordt gelegd als exacte parallel van de getekende lijn, bochten inbegrepen, op dezelfde hoogtes; uiteinden die op een vrij einde van een weg vallen, worden ermee verbonden. Eén keer ongedaan maken haalt een hele set weg
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Klik waar de set begint en waar hij heen gaat; begin op het vrije einde van een weg om daar verder te gaan. Shift: rechtdoor. Rechtsklik of Esc stopt
+Sets kept by name	Sets bewaard onder een naam
+No sets kept yet	Nog geen sets bewaard
+Kept sets…	Bewaarde sets…
+Put a set kept before in place of the one shown	Een eerder bewaarde set in de plaats van de getoonde zetten
+The name the set is kept under	De naam waaronder de set wordt bewaard
+Keep this set under the name (one of that name is replaced)	Deze set onder de naam bewaren (een set met die naam wordt vervangen)
+Forget the set of this name	De set met deze naam vergeten
+No content folder	Geen inhoudsmap
+Set kept:	Set bewaard:
+Set forgotten:	Set vergeten:
+The sets could not be written:	De sets konden niet worden weggeschreven:
+Splines from left to right across the way you draw:	Splines van links naar rechts, dwars op de tekenrichting:
+Free space between this row's edge and the edge of the row before it	Vrije ruimte tussen de rand van deze rij en de rand van de rij ervoor
+Distance from the centre line of the row before it to this one's	Afstand van de middenlijn van de rij ervoor tot die van deze
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Gespiegeld: links en rechts verwisseld (de stoeprand van een trottoir naar de weg gekeerd)
+Runs against the way you draw (the other carriageway, the other track)	Loopt tegen de tekenrichting in (de andere rijbaan, het andere spoor)
+One place to the left	Eén plaats naar links
+One place to the right	Eén plaats naar rechts
+Make it the type chosen in the catalogue	Er het in de catalogus gekozen type van maken
+Take this row out of the set	Deze rij uit de set halen
+Add the chosen type	Het gekozen type toevoegen
+Add the spline type chosen in the catalogue as a new row on the right of the set	Het in de catalogus gekozen splinetype als nieuwe rij rechts aan de set toevoegen
+Pick a spline type in the catalogue first	Kies eerst een splinetype in de catalogus
+Each gap is the free space from one row's edge to the next one's	Elke tussenruimte is de vrije ruimte van de rand van de ene rij tot die van de volgende
+Each gap is the distance from one row's centre line to the next one's	Elke tussenruimte is de afstand van de middenlijn van de ene rij tot die van de volgende
+Line drawn	Getekende lijn
+middle of the set	midden van de set
+row	rij
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	De lijn die u met de muis tekent: het midden van de hele set of de middenlijn van één rij
+Same gap for all	Zelfde tussenruimte voor alle
+The gap to give every row	De tussenruimte voor elke rij
+Give every row this gap	Elke rij deze tussenruimte geven
+Total width	Totale breedte
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Hoe breed de hele set moet worden: van buitenrand tot buitenrand (tussenruimtes tussen randen), of van de eerste middenlijn tot de laatste
+Make the gaps equal so the set is this wide	De tussenruimtes gelijk maken zodat de set zo breed wordt
+Width of the set:	Breedte van de set:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	De andere geselecteerde wegen en splines opnieuw gelegd als exacte parallellen van de eerst geselecteerde (de referentie), over het stuk waar ze ernaast lopen: met de hand getekende trottoirs, sporen en rijbanen netjes uitgelijnd. Elk behoudt zijn type, zijn richting en zijn koppelingen
+none (select a spline first)	geen (selecteer eerst een spline)
+Reference:	Referentie:
+The spline selected first stays as it is; the others line up with it	De eerst geselecteerde spline blijft zoals hij is; de andere worden erop uitgelijnd
+Keep distances	Afstanden behouden
+Each stays about as far from the reference as it is now, made exactly parallel	Elk blijft ongeveer even ver van de referentie als nu, maar exact parallel
+At steps	In stappen
+On each side, one after another at the gap given from the reference and from each other	Aan elke kant de een na de ander, op de opgegeven tussenruimte van de referentie en van elkaar
+Equal gaps	Gelijke tussenruimtes
+The farthest on each side stays where it is; those between are spread at equal gaps	De verste aan elke kant blijft waar hij is; die ertussen worden op gelijke tussenruimtes verdeeld
+The gap from the reference to the first on each side, and between the next ones	De tussenruimte van de referentie tot de eerste aan elke kant, en tussen de volgende
+Gaps are the free space between the splines' edges	Tussenruimtes zijn de vrije ruimte tussen de randen van de splines
+Gaps are the distances between the splines' centre lines	Tussenruimtes zijn de afstanden tussen de middenlijnen van de splines
+Take the reference's heights	Hoogtes van de referentie overnemen
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Elk ligt op de hoogte van de referentie ernaast, met de zijwaartse helling tot daar doorgetrokken; uit: elk houdt hoeveel hoger of lager dan de referentie het ligt
+Show where they go	Tonen waar ze komen
+Draw the splines as they would be, in blue, before you make them so	De splines in blauw tekenen zoals ze zouden worden, voordat u ze zo maakt
+To line up:	Uit te lijnen:
+How far each will lie right of the reference (negative: left), the way the reference runs	Hoe ver elk rechts van de referentie komt te liggen (negatief: links), in de richting van de referentie
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	De andere geselecteerde splines opnieuw naast de referentie leggen, zoals getoond; één keer ongedaan maken zet ze terug
+Made parallel:	Parallel gemaakt:
+Gaps measured	Tussenruimtes gemeten
+edge to edge	van rand tot rand
+centre to centre	van middenlijn tot middenlijn

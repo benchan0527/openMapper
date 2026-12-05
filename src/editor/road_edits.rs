@@ -394,6 +394,9 @@ impl Editor {
         if self.bus_pocket && !self.drawing_paths() {
             return self.plan_bay(assets);
         }
+        if self.multi.on && !self.drawing_paths() {
+            return self.plan_multi(assets);
+        }
         let Some(c) = self.cursor else { return };
         // (an end pulls the cursor only from close by: aimed at a road a little way from its
         // end, the road is joined there, not bent round to the end)

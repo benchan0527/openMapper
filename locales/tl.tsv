@@ -4949,3 +4949,82 @@ main road	pangunahing kalsada
 give way	magbigay-daan
 never green	hindi kailanman berde
 green in stage	berde sa yugto
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Masyadong matalas ang liko para sa mga hanay sa loob nito: iguhit ito nang mas malapad o paglapitin ang mga hanay
+Add the spline types of the set first (pick one in the catalogue, then Add)	Idagdag muna ang mga uri ng spline ng set (pumili ng isa sa catalogue, saka Idagdag)
+Splines laid side by side:	Mga spline na inilatag nang magkatabi:
+The set leaves the map: add tiles there first	Lumalabas sa mapa ang set: magdagdag muna ng mga tile doon
+Build splines side by side	Paglatag ng mga spline nang magkatabi
+Select the reference spline first, then the others	Piliin muna ang batayang spline, saka ang iba
+Make parallel	Gawing parallel
+No room between the reference and the farthest spline for those between	Walang puwang sa pagitan ng batayan at ng pinakamalayong spline para sa mga nasa pagitan
+The reference spline is not selected	Hindi napili ang batayang spline
+Select the reference and at least one other road that is not linked to it	Piliin ang batayan at kahit isa pang kalsadang hindi naka-link dito
+A selected spline lies on the reference: move it to one side first	Nakapatong sa batayan ang isang napiling spline: ilipat muna ito sa isang tabi
+A selected spline runs across the reference, not along it	Tumatawid sa batayan ang isang napiling spline, hindi kahanay nito
+A bend of the reference is too tight for a spline that far on its inner side	Masyadong matalas ang isang liko ng batayan para sa spline na ganoon kalayo sa loob nito
+The spline would leave the map: add tiles there first	Lalabas sa mapa ang spline: magdagdag muna ng mga tile doon
+A set needs two rows or more	Kailangan ng set ng dalawa o higit pang hanay
+The rows alone are wider than that	Mas malapad na riyan ang mga hanay pa lang
+Multi-Spline Tool	Multi-Spline Tool
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Gumuhit ng ilang spline nang magkatabi nang sabay-sabay (bangketa, kalsada, riles ng tram, bangketa): ilista ang mga uri ng spline mula kaliwa pakanan kasama ang mga puwang sa pagitan nila, saka i-click kung saan nagsisimula ang set at kung saan ito papunta. Bawat hanay ay inilalatag na eksaktong parallel sa iginuhit na linya, kasama ang mga liko, sa parehong taas; ang mga dulong tumama sa malayang dulo ng kalsada ay ikinakabit dito. Isang undo ang nag-aalis ng buong set
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	I-click kung saan nagsisimula ang set at kung saan ito papunta; magsimula sa malayang dulo ng kalsada para ituloy ito. Shift: diretso. Right-click o Esc para tumigil
+Sets kept by name	Mga set na naka-save sa pangalan
+No sets kept yet	Wala pang naka-save na set
+Kept sets…	Mga naka-save na set…
+Put a set kept before in place of the one shown	Ilagay ang dating naka-save na set kapalit ng ipinapakita
+The name the set is kept under	Pangalan kung saan ise-save ang set
+Keep this set under the name (one of that name is replaced)	I-save ang set na ito sa pangalang ito (papalitan ang may parehong pangalan)
+Forget the set of this name	Kalimutan ang set na may ganitong pangalan
+No content folder	Walang content folder
+Set kept:	Na-save ang set:
+Set forgotten:	Kinalimutan ang set:
+The sets could not be written:	Hindi maisulat ang mga set:
+Splines from left to right across the way you draw:	Mga spline mula kaliwa pakanan, pahalang sa direksyon ng pagguhit:
+Free space between this row's edge and the edge of the row before it	Bakanteng espasyo sa pagitan ng gilid ng hanay na ito at ng gilid ng naunang hanay
+Distance from the centre line of the row before it to this one's	Layo mula sa gitnang linya ng naunang hanay hanggang sa gitnang linya nito
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Naka-mirror: pinagpalit ang kaliwa at kanan nito (nakaharap sa kalsada ang kerb ng bangketa)
+Runs against the way you draw (the other carriageway, the other track)	Salungat sa direksyon ng pagguhit (ang kabilang carriageway, ang kabilang riles)
+One place to the left	Isang puwesto pakaliwa
+One place to the right	Isang puwesto pakanan
+Make it the type chosen in the catalogue	Gawin itong uring napili sa catalogue
+Take this row out of the set	Alisin ang hanay na ito sa set
+Add the chosen type	Idagdag ang napiling uri
+Add the spline type chosen in the catalogue as a new row on the right of the set	Idagdag ang uri ng spline na napili sa catalogue bilang bagong hanay sa kanan ng set
+Pick a spline type in the catalogue first	Pumili muna ng uri ng spline sa catalogue
+Each gap is the free space from one row's edge to the next one's	Bawat puwang ay ang bakanteng espasyo mula sa gilid ng isang hanay hanggang sa gilid ng kasunod
+Each gap is the distance from one row's centre line to the next one's	Bawat puwang ay ang layo mula sa gitnang linya ng isang hanay hanggang sa gitnang linya ng kasunod
+Line drawn	Iginuhit na linya
+middle of the set	gitna ng set
+row	hanay
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Ang linyang iginuguhit mo gamit ang mouse: ang gitna ng buong set o ang gitnang linya ng isang hanay
+Same gap for all	Parehong puwang sa lahat
+The gap to give every row	Ang puwang na ibibigay sa bawat hanay
+Give every row this gap	Ibigay sa bawat hanay ang puwang na ito
+Total width	Kabuuang lapad
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Gaano kalapad ang buong set: mula panlabas na gilid hanggang panlabas na gilid (puwang sa pagitan ng mga gilid), o mula sa unang gitnang linya hanggang sa huli
+Make the gaps equal so the set is this wide	Gawing pantay ang mga puwang para maging ganito kalapad ang set
+Width of the set:	Lapad ng set:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Ang iba pang napiling kalsada at spline ay muling inilalatag na eksaktong parallel sa unang napili (ang batayan), sa bahaging tumatakbo sila sa tabi nito: naihahanay ang mga bangketa, riles at carriageway na iginuhit nang kamay. Pinananatili ng bawat isa ang uri, direksyon at mga link nito
+none (select a spline first)	wala (pumili muna ng spline)
+Reference:	Batayan:
+The spline selected first stays as it is; the others line up with it	Hindi gagalawin ang unang napiling spline; ihahanay rito ang iba
+Keep distances	Panatilihin ang layo
+Each stays about as far from the reference as it is now, made exactly parallel	Mananatili ang bawat isa sa halos parehong layo mula sa batayan gaya ngayon, ginawang eksaktong parallel
+At steps	Sa mga hakbang
+On each side, one after another at the gap given from the reference and from each other	Sa bawat panig, sunud-sunod sa ibinigay na puwang mula sa batayan at mula sa isa't isa
+Equal gaps	Pantay na puwang
+The farthest on each side stays where it is; those between are spread at equal gaps	Nananatili sa puwesto ang pinakamalayo sa bawat panig; pinapantay ang puwang ng mga nasa pagitan
+The gap from the reference to the first on each side, and between the next ones	Ang puwang mula sa batayan hanggang sa una sa bawat panig, at sa pagitan ng mga kasunod
+Gaps are the free space between the splines' edges	Ang mga puwang ay ang bakanteng espasyo sa pagitan ng mga gilid ng spline
+Gaps are the distances between the splines' centre lines	Ang mga puwang ay ang layo sa pagitan ng mga gitnang linya ng spline
+Take the reference's heights	Kunin ang taas ng batayan
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Bawat isa ay nasa taas ng batayan sa tabi nito, dala hanggang dito ang banking ng batayan; kapag naka-off, pinananatili ng bawat isa kung gaano ito kataas o kababa sa batayan
+Show where they go	Ipakita kung saan sila mapupunta
+Draw the splines as they would be, in blue, before you make them so	Iguhit nang asul ang mga spline gaya ng magiging hitsura nila, bago ito ilapat
+To line up:	Ihahanay:
+How far each will lie right of the reference (negative: left), the way the reference runs	Gaano kalayo sa kanan ng batayan mapupunta ang bawat isa (negatibo: kaliwa), ayon sa direksyon ng batayan
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Muling ilatag ang iba pang napiling spline sa tabi ng batayan, gaya ng ipinapakita; ibabalik sila ng isang undo
+Made parallel:	Ginawang parallel:
+Gaps measured	Sukat ng puwang
+edge to edge	gilid sa gilid
+centre to centre	gitnang linya sa gitnang linya

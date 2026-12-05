@@ -590,6 +590,9 @@ pub struct Editor {
     /// (`crate::fork`), until it is switched off; and how.
     pub fork_tool: bool,
     pub fork: crate::fork::Params,
+    /// The Roads tool's Multi-Spline tool: a set of spline types drawn side by side at once,
+    /// and the selected splines made parallel to one of them.
+    pub multi: multi_tool::Multi,
     /// The bay's stop: how long the stretch a bus stands in is (m).
     pub pocket_len: f64,
     /// The tapers into and out of a bay along the road (m), and whether the two are alike.
@@ -897,6 +900,7 @@ impl Default for Editor {
             bus_pocket: false,
             fork_tool: false,
             fork: Default::default(),
+            multi: Default::default(),
             pocket_len: 20.0,
             pocket_alike: true,
             pocket_in_m: 15.0,
@@ -1627,6 +1631,7 @@ impl Editor {
         }
         self.road_start = None;
         self.road_plan = None;
+        self.multi.stop();
         self.parking_start = None;
         self.drag = Drag::None;
         self.reshape = None;
@@ -1891,6 +1896,7 @@ mod junctions;
 mod objects;
 mod picking;
 pub mod preset_tool;
+pub mod multi_tool;
 mod ring;
 mod road_edits;
 mod terrain;

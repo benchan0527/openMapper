@@ -4949,3 +4949,82 @@ main road	főút
 give way	elsőbbséget ad
 never green	soha zöld
 green in stage	zöld a fázisban
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Egy kanyar túl szűk a belső oldalán lévő sorokhoz: rajzold szélesebbre, vagy hozd közelebb a sorokat
+Add the spline types of the set first (pick one in the catalogue, then Add)	Előbb add hozzá a készlet spline-típusait (válassz egyet a katalógusban, majd Hozzáadás)
+Splines laid side by side:	Egymás mellé fektetett splinek:
+The set leaves the map: add tiles there first	A készlet kilóg a térképről: előbb adj hozzá ott csempéket
+Build splines side by side	Splinek építése egymás mellé
+Select the reference spline first, then the others	Előbb jelöld ki a referencia-splinet, aztán a többit
+Make parallel	Párhuzamosítás
+No room between the reference and the farthest spline for those between	A referencia és a legtávolabbi spline között nincs hely a köztük lévőknek
+The reference spline is not selected	A referencia-spline nincs kijelölve
+Select the reference and at least one other road that is not linked to it	Jelöld ki a referenciát és legalább egy másik utat, amely nem kapcsolódik hozzá
+A selected spline lies on the reference: move it to one side first	Egy kijelölt spline a referencián fekszik: előbb told félre
+A selected spline runs across the reference, not along it	Egy kijelölt spline keresztben halad át a referencián, nem mentén
+A bend of the reference is too tight for a spline that far on its inner side	A referencia egyik kanyarja túl szűk egy ilyen messze, a belső oldalán lévő splinehez
+The spline would leave the map: add tiles there first	A spline kilógna a térképről: előbb adj hozzá ott csempéket
+A set needs two rows or more	Egy készlethez legalább két sor kell
+The rows alone are wider than that	Már maguk a sorok is szélesebbek ennél
+Multi-Spline Tool	Többspline-eszköz
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Rajzolj egyszerre több splinet egymás mellé (járda, út, villamospálya, járda): sorold fel a spline-típusokat balról jobbra a köztük lévő közökkel, majd kattints oda, ahol a készlet kezdődik, és ahová tart. Minden sor a megrajzolt vonal pontos párhuzamosaként kerül le, a kanyarokkal együtt, ugyanazokon a magasságokon; az út szabad végére eső végek hozzákapcsolódnak. Egy visszavonás az egész készletet eltávolítja
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Kattints oda, ahol a készlet kezdődik, és ahová tart; egy út szabad végén kezdve onnan folytatod. Shift: egyenesen. Jobb kattintás vagy Esc: befejezés
+Sets kept by name	Név szerint mentett készletek
+No sets kept yet	Még nincs mentett készlet
+Kept sets…	Mentett készletek…
+Put a set kept before in place of the one shown	Egy korábban mentett készlet betöltése a látható helyére
+The name the set is kept under	A név, amelyen a készlet mentésre kerül
+Keep this set under the name (one of that name is replaced)	A készlet mentése ezen a néven (az azonos nevű lecserélődik)
+Forget the set of this name	Az ilyen nevű készlet elfelejtése
+No content folder	Nincs tartalommappa
+Set kept:	Készlet mentve:
+Set forgotten:	Készlet elfelejtve:
+The sets could not be written:	A készleteket nem sikerült kiírni:
+Splines from left to right across the way you draw:	Splinek balról jobbra, a rajzolás irányára keresztben:
+Free space between this row's edge and the edge of the row before it	Szabad hely e sor széle és az előző sor széle között
+Distance from the centre line of the row before it to this one's	Távolság az előző sor középvonalától ennek a középvonaláig
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Tükrözött: bal és jobb oldala felcserélve (a járda szegélye az út felé fordítva)
+Runs against the way you draw (the other carriageway, the other track)	A rajzolás irányával szemben halad (a másik úttest, a másik pálya)
+One place to the left	Egy hellyel balra
+One place to the right	Egy hellyel jobbra
+Make it the type chosen in the catalogue	Legyen a katalógusban választott típus
+Take this row out of the set	A sor eltávolítása a készletből
+Add the chosen type	A választott típus hozzáadása
+Add the spline type chosen in the catalogue as a new row on the right of the set	A katalógusban választott spline-típus hozzáadása új sorként a készlet jobb oldalán
+Pick a spline type in the catalogue first	Előbb válassz spline-típust a katalógusban
+Each gap is the free space from one row's edge to the next one's	Minden köz a szabad hely az egyik sor szélétől a következőéig
+Each gap is the distance from one row's centre line to the next one's	Minden köz a távolság az egyik sor középvonalától a következőéig
+Line drawn	Rajzolt vonal
+middle of the set	a készlet közepe
+row	sor
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Az egérrel rajzolt vonal: az egész készlet közepe vagy egy sor középvonala
+Same gap for all	Egyforma köz mindenhol
+The gap to give every row	A minden sornak adott köz
+Give every row this gap	Ez a köz minden sornak
+Total width	Teljes szélesség
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Milyen széles legyen az egész készlet: külső széltől külső szélig (közök a szélek között), vagy az első középvonaltól az utolsóig
+Make the gaps equal so the set is this wide	A közök kiegyenlítése, hogy a készlet ilyen széles legyen
+Width of the set:	A készlet szélessége:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	A többi kijelölt út és spline újra lefektetve az elsőként kijelölt (a referencia) pontos párhuzamosaként azon a szakaszon, ahol mellette halad: a kézzel rajzolt járdák, sínek és úttestek egy vonalba kerülnek. Mindegyik megtartja a típusát, az irányát és a kapcsolatait
+none (select a spline first)	nincs (előbb jelölj ki egy splinet)
+Reference:	Referencia:
+The spline selected first stays as it is; the others line up with it	Az elsőként kijelölt spline marad, ahogy van; a többi hozzá igazodik
+Keep distances	Távolságok megtartása
+Each stays about as far from the reference as it is now, made exactly parallel	Mindegyik nagyjából olyan messze marad a referenciától, mint most, de pontosan párhuzamosan
+At steps	Lépésközzel
+On each side, one after another at the gap given from the reference and from each other	Mindkét oldalon egymás után, a megadott közzel a referenciától és egymástól
+Equal gaps	Egyenlő közök
+The farthest on each side stays where it is; those between are spread at equal gaps	A legtávolabbi mindkét oldalon a helyén marad; a köztük lévők egyenlő közökkel oszlanak el
+The gap from the reference to the first on each side, and between the next ones	A köz a referenciától az elsőig mindkét oldalon, és a következők között
+Gaps are the free space between the splines' edges	A közök a splinek szélei közötti szabad helyek
+Gaps are the distances between the splines' centre lines	A közök a splinek középvonalai közötti távolságok
+Take the reference's heights	A referencia magasságainak átvétele
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Mindegyik a mellette lévő referencia magasságán fekszik, a dőlést odáig kivezetve; kikapcsolva mindegyik megtartja, mennyivel fekszik a referencia fölött vagy alatt
+Show where they go	Mutassa, hová kerülnek
+Draw the splines as they would be, in blue, before you make them so	A splinek megrajzolása kékkel úgy, ahogy lesznek, mielőtt végrehajtod
+To line up:	Igazításra vár:
+How far each will lie right of the reference (negative: left), the way the reference runs	Mennyivel kerül mindegyik a referenciától jobbra (negatív: balra), a referencia irányában
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	A többi kijelölt spline újrafektetése a referencia mellé, ahogy látható; egy visszavonás visszahozza őket
+Made parallel:	Párhuzamosítva:
+Gaps measured	Közök mérése
+edge to edge	széltől szélig
+centre to centre	középvonaltól középvonalig

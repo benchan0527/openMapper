@@ -4947,3 +4947,82 @@ main road	principale
 give way	cédez
 never green	jamais vert
 green in stage	vert en phase
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Un virage est trop serré pour les rangées côté intérieur : dessinez-le plus large ou rapprochez les rangées
+Add the spline types of the set first (pick one in the catalogue, then Add)	Ajoutez d'abord les types de splines de l'ensemble (choisissez-en un dans le catalogue, puis Ajouter)
+Splines laid side by side:	Splines posés côte à côte :
+The set leaves the map: add tiles there first	L'ensemble sort de la carte : ajoutez d'abord des tuiles à cet endroit
+Build splines side by side	Construire des splines côte à côte
+Select the reference spline first, then the others	Sélectionnez d'abord le spline de référence, puis les autres
+Make parallel	Rendre parallèles
+No room between the reference and the farthest spline for those between	Pas de place entre la référence et le spline le plus éloigné pour ceux qui sont entre les deux
+The reference spline is not selected	Le spline de référence n'est pas sélectionné
+Select the reference and at least one other road that is not linked to it	Sélectionnez la référence et au moins une autre route qui n'y est pas liée
+A selected spline lies on the reference: move it to one side first	Un spline sélectionné est posé sur la référence : décalez-le d'abord sur le côté
+A selected spline runs across the reference, not along it	Un spline sélectionné croise la référence au lieu de la longer
+A bend of the reference is too tight for a spline that far on its inner side	Un virage de la référence est trop serré pour un spline aussi loin côté intérieur
+The spline would leave the map: add tiles there first	Le spline sortirait de la carte : ajoutez d'abord des tuiles à cet endroit
+A set needs two rows or more	Un ensemble demande au moins deux rangées
+The rows alone are wider than that	Les rangées seules sont déjà plus larges que cela
+Multi-Spline Tool	Outil multi-splines
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Dessinez plusieurs splines côte à côte en une fois (un trottoir, la route, une voie de tramway, un trottoir) : listez les types de splines de gauche à droite avec les écarts entre eux, puis cliquez où l'ensemble commence et où il va. Chaque rangée est posée exactement parallèle à la ligne dessinée, virages compris, aux mêmes hauteurs ; les extrémités qui tombent sur l'extrémité libre d'une route y sont raccordées. Une seule annulation retire tout l'ensemble
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Cliquez où l'ensemble commence et où il va ; commencez sur l'extrémité libre d'une route pour la prolonger. Shift : tout droit. Clic droit ou Esc pour arrêter
+Sets kept by name	Ensembles gardés sous un nom
+No sets kept yet	Aucun ensemble gardé pour l'instant
+Kept sets…	Ensembles gardés…
+Put a set kept before in place of the one shown	Mettre un ensemble gardé auparavant à la place de celui affiché
+The name the set is kept under	Le nom sous lequel l'ensemble est gardé
+Keep this set under the name (one of that name is replaced)	Garder cet ensemble sous ce nom (celui du même nom est remplacé)
+Forget the set of this name	Oublier l'ensemble de ce nom
+No content folder	Aucun dossier de contenu
+Set kept:	Ensemble gardé :
+Set forgotten:	Ensemble oublié :
+The sets could not be written:	Les ensembles n'ont pas pu être écrits :
+Splines from left to right across the way you draw:	Splines de gauche à droite, en travers du sens de dessin :
+Free space between this row's edge and the edge of the row before it	Espace libre entre le bord de cette rangée et celui de la rangée précédente
+Distance from the centre line of the row before it to this one's	Distance de l'axe de la rangée précédente à celui de cette rangée
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Miroir : gauche et droite inversées (la bordure d'un trottoir tournée vers la route)
+Runs against the way you draw (the other carriageway, the other track)	Va à l'inverse du sens de dessin (l'autre chaussée, l'autre voie)
+One place to the left	Une place à gauche
+One place to the right	Une place à droite
+Make it the type chosen in the catalogue	Lui donner le type choisi dans le catalogue
+Take this row out of the set	Retirer cette rangée de l'ensemble
+Add the chosen type	Ajouter le type choisi
+Add the spline type chosen in the catalogue as a new row on the right of the set	Ajouter le type de spline choisi dans le catalogue comme nouvelle rangée à droite de l'ensemble
+Pick a spline type in the catalogue first	Choisissez d'abord un type de spline dans le catalogue
+Each gap is the free space from one row's edge to the next one's	Chaque écart est l'espace libre du bord d'une rangée à celui de la suivante
+Each gap is the distance from one row's centre line to the next one's	Chaque écart est la distance de l'axe d'une rangée à celui de la suivante
+Line drawn	Ligne dessinée
+middle of the set	milieu de l'ensemble
+row	rangée
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	La ligne que vous dessinez à la souris : le milieu de tout l'ensemble ou l'axe d'une rangée
+Same gap for all	Même écart pour toutes
+The gap to give every row	L'écart à donner à chaque rangée
+Give every row this gap	Donner cet écart à chaque rangée
+Total width	Largeur totale
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Largeur voulue pour tout l'ensemble : de bord extérieur à bord extérieur (écarts entre bords) ou du premier axe au dernier
+Make the gaps equal so the set is this wide	Égaliser les écarts pour que l'ensemble ait cette largeur
+Width of the set:	Largeur de l'ensemble :
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Les autres routes et splines sélectionnés sont reposés exactement parallèles à celui sélectionné en premier (la référence), sur la portion où ils le longent : trottoirs, voies et chaussées dessinés à la main sont alignés. Chacun garde son type, son sens et ses liaisons
+none (select a spline first)	aucun (sélectionnez d'abord un spline)
+Reference:	Référence :
+The spline selected first stays as it is; the others line up with it	Le spline sélectionné en premier reste tel quel ; les autres s'alignent sur lui
+Keep distances	Garder les distances
+Each stays about as far from the reference as it is now, made exactly parallel	Chacun reste à peu près à la même distance de la référence qu'actuellement, mais exactement parallèle
+At steps	Par pas
+On each side, one after another at the gap given from the reference and from each other	De chaque côté, l'un après l'autre, à l'écart indiqué de la référence et les uns des autres
+Equal gaps	Écarts égaux
+The farthest on each side stays where it is; those between are spread at equal gaps	Le plus éloigné de chaque côté reste en place ; ceux d'entre les deux sont répartis à écarts égaux
+The gap from the reference to the first on each side, and between the next ones	L'écart de la référence au premier de chaque côté, et entre les suivants
+Gaps are the free space between the splines' edges	Les écarts sont l'espace libre entre les bords des splines
+Gaps are the distances between the splines' centre lines	Les écarts sont les distances entre les axes des splines
+Take the reference's heights	Prendre les hauteurs de la référence
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Chacun se place à la hauteur de la référence à côté de lui, son dévers prolongé jusqu'à lui ; désactivé, chacun garde sa hauteur au-dessus ou en dessous de la référence
+Show where they go	Montrer où ils iront
+Draw the splines as they would be, in blue, before you make them so	Dessiner les splines tels qu'ils seraient, en bleu, avant de les appliquer
+To line up:	À aligner :
+How far each will lie right of the reference (negative: left), the way the reference runs	Distance à laquelle chacun sera à droite de la référence (négatif : à gauche), dans le sens de la référence
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Reposer les autres splines sélectionnés à côté de la référence, comme montré ; une seule annulation les remet
+Made parallel:	Rendus parallèles :
+Gaps measured	Écarts mesurés
+edge to edge	de bord à bord
+centre to centre	d'axe à axe

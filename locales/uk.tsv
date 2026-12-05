@@ -4947,3 +4947,82 @@ main road	головна
 give way	поступись
 never green	немає зеленого
 green in stage	зелений у фазі
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Поворот надто крутий для рядів з внутрішнього боку: малюйте ширше або зсуньте ряди ближче
+Add the spline types of the set first (pick one in the catalogue, then Add)	Спершу додайте типи сплайнів набору (виберіть тип у каталозі, потім «Додати»)
+Splines laid side by side:	Сплайнів укладено поруч:
+The set leaves the map: add tiles there first	Набір виходить за карту: спершу додайте там тайли
+Build splines side by side	Будування сплайнів поруч
+Select the reference spline first, then the others	Спершу виділіть опорний сплайн, потім решту
+Make parallel	Зробити паралельними
+No room between the reference and the farthest spline for those between	Між опорним і найдальшим сплайном немає місця для тих, що між ними
+The reference spline is not selected	Опорний сплайн не виділено
+Select the reference and at least one other road that is not linked to it	Виділіть опорну дорогу й хоча б одну іншу, не пов'язану з нею
+A selected spline lies on the reference: move it to one side first	Виділений сплайн лежить на опорному: спершу зсуньте його вбік
+A selected spline runs across the reference, not along it	Виділений сплайн іде впоперек опорного, а не вздовж
+A bend of the reference is too tight for a spline that far on its inner side	Поворот опорного сплайна надто крутий для сплайна так далеко з внутрішнього боку
+The spline would leave the map: add tiles there first	Сплайн вийшов би за карту: спершу додайте там тайли
+A set needs two rows or more	У наборі має бути два ряди або більше
+The rows alone are wider than that	Самі лише ряди вже ширші за це
+Multi-Spline Tool	Інструмент «Кілька сплайнів»
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Малюйте кілька сплайнів поруч за раз (тротуар, дорога, трамвайна колія, тротуар): перелічіть типи сплайнів зліва направо з проміжками між ними, потім клацніть, де набір починається і куди йде. Кожен ряд кладеться точно паралельно намальованій лінії, і на поворотах, на тих самих висотах; кінці, що потрапили на вільний кінець дороги, приєднуються до нього. Одне скасування прибирає весь набір
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Клацніть, де набір починається і куди йде; почніть на вільному кінці дороги, щоб продовжити її. Shift: прямо. Правий клац або Esc завершує
+Sets kept by name	Набори, збережені під іменем
+No sets kept yet	Збережених наборів поки немає
+Kept sets…	Збережені набори…
+Put a set kept before in place of the one shown	Підставити раніше збережений набір замість показаного
+The name the set is kept under	Ім'я, під яким набір зберігається
+Keep this set under the name (one of that name is replaced)	Зберегти набір під цим ім'ям (набір з таким самим ім'ям замінюється)
+Forget the set of this name	Видалити збережений набір з цим ім'ям
+No content folder	Немає теки вмісту
+Set kept:	Набір збережено:
+Set forgotten:	Набір видалено:
+The sets could not be written:	Не вдалося записати набори:
+Splines from left to right across the way you draw:	Сплайни зліва направо поперек напрямку малювання:
+Free space between this row's edge and the edge of the row before it	Вільне місце між краєм цього ряду і краєм попереднього
+Distance from the centre line of the row before it to this one's	Відстань від осі попереднього ряду до осі цього
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Дзеркально: ліва й права сторони міняються місцями (бордюр тротуару повернутий до дороги)
+Runs against the way you draw (the other carriageway, the other track)	Іде проти напрямку малювання (зустрічна половина дороги, друга колія)
+One place to the left	На місце лівіше
+One place to the right	На місце правіше
+Make it the type chosen in the catalogue	Зробити його типом, вибраним у каталозі
+Take this row out of the set	Прибрати цей ряд з набору
+Add the chosen type	Додати вибраний тип
+Add the spline type chosen in the catalogue as a new row on the right of the set	Додати тип сплайна, вибраний у каталозі, новим рядом справа в наборі
+Pick a spline type in the catalogue first	Спершу виберіть тип сплайна в каталозі
+Each gap is the free space from one row's edge to the next one's	Кожен проміжок: вільне місце від краю одного ряду до краю наступного
+Each gap is the distance from one row's centre line to the next one's	Кожен проміжок: відстань від осі одного ряду до осі наступного
+Line drawn	Лінія малювання
+middle of the set	середина набору
+row	ряд
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Лінія, яку ви малюєте мишею: середина всього набору або вісь одного ряду
+Same gap for all	Однаковий проміжок
+The gap to give every row	Проміжок для кожного ряду
+Give every row this gap	Задати цей проміжок усім рядам
+Total width	Загальна ширина
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Якої ширини має бути весь набір: від зовнішнього краю до зовнішнього краю (проміжки між краями) або від першої осі до останньої
+Make the gaps equal so the set is this wide	Зробити проміжки рівними, щоб набір мав цю ширину
+Width of the set:	Ширина набору:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Решта виділених доріг і сплайнів кладеться заново точно паралельно виділеному першим (опорному) на тій ділянці, де вони йдуть поруч: тротуари, колії й смуги, намальовані вручну, вирівнюються. Кожен зберігає свій тип, напрямок і зв'язки
+none (select a spline first)	немає (спершу виділіть сплайн)
+Reference:	Опорний:
+The spline selected first stays as it is; the others line up with it	Сплайн, виділений першим, лишається як є; решта вирівнюються за ним
+Keep distances	Зберегти відстані
+Each stays about as far from the reference as it is now, made exactly parallel	Кожен лишається приблизно на тій самій відстані від опорного, але стає точно паралельним
+At steps	З кроком
+On each side, one after another at the gap given from the reference and from each other	З кожного боку один за одним із заданим проміжком від опорного й один від одного
+Equal gaps	Рівні проміжки
+The farthest on each side stays where it is; those between are spread at equal gaps	Найдальший з кожного боку лишається на місці; ті, що між ними, розставляються з рівними проміжками
+The gap from the reference to the first on each side, and between the next ones	Проміжок від опорного до першого з кожного боку й між наступними
+Gaps are the free space between the splines' edges	Проміжки: вільне місце між краями сплайнів
+Gaps are the distances between the splines' centre lines	Проміжки: відстані між осями сплайнів
+Take the reference's heights	Взяти висоти опорного
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Кожен лежить на висоті опорного поруч із ним, з продовженням його віражу; вимкнено: кожен зберігає, наскільки вище чи нижче від опорного він лежить
+Show where they go	Показати, куди вони ляжуть
+Draw the splines as they would be, in blue, before you make them so	Показати сплайни такими, якими вони стануть, синім, до застосування
+To line up:	Буде вирівняно:
+How far each will lie right of the reference (negative: left), the way the reference runs	Наскільки правіше від опорного ляже кожен (менше нуля: лівіше), за напрямком опорного
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Покласти решту виділених сплайнів заново поруч з опорним, як показано; одне скасування поверне їх
+Made parallel:	Зроблено паралельними:
+Gaps measured	Проміжки вимірюються
+edge to edge	від краю до краю
+centre to centre	від осі до осі

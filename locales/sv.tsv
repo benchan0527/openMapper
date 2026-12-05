@@ -4949,3 +4949,82 @@ main road	huvudväg
 give way	lämnar företräde
 never green	aldrig grönt
 green in stage	grönt i fas
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	En kurva är för snäv för raderna på dess insida: rita den vidare eller flytta raderna närmare varandra
+Add the spline types of the set first (pick one in the catalogue, then Add)	Lägg först till uppsättningens splinetyper (välj en i katalogen, sedan Lägg till)
+Splines laid side by side:	Spliner lagda sida vid sida:
+The set leaves the map: add tiles there first	Uppsättningen lämnar kartan: lägg till kartrutor där först
+Build splines side by side	Bygg spliner sida vid sida
+Select the reference spline first, then the others	Markera referenssplinen först, sedan de andra
+Make parallel	Gör parallella
+No room between the reference and the farthest spline for those between	Inget utrymme mellan referensen och den yttersta splinen för dem däremellan
+The reference spline is not selected	Referenssplinen är inte markerad
+Select the reference and at least one other road that is not linked to it	Markera referensen och minst en annan väg som inte är länkad till den
+A selected spline lies on the reference: move it to one side first	En markerad spline ligger på referensen: flytta den åt sidan först
+A selected spline runs across the reference, not along it	En markerad spline går tvärs över referensen, inte längs den
+A bend of the reference is too tight for a spline that far on its inner side	En kurva i referensen är för snäv för en spline så långt ut på dess insida
+The spline would leave the map: add tiles there first	Splinen skulle lämna kartan: lägg till kartrutor där först
+A set needs two rows or more	En uppsättning behöver två rader eller fler
+The rows alone are wider than that	Bara raderna är redan bredare än så
+Multi-Spline Tool	Flersplineverktyg
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Rita flera spliner sida vid sida på en gång (en trottoar, vägen, ett spårvagnsspår, en trottoar): lista splinetyperna från vänster till höger med mellanrummen mellan dem, klicka sedan där uppsättningen börjar och dit den går. Varje rad läggs som en exakt parallell till den ritade linjen, kurvor inräknade, på samma höjder; ändar som hamnar på en fri vägände kopplas till den. Ett ångra tar bort en hel uppsättning
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Klicka där uppsättningen börjar och dit den går; börja på en vägs fria ände för att fortsätta därifrån. Shift: rakt fram. Högerklick eller Esc avslutar
+Sets kept by name	Uppsättningar sparade med namn
+No sets kept yet	Inga uppsättningar sparade än
+Kept sets…	Sparade uppsättningar…
+Put a set kept before in place of the one shown	Sätt en tidigare sparad uppsättning i stället för den som visas
+The name the set is kept under	Namnet som uppsättningen sparas under
+Keep this set under the name (one of that name is replaced)	Spara uppsättningen under namnet (en med samma namn ersätts)
+Forget the set of this name	Glöm uppsättningen med det här namnet
+No content folder	Ingen innehållsmapp
+Set kept:	Uppsättning sparad:
+Set forgotten:	Uppsättning glömd:
+The sets could not be written:	Uppsättningarna kunde inte skrivas:
+Splines from left to right across the way you draw:	Spliner från vänster till höger tvärs ritriktningen:
+Free space between this row's edge and the edge of the row before it	Fritt utrymme mellan den här radens kant och kanten på raden före
+Distance from the centre line of the row before it to this one's	Avstånd från mittlinjen på raden före till den här radens
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Speglad: vänster och höger bytta (en trottoars kant vänd mot vägen)
+Runs against the way you draw (the other carriageway, the other track)	Går mot ritriktningen (den andra körbanan, det andra spåret)
+One place to the left	Ett steg åt vänster
+One place to the right	Ett steg åt höger
+Make it the type chosen in the catalogue	Gör den till typen som valts i katalogen
+Take this row out of the set	Ta bort den här raden ur uppsättningen
+Add the chosen type	Lägg till den valda typen
+Add the spline type chosen in the catalogue as a new row on the right of the set	Lägg till splinetypen som valts i katalogen som en ny rad till höger i uppsättningen
+Pick a spline type in the catalogue first	Välj en splinetyp i katalogen först
+Each gap is the free space from one row's edge to the next one's	Varje mellanrum är det fria utrymmet från en rads kant till nästa rads
+Each gap is the distance from one row's centre line to the next one's	Varje mellanrum är avståndet från en rads mittlinje till nästa rads
+Line drawn	Ritad linje
+middle of the set	mitten av uppsättningen
+row	rad
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Linjen du ritar med musen: mitten av hela uppsättningen eller mittlinjen för en rad
+Same gap for all	Samma mellanrum för alla
+The gap to give every row	Mellanrummet som varje rad får
+Give every row this gap	Ge varje rad det här mellanrummet
+Total width	Total bredd
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Hur bred hela uppsättningen ska vara: från ytterkant till ytterkant (mellanrum mellan kanter), eller från första mittlinjen till sista
+Make the gaps equal so the set is this wide	Gör mellanrummen lika så att uppsättningen blir så här bred
+Width of the set:	Uppsättningens bredd:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	De andra markerade vägarna och splinerna läggs om som exakta paralleller till den som markerades först (referensen), längs sträckan där de går bredvid den: handritade trottoarer, spår och körbanor rättas in. Var och en behåller sin typ, sin riktning och sina länkar
+none (select a spline first)	ingen (markera en spline först)
+Reference:	Referens:
+The spline selected first stays as it is; the others line up with it	Splinen som markerades först förblir som den är; de andra rättas in efter den
+Keep distances	Behåll avstånden
+Each stays about as far from the reference as it is now, made exactly parallel	Var och en ligger kvar ungefär lika långt från referensen som nu, men exakt parallell
+At steps	I steg
+On each side, one after another at the gap given from the reference and from each other	På varje sida, en efter en med angivet mellanrum från referensen och från varandra
+Equal gaps	Lika mellanrum
+The farthest on each side stays where it is; those between are spread at equal gaps	Den yttersta på varje sida stannar där den är; de däremellan fördelas med lika mellanrum
+The gap from the reference to the first on each side, and between the next ones	Mellanrummet från referensen till den första på varje sida, och mellan de följande
+Gaps are the free space between the splines' edges	Mellanrummen är det fria utrymmet mellan splinernas kanter
+Gaps are the distances between the splines' centre lines	Mellanrummen är avstånden mellan splinernas mittlinjer
+Take the reference's heights	Ta referensens höjder
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Var och en ligger på referensens höjd bredvid den, med dess lutning förd ut dit; av: var och en behåller hur långt över eller under referensen den ligger
+Show where they go	Visa var de hamnar
+Draw the splines as they would be, in blue, before you make them so	Rita splinerna som de skulle bli, i blått, innan du gör dem så
+To line up:	Att rätta in:
+How far each will lie right of the reference (negative: left), the way the reference runs	Hur långt till höger om referensen var och en hamnar (negativt: vänster), i referensens riktning
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Lägg om de andra markerade splinerna bredvid referensen, som visat; ett ångra lägger tillbaka dem
+Made parallel:	Gjorda parallella:
+Gaps measured	Mellanrum mäts
+edge to edge	kant till kant
+centre to centre	mittlinje till mittlinje

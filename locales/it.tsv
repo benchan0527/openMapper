@@ -4949,3 +4949,82 @@ main road	principale
 give way	dai precedenza
 never green	mai verde
 green in stage	verde nella fase
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Una curva è troppo stretta per le file sul suo lato interno: disegnala più ampia o avvicina le file
+Add the spline types of the set first (pick one in the catalogue, then Add)	Aggiungi prima i tipi di spline dell'insieme (scegline uno nel catalogo, poi Aggiungi)
+Splines laid side by side:	Spline posate affiancate:
+The set leaves the map: add tiles there first	L'insieme esce dalla mappa: aggiungi prima dei tile lì
+Build splines side by side	Costruisci spline affiancate
+Select the reference spline first, then the others	Seleziona prima la spline di riferimento, poi le altre
+Make parallel	Rendi parallele
+No room between the reference and the farthest spline for those between	Non c'è spazio tra il riferimento e la spline più lontana per quelle in mezzo
+The reference spline is not selected	La spline di riferimento non è selezionata
+Select the reference and at least one other road that is not linked to it	Seleziona il riferimento e almeno un'altra strada non collegata ad esso
+A selected spline lies on the reference: move it to one side first	Una spline selezionata giace sul riferimento: prima spostala di lato
+A selected spline runs across the reference, not along it	Una spline selezionata attraversa il riferimento invece di seguirlo
+A bend of the reference is too tight for a spline that far on its inner side	Una curva del riferimento è troppo stretta per una spline così lontana sul lato interno
+The spline would leave the map: add tiles there first	La spline uscirebbe dalla mappa: aggiungi prima dei tile lì
+A set needs two rows or more	Un insieme richiede due file o più
+The rows alone are wider than that	Le sole file sono già più larghe di così
+Multi-Spline Tool	Strumento multi-spline
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Disegna più spline affiancate in una volta (un marciapiede, la strada, un binario del tram, un marciapiede): elenca i tipi di spline da sinistra a destra con le distanze tra loro, poi clicca dove inizia l'insieme e dove va. Ogni fila viene posata come parallela esatta della linea disegnata, curve comprese, alle stesse altezze; le estremità che cadono su un'estremità libera di strada vi vengono collegate. Un solo annullamento toglie un intero insieme
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Clicca dove inizia l'insieme e dove va; inizia sull'estremità libera di una strada per proseguirla. Shift: dritto. Clic destro o Esc termina
+Sets kept by name	Insiemi conservati per nome
+No sets kept yet	Nessun insieme conservato finora
+Kept sets…	Insiemi conservati…
+Put a set kept before in place of the one shown	Metti un insieme conservato prima al posto di quello mostrato
+The name the set is kept under	Il nome con cui l'insieme viene conservato
+Keep this set under the name (one of that name is replaced)	Conserva questo insieme con il nome (quello con lo stesso nome viene sostituito)
+Forget the set of this name	Dimentica l'insieme con questo nome
+No content folder	Nessuna cartella dei contenuti
+Set kept:	Insieme conservato:
+Set forgotten:	Insieme dimenticato:
+The sets could not be written:	Impossibile scrivere gli insiemi:
+Splines from left to right across the way you draw:	Spline da sinistra a destra, di traverso alla direzione di disegno:
+Free space between this row's edge and the edge of the row before it	Spazio libero tra il bordo di questa fila e quello della fila precedente
+Distance from the centre line of the row before it to this one's	Distanza dall'asse della fila precedente a quello di questa
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Speculare: sinistra e destra scambiate (il cordolo di un marciapiede rivolto verso la strada)
+Runs against the way you draw (the other carriageway, the other track)	Va contro la direzione di disegno (l'altra carreggiata, l'altro binario)
+One place to the left	Un posto a sinistra
+One place to the right	Un posto a destra
+Make it the type chosen in the catalogue	Dalle il tipo scelto nel catalogo
+Take this row out of the set	Togli questa fila dall'insieme
+Add the chosen type	Aggiungi il tipo scelto
+Add the spline type chosen in the catalogue as a new row on the right of the set	Aggiungi il tipo di spline scelto nel catalogo come nuova fila a destra dell'insieme
+Pick a spline type in the catalogue first	Scegli prima un tipo di spline nel catalogo
+Each gap is the free space from one row's edge to the next one's	Ogni distanza è lo spazio libero dal bordo di una fila a quello della successiva
+Each gap is the distance from one row's centre line to the next one's	Ogni distanza va dall'asse di una fila a quello della successiva
+Line drawn	Linea disegnata
+middle of the set	centro dell'insieme
+row	fila
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	La linea che disegni col mouse: il centro dell'intero insieme o l'asse di una fila
+Same gap for all	Stessa distanza per tutte
+The gap to give every row	La distanza da dare a ogni fila
+Give every row this gap	Dai questa distanza a ogni fila
+Total width	Larghezza totale
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Quanto deve essere largo l'intero insieme: da bordo esterno a bordo esterno (distanze tra i bordi) o dal primo asse all'ultimo
+Make the gaps equal so the set is this wide	Rendi uguali le distanze perché l'insieme sia largo così
+Width of the set:	Larghezza dell'insieme:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Le altre strade e spline selezionate vengono posate di nuovo come parallele esatte di quella selezionata per prima (il riferimento), sul tratto in cui le corrono accanto: marciapiedi, binari e carreggiate disegnati a mano vengono allineati. Ognuna mantiene il suo tipo, la sua direzione e i suoi collegamenti
+none (select a spline first)	nessuna (seleziona prima una spline)
+Reference:	Riferimento:
+The spline selected first stays as it is; the others line up with it	La spline selezionata per prima resta com'è; le altre si allineano ad essa
+Keep distances	Mantieni le distanze
+Each stays about as far from the reference as it is now, made exactly parallel	Ognuna resta più o meno alla distanza attuale dal riferimento, ma esattamente parallela
+At steps	A passi
+On each side, one after another at the gap given from the reference and from each other	Su ogni lato, una dopo l'altra alla distanza indicata dal riferimento e tra loro
+Equal gaps	Distanze uguali
+The farthest on each side stays where it is; those between are spread at equal gaps	La più lontana su ogni lato resta dov'è; quelle in mezzo vengono distribuite a distanze uguali
+The gap from the reference to the first on each side, and between the next ones	La distanza dal riferimento alla prima su ogni lato, e tra le successive
+Gaps are the free space between the splines' edges	Le distanze sono lo spazio libero tra i bordi delle spline
+Gaps are the distances between the splines' centre lines	Le distanze sono misurate tra gli assi delle spline
+Take the reference's heights	Prendi le altezze del riferimento
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Ognuna sta all'altezza del riferimento accanto a sé, con la sua sopraelevazione prolungata fino a lei; disattivato, ognuna mantiene quanto sta sopra o sotto il riferimento
+Show where they go	Mostra dove andranno
+Draw the splines as they would be, in blue, before you make them so	Disegna le spline come sarebbero, in blu, prima di applicare
+To line up:	Da allineare:
+How far each will lie right of the reference (negative: left), the way the reference runs	Quanto ognuna starà a destra del riferimento (negativo: a sinistra), nel verso del riferimento
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Posa di nuovo le altre spline selezionate accanto al riferimento, come mostrato; un solo annullamento le riporta indietro
+Made parallel:	Rese parallele:
+Gaps measured	Distanze misurate
+edge to edge	da bordo a bordo
+centre to centre	da asse ad asse

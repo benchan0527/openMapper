@@ -4947,3 +4947,82 @@ main road	Hauptstraße
 give way	Vorfahrt gewähren
 never green	nie grün
 green in stage	grün in Phase
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Eine Kurve ist für die Reihen auf ihrer Innenseite zu eng: weiter ausholend zeichnen oder die Reihen näher zusammenrücken
+Add the spline types of the set first (pick one in the catalogue, then Add)	Zuerst die Splinetypen des Satzes hinzufügen (einen im Katalog wählen, dann „Hinzufügen“)
+Splines laid side by side:	Nebeneinander verlegte Splines:
+The set leaves the map: add tiles there first	Der Satz reicht über die Karte hinaus: Zuerst dort Kacheln hinzufügen
+Build splines side by side	Splines nebeneinander bauen
+Select the reference spline first, then the others	Zuerst den Bezugsspline auswählen, dann die anderen
+Make parallel	Parallel ausrichten
+No room between the reference and the farthest spline for those between	Zwischen dem Bezugsspline und dem entferntesten Spline ist kein Platz für die dazwischen
+The reference spline is not selected	Der Bezugsspline ist nicht ausgewählt
+Select the reference and at least one other road that is not linked to it	Den Bezugsspline und mindestens eine weitere Straße auswählen, die nicht mit ihm verknüpft ist
+A selected spline lies on the reference: move it to one side first	Ein ausgewählter Spline liegt auf dem Bezugsspline: Zuerst zur Seite verschieben
+A selected spline runs across the reference, not along it	Ein ausgewählter Spline verläuft quer zum Bezugsspline, nicht an ihm entlang
+A bend of the reference is too tight for a spline that far on its inner side	Eine Kurve des Bezugssplines ist für einen so weit innen liegenden Spline zu eng
+The spline would leave the map: add tiles there first	Der Spline würde über die Karte hinausreichen: Zuerst dort Kacheln hinzufügen
+A set needs two rows or more	Ein Satz braucht zwei oder mehr Reihen
+The rows alone are wider than that	Schon die Reihen allein sind breiter
+Multi-Spline Tool	Mehrfach-Spline-Werkzeug
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Mehrere Splines auf einmal nebeneinander zeichnen (ein Gehweg, die Straße, ein Straßenbahngleis, ein Gehweg): die Splinetypen von links nach rechts mit den Abständen dazwischen auflisten, dann klicken, wo der Satz beginnt und wohin er geht. Jede Reihe wird als exakte Parallele der gezeichneten Linie verlegt, auch in Kurven, auf denselben Höhen; Enden, die auf ein freies Straßenende treffen, werden damit verbunden. Ein Rückgängig-Schritt entfernt einen ganzen Satz
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Klicken, wo der Satz beginnt und wohin er geht; an einem freien Straßenende beginnen, um dort weiterzubauen. Umschalt: geradeaus. Rechtsklick oder Esc beendet
+Sets kept by name	Unter Namen gespeicherte Sätze
+No sets kept yet	Noch keine Sätze gespeichert
+Kept sets…	Gespeicherte Sätze…
+Put a set kept before in place of the one shown	Einen früher gespeicherten Satz anstelle des angezeigten einsetzen
+The name the set is kept under	Der Name, unter dem der Satz gespeichert wird
+Keep this set under the name (one of that name is replaced)	Diesen Satz unter dem Namen speichern (ein gleichnamiger wird ersetzt)
+Forget the set of this name	Den Satz mit diesem Namen entfernen
+No content folder	Kein Inhaltsordner
+Set kept:	Satz gespeichert:
+Set forgotten:	Satz entfernt:
+The sets could not be written:	Die Sätze konnten nicht geschrieben werden:
+Splines from left to right across the way you draw:	Splines von links nach rechts, quer zur Zeichenrichtung:
+Free space between this row's edge and the edge of the row before it	Freier Raum zwischen dem Rand dieser Reihe und dem Rand der vorigen
+Distance from the centre line of the row before it to this one's	Abstand von der Achse der vorigen Reihe zur Achse dieser Reihe
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Gespiegelt: links und rechts vertauscht (der Bordstein eines Gehwegs zur Straße gedreht)
+Runs against the way you draw (the other carriageway, the other track)	Verläuft gegen die Zeichenrichtung (die andere Fahrbahn, das andere Gleis)
+One place to the left	Eine Stelle nach links
+One place to the right	Eine Stelle nach rechts
+Make it the type chosen in the catalogue	Zum im Katalog gewählten Typ machen
+Take this row out of the set	Diese Reihe aus dem Satz nehmen
+Add the chosen type	Gewählten Typ hinzufügen
+Add the spline type chosen in the catalogue as a new row on the right of the set	Den im Katalog gewählten Splinetyp als neue Reihe rechts im Satz hinzufügen
+Pick a spline type in the catalogue first	Zuerst einen Splinetyp im Katalog auswählen
+Each gap is the free space from one row's edge to the next one's	Jeder Abstand ist der freie Raum vom Rand einer Reihe bis zum Rand der nächsten
+Each gap is the distance from one row's centre line to the next one's	Jeder Abstand wird von der Achse einer Reihe bis zur Achse der nächsten gemessen
+Line drawn	Gezeichnete Linie
+middle of the set	Mitte des Satzes
+row	Reihe
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Die Linie, die du mit der Maus zeichnest: die Mitte des ganzen Satzes oder die Achse einer Reihe
+Same gap for all	Gleicher Abstand für alle
+The gap to give every row	Der Abstand für jede Reihe
+Give every row this gap	Jeder Reihe diesen Abstand geben
+Total width	Gesamtbreite
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Wie breit der ganze Satz sein soll: von Außenrand zu Außenrand (Abstände zwischen Rändern) oder von der ersten Achse bis zur letzten
+Make the gaps equal so the set is this wide	Abstände gleich machen, sodass der Satz diese Breite hat
+Width of the set:	Breite des Satzes:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Die übrigen ausgewählten Straßen und Splines werden als exakte Parallelen des zuerst ausgewählten Splines (des Bezugssplines) neu verlegt, auf dem Abschnitt, auf dem sie neben ihm verlaufen: von Hand gezeichnete Gehwege, Gleise und Fahrbahnen werden ausgerichtet. Jeder behält seinen Typ, seine Richtung und seine Verknüpfungen
+none (select a spline first)	keiner (zuerst einen Spline auswählen)
+Reference:	Bezugsspline:
+The spline selected first stays as it is; the others line up with it	Der zuerst ausgewählte Spline bleibt, wie er ist; die anderen richten sich an ihm aus
+Keep distances	Abstände beibehalten
+Each stays about as far from the reference as it is now, made exactly parallel	Jeder bleibt etwa so weit vom Bezugsspline entfernt wie jetzt, wird aber exakt parallel
+At steps	In Schritten
+On each side, one after another at the gap given from the reference and from each other	Auf jeder Seite einer nach dem anderen, im angegebenen Abstand vom Bezugsspline und voneinander
+Equal gaps	Gleiche Abstände
+The farthest on each side stays where it is; those between are spread at equal gaps	Der entfernteste auf jeder Seite bleibt, wo er ist; die dazwischen werden in gleichen Abständen verteilt
+The gap from the reference to the first on each side, and between the next ones	Der Abstand vom Bezugsspline zum ersten auf jeder Seite und zwischen den nächsten
+Gaps are the free space between the splines' edges	Die Abstände sind der freie Raum zwischen den Rändern der Splines
+Gaps are the distances between the splines' centre lines	Die Abstände sind die Entfernungen zwischen den Achsen der Splines
+Take the reference's heights	Höhen des Bezugssplines übernehmen
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Jeder liegt auf der Höhe des Bezugssplines neben ihm, dessen Querneigung wird bis zu ihm fortgeführt; aus: Jeder behält, wie weit er über oder unter dem Bezugsspline liegt
+Show where they go	Zeigen, wohin sie kommen
+Draw the splines as they would be, in blue, before you make them so	Die Splines blau so zeichnen, wie sie werden würden, bevor du es anwendest
+To line up:	Auszurichten:
+How far each will lie right of the reference (negative: left), the way the reference runs	Wie weit jeder rechts vom Bezugsspline liegen wird (negativ: links), in Laufrichtung des Bezugssplines
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Die übrigen ausgewählten Splines wie gezeigt neben dem Bezugsspline neu verlegen; ein Rückgängig-Schritt stellt sie wieder her
+Made parallel:	Parallel ausgerichtet:
+Gaps measured	Abstände gemessen
+edge to edge	von Rand zu Rand
+centre to centre	von Achse zu Achse

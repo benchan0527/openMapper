@@ -4949,3 +4949,82 @@ main road	principal
 give way	cedeix
 never green	mai verd
 green in stage	verd a la fase
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Una corba és massa tancada per a les files del costat interior: dibuixa-la més oberta o acosta les files
+Add the spline types of the set first (pick one in the catalogue, then Add)	Primer afegeix els tipus de spline del conjunt (tria'n un al catàleg i després Afegeix)
+Splines laid side by side:	Splines posats un al costat de l'altre:
+The set leaves the map: add tiles there first	El conjunt surt del mapa: primer afegeix-hi tessel·les
+Build splines side by side	Construeix splines un al costat de l'altre
+Select the reference spline first, then the others	Primer selecciona l'spline de referència i després els altres
+Make parallel	Fes paral·lels
+No room between the reference and the farthest spline for those between	No hi ha lloc entre la referència i l'spline més llunyà per als que hi ha entremig
+The reference spline is not selected	L'spline de referència no està seleccionat
+Select the reference and at least one other road that is not linked to it	Selecciona la referència i almenys una altra carretera que no hi estigui enllaçada
+A selected spline lies on the reference: move it to one side first	Un spline seleccionat és sobre la referència: primer desplaça'l a un costat
+A selected spline runs across the reference, not along it	Un spline seleccionat travessa la referència en lloc d'anar-hi al llarg
+A bend of the reference is too tight for a spline that far on its inner side	Una corba de la referència és massa tancada per a un spline tan allunyat pel costat interior
+The spline would leave the map: add tiles there first	L'spline sortiria del mapa: primer afegeix-hi tessel·les
+A set needs two rows or more	Un conjunt necessita dues files o més
+The rows alone are wider than that	Les files soles ja són més amples que això
+Multi-Spline Tool	Eina de diversos splines
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Dibuixa diversos splines un al costat de l'altre alhora (una vorera, la carretera, una via de tramvia, una vorera): llista els tipus de spline d'esquerra a dreta amb les separacions entre ells i després fes clic on comença el conjunt i cap on va. Cada fila es posa com a paral·lela exacta de la línia dibuixada, corbes incloses, a les mateixes altures; els extrems que cauen en un extrem lliure de carretera s'hi uneixen. Un sol desfer treu tot el conjunt
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Fes clic on comença el conjunt i cap on va; comença en l'extrem lliure d'una carretera per continuar-la. Maj: recte. Clic dret o Esc acaba
+Sets kept by name	Conjunts desats per nom
+No sets kept yet	Encara no hi ha conjunts desats
+Kept sets…	Conjunts desats…
+Put a set kept before in place of the one shown	Posa un conjunt desat abans en lloc del que es mostra
+The name the set is kept under	El nom amb què es desa el conjunt
+Keep this set under the name (one of that name is replaced)	Desa aquest conjunt amb el nom (se substitueix el que tingui aquest nom)
+Forget the set of this name	Oblida el conjunt amb aquest nom
+No content folder	No hi ha carpeta de contingut
+Set kept:	Conjunt desat:
+Set forgotten:	Conjunt oblidat:
+The sets could not be written:	No s'han pogut escriure els conjunts:
+Splines from left to right across the way you draw:	Splines d'esquerra a dreta, mirant en la direcció del dibuix:
+Free space between this row's edge and the edge of the row before it	Espai lliure entre la vora d'aquesta fila i la de la fila anterior
+Distance from the centre line of the row before it to this one's	Distància de l'eix de la fila anterior al d'aquesta
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Emmirallat: esquerra i dreta intercanviades (la vorada d'una vorera girada cap a la carretera)
+Runs against the way you draw (the other carriageway, the other track)	Va en contra de la direcció del dibuix (l'altra calçada, l'altra via)
+One place to the left	Un lloc a l'esquerra
+One place to the right	Un lloc a la dreta
+Make it the type chosen in the catalogue	Canvia-ho al tipus triat al catàleg
+Take this row out of the set	Treu aquesta fila del conjunt
+Add the chosen type	Afegeix el tipus triat
+Add the spline type chosen in the catalogue as a new row on the right of the set	Afegeix el tipus de spline triat al catàleg com a fila nova a la dreta del conjunt
+Pick a spline type in the catalogue first	Primer tria un tipus de spline al catàleg
+Each gap is the free space from one row's edge to the next one's	Cada separació és l'espai lliure des de la vora d'una fila fins a la de la següent
+Each gap is the distance from one row's centre line to the next one's	Cada separació és la distància des de l'eix d'una fila fins al de la següent
+Line drawn	Línia dibuixada
+middle of the set	centre del conjunt
+row	fila
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	La línia que dibuixes amb el ratolí: el centre de tot el conjunt o l'eix d'una fila
+Same gap for all	Mateixa separació per a totes
+The gap to give every row	La separació que cal donar a cada fila
+Give every row this gap	Dona aquesta separació a totes les files
+Total width	Amplada total
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Quina amplada ha de tenir tot el conjunt: de vora exterior a vora exterior (separacions entre vores) o del primer eix a l'últim
+Make the gaps equal so the set is this wide	Iguala les separacions perquè el conjunt tingui aquesta amplada
+Width of the set:	Amplada del conjunt:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Les altres carreteres i splines seleccionats es tornen a posar com a paral·leles exactes del seleccionat primer (la referència), en el tram on hi van al costat: voreres, vies i calçades dibuixades a mà queden alineades. Cadascun conserva el seu tipus, el seu sentit i els seus enllaços
+none (select a spline first)	cap (primer selecciona un spline)
+Reference:	Referència:
+The spline selected first stays as it is; the others line up with it	L'spline seleccionat primer es queda tal com és; els altres s'hi alineen
+Keep distances	Mantén les distàncies
+Each stays about as far from the reference as it is now, made exactly parallel	Cadascun queda més o menys a la mateixa distància de la referència que ara, però exactament paral·lel
+At steps	Per passos
+On each side, one after another at the gap given from the reference and from each other	A cada costat, un darrere l'altre, a la separació indicada de la referència i entre ells
+Equal gaps	Separacions iguals
+The farthest on each side stays where it is; those between are spread at equal gaps	El més llunyà de cada costat es queda on és; els d'entremig es reparteixen amb separacions iguals
+The gap from the reference to the first on each side, and between the next ones	La separació de la referència al primer de cada costat, i entre els següents
+Gaps are the free space between the splines' edges	Les separacions són l'espai lliure entre les vores dels splines
+Gaps are the distances between the splines' centre lines	Les separacions són les distàncies entre els eixos dels splines
+Take the reference's heights	Pren les altures de la referència
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Cadascun queda a l'altura de la referència al seu costat, amb el peralt d'aquesta prolongat fins a ell; desactivat, cadascun conserva quant és per sobre o per sota de la referència
+Show where they go	Mostra on aniran
+Draw the splines as they would be, in blue, before you make them so	Dibuixa els splines tal com quedarien, en blau, abans d'aplicar-ho
+To line up:	Per alinear:
+How far each will lie right of the reference (negative: left), the way the reference runs	Quant quedarà cadascun a la dreta de la referència (negatiu: a l'esquerra), en el sentit de la referència
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Torna a posar els altres splines seleccionats al costat de la referència, com es mostra; un sol desfer els torna com eren
+Made parallel:	Fets paral·lels:
+Gaps measured	Separacions mesurades
+edge to edge	de vora a vora
+centre to centre	d'eix a eix

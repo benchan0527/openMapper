@@ -4944,3 +4944,82 @@ main road	主要道路
 give way	讓行
 never green	無綠燈
 green in stage	燈號階段綠燈
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	彎位對內側的排來說太急：請畫得闊一些，或讓各排靠近一些
+Add the spline types of the set first (pick one in the catalogue, then Add)	請先加入組合的Spline類型（在目錄中選取一個類型，然後按「新增」）
+Splines laid side by side:	並排鋪設的Spline：
+The set leaves the map: add tiles there first	組合超出地圖範圍：請先在該處新增圖塊
+Build splines side by side	並排建造Spline
+Select the reference spline first, then the others	請先選取參考Spline，再選取其他
+Make parallel	設為平行
+No room between the reference and the farthest spline for those between	參考與最遠的Spline之間沒有空間容納中間的Spline
+The reference spline is not selected	未選取參考Spline
+Select the reference and at least one other road that is not linked to it	請選取參考道路，以及至少一條未與其連結的其他道路
+A selected spline lies on the reference: move it to one side first	一條選取的Spline與參考重疊：請先將它移到一旁
+A selected spline runs across the reference, not along it	一條選取的Spline橫越參考，而非沿着它
+A bend of the reference is too tight for a spline that far on its inner side	參考的彎位太急，內側那麼遠處放不下Spline
+The spline would leave the map: add tiles there first	Spline會超出地圖範圍：請先在該處新增圖塊
+A set needs two rows or more	組合至少需要兩排
+The rows alone are wider than that	單是各排本身已比這更闊
+Multi-Spline Tool	多條Spline工具
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	一次並排繪製多條Spline（行人路、道路、電車軌道、行人路）：由左至右列出Spline類型及其間距，然後點擊組合的起點和去向。每一排都精確平行於所畫的線鋪設，連彎位亦然，高度相同；落在道路自由端上的端點會與之連接。一次復原即可移除整個組合
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	點擊組合的起點和去向；由道路的自由端開始可延續該道路。Shift：直行。右鍵或 Esc 結束
+Sets kept by name	按名稱儲存的組合
+No sets kept yet	尚未儲存任何組合
+Kept sets…	已儲存的組合…
+Put a set kept before in place of the one shown	以之前儲存的組合取代目前顯示的組合
+The name the set is kept under	儲存組合所用的名稱
+Keep this set under the name (one of that name is replaced)	以此名稱儲存此組合（同名組合會被取代）
+Forget the set of this name	刪除以此名稱儲存的組合
+No content folder	沒有內容資料夾
+Set kept:	組合已儲存：
+Set forgotten:	組合已刪除：
+The sets could not be written:	無法寫入組合：
+Splines from left to right across the way you draw:	橫跨繪製方向由左至右的Spline：
+Free space between this row's edge and the edge of the row before it	此排邊緣與上一排邊緣之間的空隙
+Distance from the centre line of the row before it to this one's	由上一排中心線至此排中心線的距離
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	鏡像：左右互換（讓行人路的路緣朝向道路）
+Runs against the way you draw (the other carriageway, the other track)	與繪製方向相反（另一側行車線、另一條軌道）
+One place to the left	左移一位
+One place to the right	右移一位
+Make it the type chosen in the catalogue	改為目錄中選取的類型
+Take this row out of the set	將此排移出組合
+Add the chosen type	新增選取的類型
+Add the spline type chosen in the catalogue as a new row on the right of the set	將目錄中選取的Spline類型作為新的一排加到組合右側
+Pick a spline type in the catalogue first	請先在目錄中選取Spline類型
+Each gap is the free space from one row's edge to the next one's	每個間距是一排邊緣至下一排邊緣的空隙
+Each gap is the distance from one row's centre line to the next one's	每個間距是一排中心線至下一排中心線的距離
+Line drawn	所畫的線
+middle of the set	組合中間
+row	排
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	用滑鼠畫的線：整個組合的中間，或某一排的中心線
+Same gap for all	統一間距
+The gap to give every row	給每一排的間距
+Give every row this gap	將此間距套用至每一排
+Total width	總闊度
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	整個組合的闊度：由外緣至外緣（按邊緣計算間距時），或由第一條中心線至最後一條
+Make the gaps equal so the set is this wide	使間距相等，讓組合達到此闊度
+Width of the set:	組合闊度：
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	將其他選取的道路和Spline，在與第一個選取者（參考）並行的路段上，重新鋪設為與其精確平行：手繪的行人路、軌道和行車線由此對齊。各自保留類型、方向和連結
+none (select a spline first)	無（請先選取Spline）
+Reference:	參考：
+The spline selected first stays as it is; the others line up with it	第一個選取的Spline保持不變；其餘的與它對齊
+Keep distances	保持距離
+Each stays about as far from the reference as it is now, made exactly parallel	每條與參考的距離大致維持現狀，並變為精確平行
+At steps	按間隔
+On each side, one after another at the gap given from the reference and from each other	在每一側逐條排列，與參考及彼此之間都保持指定的間距
+Equal gaps	等間距
+The farthest on each side stays where it is; those between are spread at equal gaps	每側最遠的一條保持不動；中間的按相等間距分佈
+The gap from the reference to the first on each side, and between the next ones	由參考至每側第一條的間距，以及之後各條之間的間距
+Gaps are the free space between the splines' edges	間距為Spline邊緣之間的空隙
+Gaps are the distances between the splines' centre lines	間距為Spline中心線之間的距離
+Take the reference's heights	採用參考的高度
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	每條位於旁邊參考的高度，並延續其橫向傾斜；關閉時，每條保持其高於或低於參考的高度差
+Show where they go	顯示放置位置
+Draw the splines as they would be, in blue, before you make them so	在套用前以藍色畫出Spline將會的樣子
+To line up:	待對齊：
+How far each will lie right of the reference (negative: left), the way the reference runs	每條將位於參考右側多遠（負值：左側），按參考的走向
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	按所示將其他選取的Spline重新鋪設到參考旁邊；一次復原即可還原
+Made parallel:	已設為平行：
+Gaps measured	間距基準
+edge to edge	邊緣到邊緣
+centre to centre	中心線到中心線

@@ -4949,3 +4949,82 @@ main road	jalan utama
 give way	beri jalan
 never green	tak pernah hijau
 green in stage	hijau di fase
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	Tikungan terlalu tajam untuk baris di sisi dalamnya: gambar lebih lebar atau dekatkan barisnya
+Add the spline types of the set first (pick one in the catalogue, then Add)	Tambahkan dulu tipe spline untuk set (pilih satu di katalog, lalu Tambah)
+Splines laid side by side:	Spline diletakkan berdampingan:
+The set leaves the map: add tiles there first	Set keluar dari peta: tambahkan tile di sana dulu
+Build splines side by side	Bangun spline berdampingan
+Select the reference spline first, then the others	Pilih spline acuan dulu, lalu yang lain
+Make parallel	Jadikan paralel
+No room between the reference and the farthest spline for those between	Tidak ada ruang antara acuan dan spline terjauh untuk yang di antaranya
+The reference spline is not selected	Spline acuan tidak dipilih
+Select the reference and at least one other road that is not linked to it	Pilih acuan dan setidaknya satu jalan lain yang tidak tersambung dengannya
+A selected spline lies on the reference: move it to one side first	Spline terpilih berada di atas acuan: geser dulu ke satu sisi
+A selected spline runs across the reference, not along it	Spline terpilih melintang acuan, bukan sejajar dengannya
+A bend of the reference is too tight for a spline that far on its inner side	Tikungan acuan terlalu tajam untuk spline sejauh itu di sisi dalamnya
+The spline would leave the map: add tiles there first	Spline akan keluar dari peta: tambahkan tile di sana dulu
+A set needs two rows or more	Set butuh dua baris atau lebih
+The rows alone are wider than that	Barisnya saja sudah lebih lebar dari itu
+Multi-Spline Tool	Alat Multi-Spline
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	Gambar beberapa spline berdampingan sekaligus (trotoar, jalan, rel trem, trotoar): susun tipe spline dari kiri ke kanan dengan celah di antaranya, lalu klik tempat set dimulai dan ke mana arahnya. Setiap baris diletakkan tepat paralel dengan garis yang digambar, termasuk di tikungan, pada ketinggian yang sama; ujung yang jatuh di ujung bebas jalan disambungkan ke sana. Satu urungkan menghapus seluruh set
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	Klik tempat set dimulai dan ke mana arahnya; mulai di ujung bebas jalan untuk melanjutkannya. Shift: lurus. Klik kanan atau Esc berhenti
+Sets kept by name	Set yang disimpan dengan nama
+No sets kept yet	Belum ada set tersimpan
+Kept sets…	Set tersimpan…
+Put a set kept before in place of the one shown	Pasang set yang disimpan sebelumnya menggantikan yang ditampilkan
+The name the set is kept under	Nama untuk menyimpan set
+Keep this set under the name (one of that name is replaced)	Simpan set ini dengan nama tersebut (set dengan nama itu diganti)
+Forget the set of this name	Lupakan set dengan nama ini
+No content folder	Tidak ada folder konten
+Set kept:	Set disimpan:
+Set forgotten:	Set dilupakan:
+The sets could not be written:	Set tidak dapat ditulis:
+Splines from left to right across the way you draw:	Spline dari kiri ke kanan, melintang arah menggambar:
+Free space between this row's edge and the edge of the row before it	Ruang kosong antara tepi baris ini dan tepi baris sebelumnya
+Distance from the centre line of the row before it to this one's	Jarak dari garis tengah baris sebelumnya ke garis tengah baris ini
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	Cermin: kiri dan kanannya ditukar (kerb trotoar dihadapkan ke jalan)
+Runs against the way you draw (the other carriageway, the other track)	Berlawanan dengan arah menggambar (jalur kendaraan seberang, rel yang lain)
+One place to the left	Satu tempat ke kiri
+One place to the right	Satu tempat ke kanan
+Make it the type chosen in the catalogue	Jadikan tipe yang dipilih di katalog
+Take this row out of the set	Keluarkan baris ini dari set
+Add the chosen type	Tambah tipe yang dipilih
+Add the spline type chosen in the catalogue as a new row on the right of the set	Tambahkan tipe spline yang dipilih di katalog sebagai baris baru di kanan set
+Pick a spline type in the catalogue first	Pilih tipe spline di katalog dulu
+Each gap is the free space from one row's edge to the next one's	Setiap celah adalah ruang kosong dari tepi satu baris ke tepi baris berikutnya
+Each gap is the distance from one row's centre line to the next one's	Setiap celah adalah jarak dari garis tengah satu baris ke garis tengah baris berikutnya
+Line drawn	Garis yang digambar
+middle of the set	tengah set
+row	baris
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	Garis yang Anda gambar dengan mouse: tengah seluruh set atau garis tengah satu baris
+Same gap for all	Celah sama untuk semua
+The gap to give every row	Celah untuk setiap baris
+Give every row this gap	Beri setiap baris celah ini
+Total width	Lebar total
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	Selebar apa seluruh set: dari tepi luar ke tepi luar (celah antar tepi), atau dari garis tengah pertama ke yang terakhir
+Make the gaps equal so the set is this wide	Samakan celah agar set selebar ini
+Width of the set:	Lebar set:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	Jalan dan spline lain yang dipilih diletakkan ulang tepat paralel dengan yang dipilih pertama (acuan), sepanjang bagian yang berjalan di sampingnya: trotoar, rel, dan jalur kendaraan yang digambar tangan jadi sejajar rapi. Masing-masing tetap dengan tipe, arah, dan sambungannya
+none (select a spline first)	tidak ada (pilih spline dulu)
+Reference:	Acuan:
+The spline selected first stays as it is; the others line up with it	Spline yang dipilih pertama tetap seperti adanya; yang lain disejajarkan dengannya
+Keep distances	Pertahankan jarak
+Each stays about as far from the reference as it is now, made exactly parallel	Masing-masing tetap kira-kira sejauh sekarang dari acuan, dibuat tepat paralel
+At steps	Bertahap
+On each side, one after another at the gap given from the reference and from each other	Di tiap sisi, satu demi satu dengan celah yang diberikan dari acuan dan dari satu sama lain
+Equal gaps	Celah sama rata
+The farthest on each side stays where it is; those between are spread at equal gaps	Yang terjauh di tiap sisi tetap di tempatnya; yang di antaranya disebar dengan celah sama rata
+The gap from the reference to the first on each side, and between the next ones	Celah dari acuan ke yang pertama di tiap sisi, dan di antara yang berikutnya
+Gaps are the free space between the splines' edges	Celah adalah ruang kosong antara tepi spline
+Gaps are the distances between the splines' centre lines	Celah adalah jarak antara garis tengah spline
+Take the reference's heights	Ambil ketinggian acuan
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	Masing-masing berada pada ketinggian acuan di sampingnya, kemiringan melintang acuan diteruskan sampai ke sana; jika mati, masing-masing mempertahankan seberapa tinggi atau rendah posisinya dari acuan
+Show where they go	Tampilkan posisinya
+Draw the splines as they would be, in blue, before you make them so	Gambar spline seperti hasilnya nanti, dengan warna biru, sebelum diterapkan
+To line up:	Akan disejajarkan:
+How far each will lie right of the reference (negative: left), the way the reference runs	Seberapa jauh masing-masing akan berada di kanan acuan (negatif: kiri), menurut arah acuan
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	Letakkan ulang spline lain yang dipilih di samping acuan, seperti yang ditampilkan; satu urungkan mengembalikannya
+Made parallel:	Dijadikan paralel:
+Gaps measured	Celah diukur
+edge to edge	tepi ke tepi
+centre to centre	garis tengah ke garis tengah
