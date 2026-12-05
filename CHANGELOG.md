@@ -4,6 +4,13 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.3.4 - 2026-12-05
+
+### Fixed
+- **Bus bays with grass for footways**: a bay's road types were written into one shared folder with the road's pictures copied beside them, a picture already there kept. Packs name different pictures alike, so a bay's footway could take another pack's picture of the same name: grass in place of the pavement. Each pack's bays now get a folder of their own (`Splines\openMapper\<pack>`) with their own pictures. Bays laid before keep the old types: lay them again to get the right footway.
+- **Ground over a bay on the left of the road**: the bay's asphalt was written after the road's profiles and the ground was cut for it apart from the road; it now joins the road's profiles across as the road's own do.
+- **Turning an object by dragging its rotation fields was very slow** (#166): since 0.3.0 the X, Y and Z fields turned 0.01° for each pixel. They turn 0.05° a pixel again, and Settings > General > Editing offers 0.01, 0.05, 0.1, 0.5 and 1°.
+
 ## 0.3.3 - 2026-12-05
 
 ### Fixed
