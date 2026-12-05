@@ -4949,3 +4949,7 @@ main road	hlavní
 give way	dává přednost
 never green	nikdy zelená
 green in stage	zelená ve fázi
+Editing	Úpravy
+Rotation fields, dragged	Pole otočení při tažení
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	O kolik stupňů se změní otočení objektu za každý pixel pohybu myši po poli X, Y nebo Z. Zadané číslo je vždy přesné.
+The default	Výchozí

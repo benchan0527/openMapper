@@ -4949,3 +4949,7 @@ main road	jalan utama
 give way	beri laluan
 never green	tiada hijau
 green in stage	hijau pada fasa
+Editing	Penyuntingan
+Rotation fields, dragged	Medan putaran, semasa diseret
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Berapa darjah putaran objek berubah bagi setiap piksel tetikus bergerak di atas medan X, Y atau Z. Nombor yang ditaip sentiasa tepat.
+The default	Lalai

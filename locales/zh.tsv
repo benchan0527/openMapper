@@ -4945,3 +4945,7 @@ main road	主路
 give way	让行
 never green	无绿灯
 green in stage	相位绿灯
+Editing	编辑
+Rotation fields, dragged	旋转栏位，拖动时
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	鼠标在 X、Y 或 Z 栏位上每移动一个像素，物体的旋转会改变多少度。输入的数字始终准确。
+The default	默认

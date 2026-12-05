@@ -4949,3 +4949,7 @@ main road	principal
 give way	cedeix
 never green	mai verd
 green in stage	verd a la fase
+Editing	Edició
+Rotation fields, dragged	Camps de rotació, en arrossegar
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Quants graus canvia la rotació d'un objecte per cada píxel que el ratolí es mou sobre el camp X, Y o Z. Un número escrit sempre és exacte.
+The default	Per defecte

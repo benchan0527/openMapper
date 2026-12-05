@@ -4949,3 +4949,7 @@ main road	huvudväg
 give way	lämnar företräde
 never green	aldrig grönt
 green in stage	grönt i fas
+Editing	Redigering
+Rotation fields, dragged	Rotationsfält vid dragning
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Hur många grader ett objekts rotation ändras för varje pixel musen rör sig över dess X-, Y- eller Z-fält. Ett inskrivet tal är alltid exakt.
+The default	Standard

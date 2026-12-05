@@ -4947,3 +4947,7 @@ main road	головна
 give way	поступись
 never green	немає зеленого
 green in stage	зелений у фазі
+Editing	Редагування
+Rotation fields, dragged	Поля повороту під час перетягування
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	На скільки градусів змінюється поворот об'єкта за кожен піксель руху миші по полю X, Y або Z. Введене число завжди точне.
+The default	За замовчуванням

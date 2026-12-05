@@ -4947,3 +4947,7 @@ main road	Hauptstraße
 give way	Vorfahrt gewähren
 never green	nie grün
 green in stage	grün in Phase
+Editing	Bearbeiten
+Rotation fields, dragged	Drehfelder beim Ziehen
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Um wie viele Grad sich die Drehung eines Objekts pro Pixel ändert, das die Maus über sein X-, Y- oder Z-Feld bewegt wird. Eine eingetippte Zahl ist immer genau.
+The default	Standard

@@ -4947,3 +4947,7 @@ main road	principale
 give way	cédez
 never green	jamais vert
 green in stage	vert en phase
+Editing	Édition
+Rotation fields, dragged	Champs de rotation, au glisser
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	De combien de degrés la rotation d'un objet change pour chaque pixel parcouru par la souris sur son champ X, Y ou Z. Un nombre saisi est toujours exact.
+The default	Par défaut

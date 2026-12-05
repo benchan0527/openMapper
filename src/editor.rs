@@ -625,6 +625,8 @@ pub struct Editor {
     pub snap_angle: bool,
     /// The angle snapping's step, and what R turns by (degrees).
     pub angle_step: f64,
+    /// Degrees a rotation field turns by for each pixel it is dragged (Settings > General).
+    pub rot_drag: f64,
     /// A spline's end dragged (or a road drawn) onto an object's face takes that face's place
     /// and height: over a bridge's deck, a platform, a ramp or a shed.
     pub snap_surface: bool,
@@ -914,6 +916,7 @@ impl Default for Editor {
             grid_step: 1.0,
             snap_angle: false,
             angle_step: 15.0,
+            rot_drag: crate::install::default_rot_drag(),
             snap_surface: false,
             surface: None,
             panel_step: false,

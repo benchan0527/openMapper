@@ -4949,3 +4949,7 @@ main road	негізгі
 give way	жол бер
 never green	жасыл жоқ
 green in stage	фазадағы жасыл
+Editing	Өңдеу
+Rotation fields, dragged	Бұру өрістерін сүйрегенде
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Тінтуір X, Y немесе Z өрісі бойымен әр пиксель жылжығанда нысанның бұрылысы неше градусқа өзгереді. Енгізілген сан әрқашан дәл.
+The default	Әдепкі

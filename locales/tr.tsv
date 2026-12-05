@@ -4949,3 +4949,7 @@ main road	ana yol
 give way	yol verir
 never green	hiç yeşil yok
 green in stage	evrede yeşil
+Editing	Düzenleme
+Rotation fields, dragged	Döndürme alanları, sürüklerken
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Fare X, Y veya Z alanı üzerinde her piksel hareket ettiğinde nesnenin dönüşü kaç derece değişir. Yazılan sayı her zaman tamdır.
+The default	Varsayılan

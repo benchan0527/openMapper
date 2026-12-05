@@ -141,6 +141,8 @@ pub enum Action {
     SetTileStreaming(bool),
     /// How many tiles the streaming window holds (it is switched on too).
     SetStreamTiles(u32),
+    /// Degrees a rotation field turns by for each pixel it is dragged (#166).
+    SetRotDrag(f64),
     /// The interface's zoom (1 = as the system has it).
     SetScale(f32),
     /// The interface's colours.

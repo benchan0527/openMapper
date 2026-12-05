@@ -4949,3 +4949,7 @@ main road	幹線
 give way	譲る
 never green	青なし
 green in stage	フェーズで青
+Editing	編集
+Rotation fields, dragged	回転欄のドラッグ
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	X・Y・Z 欄の上でマウスを 1 ピクセル動かすごとに、オブジェクトの回転が何度変わるか。入力した数値は常に正確です。
+The default	既定

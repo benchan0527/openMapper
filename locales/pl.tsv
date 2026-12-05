@@ -4949,3 +4949,7 @@ main road	główna
 give way	ustępuje
 never green	nigdy zielone
 green in stage	zielone w fazie
+Editing	Edycja
+Rotation fields, dragged	Pola obrotu przy przeciąganiu
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	O ile stopni zmienia się obrót obiektu na każdy piksel ruchu myszy po polu X, Y lub Z. Wpisana liczba jest zawsze dokładna.
+The default	Domyślnie

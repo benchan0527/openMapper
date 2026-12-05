@@ -4949,3 +4949,7 @@ main road	főút
 give way	elsőbbséget ad
 never green	soha zöld
 green in stage	zöld a fázisban
+Editing	Szerkesztés
+Rotation fields, dragged	Forgatási mezők húzáskor
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Hány fokot változik egy objektum forgatása minden pixelnyi egérmozgásra az X, Y vagy Z mezőn. A beírt szám mindig pontos.
+The default	Alapértelmezett

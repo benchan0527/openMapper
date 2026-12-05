@@ -4944,3 +4944,7 @@ main road	主要道路
 give way	讓行
 never green	無綠燈
 green in stage	燈號階段綠燈
+Editing	編輯
+Rotation fields, dragged	旋轉欄位，拖動時
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	滑鼠在 X、Y 或 Z 欄位上每移動一個像素，物件的旋轉會改變多少度。輸入的數字永遠準確。
+The default	預設

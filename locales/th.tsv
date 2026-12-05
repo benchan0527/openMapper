@@ -4949,3 +4949,7 @@ main road	สายหลัก
 give way	ให้ทาง
 never green	ไม่เคยเขียว
 green in stage	เขียวในเฟส
+Editing	การแก้ไข
+Rotation fields, dragged	ช่องการหมุน เมื่อลาก
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	การหมุนของวัตถุเปลี่ยนกี่องศาต่อทุกพิกเซลที่เมาส์เลื่อนบนช่อง X, Y หรือ Z ตัวเลขที่พิมพ์จะแม่นยำเสมอ
+The default	ค่าเริ่มต้น

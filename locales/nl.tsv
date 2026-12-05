@@ -4950,3 +4950,7 @@ main road	hoofdweg
 give way	voorrang geven
 never green	nooit groen
 green in stage	groen in fase
+Editing	Bewerken
+Rotation fields, dragged	Draaivelden bij slepen
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Hoeveel graden de draaiing van een object verandert per pixel dat de muis over het X-, Y- of Z-veld beweegt. Een getypt getal is altijd exact.
+The default	Standaard

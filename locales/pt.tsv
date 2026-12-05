@@ -4949,3 +4949,7 @@ main road	principal
 give way	dê a preferência
 never green	nunca verde
 green in stage	verde na fase
+Editing	Edição
+Rotation fields, dragged	Campos de rotação, ao arrastar
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Quantos graus a rotação de um objeto muda a cada pixel que o mouse percorre sobre o campo X, Y ou Z. Um número digitado é sempre exato.
+The default	Padrão

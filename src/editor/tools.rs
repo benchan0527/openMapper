@@ -227,6 +227,7 @@ impl Editor {
             grid_step: self.grid_step,
             angle: self.snap_angle,
             angle_step: self.angle_step,
+            rot_drag: self.rot_drag,
         }
     }
 
@@ -244,6 +245,7 @@ impl Editor {
         self.grid_step = s.grid_step;
         self.snap_angle = s.angle;
         self.angle_step = s.angle_step;
+        self.rot_drag = if s.rot_drag > 0.0 { s.rot_drag } else { crate::install::default_rot_drag() };
     }
 
     /// Toggle `rel` in the plant brush mix (Shift+click multi-select). If the mix was empty and

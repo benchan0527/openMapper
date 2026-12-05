@@ -4949,3 +4949,7 @@ main road	đường chính
 give way	nhường
 never green	không bao giờ xanh
 green in stage	xanh ở pha
+Editing	Chỉnh sửa
+Rotation fields, dragged	Ô xoay, khi kéo
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Góc xoay của vật thể thay đổi bao nhiêu độ cho mỗi điểm ảnh chuột di chuyển trên ô X, Y hoặc Z. Số được nhập luôn chính xác.
+The default	Mặc định

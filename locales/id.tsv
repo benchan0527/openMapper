@@ -4949,3 +4949,7 @@ main road	jalan utama
 give way	beri jalan
 never green	tak pernah hijau
 green in stage	hijau di fase
+Editing	Penyuntingan
+Rotation fields, dragged	Kolom rotasi, saat diseret
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Berapa derajat rotasi objek berubah untuk setiap piksel gerakan tetikus di atas kolom X, Y, atau Z. Angka yang diketik selalu tepat.
+The default	Bawaan

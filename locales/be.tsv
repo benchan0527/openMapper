@@ -4949,3 +4949,7 @@ main road	галоўная
 give way	саступае
 never green	няма зялёнага
 green in stage	зялёны ў фазе
+Editing	Рэдагаванне
+Rotation fields, dragged	Палі павароту пры перацягванні
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	На колькі градусаў мяняецца паварот аб'екта за кожны піксель руху мышы па полі X, Y або Z. Уведзены лік заўсёды дакладны.
+The default	Па змаўчанні

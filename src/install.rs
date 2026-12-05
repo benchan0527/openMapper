@@ -190,6 +190,9 @@ pub struct SnapBar {
     pub angle: bool,
     #[serde(default = "default_angle_step")]
     pub angle_step: f64,
+    /// Degrees a rotation field turns by for each pixel it is dragged (#166).
+    #[serde(default = "default_rot_drag")]
+    pub rot_drag: f64,
 }
 
 fn default_on() -> bool {
@@ -204,9 +207,15 @@ fn default_angle_step() -> f64 {
     15.0
 }
 
+/// 0.05° a pixel: 0.01 (0.3.0 and 0.3.1) made a turn of 90° a drag across the screen ten
+/// times over (#166); 0.5 (before) made a fine turn hard to hit.
+pub fn default_rot_drag() -> f64 {
+    0.05
+}
+
 impl Default for SnapBar {
     fn default() -> Self {
-        Self { auto_align: true, auto_adapt: true, auto_junction: true, auto_switch: true, auto_terrain: true, surface: false, knife: false, ruler: false, grid: false, grid_step: 1.0, angle: false, angle_step: 15.0 }
+        Self { auto_align: true, auto_adapt: true, auto_junction: true, auto_switch: true, auto_terrain: true, surface: false, knife: false, ruler: false, grid: false, grid_step: 1.0, angle: false, angle_step: 15.0, rot_drag: default_rot_drag() }
     }
 }
 
@@ -508,6 +517,16 @@ fn friendly_name(cfg: &Path) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Settings saved before #166 turn rotation fields 0.05° a pixel, not 0.01 (or 0).
+    #[test]
+    fn rotation_fields_drag_at_a_twentieth_of_a_degree_unless_set() {
+        let old: SnapBar = serde_json::from_str(r#"{"auto_align":true,"angle_step":15.0}"#).unwrap();
+        assert!((old.rot_drag - 0.05).abs() < 1e-12);
+        assert!((SnapBar::default().rot_drag - 0.05).abs() < 1e-12);
+        let set: SnapBar = serde_json::from_str(r#"{"rot_drag":0.5}"#).unwrap();
+        assert!((set.rot_drag - 0.5).abs() < 1e-12);
+    }
 
     #[test]
     fn a_window_moved_comes_back_where_it_was_left() {

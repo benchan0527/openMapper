@@ -4949,3 +4949,7 @@ main road	मुख्य
 give way	रास्ता दें
 never green	कभी हरा नहीं
 green in stage	हरा, चरण
+Editing	संपादन
+Rotation fields, dragged	घुमाव फ़ील्ड, खींचने पर
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	माउस के X, Y या Z फ़ील्ड पर हर पिक्सेल चलने पर वस्तु का घुमाव कितने डिग्री बदलता है। टाइप की गई संख्या हमेशा सटीक होती है।
+The default	डिफ़ॉल्ट

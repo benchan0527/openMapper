@@ -4949,3 +4949,7 @@ main road	pangunahing kalsada
 give way	magbigay-daan
 never green	hindi kailanman berde
 green in stage	berde sa yugto
+Editing	Pag-edit
+Rotation fields, dragged	Mga field ng ikot, kapag hinila
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Ilang digri nagbabago ang ikot ng object sa bawat pixel na galaw ng mouse sa field na X, Y o Z. Laging eksakto ang numerong itinype.
+The default	Default

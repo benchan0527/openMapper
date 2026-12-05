@@ -4949,3 +4949,7 @@ main road	principale
 give way	dai precedenza
 never green	mai verde
 green in stage	verde nella fase
+Editing	Modifica
+Rotation fields, dragged	Campi di rotazione, trascinando
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	Di quanti gradi cambia la rotazione di un oggetto per ogni pixel che il mouse percorre sul suo campo X, Y o Z. Un numero digitato è sempre esatto.
+The default	Predefinito

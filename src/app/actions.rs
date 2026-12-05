@@ -1568,6 +1568,10 @@ impl App {
                 self.reload_content();
                 self.ed.toast(msg);
             }
+            Action::SetRotDrag(d) => {
+                // (kept with the status bar's switches, saved when they differ at the frame's end)
+                self.ed.rot_drag = d;
+            }
             Action::SetStreamTiles(n) => {
                 self.prefs.stream_tiles = n;
                 self.prefs.tile_streaming = Some(true);
