@@ -90,6 +90,13 @@ pub enum TerrainMode {
     /// The ground under the brush, brought to just under the lowest object or spline that covers
     /// each spot. A spot nothing covers is left as it is, and the ground is never left above them.
     ToSurface,
+    /// Ground steeper than `terrain_x.slope_max` under the brush settles to that slope.
+    SlopeLimit,
+    /// A click presses a stamp into the ground (a hill, a plateau, a crater, a picture).
+    Stamp,
+    /// Objects picked (or selected) become the ground: it takes their top's shape and is
+    /// painted under them (see `obj_ground`).
+    FromObjects,
 }
 
 /// How a lake or a river is drawn (the Lake / river mode).
@@ -104,7 +111,20 @@ pub enum WaterShape {
 }
 
 impl TerrainMode {
-    pub const ALL: [TerrainMode; 9] = [TerrainMode::Raise, TerrainMode::Lower, TerrainMode::Smooth, TerrainMode::Flatten, TerrainMode::Roughen, TerrainMode::Ramp, TerrainMode::Water, TerrainMode::AlongSpline, TerrainMode::ToSurface];
+    pub const ALL: [TerrainMode; 12] = [
+        TerrainMode::Raise,
+        TerrainMode::Lower,
+        TerrainMode::Smooth,
+        TerrainMode::Flatten,
+        TerrainMode::Roughen,
+        TerrainMode::SlopeLimit,
+        TerrainMode::Stamp,
+        TerrainMode::Ramp,
+        TerrainMode::Water,
+        TerrainMode::AlongSpline,
+        TerrainMode::ToSurface,
+        TerrainMode::FromObjects,
+    ];
     pub fn label(self) -> &'static str {
         match self {
             TerrainMode::Raise => tr("Raise", "Поднять"),
@@ -116,6 +136,9 @@ impl TerrainMode {
             TerrainMode::Water => tr("Lake / river", "Озеро / река"),
             TerrainMode::AlongSpline => tr("Along a spline", "По сплайну"),
             TerrainMode::ToSurface => tr("To the surface", "К поверхности"),
+            TerrainMode::SlopeLimit => tr("Slope limit", "Предел уклона"),
+            TerrainMode::Stamp => tr("Stamp", "Штамп"),
+            TerrainMode::FromObjects => tr("Objects to ground", "Объекты в землю"),
         }
     }
     pub fn icon(self) -> crate::icons::Icon {
@@ -130,6 +153,9 @@ impl TerrainMode {
             TerrainMode::Water => Icon::Water,
             TerrainMode::AlongSpline => Icon::Road,
             TerrainMode::ToSurface => Icon::Cube,
+            TerrainMode::SlopeLimit => Icon::Profile,
+            TerrainMode::Stamp => Icon::Shapes,
+            TerrainMode::FromObjects => Icon::Ground,
         }
     }
 }
@@ -656,6 +682,9 @@ pub struct Editor {
     /// Extra vertical offset (m) added to the `ToSurface` baseline (0.12 m below the surface);
     /// default is 0.0.
     pub surface_offset: f32,
+    /// The settings of the slope limit, the stamps, the embankments, picking a height and
+    /// objects to ground.
+    pub terrain_x: crate::terrain_shape::Settings,
     // paint
     pub paint_layer: usize,
     pub paint_erase: bool,
@@ -926,6 +955,7 @@ impl Default for Editor {
             gizmo_cap: std::cell::Cell::new(f64::INFINITY),
             brush_strength: 0.5,
             flatten_to: None,
+            terrain_x: crate::terrain_shape::Settings::default(),
             water_level: None,
             hover_handle_of: None,
             lane_detach_request: None,
@@ -1643,6 +1673,7 @@ impl Editor {
         self.poly_draw = false;
         self.poly_pts.clear();
         self.ramp_start = None;
+        self.terrain_x.picking_height = false;
         self.water_pts.clear();
         self.link_pick = None;
         self.link_pick_many = None;
@@ -1901,6 +1932,7 @@ pub mod preset_tool;
 mod ring;
 mod road_edits;
 mod terrain;
+mod terrain_tools;
 mod tiles;
 mod tools;
 pub mod menu_ops;

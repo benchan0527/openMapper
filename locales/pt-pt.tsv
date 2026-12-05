@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Nenhum
 The map has no ground textures	O mapa não tem texturas de terreno
 not on this map (left out)	não estão neste mapa (ignoradas)
 Forget them	Esquecê-las
+Objects turned into ground:	Objetos transformados em terreno:
+Turn into ground…	Transformar em terreno…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	«Objetos em terreno» da ferramenta Terreno sobre a seleção: o terreno toma a forma da parte de cima e é pintado por baixo
+Slope limit	Limite de inclinação
+Stamp	Carimbo
+Objects to ground	Objetos em terreno
+Choose a picture for the stamp first	Escolha primeiro uma imagem para o carimbo
+Flatten to	Aplanar a
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Escolha primeiro os objetos: clique neles neste modo (Shift adiciona mais) ou selecione-os com a ferramenta Selecionar
+Nothing to do: turn on shaping the ground or painting it	Nada a fazer: ative moldar o terreno ou pintá-lo
+The picked objects have no top to take: no model, or no face that looks up	Os objetos escolhidos não têm parte de cima a copiar: sem modelo ou sem face virada para cima
+The objects are too large to turn into ground at once	Os objetos são demasiado grandes para se transformarem em terreno de uma vez
+The objects' top covers no ground	A parte de cima dos objetos não cobre nenhum terreno
+Hill	Colina
+Plateau	Planalto
+Crater	Cratera
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Uma colina redonda tão larga como o pincel, mais alta no meio; uma altura abaixo de zero faz uma depressão
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Um topo plano sobre metade do pincel, com os lados a descer suavemente até ao terreno: um terraço ou um pátio plano numa encosta. O topo fica à altura do terreno no meio mais a altura do carimbo
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Uma bacia escavada tão funda como a altura, com uma borda elevada à volta (a cova de um lago, uma pedreira)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Uma imagem cinzenta prensada no terreno, tão larga como o pincel: o branco é a altura total, o preto nenhuma. Rode-a com o ângulo
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Arraste o pincel: o terreno mais íngreme do que a inclinação definida assenta nela, o topo a descer enquanto o pé se enche, como terra solta. Mantenha premido mais tempo para mais efeito
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Clique para prensar no terreno uma forma tão larga como o pincel: uma colina, um planalto, uma cratera ou uma imagem cinzenta. Cada clique é um passo de anulação
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Transforme objetos em terreno: clique neles (Shift adiciona mais) ou selecione-os com a ferramenta Selecionar. O terreno toma a forma da parte de cima deles e é pintado com uma camada do terreno por baixo; os objetos podem ser removidos
+Steepest slope	Inclinação máxima
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	A inclinação máxima que o terreno sob o pincel pode ter; terreno mais íngreme assenta nela. 30° é terra solta, 45° terreno firme, 15° um talude suave
+Embankment sides	Taludes laterais
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Ligado: o leito fica plano na largura, e os lados descem (aterro) ou sobem (escavação) na inclinação definida até encontrarem o terreno, por mais longe que esteja. Desligado: o terreno volta suavemente para lá da borda do pincel
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	A inclinação dos taludes: 33,7° é o habitual 1 : 1,5 de um aterro rodoviário, 26,6° é 1 : 2
+Pick a height	Obter uma altura
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Clique aqui e depois no terreno na vista: Aplanar nivela à altura desse ponto (Esc cancela)
+Click the ground whose height to take	Clique no terreno cuja altura quer usar
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Quanto o carimbo eleva o terreno no ponto mais alto (abaixo de zero, escava). O topo de um planalto fica isto acima do terreno no seu centro; uma cratera é escavada com esta profundidade
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Uma imagem cinzenta (PNG, TIFF, BMP, JPEG): o branco é a altura total, o preto nenhuma; uma de 16-bit dá o terreno mais suave
+The picture turned anticlockwise; the square it fills is drawn on the ground	A imagem rodada no sentido contrário ao dos ponteiros do relógio; o quadrado que ocupa é desenhado no terreno
+The line over the ground shows the shape the next click leaves.	A linha sobre o terreno mostra a forma que o próximo clique deixa.
+A picture for the stamp	Uma imagem para o carimbo
+Objects picked:	Objetos escolhidos:
+Shape the ground	Moldar o terreno
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	O terreno sob os objetos toma a altura da parte de cima deles (as faces viradas para cima) e à volta regressa suavemente à sua própria altura
+Height offset	Desvio de altura
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Somado à altura da parte de cima: um pouco abaixo de zero mantém visível acima do terreno a superfície de um objeto que fica
+Blend width	Largura de transição
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Até onde, à volta dos objetos, o terreno passa da borda deles à sua própria altura (0: um degrau na borda)
+Paint the ground	Pintar o terreno
+The ground under the objects is painted with the ground layer chosen	O terreno sob os objetos é pintado com a camada do terreno escolhida
+Material	Material
+One of the map's ground layers (the Paint tool adds more)	Uma das camadas do terreno do mapa (a ferramenta Pintura adiciona mais)
+Paint edge	Borda da pintura
+How far out the paint fades round the objects' edge (0: a sharp edge)	Até onde a pintura esbate à volta da borda dos objetos (0: uma borda nítida)
+Remove the objects afterwards	Remover os objetos depois
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Ligado: os objetos desaparecem assim que o terreno tem a sua forma. Desligado: ficam onde estão (um assente no terreno mantém a sua altura)
+Turn into ground	Transformar em terreno
+The picked objects become the ground, as set above. One undo step	Os objetos escolhidos tornam-se o terreno, conforme definido acima. Um passo de anulação

@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Ningun
 The map has no ground textures	El mapa no tiene texturas de suelo
 not on this map (left out)	no está en este mapa (se omite)
 Forget them	Olvidarlas
+Objects turned into ground:	Objetos convertidos en suelo:
+Turn into ground…	Convertir en suelo…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	«Objetos a suelo» de la herramienta Terreno sobre la selección: el suelo toma la forma de su parte superior y se pinta debajo
+Slope limit	Límite de pendiente
+Stamp	Sello
+Objects to ground	Objetos a suelo
+Choose a picture for the stamp first	Primero elige una imagen para el sello
+Flatten to	Aplanar a
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Primero elige los objetos: haz clic en ellos en este modo (Shift añade más) o selecciónalos con la herramienta Seleccionar
+Nothing to do: turn on shaping the ground or painting it	Nada que hacer: activa modelar el suelo o pintarlo
+The picked objects have no top to take: no model, or no face that looks up	Los objetos elegidos no tienen parte superior que tomar: no tienen modelo o ninguna cara mira hacia arriba
+The objects are too large to turn into ground at once	Los objetos son demasiado grandes para convertirlos en suelo de una vez
+The objects' top covers no ground	La parte superior de los objetos no cubre ningún suelo
+Hill	Colina
+Plateau	Meseta
+Crater	Cráter
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Una colina redonda tan ancha como el pincel, más alta en el centro; una altura bajo cero hace una hondonada
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Una cima plana sobre la mitad del pincel, con los lados bajando suavemente hasta el suelo: una terraza o un patio nivelado en una ladera. La cima queda a la altura del suelo en el centro más la altura del sello
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Un cuenco excavado tan hondo como la altura, con un borde elevado alrededor (el hueco de un estanque, una cantera)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Una imagen en grises presionada en el suelo, tan ancha como el pincel: el blanco es la altura completa, el negro nada. Gírala con el ángulo
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Arrastra el pincel: el suelo más empinado que la pendiente fijada se asienta hasta ella, bajando por arriba mientras se rellena por abajo, como la tierra suelta. Mantén más tiempo para más efecto
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Haz clic para presionar en el suelo una forma tan ancha como el pincel: una colina, una meseta, un cráter o una imagen en grises. Cada clic es un paso de deshacer
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Convierte objetos en suelo: haz clic en ellos (Shift añade más) o selecciónalos con la herramienta Seleccionar. El suelo toma la forma de su parte superior y se pinta con una capa de suelo debajo; los objetos pueden quitarse
+Steepest slope	Pendiente máxima
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	La pendiente máxima que puede tener el suelo bajo el pincel; el suelo más empinado se asienta hasta ella. 30° es tierra suelta, 45° suelo firme, 15° un talud suave
+Embankment sides	Taludes laterales
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Activado: la plataforma es plana de lado a lado, y sus lados bajan (terraplén) o suben (desmonte) con la pendiente fijada hasta tocar el suelo, por lejos que esté. Desactivado: el suelo vuelve suavemente más allá del borde del pincel
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	La pendiente de los taludes: 33,7° es el habitual 1 : 1,5 de un terraplén de carretera, 26,6° es 1 : 2
+Pick a height	Tomar una altura
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Haz clic aquí y luego en el suelo en la vista: Aplanar nivela a la altura de ese punto (Esc lo cancela)
+Click the ground whose height to take	Haz clic en el suelo cuya altura quieres tomar
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Cuánto eleva el sello el suelo en su punto más alto (bajo cero, excava). La cima de una meseta queda esto por encima del suelo en su centro; un cráter se excava así de hondo
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Una imagen en grises (PNG, TIFF, BMP, JPEG): el blanco es la altura completa, el negro nada; una de 16-bit da el suelo más suave
+The picture turned anticlockwise; the square it fills is drawn on the ground	La imagen girada en sentido antihorario; el cuadrado que ocupa se dibuja sobre el suelo
+The line over the ground shows the shape the next click leaves.	La línea sobre el suelo muestra la forma que dejará el próximo clic.
+A picture for the stamp	Una imagen para el sello
+Objects picked:	Objetos elegidos:
+Shape the ground	Modelar el suelo
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	El suelo bajo los objetos toma la altura de su parte superior (las caras que miran hacia arriba) y a su alrededor vuelve suavemente a su propia altura
+Height offset	Desplazamiento de altura
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Se suma a la altura de la parte superior: un poco bajo cero mantiene visible sobre el suelo la superficie de un objeto que se queda
+Blend width	Ancho de transición
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Hasta dónde, alrededor de los objetos, el suelo pasa de su borde a su propia altura (0: un escalón en el borde)
+Paint the ground	Pintar el suelo
+The ground under the objects is painted with the ground layer chosen	El suelo bajo los objetos se pinta con la capa de suelo elegida
+Material	Material
+One of the map's ground layers (the Paint tool adds more)	Una de las capas de suelo del mapa (la herramienta Pintura añade más)
+Paint edge	Borde de pintura
+How far out the paint fades round the objects' edge (0: a sharp edge)	Hasta dónde se difumina la pintura alrededor del borde de los objetos (0: un borde nítido)
+Remove the objects afterwards	Quitar los objetos después
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Activado: los objetos se quitan en cuanto el suelo tiene su forma. Desactivado: se quedan donde están (uno apoyado en el suelo conserva su altura)
+Turn into ground	Convertir en suelo
+The picked objects become the ground, as set above. One undo step	Los objetos elegidos se convierten en el suelo, según lo ajustado arriba. Un paso de deshacer

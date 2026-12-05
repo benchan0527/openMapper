@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	아무
 The map has no ground textures	맵에 지면 텍스처가 없습니다
 not on this map (left out)	개는 이 맵에 없음(제외)
 Forget them	목록에서 지우기
+Objects turned into ground:	지면으로 바꾼 오브젝트:
+Turn into ground…	지면으로 바꾸기…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	선택한 것에 지형 도구의 '오브젝트를 지면으로'를 적용합니다. 지면이 그 윗면 모양을 따르고 그 아래가 칠해집니다
+Slope limit	경사 제한
+Stamp	스탬프
+Objects to ground	오브젝트를 지면으로
+Choose a picture for the stamp first	먼저 스탬프용 이미지를 고르세요
+Flatten to	평탄화 높이
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	먼저 오브젝트를 고르세요. 이 모드에서 클릭하거나(Shift: 추가) 선택 도구로 선택하세요
+Nothing to do: turn on shaping the ground or painting it	할 일이 없습니다. 지면 형태 만들기나 칠하기를 켜세요
+The picked objects have no top to take: no model, or no face that looks up	고른 오브젝트에 가져올 윗면이 없습니다. 모델이 없거나 위를 향한 면이 없습니다
+The objects are too large to turn into ground at once	오브젝트가 너무 커서 한 번에 지면으로 바꿀 수 없습니다
+The objects' top covers no ground	오브젝트의 윗면이 지면을 덮지 않습니다
+Hill	언덕
+Plateau	고원
+Crater	크레이터
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	브러시 폭의 둥근 언덕으로, 가운데가 가장 높습니다. 높이가 0보다 낮으면 움푹한 곳이 됩니다
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	브러시 절반에 걸친 평평한 윗면과 지면까지 완만하게 내려가는 가장자리: 경사지의 테라스나 평평한 마당. 윗면은 가운데 지면 높이에 스탬프 높이를 더한 값입니다
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	높이만큼 깊게 판 사발 모양과 그 둘레의 솟은 테두리(연못 자리, 채석장)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	브러시 폭으로 지면에 찍는 회색 이미지: 흰색은 최대 높이, 검은색은 변화 없음. 각도로 회전합니다
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	브러시를 드래그하세요. 설정한 경사보다 가파른 지면이 그 경사까지 무너져, 푸석한 흙처럼 위는 낮아지고 아래는 메워집니다. 오래 누를수록 더 강해집니다
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	클릭하면 브러시 폭의 모양을 지면에 찍습니다: 언덕, 고원, 크레이터, 회색 이미지. 클릭 한 번이 실행 취소 한 번입니다
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	오브젝트를 지면으로 바꿉니다. 오브젝트를 클릭하거나(Shift: 추가) 선택 도구로 선택하세요. 지면이 그 윗면 모양을 따르고 그 아래가 지면 레이어로 칠해지며, 오브젝트는 제거할 수 있습니다
+Steepest slope	최대 경사
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	브러시 아래 지면이 유지할 수 있는 가장 가파른 경사입니다. 더 가파른 지면은 이 경사까지 무너집니다. 30°는 푸석한 흙, 45°는 단단한 지반, 15°는 완만한 둑
+Embankment sides	비탈면
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	켜짐: 노반은 가로로 평평하고, 비탈면이 설정한 경사로 내려가거나(성토) 올라가(절토) 얼마나 멀든 지면과 만날 때까지 이어집니다. 꺼짐: 브러시 가장자리에서 지면이 완만하게 원래대로 돌아갑니다
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	비탈면 경사: 33.7°는 도로 성토에 흔한 1 : 1.5, 26.6°는 1 : 2
+Pick a height	높이 가져오기
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	이것을 클릭한 뒤 뷰에서 지면을 클릭하세요. 평탄화가 그곳의 높이로 맞춥니다(Esc로 취소)
+Click the ground whose height to take	높이를 가져올 지면을 클릭하세요
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	스탬프가 가장 높은 곳에서 지면을 올리는 높이(0보다 낮으면 팝니다). 고원의 윗면은 가운데 지면보다 이만큼 높고, 크레이터는 이 깊이로 파입니다
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	회색 이미지(PNG, TIFF, BMP, JPEG): 흰색은 최대 높이, 검은색은 변화 없음. 16-bit 이미지가 가장 매끄러운 지면을 만듭니다
+The picture turned anticlockwise; the square it fills is drawn on the ground	이미지를 시계 반대 방향으로 돌린 각도. 이미지가 차지하는 정사각형이 지면에 그려집니다
+The line over the ground shows the shape the next click leaves.	지면 위의 선은 다음 클릭이 남길 모양을 보여 줍니다.
+A picture for the stamp	스탬프용 이미지
+Objects picked:	고른 오브젝트:
+Shape the ground	지면 형태 만들기
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	오브젝트 아래 지면이 그 윗면(위를 향한 면)의 높이를 따르고, 둘레는 원래 높이로 완만하게 돌아갑니다
+Height offset	높이 오프셋
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	윗면 높이에 더해집니다. 0보다 조금 낮으면 남겨 둔 오브젝트의 표면이 지면 위로 보입니다
+Blend width	전환 폭
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	오브젝트 가장자리에서 지면이 원래 높이로 완만하게 돌아가는 범위(0: 가장자리에 단차)
+Paint the ground	지면 칠하기
+The ground under the objects is painted with the ground layer chosen	오브젝트 아래 지면을 고른 지면 레이어로 칠합니다
+Material	머티리얼
+One of the map's ground layers (the Paint tool adds more)	맵의 지면 레이어 중 하나(칠하기 도구에서 더 추가)
+Paint edge	칠 가장자리
+How far out the paint fades round the objects' edge (0: a sharp edge)	오브젝트 가장자리 바깥으로 칠이 흐려지는 범위(0: 선명한 가장자리)
+Remove the objects afterwards	나중에 오브젝트 제거
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	켜짐: 지면이 오브젝트 모양을 따르면 오브젝트를 제거합니다. 꺼짐: 제자리에 남습니다(지면에 서 있는 것은 높이를 유지)
+Turn into ground	지면으로 바꾸기
+The picked objects become the ground, as set above. One undo step	고른 오브젝트가 위 설정대로 지면이 됩니다. 실행 취소 한 번

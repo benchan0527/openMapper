@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Hiçbi
 The map has no ground textures	Haritada zemin dokusu yok
 not on this map (left out)	bu haritada yok (dışarıda bırakıldı)
 Forget them	Bunları unut
+Objects turned into ground:	Zemine dönüştürülen nesne:
+Turn into ground…	Zemine dönüştür…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Arazi aracının "Nesneleri zemine" modu, seçili olana: zemin üst yüzeyinin biçimini alır ve altı boyanır
+Slope limit	Eğim sınırı
+Stamp	Damga
+Objects to ground	Nesneleri zemine
+Choose a picture for the stamp first	Önce damga için bir resim seçin
+Flatten to	Düzleştirme yüksekliği:
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Önce nesneleri seçin: bu modda üzerlerine tıklayın (Shift daha fazlasını ekler) veya Seç aracıyla seçin
+Nothing to do: turn on shaping the ground or painting it	Yapılacak bir şey yok: zemini şekillendirmeyi veya boyamayı açın
+The picked objects have no top to take: no model, or no face that looks up	Seçilen nesnelerin alınacak üst yüzeyi yok: model yok veya yukarı bakan yüz yok
+The objects are too large to turn into ground at once	Nesneler tek seferde zemine dönüştürülemeyecek kadar büyük
+The objects' top covers no ground	Nesnelerin üst yüzeyi hiç zemini örtmüyor
+Hill	Tepe
+Plateau	Plato
+Crater	Krater
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Fırça kadar geniş, ortası en yüksek yuvarlak bir tepe; sıfırın altındaki yükseklik bir çukur açar
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Fırçanın yarısı kadar düz bir üst, kenarları zemine yumuşakça iner: yamaçta bir teras veya düz bir avlu. Üst, ortadaki zemin yüksekliği artı damga yüksekliğidir
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Yükseklik kadar derin kazılmış, çevresinde yükseltilmiş bir kenar olan çanak (gölet çukuru, taş ocağı)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Zemine bastırılan, fırça kadar geniş gri bir resim: beyaz tam yükseklik, siyah hiç. Açıyla döndürün
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Fırçayı sürükleyin: ayarlanan eğimden dik zemin bu eğime oturur; gevşek toprakta olduğu gibi tepesi alçalır, eteği dolar. Daha fazlası için daha uzun basılı tutun
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Fırça kadar geniş bir şekli zemine bastırmak için tıklayın: tepe, plato, krater veya gri resim. Her tıklama tek geri alma adımıdır
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Nesneleri zemine dönüştürün: üzerlerine tıklayın (Shift daha fazlasını ekler) veya Seç aracıyla seçin. Zemin üst yüzeylerinin biçimini alır ve altları bir zemin katmanıyla boyanır; nesneler kaldırılabilir
+Steepest slope	En dik eğim
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Fırça altındaki zeminin olabileceği en dik eğim; daha dik zemin buna oturur. 30° gevşek toprak, 45° sıkı zemin, 15° yumuşak bir şev
+Embankment sides	Set şevleri
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Açık: yatak enine düzdür, şevler ayarlanan eğimle aşağı (dolgu) ya da yukarı (yarma) gider ve ne kadar uzakta olursa olsun zemine ulaşır. Kapalı: zemin fırçanın kenarında yumuşakça eski hâline döner
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Şevlerin eğimi: 33,7° bir yol dolgusunun olağan 1 : 1,5 eğimi, 26,6° ise 1 : 2'dir
+Pick a height	Yükseklik al
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Buna, sonra görünümdeki zemine tıklayın: Düzleştir oradaki yüksekliğe düzler (Esc iptal eder)
+Click the ground whose height to take	Yüksekliği alınacak zemine tıklayın
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Damganın zemini en yüksek noktasında ne kadar yükselttiği (sıfırın altında kazar). Platonun üstü ortadaki zeminden bu kadar yüksektir; krater bu derinlikte kazılır
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Gri bir resim (PNG, TIFF, BMP, JPEG): beyaz tam yükseklik, siyah hiç; 16-bit bir resim en pürüzsüz zemini verir
+The picture turned anticlockwise; the square it fills is drawn on the ground	Saat yönünün tersine döndürülen resim; kapladığı kare zeminde çizilir
+The line over the ground shows the shape the next click leaves.	Zeminin üzerindeki çizgi, bir sonraki tıklamanın bırakacağı şekli gösterir.
+A picture for the stamp	Damga için bir resim
+Objects picked:	Seçilen nesne:
+Shape the ground	Zemini şekillendir
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Nesnelerin altındaki zemin üst yüzeylerinin (yukarı bakan yüzlerin) yüksekliğini alır, çevrelerinde ise yumuşakça kendi yüksekliğine döner
+Height offset	Yükseklik kayması
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Üst yüzey yüksekliğine eklenir: sıfırın biraz altı, yerinde kalan bir nesnenin yüzeyini zeminin üzerinde görünür tutar
+Blend width	Geçiş genişliği
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Zeminin nesnelerin kenarından kendi yüksekliğine yumuşakça döndüğü mesafe (0: kenarda basamak)
+Paint the ground	Zemini boya
+The ground under the objects is painted with the ground layer chosen	Nesnelerin altındaki zemin seçilen zemin katmanıyla boyanır
+Material	Malzeme
+One of the map's ground layers (the Paint tool adds more)	Haritanın zemin katmanlarından biri (Boyama aracı daha fazlasını ekler)
+Paint edge	Boya kenarı
+How far out the paint fades round the objects' edge (0: a sharp edge)	Boyanın nesnelerin kenarı çevresinde ne kadar dışarıda solduğu (0: keskin kenar)
+Remove the objects afterwards	Nesneleri sonra kaldır
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Açık: zemin biçimlerini aldığında nesneler kaldırılır. Kapalı: yerlerinde kalırlar (zeminde duran yüksekliğini korur)
+Turn into ground	Zemine dönüştür
+The picked objects become the ground, as set above. One undo step	Seçilen nesneler yukarıdaki ayarlarla zemine dönüşür. Tek geri alma adımı

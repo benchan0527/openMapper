@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Walang
 The map has no ground textures	Walang ground texture ang mapa
 not on this map (left out)	wala sa mapang ito (hindi isinama)
 Forget them	Kalimutan ang mga ito
+Objects turned into ground:	Mga object na ginawang lupa:
+Turn into ground…	Gawing lupa…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Ang Mga object sa lupa ng Terrain tool para sa napili: kinukuha ng lupa ang hugis ng ibabaw nito at pinipintahan ang ilalim nito
+Slope limit	Limitasyon ng slope
+Stamp	Stamp
+Objects to ground	Mga object sa lupa
+Choose a picture for the stamp first	Pumili muna ng larawan para sa stamp
+Flatten to	Patagin sa
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Piliin muna ang mga object: i-click ang mga ito sa mode na ito (Shift: idagdag), o piliin gamit ang Select tool
+Nothing to do: turn on shaping the ground or painting it	Walang gagawin: i-on ang paghubog ng lupa o ang pagpinta nito
+The picked objects have no top to take: no model, or no face that looks up	Walang ibabaw na makukuha sa mga napiling object: walang model, o walang face na nakaharap pataas
+The objects are too large to turn into ground at once	Masyadong malaki ang mga object para gawing lupa nang sabay-sabay
+The objects' top covers no ground	Hindi tinatakpan ng ibabaw ng mga object ang anumang lupa
+Hill	Burol
+Plateau	Talampas
+Crater	Krater
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Bilog na burol na kasinlapad ng brush, pinakamataas sa gitna; ang taas na mas mababa sa zero ay gumagawa ng lubak
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Patag na tuktok sa kalahati ng brush, dahan-dahang bumababa ang mga gilid nito sa lupa: terrace o patag na bakuran sa dalisdis. Ang tuktok ay ang taas ng lupa sa gitna dagdag ang taas ng stamp
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Mangkok na hinukay nang kasinlalim ng taas, may nakaangat na gilid sa paligid (hukay ng lawa, quarry)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Kulay-abong larawang idinidiin sa lupa, kasinlapad ng brush: puti ang buong taas, itim ang wala. Iikot ito gamit ang anggulo
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	I-drag ang brush: ang lupang mas matarik kaysa sa itinakdang slope ay umaayos dito, bumababa ang tuktok habang napupuno ang paanan, gaya ng maluwag na lupa. Pindutin nang mas matagal para mas lumakas
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	I-click para idiin sa lupa ang hugis na kasinlapad ng brush: burol, talampas, krater o kulay-abong larawan. Isang undo step ang bawat click
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Gawing lupa ang mga object: i-click ang mga ito (Shift: idagdag) o piliin gamit ang Select tool. Kinukuha ng lupa ang hugis ng ibabaw nila at pinipintahan ng ground layer ang ilalim nila; maaaring alisin ang mga object
+Steepest slope	Pinakamatarik na slope
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Ang pinakamatarik na puwedeng tayuan ng lupa sa ilalim ng brush; umaayos dito ang mas matarik na lupa. 30° ang maluwag na lupa, 45° ang matigas na lupa, 15° ang banayad na pampang
+Embankment sides	Mga gilid ng embankment
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	On: patag nang pahalang ang higaan, at bumababa (fill) o tumataas (cutting) ang mga gilid nito sa itinakdang slope hanggang sumalubong sa lupa, gaano man kalayo. Patay: dahan-dahang bumabalik ang lupa sa gilid ng brush
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Slope ng mga gilid: 33.7° ang karaniwang 1 : 1.5 ng fill ng kalsada, 26.6° ang 1 : 2
+Pick a height	Kumuha ng taas
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	I-click ito, saka ang lupa sa view: ang taas doon ang gagamitin ng Patagin (Esc para kanselahin)
+Click the ground whose height to take	I-click ang lupang kukunan ng taas
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Gaano kataas itinataas ng stamp ang lupa sa pinakamataas nito (humuhukay kapag mas mababa sa zero). Ang tuktok ng talampas ay ganito kataas sa ibabaw ng lupa sa gitna nito; hinuhukay ang krater nang ganito kalalim
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Kulay-abong larawan (PNG, TIFF, BMP, JPEG): puti ang buong taas, itim ang wala; pinakamakinis na lupa ang ibinibigay ng 16-bit
+The picture turned anticlockwise; the square it fills is drawn on the ground	Ang pag-ikot ng larawan pakaliwa (counterclockwise); iginuguhit sa lupa ang parisukat na sinasakop nito
+The line over the ground shows the shape the next click leaves.	Ipinapakita ng linya sa ibabaw ng lupa ang hugis na iiwan ng susunod na click.
+A picture for the stamp	Larawan para sa stamp
+Objects picked:	Mga napiling object:
+Shape the ground	Hubugin ang lupa
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Kinukuha ng lupa sa ilalim ng mga object ang taas ng ibabaw nila (ang mga face na nakaharap pataas), at sa paligid nila ay dahan-dahang bumabalik sa sarili nitong taas
+Height offset	Offset ng taas
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Idinadagdag sa taas ng ibabaw: ang bahagyang mas mababa sa zero ay nagpapanatiling nakikita sa ibabaw ng lupa ang surface ng object na naiiwan
+Blend width	Lapad ng blend
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Gaano kalayo sa paligid ng mga object dahan-dahang bumabalik ang lupa mula sa gilid nila sa sarili nitong taas (0: biglang baitang sa gilid)
+Paint the ground	Pintahan ang lupa
+The ground under the objects is painted with the ground layer chosen	Pinipintahan ang lupa sa ilalim ng mga object ng napiling ground layer
+Material	Material
+One of the map's ground layers (the Paint tool adds more)	Isa sa mga ground layer ng mapa (nagdadagdag pa ang Paint tool)
+Paint edge	Gilid ng pintura
+How far out the paint fades round the objects' edge (0: a sharp edge)	Gaano kalayo kumukupas ang pintura sa paligid ng gilid ng mga object (0: matalas na gilid)
+Remove the objects afterwards	Alisin pagkatapos ang mga object
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	On: aalisin ang mga object kapag nakuha na ng lupa ang hugis nila. Patay: mananatili sila sa kinalalagyan (ang nakatayo sa lupa ay mananatili ang taas)
+Turn into ground	Gawing lupa
+The picked objects become the ground, as set above. One undo step	Magiging lupa ang mga napiling object, ayon sa itinakda sa itaas. Isang undo step

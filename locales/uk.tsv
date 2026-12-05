@@ -5086,3 +5086,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Жод
 The map has no ground textures	На карті немає текстур землі
 not on this map (left out)	немає на цій карті (не враховуються)
 Forget them	Забути їх
+Objects turned into ground:	Перетворено на землю об'єктів:
+Turn into ground…	Перетворити на землю…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Режим «Об'єкти в землю» інструмента «Рельєф» для виділеного: земля набуває форми його верху й фарбується під ним
+Slope limit	Межа ухилу
+Stamp	Штамп
+Objects to ground	Об'єкти в землю
+Choose a picture for the stamp first	Спершу виберіть зображення для штампа
+Flatten to	Вирівнювати до
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Спершу виберіть об'єкти: клацніть їх у цьому режимі (Shift додає) або виділіть інструментом «Вибір»
+Nothing to do: turn on shaping the ground or painting it	Нічого робити: увімкніть форму землі або фарбування
+The picked objects have no top to take: no model, or no face that looks up	У вибраних об'єктів немає верху: немає моделі або граней, звернених догори
+The objects are too large to turn into ground at once	Об'єкти завеликі, щоб перетворити їх на землю за раз
+The objects' top covers no ground	Верх об'єктів не накриває землю
+Hill	Пагорб
+Plateau	Плато
+Crater	Кратер
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Круглий пагорб завширшки з пензель, найвищий посередині; висота нижче нуля дає западину
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Рівний майданчик на половину пензля, краї плавно сходять до землі: тераса або рівний двір на схилі. Верх: висота землі посередині плюс висота штампа
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Чаша завглибшки з висоту штампа з піднятим краєм навколо (котлован ставка, кар'єр)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Сіре зображення, втиснуте в землю завширшки з пензель: біле на повну висоту, чорне без змін. Повертається кутом
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Проведіть пензлем: земля, крутіша за заданий ухил, осідає до нього, верх опускається, а низ заповнюється, як у пухкої землі. Тримайте довше: сильніше
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Клац втискає в землю фігуру завширшки з пензель: пагорб, плато, кратер або сіре зображення. Кожен клац: один крок скасування
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Перетворити об'єкти на землю: клацніть їх (Shift додає) або виділіть інструментом «Вибір». Земля набуває форми їхнього верху й фарбується шаром землі під ними; об'єкти можна прибрати
+Steepest slope	Найбільший ухил
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Найкрутіший ухил землі під пензлем; крутіша земля осідає до нього. 30°: пухка земля, 45°: щільний ґрунт, 15°: пологий укіс
+Embankment sides	Укоси насипу
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Увімкнено: полотно рівне впоперек, а укоси йдуть униз (насип) або вгору (виїмка) із заданим ухилом, доки не зустрінуть землю, хоч би як далеко це було. Вимкнено: земля плавно повертається біля краю пензля
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Ухил укосів: 33,7° (звичайні 1 : 1,5 дорожнього насипу), 26,6° (1 : 2)
+Pick a height	Взяти висоту
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Натисніть, потім клацніть землю у вікні виду: «Вирівняти» вирівнюватиме до висоти там (Esc скасовує)
+Click the ground whose height to take	Клацніть землю, висоту якої взяти
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Наскільки штамп піднімає землю в найвищому місці (нижче нуля: копає). Верх плато на стільки вищий за землю посередині; кратер копається на цю глибину
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Сіре зображення (PNG, TIFF, BMP, JPEG): біле на повну висоту, чорне без змін; 16-бітне дає найгладкіший рельєф
+The picture turned anticlockwise; the square it fills is drawn on the ground	Поворот зображення проти годинникової стрілки; квадрат, який воно займає, показано на землі
+The line over the ground shows the shape the next click leaves.	Лінія над землею показує форму, яку залишить наступний клац.
+A picture for the stamp	Зображення для штампа
+Objects picked:	Вибрано об'єктів:
+Shape the ground	Форма землі
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Земля під об'єктами набуває висоти їхнього верху (граней, звернених догори), а навколо плавно повертається до своєї висоти
+Height offset	Зсув висоти
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Додається до висоти верху: трохи нижче нуля, і поверхню залишеного об'єкта видно над землею
+Blend width	Ширина переходу
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Як далеко навколо об'єктів земля плавно переходить від їхнього краю до своєї висоти (0: уступ по краю)
+Paint the ground	Пофарбувати землю
+The ground under the objects is painted with the ground layer chosen	Земля під об'єктами фарбується вибраним шаром землі
+Material	Матеріал
+One of the map's ground layers (the Paint tool adds more)	Один із шарів землі карти (інструмент «Фарбування» додає нові)
+Paint edge	Край фарбування
+How far out the paint fades round the objects' edge (0: a sharp edge)	Як далеко за краєм об'єктів згасає фарба (0: різкий край)
+Remove the objects afterwards	Видалити об'єкти після
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Увімкнено: об'єкти видаляються, коли земля набула їхньої форми. Вимкнено: вони лишаються на місці (той, що стоїть на землі, зберігає свою висоту)
+Turn into ground	Перетворити на землю
+The picked objects become the ground, as set above. One undo step	Вибрані об'єкти стають землею, як задано вище. Один крок скасування

@@ -33,6 +33,8 @@ mod editor;
 mod end_snap;
 mod gpu;
 mod heightmap;
+mod terrain_shape;
+mod obj_ground;
 mod history;
 mod hot;
 mod hof;

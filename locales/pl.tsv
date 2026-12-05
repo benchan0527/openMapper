@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Nic ni
 The map has no ground textures	Mapa nie ma tekstur gruntu
 not on this map (left out)	nie ma na tej mapie (pominięte)
 Forget them	Zapomnij je
+Objects turned into ground:	Obiekty zamienione w grunt:
+Turn into ground…	Zamień w grunt…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Tryb „Obiekty w grunt” narzędzia „Teren” dla zaznaczenia: grunt przyjmuje kształt jego wierzchu i jest pod nim malowany
+Slope limit	Limit nachylenia
+Stamp	Stempel
+Objects to ground	Obiekty w grunt
+Choose a picture for the stamp first	Najpierw wybierz obraz do stempla
+Flatten to	Wyrównywanie do
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Najpierw wybierz obiekty: kliknij je w tym trybie (Shift dodaje kolejne) lub zaznacz je narzędziem „Zaznacz”
+Nothing to do: turn on shaping the ground or painting it	Nic do zrobienia: włącz kształtowanie gruntu lub jego malowanie
+The picked objects have no top to take: no model, or no face that looks up	Wybrane obiekty nie mają wierzchu: brak modelu lub ścian skierowanych w górę
+The objects are too large to turn into ground at once	Obiekty są zbyt duże, by zamienić je w grunt za jednym razem
+The objects' top covers no ground	Wierzch obiektów nie pokrywa żadnego gruntu
+Hill	Wzgórze
+Plateau	Płaskowyż
+Crater	Krater
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Okrągłe wzgórze szerokie jak pędzel, najwyższe pośrodku; wysokość poniżej zera robi zagłębienie
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Płaski wierzch na pół pędzla, z bokami łagodnie schodzącymi do gruntu: taras lub równe podwórze na zboczu. Wierzch to wysokość gruntu pośrodku plus wysokość stempla
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Misa wykopana na głębokość równą wysokości, z podniesioną krawędzią wokół (niecka stawu, kamieniołom)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Szary obraz wciśnięty w grunt, szeroki jak pędzel: biel to pełna wysokość, czerń brak zmiany. Obracany kątem
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Przeciągaj pędzlem: grunt bardziej stromy niż ustawione nachylenie osiada do niego; jego góra opada, a podnóże się wypełnia, jak w luźnej ziemi. Przytrzymaj dłużej, by działało mocniej
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Kliknij, by wcisnąć w grunt kształt szeroki jak pędzel: wzgórze, płaskowyż, krater lub szary obraz. Każde kliknięcie to jeden krok cofnięcia
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Zamień obiekty w grunt: kliknij je (Shift dodaje kolejne) lub zaznacz je narzędziem „Zaznacz”. Grunt przyjmuje kształt ich wierzchu i jest pod nimi malowany warstwą gruntu; obiekty można usunąć
+Steepest slope	Największe nachylenie
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Jak stromo może stać grunt pod pędzlem; bardziej stromy grunt osiada do tej wartości. 30° to luźna ziemia, 45° zwarty grunt, 15° łagodna skarpa
+Embankment sides	Skarpy nasypu
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Wł.: podłoże jest poziome w poprzek, a skarpy schodzą w dół (nasyp) lub wznoszą się (wykop) z ustawionym nachyleniem, aż spotkają grunt, choćby bardzo daleko. Wył.: grunt łagodnie wraca przy krawędzi pędzla
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Nachylenie skarp: 33,7° to typowe 1 : 1,5 nasypu drogowego, 26,6° to 1 : 2
+Pick a height	Pobierz wysokość
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Kliknij to, potem grunt w widoku: „Wyrównaj” wyrówna do tamtej wysokości (Esc anuluje)
+Click the ground whose height to take	Kliknij grunt, którego wysokość pobrać
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Jak wysoko stempel podnosi grunt w najwyższym miejscu (poniżej zera kopie). Wierzch płaskowyżu jest o tyle wyżej niż grunt pośrodku; krater ma taką głębokość
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Szary obraz (PNG, TIFF, BMP, JPEG): biel to pełna wysokość, czerń brak zmiany; obraz 16-bit daje najgładszy grunt
+The picture turned anticlockwise; the square it fills is drawn on the ground	Obraz obrócony przeciwnie do ruchu wskazówek zegara; kwadrat, który zajmuje, jest rysowany na gruncie
+The line over the ground shows the shape the next click leaves.	Linia nad gruntem pokazuje kształt, który zostawi następne kliknięcie.
+A picture for the stamp	Obraz do stempla
+Objects picked:	Wybrane obiekty:
+Shape the ground	Kształtuj grunt
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Grunt pod obiektami przyjmuje wysokość ich wierzchu (ścian skierowanych w górę), a wokół nich łagodnie wraca do własnej wysokości
+Height offset	Przesunięcie wysokości
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Dodawane do wysokości wierzchu: trochę poniżej zera zostawia powierzchnię pozostawionego obiektu widoczną nad gruntem
+Blend width	Szerokość przejścia
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Jak daleko wokół obiektów grunt łagodnie przechodzi od ich krawędzi do własnej wysokości (0: uskok na krawędzi)
+Paint the ground	Maluj grunt
+The ground under the objects is painted with the ground layer chosen	Grunt pod obiektami jest malowany wybraną warstwą gruntu
+Material	Materiał
+One of the map's ground layers (the Paint tool adds more)	Jedna z warstw gruntu mapy (narzędzie „Malowanie” dodaje kolejne)
+Paint edge	Krawędź malowania
+How far out the paint fades round the objects' edge (0: a sharp edge)	Jak daleko za krawędzią obiektów zanika malowanie (0: ostra krawędź)
+Remove the objects afterwards	Potem usuń obiekty
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Wł.: obiekty znikają, gdy grunt przyjmie ich kształt. Wył.: zostają na miejscu (stojący na gruncie zachowuje swoją wysokość)
+Turn into ground	Zamień w grunt
+The picked objects become the ground, as set above. One undo step	Wybrane obiekty stają się gruntem, jak ustawiono powyżej. Jeden krok cofnięcia

@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Tiada 
 The map has no ground textures	Peta tiada tekstur tanah
 not on this map (left out)	tiada dalam peta ini (diabaikan)
 Forget them	Lupakan
+Objects turned into ground:	Objek dijadikan tanah:
+Turn into ground…	Jadikan tanah…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Mod Objek ke tanah alat Rupa bumi untuk yang dipilih: tanah mengambil bentuk bahagian atasnya dan dicat di bawahnya
+Slope limit	Had cerun
+Stamp	Cap
+Objects to ground	Objek ke tanah
+Choose a picture for the stamp first	Pilih gambar untuk cap dahulu
+Flatten to	Ratakan ke
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Pilih objek dahulu: klik objek dalam mod ini (Shift menambah), atau pilih dengan alat Pilih
+Nothing to do: turn on shaping the ground or painting it	Tiada apa untuk dibuat: hidupkan pembentukan tanah atau pengecatannya
+The picked objects have no top to take: no model, or no face that looks up	Objek terpilih tiada bahagian atas untuk diambil: tiada model, atau tiada muka yang menghadap ke atas
+The objects are too large to turn into ground at once	Objek terlalu besar untuk dijadikan tanah sekali gus
+The objects' top covers no ground	Bahagian atas objek tidak menutupi sebarang tanah
+Hill	Bukit
+Plateau	Dataran tinggi
+Crater	Kawah
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Bukit bulat selebar berus, paling tinggi di tengah; ketinggian di bawah sifar membuat lekukan
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Puncak rata seluas separuh berus, sisinya melandai turun ke tanah: teres atau halaman rata di cerun. Puncaknya ialah ketinggian tanah di tengah ditambah ketinggian cap
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Mangkuk yang digali sedalam ketinggian, dengan bibir terangkat di sekelilingnya (lekuk kolam, kuari)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Gambar kelabu yang ditekan ke dalam tanah, selebar berus: putih ialah ketinggian penuh, hitam tiada. Putar dengan sudut
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Seret berus: tanah yang lebih curam daripada cerun yang ditetapkan mendap kepadanya, puncaknya turun sementara kakinya terisi, seperti tanah gembur. Tahan lebih lama untuk kesan lebih kuat
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Klik untuk menekan bentuk ke dalam tanah selebar berus: bukit, dataran tinggi, kawah atau gambar kelabu. Setiap klik ialah satu langkah buat asal
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Jadikan objek sebagai tanah: klik objek (Shift menambah) atau pilih dengan alat Pilih. Tanah mengambil bentuk bahagian atasnya dan dicat dengan lapisan tanah di bawahnya; objek boleh dibuang
+Steepest slope	Cerun paling curam
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Cerun paling curam yang dibenarkan bagi tanah di bawah berus; tanah yang lebih curam mendap kepada nilai ini. 30° tanah gembur, 45° tanah padat, 15° tebing landai
+Embankment sides	Sisi benteng
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Hidup: dasar rata melintang, dan sisinya turun (tambakan) atau naik (potongan) pada cerun yang ditetapkan hingga bertemu tanah, sejauh mana pun. Mati: tanah melandai kembali di tepi berus
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Cerun sisi: 33.7° ialah 1 : 1.5 yang lazim bagi tambakan jalan, 26.6° ialah 1 : 2
+Pick a height	Ambil ketinggian
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Klik ini, kemudian tanah dalam pandangan: Ratakan akan meratakan ke ketinggian di situ (Esc membatalkan)
+Click the ground whose height to take	Klik tanah yang ketinggiannya hendak diambil
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Setinggi mana cap menaikkan tanah pada tahap penuhnya (di bawah sifar ia menggali). Puncak dataran tinggi setinggi ini di atas tanah di tengahnya; kawah digali sedalam ini
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Gambar kelabu (PNG, TIFF, BMP, JPEG): putih ialah ketinggian penuh, hitam tiada; gambar 16-bit memberi tanah paling licin
+The picture turned anticlockwise; the square it fills is drawn on the ground	Putaran gambar melawan arah jam; segi empat yang diisinya dilukis di atas tanah
+The line over the ground shows the shape the next click leaves.	Garis di atas tanah menunjukkan bentuk yang akan ditinggalkan oleh klik seterusnya.
+A picture for the stamp	Gambar untuk cap
+Objects picked:	Objek dipilih:
+Shape the ground	Bentuk tanah
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Tanah di bawah objek mengambil ketinggian bahagian atasnya (muka yang menghadap ke atas), dan di sekelilingnya melandai kembali ke ketinggiannya sendiri
+Height offset	Ofset ketinggian
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Ditambah kepada ketinggian bahagian atas: sedikit di bawah sifar memastikan permukaan objek yang kekal kelihatan di atas tanah
+Blend width	Lebar peralihan
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Sejauh mana di sekeliling objek tanah melandai dari tepinya kembali ke ketinggiannya sendiri (0: beza aras mendadak di tepi)
+Paint the ground	Cat tanah
+The ground under the objects is painted with the ground layer chosen	Tanah di bawah objek dicat dengan lapisan tanah yang dipilih
+Material	Bahan
+One of the map's ground layers (the Paint tool adds more)	Salah satu lapisan tanah peta (alat Cat menambah lagi)
+Paint edge	Tepi cat
+How far out the paint fades round the objects' edge (0: a sharp edge)	Sejauh mana cat pudar di sekeliling tepi objek (0: tepi tajam)
+Remove the objects afterwards	Buang objek selepas itu
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Hidup: objek dibuang sebaik tanah mengambil bentuknya. Mati: objek kekal di tempatnya (yang berdiri di atas tanah mengekalkan ketinggiannya)
+Turn into ground	Jadikan tanah
+The picked objects become the ground, as set above. One undo step	Objek terpilih menjadi tanah, seperti yang ditetapkan di atas. Satu langkah buat asal

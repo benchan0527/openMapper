@@ -5084,3 +5084,56 @@ None ticked: on any ground. A texture shows where it is painted over half	未勾
 The map has no ground textures	地图没有地面纹理
 not on this map (left out)	不在此地图中（已略过）
 Forget them	移除它们
+Objects turned into ground:	已转为地面的物体：
+Turn into ground…	转为地面…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	对所选内容使用“地形”工具的“物体转地面”：地面取其顶部形状，并在其下方涂绘
+Slope limit	坡度限制
+Stamp	图章
+Objects to ground	物体转地面
+Choose a picture for the stamp first	请先为图章选择图片
+Flatten to	抹平到
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	请先选取物体：在此模式下点击它们（Shift 添加），或用“选择”工具选中
+Nothing to do: turn on shaping the ground or painting it	无事可做：请开启塑造地面或涂绘地面
+The picked objects have no top to take: no model, or no face that looks up	所选物体没有可取的顶部：没有模型，或没有朝上的面
+The objects are too large to turn into ground at once	物体太大，无法一次转为地面
+The objects' top covers no ground	物体顶部没有覆盖任何地面
+Hill	山丘
+Plateau	台地
+Crater	环形坑
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	与画笔同宽的圆形山丘，中间最高；高度低于零则形成洼地
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	覆盖画笔一半范围的平顶，边缘平缓降到地面：用作坡上的平台或平整的院子。顶部高度为中心处地面高度加图章高度
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	按高度挖出的碗形坑，四周有隆起的坑沿（池塘的坑、采石场）
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	以画笔宽度压入地面的灰度图片：白色为最大高度，黑色不变。可用角度旋转
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	拖动画笔：比设定坡度更陡的地面会坍落到该坡度，像松土一样上部下降、坡脚填高。按住越久效果越强
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	点击即可将与画笔同宽的形状压入地面：山丘、台地、环形坑或灰度图片。每次点击为一步撤销
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	将物体转为地面：点击它们（Shift 添加）或用“选择”工具选中。地面取其顶部形状，并在其下方涂上地面图层；物体可以移除
+Steepest slope	最大坡度
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	画笔下地面允许的最陡坡度；更陡的地面会坍落到此坡度。30° 为松土，45° 为坚实地面，15° 为平缓土坡
+Embankment sides	路堤边坡
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	开启：路基横向水平，边坡按设定坡度向下（填方）或向上（挖方）延伸，直到与地面相交，无论多远。关闭：地面在画笔边缘平缓过渡回原状
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	边坡坡度：33.7° 为道路填方常用的 1 : 1.5，26.6° 为 1 : 2
+Pick a height	拾取高度
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	点击此按钮，再点击视图中的地面：“抹平”将整平到该处的高度（Esc 取消）
+Click the ground whose height to take	点击要拾取其高度的地面
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	图章在最高处抬高地面的量（低于零则下挖）。台地顶部比中心处地面高出此值；环形坑挖到此深度
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	灰度图片（PNG, TIFF, BMP, JPEG）：白色为最大高度，黑色不变；16-bit 图片得到最平滑的地面
+The picture turned anticlockwise; the square it fills is drawn on the ground	图片逆时针旋转的角度；其覆盖的正方形会画在地面上
+The line over the ground shows the shape the next click leaves.	地面上方的线显示下一次点击留下的形状。
+A picture for the stamp	图章图片
+Objects picked:	已选取物体：
+Shape the ground	塑造地面
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	物体下方的地面取其顶部（朝上的面）的高度，四周平缓过渡回原有高度
+Height offset	高度偏移
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	加到顶部高度上：略低于零可让保留的物体表面露出地面
+Blend width	过渡宽度
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	地面从物体边缘平缓过渡回原有高度的范围（0：边缘为台阶）
+Paint the ground	涂绘地面
+The ground under the objects is painted with the ground layer chosen	用所选地面图层涂绘物体下方的地面
+Material	材质
+One of the map's ground layers (the Paint tool adds more)	地图的地面图层之一（“涂绘地表”工具可添加更多）
+Paint edge	涂绘边缘
+How far out the paint fades round the objects' edge (0: a sharp edge)	涂绘在物体边缘外渐隐的范围（0：锐利边缘）
+Remove the objects afterwards	完成后移除物体
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	开启：地面取得物体形状后移除物体。关闭：物体留在原处（立在地面上的物体保持其高度）
+Turn into ground	转为地面
+The picked objects become the ground, as set above. One undo step	所选物体按上面的设置变为地面。一步撤销

@@ -37,7 +37,10 @@ fn terrain_mode_of(s: &str) -> Result<TerrainMode, String> {
         "water" | "lake" | "river" => TerrainMode::Water,
         "along_spline" | "alongspline" => TerrainMode::AlongSpline,
         "to_surface" | "surface" => TerrainMode::ToSurface,
-        _ => return Err(format!("no terrain mode {s}: raise, lower, smooth, flatten, roughen, ramp, water, along_spline, to_surface")),
+        "slope_limit" | "slope" => TerrainMode::SlopeLimit,
+        "stamp" => TerrainMode::Stamp,
+        "objects_to_ground" | "from_objects" => TerrainMode::FromObjects,
+        _ => return Err(format!("no terrain mode {s}: raise, lower, smooth, flatten, roughen, slope_limit, stamp, ramp, water, along_spline, to_surface, objects_to_ground")),
     })
 }
 
@@ -1296,8 +1299,8 @@ impl Server {
 
     pub fn terrain_brush(&mut self, a: Args) -> Done {
         let mode = terrain_mode_of(a.str("mode").ok_or("`mode` is needed")?)?;
-        if matches!(mode, TerrainMode::Ramp | TerrainMode::Water | TerrainMode::AlongSpline) {
-            return Err("for a ramp use `ramp`, for water `water`; this is raise, lower, smooth, flatten or roughen".into());
+        if matches!(mode, TerrainMode::Ramp | TerrainMode::Water | TerrainMode::AlongSpline | TerrainMode::Stamp | TerrainMode::FromObjects) {
+            return Err("for a ramp use `ramp`, for water `water`; this is raise, lower, smooth, flatten, roughen, slope_limit or to_surface".into());
         }
         let path = self.points(a, "path").or_else(|_| self.point(a.get("at").ok_or("`path` is needed")?).map(|p| vec![p]))?;
         self.ed.set_tool(Tool::Terrain);

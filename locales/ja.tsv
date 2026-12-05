@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	チェ
 The map has no ground textures	マップに地面テクスチャがありません
 not on this map (left out)	個はこのマップにありません（除外）
 Forget them	リストから外す
+Objects turned into ground:	地面に変換したオブジェクト：
+Turn into ground…	地面に変換…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	選択中のものに地形ツールの「オブジェクトを地面に」を使用：地面がその上面の形になり、その下が塗られます
+Slope limit	傾斜制限
+Stamp	スタンプ
+Objects to ground	オブジェクトを地面に
+Choose a picture for the stamp first	先にスタンプ用の画像を選んでください
+Flatten to	平坦化の高さ
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	先にオブジェクトを選んでください：このモードでクリック（Shiftで追加）するか、選択ツールで選択します
+Nothing to do: turn on shaping the ground or painting it	何もすることがありません：地面の整形か塗装をオンにしてください
+The picked objects have no top to take: no model, or no face that looks up	選んだオブジェクトには取れる上面がありません：モデルがないか、上向きの面がありません
+The objects are too large to turn into ground at once	オブジェクトが大きすぎて一度に地面に変換できません
+The objects' top covers no ground	オブジェクトの上面が地面に重なっていません
+Hill	丘
+Plateau	台地
+Crater	クレーター
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	ブラシ幅の丸い丘で、中央が最も高くなります。高さをマイナスにするとくぼみになります
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	ブラシの半分にわたる平らな上面で、縁は地面までなだらかに下がります：斜面上のテラスや平らな庭に。上面の高さは中央の地面の高さ＋スタンプの高さです
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	高さの分だけ掘ったすり鉢と、その周りの盛り上がった縁（池のくぼみ、採石場）
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	ブラシ幅で地面に押し付けるグレー画像：白が最大の高さ、黒は変化なし。角度で回転します
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	ブラシをドラッグ：設定した傾斜より急な地面がその傾斜まで崩れ、緩い土のように上部が下がって裾が埋まります。長く押すほど強く効きます
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	クリックでブラシ幅の形を地面に押し付けます：丘、台地、クレーター、グレー画像。クリック1回が元に戻す1回分です
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	オブジェクトを地面に変換：クリック（Shiftで追加）するか、選択ツールで選択します。地面がその上面の形になり、その下が地面レイヤーで塗られます。オブジェクトは削除できます
+Steepest slope	最大傾斜
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	ブラシの下の地面が保てる最も急な傾斜。これより急な地面はこの傾斜まで崩れます。30°は緩い土、45°は固い地盤、15°はなだらかな土手
+Embankment sides	法面
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	オン：路床は横方向に水平で、法面は設定した傾斜で下（盛土）または上（切土）へ、どれだけ遠くても地面に届くまで延びます。オフ：ブラシの縁で地面がなだらかに戻ります
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	法面の傾斜：33.7°は道路盛土で一般的な1 : 1.5、26.6°は1 : 2
+Pick a height	高さを取得
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	これをクリックしてから、ビュー内の地面をクリック：平坦化がそこの高さに揃えます（Escで取り消し）
+Click the ground whose height to take	高さを取得する地面をクリックしてください
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	スタンプが地面を最も高く上げる量（マイナスで掘ります）。台地の上面は中央の地面よりこの分高く、クレーターはこの深さまで掘られます
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	グレー画像（PNG, TIFF, BMP, JPEG）：白が最大の高さ、黒は変化なし。16-bitの画像が最も滑らかな地面になります
+The picture turned anticlockwise; the square it fills is drawn on the ground	画像の反時計回りの回転。画像が占める正方形が地面に描かれます
+The line over the ground shows the shape the next click leaves.	地面の上の線は、次のクリックで残る形を示します。
+A picture for the stamp	スタンプ用の画像
+Objects picked:	選んだオブジェクト：
+Shape the ground	地面を整形
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	オブジェクトの下の地面がその上面（上向きの面）の高さになり、周囲は元の高さへなだらかに戻ります
+Height offset	高さオフセット
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	上面の高さに加算されます。少しマイナスにすると、残したオブジェクトの表面が地面の上に見えたままになります
+Blend width	なじませ幅
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	オブジェクトの縁から元の高さへ地面がなだらかに戻る範囲（0：縁で段差）
+Paint the ground	地面を塗る
+The ground under the objects is painted with the ground layer chosen	オブジェクトの下の地面を、選んだ地面レイヤーで塗ります
+Material	マテリアル
+One of the map's ground layers (the Paint tool adds more)	マップの地面レイヤーの1つ（ペイントツールで追加できます）
+Paint edge	塗りの縁
+How far out the paint fades round the objects' edge (0: a sharp edge)	オブジェクトの縁の外側で塗りがぼける範囲（0：くっきりした縁）
+Remove the objects afterwards	後でオブジェクトを削除
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	オン：地面がその形になったらオブジェクトを削除します。オフ：そのまま残ります（地面に立っているものは高さを保ちます）
+Turn into ground	地面に変換
+The picked objects become the ground, as set above. One undo step	選んだオブジェクトを上の設定で地面にします。元に戻す1回分

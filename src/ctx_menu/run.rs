@@ -120,6 +120,10 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             }
         }
         Do::LevelUnder => ed.level_request = true,
+        Do::ToGround => {
+            ed.set_tool(crate::editor::Tool::Terrain);
+            ed.terrain_mode = crate::editor::TerrainMode::FromObjects;
+        }
         Do::CrossingEditor => r.actions.push(Action::CrossingPaths),
         Do::Reveal(rel) => r.actions.push(Action::RevealAsset(rel.clone())),
         Do::WholeRoad => {

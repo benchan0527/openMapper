@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	कु
 The map has no ground textures	मैप में ज़मीन के टेक्सचर नहीं हैं
 not on this map (left out)	इस मैप में नहीं (छोड़े गए)
 Forget them	इन्हें भूल जाएँ
+Objects turned into ground:	ज़मीन में बदले गए ऑब्जेक्ट:
+Turn into ground…	ज़मीन में बदलें…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	चुनी हुई चीज़ पर "भूभाग" टूल का "ऑब्जेक्ट से ज़मीन" मोड: ज़मीन उसके ऊपरी हिस्से का आकार लेती है और उसके नीचे रंगी जाती है
+Slope limit	ढलान सीमा
+Stamp	स्टैम्प
+Objects to ground	ऑब्जेक्ट से ज़मीन
+Choose a picture for the stamp first	पहले स्टैम्प के लिए तस्वीर चुनें
+Flatten to	इस ऊँचाई तक समतल
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	पहले ऑब्जेक्ट चुनें: इस मोड में उन पर क्लिक करें (Shift से और जुड़ते हैं) या "चुनें" टूल से चुनें
+Nothing to do: turn on shaping the ground or painting it	करने को कुछ नहीं: ज़मीन को आकार देना या रंगना चालू करें
+The picked objects have no top to take: no model, or no face that looks up	चुने गए ऑब्जेक्ट का कोई ऊपरी हिस्सा नहीं: मॉडल नहीं है, या ऊपर की ओर कोई फ़ेस नहीं
+The objects are too large to turn into ground at once	ऑब्जेक्ट एक बार में ज़मीन में बदलने के लिए बहुत बड़े हैं
+The objects' top covers no ground	ऑब्जेक्ट का ऊपरी हिस्सा किसी ज़मीन को नहीं ढकता
+Hill	पहाड़ी
+Plateau	पठार
+Crater	क्रेटर
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	ब्रश जितनी चौड़ी गोल पहाड़ी, बीच में सबसे ऊँची; शून्य से कम ऊँचाई गड्ढा बनाती है
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	आधे ब्रश जितना समतल ऊपरी हिस्सा, किनारे धीरे-धीरे ज़मीन तक उतरते हैं: ढलान पर चबूतरा या समतल आँगन। ऊपरी हिस्सा: बीच में ज़मीन की ऊँचाई और स्टैम्प की ऊँचाई का जोड़
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	स्टैम्प की ऊँचाई जितना गहरा कटोरा, चारों ओर उठे किनारे के साथ (तालाब का गड्ढा, खदान)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	ज़मीन में दबाई गई धूसर तस्वीर, ब्रश जितनी चौड़ी: सफ़ेद पूरी ऊँचाई, काला कुछ नहीं। कोण से घुमाएँ
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	ब्रश खींचें: तय ढलान से ज़्यादा खड़ी ज़मीन उस ढलान तक बैठ जाती है, ऊपर का हिस्सा नीचे आता है और तल भरता है, जैसे भुरभुरी मिट्टी में। ज़्यादा असर के लिए देर तक दबाए रखें
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	क्लिक करने पर ब्रश जितनी चौड़ी आकृति ज़मीन में दबती है: पहाड़ी, पठार, क्रेटर या धूसर तस्वीर। हर क्लिक एक अनडू स्टेप है
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	ऑब्जेक्ट को ज़मीन में बदलें: उन पर क्लिक करें (Shift से और जुड़ते हैं) या "चुनें" टूल से चुनें। ज़मीन उनके ऊपरी हिस्से का आकार लेती है और उनके नीचे ज़मीन की लेयर से रंगी जाती है; ऑब्जेक्ट हटाए जा सकते हैं
+Steepest slope	सबसे खड़ी ढलान
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	ब्रश के नीचे ज़मीन की सबसे खड़ी ढलान; इससे ज़्यादा खड़ी ज़मीन इस तक बैठ जाती है। 30°: भुरभुरी मिट्टी, 45°: ठोस ज़मीन, 15°: हल्का किनारा
+Embankment sides	तटबंध की ढलानें
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	चालू: तल आर-पार समतल रहता है, और ढलानें तय झुकाव पर नीचे (भराई) या ऊपर (कटाई) जाती हैं जब तक ज़मीन से न मिलें, चाहे वह कितनी भी दूर हो। बंद: ज़मीन ब्रश के किनारे पर धीरे-धीरे लौटती है
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	ढलानों का झुकाव: 33.7° सड़क की भराई का आम 1 : 1.5 है, 26.6° है 1 : 2
+Pick a height	ऊँचाई लें
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	इसे क्लिक करें, फिर व्यू में ज़मीन पर: "समतल करें" वहाँ की ऊँचाई तक समतल करेगा (Esc से रद्द)
+Click the ground whose height to take	जिस ज़मीन की ऊँचाई लेनी है उस पर क्लिक करें
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	स्टैम्प ज़मीन को सबसे ज़्यादा कितना उठाता है (शून्य से कम पर खोदता है)। पठार का ऊपरी हिस्सा बीच की ज़मीन से इतना ऊँचा होता है; क्रेटर इतना गहरा खोदा जाता है
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	धूसर तस्वीर (PNG, TIFF, BMP, JPEG): सफ़ेद पूरी ऊँचाई, काला कुछ नहीं; 16-bit तस्वीर सबसे चिकनी ज़मीन देती है
+The picture turned anticlockwise; the square it fills is drawn on the ground	तस्वीर का घड़ी की उल्टी दिशा में घुमाव; जिस वर्ग को वह भरती है वह ज़मीन पर दिखता है
+The line over the ground shows the shape the next click leaves.	ज़मीन के ऊपर की रेखा वह आकृति दिखाती है जो अगला क्लिक छोड़ेगा।
+A picture for the stamp	स्टैम्प के लिए तस्वीर
+Objects picked:	चुने गए ऑब्जेक्ट:
+Shape the ground	ज़मीन को आकार दें
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	ऑब्जेक्ट के नीचे की ज़मीन उनके ऊपरी हिस्से (ऊपर की ओर वाले फ़ेस) की ऊँचाई लेती है, और उनके चारों ओर धीरे-धीरे अपनी ऊँचाई पर लौटती है
+Height offset	ऊँचाई ऑफ़सेट
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	ऊपरी हिस्से की ऊँचाई में जुड़ता है: शून्य से थोड़ा कम रखने पर बचे रहने वाले ऑब्जेक्ट की सतह ज़मीन के ऊपर दिखती रहती है
+Blend width	मिलान की चौड़ाई
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	ऑब्जेक्ट के चारों ओर कितनी दूर तक ज़मीन उनके किनारे से धीरे-धीरे अपनी ऊँचाई पर लौटती है (0: किनारे पर सीढ़ी)
+Paint the ground	ज़मीन रंगें
+The ground under the objects is painted with the ground layer chosen	ऑब्जेक्ट के नीचे की ज़मीन चुनी गई ज़मीन की लेयर से रंगी जाती है
+Material	मटीरियल
+One of the map's ground layers (the Paint tool adds more)	मैप की ज़मीन की लेयर में से एक ("रंगाई" टूल और जोड़ता है)
+Paint edge	रंग का किनारा
+How far out the paint fades round the objects' edge (0: a sharp edge)	ऑब्जेक्ट के किनारे के चारों ओर रंग कितनी दूर तक फीका पड़ता है (0: तीखा किनारा)
+Remove the objects afterwards	बाद में ऑब्जेक्ट हटाएँ
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	चालू: ज़मीन के उनका आकार ले लेने पर ऑब्जेक्ट हट जाते हैं। बंद: वे अपनी जगह रहते हैं (ज़मीन पर खड़ा ऑब्जेक्ट अपनी ऊँचाई बनाए रखता है)
+Turn into ground	ज़मीन में बदलें
+The picked objects become the ground, as set above. One undo step	चुने गए ऑब्जेक्ट ऊपर की सेटिंग के अनुसार ज़मीन बन जाते हैं। एक अनडू स्टेप

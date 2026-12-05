@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Cap de
 The map has no ground textures	El mapa no té textures de terra
 not on this map (left out)	no és en aquest mapa (s'ometen)
 Forget them	Oblida-les
+Objects turned into ground:	Objectes convertits en terra:
+Turn into ground…	Converteix en terra…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	«Objectes a terra» de l'eina Terreny sobre la selecció: el terra pren la forma de la seva part superior i es pinta a sota
+Slope limit	Límit de pendent
+Stamp	Segell
+Objects to ground	Objectes a terra
+Choose a picture for the stamp first	Primer tria una imatge per al segell
+Flatten to	Aplana a
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Primer tria els objectes: fes-hi clic en aquest mode (Maj n'afegeix més) o selecciona'ls amb l'eina Selecciona
+Nothing to do: turn on shaping the ground or painting it	No hi ha res a fer: activa modelar el terra o pintar-lo
+The picked objects have no top to take: no model, or no face that looks up	Els objectes triats no tenen cap part superior per prendre: no tenen model o cap cara mira amunt
+The objects are too large to turn into ground at once	Els objectes són massa grans per convertir-los en terra d'un cop
+The objects' top covers no ground	La part superior dels objectes no cobreix cap terra
+Hill	Turó
+Plateau	Altiplà
+Crater	Cràter
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Un turó rodó tan ample com el pinzell, més alt al mig; una alçada sota zero fa un clot
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Un cim pla sobre la meitat del pinzell, amb els costats baixant suaument fins al terra: una terrassa o un pati pla en un pendent. El cim és a l'alçada del terra al mig més l'alçada del segell
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Una cubeta excavada tan fonda com l'alçada, amb una vora elevada al voltant (el clot d'un estany, una pedrera)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Una imatge grisa premuda al terra, tan ampla com el pinzell: el blanc és l'alçada completa, el negre res. Gira-la amb l'angle
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Arrossega el pinzell: el terra més costerut que el pendent fixat s'hi assenta, baixant per dalt mentre s'omple per baix, com la terra solta. Mantén-lo més estona per a més efecte
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Fes clic per prémer al terra una forma tan ampla com el pinzell: un turó, un altiplà, un cràter o una imatge grisa. Cada clic és un pas de desfer
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Converteix objectes en terra: fes-hi clic (Maj n'afegeix més) o selecciona'ls amb l'eina Selecciona. El terra pren la forma de la seva part superior i es pinta amb una capa de terra a sota; els objectes es poden treure
+Steepest slope	Pendent màxim
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	El pendent màxim que pot tenir el terra sota el pinzell; el terra més costerut s'hi assenta. 30° és terra solta, 45° terra ferma, 15° un talús suau
+Embankment sides	Talussos laterals
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Activat: la plataforma és plana de banda a banda, i els costats baixen (terraplè) o pugen (desmunt) amb el pendent fixat fins a trobar el terra, per lluny que sigui. Desactivat: el terra torna suaument més enllà de la vora del pinzell
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	El pendent dels talussos: 33,7° és l'habitual 1 : 1,5 d'un terraplè de carretera, 26,6° és 1 : 2
+Pick a height	Pren una alçada
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Fes clic aquí i després al terra a la vista: Aplana anivella a l'alçada d'aquell punt (Esc ho cancel·la)
+Click the ground whose height to take	Fes clic al terra del qual vols prendre l'alçada
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Quant eleva el segell el terra al punt més alt (sota zero, excava). El cim d'un altiplà queda això per sobre del terra al seu mig; un cràter s'excava així de fondo
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Una imatge grisa (PNG, TIFF, BMP, JPEG): el blanc és l'alçada completa, el negre res; una de 16-bit dona el terra més suau
+The picture turned anticlockwise; the square it fills is drawn on the ground	La imatge girada en sentit antihorari; el quadrat que ocupa es dibuixa sobre el terra
+The line over the ground shows the shape the next click leaves.	La línia sobre el terra mostra la forma que deixarà el proper clic.
+A picture for the stamp	Una imatge per al segell
+Objects picked:	Objectes triats:
+Shape the ground	Modela el terra
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	El terra sota els objectes pren l'alçada de la seva part superior (les cares que miren amunt) i al voltant torna suaument a la seva alçada
+Height offset	Desplaçament d'alçada
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	S'afegeix a l'alçada de la part superior: una mica sota zero manté visible sobre el terra la superfície d'un objecte que es queda
+Blend width	Amplada de transició
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Fins on, al voltant dels objectes, el terra passa de la seva vora a la seva pròpia alçada (0: un graó a la vora)
+Paint the ground	Pinta el terra
+The ground under the objects is painted with the ground layer chosen	El terra sota els objectes es pinta amb la capa de terra triada
+Material	Material
+One of the map's ground layers (the Paint tool adds more)	Una de les capes de terra del mapa (l'eina Pintura n'afegeix més)
+Paint edge	Vora de pintura
+How far out the paint fades round the objects' edge (0: a sharp edge)	Fins on s'esvaeix la pintura al voltant de la vora dels objectes (0: una vora nítida)
+Remove the objects afterwards	Treu els objectes després
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Activat: els objectes desapareixen quan el terra ja té la seva forma. Desactivat: es queden on són (un que estigui sobre el terra conserva l'alçada)
+Turn into ground	Converteix en terra
+The picked objects become the ground, as set above. One undo step	Els objectes triats esdevenen el terra, tal com s'ha ajustat a dalt. Un pas de desfer

@@ -196,6 +196,13 @@ impl Editor {
         }
         match self.acts_as() {
             Tool::Select => self.select_press(shift),
+            Tool::Terrain if self.tool == Tool::Terrain && self.terrain_x.picking_height => self.pick_height_click(),
+            Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::Stamp => {
+                if let Some(c) = self.cursor {
+                    self.stamp(assets, c.truncate());
+                }
+            }
+            Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::FromObjects => self.from_objects_click(shift),
             Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::AlongSpline => self.align_spline_click(),
             Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::Ramp => {
                 let Some(c) = self.cursor else { return };

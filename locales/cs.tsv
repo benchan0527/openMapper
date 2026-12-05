@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Nic ne
 The map has no ground textures	Mapa nemá textury země
 not on this map (left out)	nejsou na této mapě (vynechány)
 Forget them	Zapomenout je
+Objects turned into ground:	Objektů proměněno v zem:
+Turn into ground…	Proměnit v zem…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	Režim „Objekty v zem“ nástroje Terén pro výběr: zem převezme tvar jeho horní plochy a namaluje se pod ním
+Slope limit	Limit sklonu
+Stamp	Razítko
+Objects to ground	Objekty v zem
+Choose a picture for the stamp first	Nejprve vyberte obrázek pro razítko
+Flatten to	Vyrovnání na
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Nejprve vyberte objekty: klikněte na ně v tomto režimu (Shift přidává další) nebo je označte nástrojem Výběr
+Nothing to do: turn on shaping the ground or painting it	Není co dělat: zapněte tvarování nebo malování země
+The picked objects have no top to take: no model, or no face that looks up	Vybrané objekty nemají horní plochu: chybí model nebo plochy směřující nahoru
+The objects are too large to turn into ground at once	Objekty jsou příliš velké, aby se najednou proměnily v zem
+The objects' top covers no ground	Horní plocha objektů nezakrývá žádnou zem
+Hill	Kopec
+Plateau	Plošina
+Crater	Kráter
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Kulatý kopec široký jako štětec, nejvyšší uprostřed; výška pod nulou vytvoří prohlubeň
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Rovný vrchol přes polovinu štětce, s boky plynule klesajícími k zemi: terasa nebo rovný dvůr ve svahu. Vrchol je ve výšce země uprostřed plus výška razítka
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Mísa vyhloubená do hloubky dané výškou, se zvýšeným okrajem kolem (prohlubeň rybníka, lom)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Šedý obrázek vtištěný do země, široký jako štětec: bílá je plná výška, černá žádná. Otáčí se úhlem
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Táhněte štětcem: zem strmější než nastavený sklon se na něj sesype; vršek klesá a pata se zaplňuje jako u sypké zeminy. Držte déle pro silnější účinek
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Kliknutím vtisknete do země tvar široký jako štětec: kopec, plošinu, kráter nebo šedý obrázek. Každé kliknutí je jeden krok zpět
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Proměnit objekty v zem: klikněte na ně (Shift přidává další) nebo je označte nástrojem Výběr. Zem převezme tvar jejich horní plochy a pod nimi se namaluje vrstvou země; objekty lze odstranit
+Steepest slope	Největší sklon
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	Jak strmě smí zem pod štětcem stát; strmější zem se na tento sklon sesype. 30° je sypká zemina, 45° pevná zem, 15° mírný svah
+Embankment sides	Svahy násypu
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Zapnuto: lože je napříč rovné a svahy jdou dolů (násyp) nebo nahoru (zářez) s nastaveným sklonem, dokud nepotkají zem, ať je to jakkoli daleko. Vypnuto: zem se plynule vrací u okraje štětce
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	Sklon svahů: 33,7° je obvyklý sklon 1 : 1,5 silničního násypu, 26,6° je 1 : 2
+Pick a height	Převzít výšku
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Klikněte sem a pak na zem v pohledu: Vyrovnat bude rovnat na tamní výšku (Esc zruší)
+Click the ground whose height to take	Klikněte na zem, jejíž výšku chcete převzít
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Jak vysoko razítko zvedne zem v nejvyšším místě (pod nulou kope). Vrchol plošiny je o tolik nad zemí uprostřed; kráter se vyhloubí do této hloubky
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Šedý obrázek (PNG, TIFF, BMP, JPEG): bílá je plná výška, černá žádná; 16-bit obrázek dá nejhladší zem
+The picture turned anticlockwise; the square it fills is drawn on the ground	Obrázek otočený proti směru hodinových ručiček; čtverec, který zabírá, je vykreslen na zemi
+The line over the ground shows the shape the next click leaves.	Čára nad zemí ukazuje tvar, který zanechá další kliknutí.
+A picture for the stamp	Obrázek pro razítko
+Objects picked:	Vybráno objektů:
+Shape the ground	Tvarovat zem
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Zem pod objekty převezme výšku jejich horní plochy (ploch směřujících nahoru) a kolem nich se plynule vrací na svou výšku
+Height offset	Posun výšky
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Přičte se k výšce horní plochy: trochu pod nulou nechá povrch ponechaného objektu vidět nad zemí
+Blend width	Šířka přechodu
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Jak daleko kolem objektů zem plynule přechází od jejich okraje ke své výšce (0: schod na okraji)
+Paint the ground	Malovat zem
+The ground under the objects is painted with the ground layer chosen	Zem pod objekty se namaluje zvolenou vrstvou země
+Material	Materiál
+One of the map's ground layers (the Paint tool adds more)	Jedna z vrstev země mapy (nástroj Malování přidá další)
+Paint edge	Okraj malování
+How far out the paint fades round the objects' edge (0: a sharp edge)	Jak daleko za okrajem objektů barva slábne (0: ostrý okraj)
+Remove the objects afterwards	Poté objekty odebrat
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Zapnuto: objekty zmizí, jakmile zem převezme jejich tvar. Vypnuto: zůstanou na místě (objekt stojící na zemi si ponechá výšku)
+Turn into ground	Proměnit v zem
+The picked objects become the ground, as set above. One undo step	Vybrané objekty se stanou zemí podle nastavení výše. Jeden krok zpět

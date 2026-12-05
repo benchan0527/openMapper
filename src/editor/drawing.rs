@@ -318,6 +318,7 @@ impl Editor {
             }
             disc(&mut x.overlay, cam, a + lift, dw * 3.0, ORANGE);
         }
+        self.terrain_extras(&mut x, cam, w);
         if let (true, Some(wire)) = (self.wire.show, doc.traffic.trolley.as_ref()) {
             crate::trolley::draw(&mut x, cam, wire, &self.wire, w, dw);
         }
@@ -406,10 +407,13 @@ impl Editor {
                     }
                 }
             }
-            Tool::Terrain | Tool::Paint if self.cursor_in_view => {
+            // (Objects to ground picks objects: no brush)
+            Tool::Terrain | Tool::Paint if self.cursor_in_view && !(self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::FromObjects) => {
                 if let Some(c) = self.cursor {
+                    let dig = self.terrain_mode == TerrainMode::Stamp && (self.terrain_x.stamp_height < 0.0 || self.terrain_x.stamp == crate::terrain_shape::StampShape::Crater);
                     let color = match (self.tool, self.terrain_mode, self.paint_erase) {
                         (Tool::Terrain, TerrainMode::Lower | TerrainMode::Water, _) => [0.35, 0.65, 1.0, 1.0],
+                        (Tool::Terrain, TerrainMode::Stamp, _) if dig => [0.35, 0.65, 1.0, 1.0],
                         (Tool::Paint, _, true) => [1.0, 0.4, 0.4, 1.0],
                         _ => [1.0, 1.0, 1.0, 1.0],
                     };

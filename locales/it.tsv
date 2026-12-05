@@ -5088,3 +5088,56 @@ None ticked: on any ground. A texture shows where it is painted over half	Nessun
 The map has no ground textures	La mappa non ha texture del terreno
 not on this map (left out)	non in questa mappa (escluse)
 Forget them	Dimenticale
+Objects turned into ground:	Oggetti trasformati in terreno:
+Turn into ground…	Trasforma in terreno…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	"Oggetti in terreno" dello strumento Terreno sulla selezione: il terreno prende la forma della sua parte superiore e viene dipinto sotto
+Slope limit	Limite di pendenza
+Stamp	Timbro
+Objects to ground	Oggetti in terreno
+Choose a picture for the stamp first	Scegli prima un'immagine per il timbro
+Flatten to	Appiana a
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	Scegli prima gli oggetti: cliccali in questa modalità (Shift ne aggiunge altri) o selezionali con lo strumento Seleziona
+Nothing to do: turn on shaping the ground or painting it	Niente da fare: attiva la modellazione o la pittura del terreno
+The picked objects have no top to take: no model, or no face that looks up	Gli oggetti scelti non hanno una parte superiore da prendere: nessun modello o nessuna faccia rivolta verso l'alto
+The objects are too large to turn into ground at once	Gli oggetti sono troppo grandi per trasformarli in terreno in una volta
+The objects' top covers no ground	La parte superiore degli oggetti non copre alcun terreno
+Hill	Collina
+Plateau	Altopiano
+Crater	Cratere
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	Una collina rotonda larga come il pennello, più alta al centro; un'altezza sotto zero crea un avvallamento
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	Una sommità piana su metà del pennello, con i lati che scendono dolcemente al terreno: una terrazza o un cortile in piano su un pendio. La sommità è all'altezza del terreno al centro più l'altezza del timbro
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	Una conca scavata profonda quanto l'altezza, con un bordo rialzato tutt'intorno (la buca di uno stagno, una cava)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	Un'immagine in grigio impressa nel terreno, larga come il pennello: il bianco è l'altezza piena, il nero nulla. Ruotala con l'angolo
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	Trascina il pennello: il terreno più ripido della pendenza impostata si assesta su di essa, abbassandosi in cima mentre si riempie al piede, come la terra smossa. Tieni premuto più a lungo per un effetto maggiore
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	Clicca per imprimere nel terreno una forma larga come il pennello: una collina, un altopiano, un cratere o un'immagine in grigio. Ogni clic è un passo di annullamento
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	Trasforma oggetti in terreno: cliccali (Shift ne aggiunge altri) o selezionali con lo strumento Seleziona. Il terreno prende la forma della loro parte superiore e sotto viene dipinto con uno strato del terreno; gli oggetti possono essere rimossi
+Steepest slope	Pendenza massima
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	La pendenza massima che può avere il terreno sotto il pennello; il terreno più ripido si assesta su di essa. 30° è terra smossa, 45° terreno compatto, 15° una scarpata dolce
+Embankment sides	Scarpate laterali
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	Attivo: il piano è livellato in larghezza, e i suoi lati scendono (rilevato) o salgono (trincea) con la pendenza impostata finché incontrano il terreno, a qualunque distanza. Disattivo: il terreno torna dolcemente oltre il bordo del pennello
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	La pendenza delle scarpate: 33,7° è il consueto 1 : 1,5 di un rilevato stradale, 26,6° è 1 : 2
+Pick a height	Preleva un'altezza
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	Clicca qui, poi sul terreno nella vista: Appiana livella all'altezza di quel punto (Esc annulla)
+Click the ground whose height to take	Clicca sul terreno di cui prendere l'altezza
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	Di quanto il timbro alza il terreno nel punto più alto (sotto zero scava). La sommità di un altopiano sta tanto sopra il terreno al suo centro; un cratere viene scavato così profondo
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	Un'immagine in grigio (PNG, TIFF, BMP, JPEG): il bianco è l'altezza piena, il nero nulla; una a 16-bit dà il terreno più liscio
+The picture turned anticlockwise; the square it fills is drawn on the ground	L'immagine ruotata in senso antiorario; il quadrato che occupa è disegnato sul terreno
+The line over the ground shows the shape the next click leaves.	La linea sopra il terreno mostra la forma che lascerà il prossimo clic.
+A picture for the stamp	Un'immagine per il timbro
+Objects picked:	Oggetti scelti:
+Shape the ground	Modella il terreno
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	Il terreno sotto gli oggetti prende l'altezza della loro parte superiore (le facce rivolte verso l'alto) e intorno torna dolcemente alla propria altezza
+Height offset	Scostamento di altezza
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	Aggiunto all'altezza della parte superiore: un po' sotto zero mantiene visibile sopra il terreno la superficie di un oggetto che resta
+Blend width	Larghezza di raccordo
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	Fin dove, intorno agli oggetti, il terreno passa dal loro bordo alla propria altezza (0: un gradino sul bordo)
+Paint the ground	Dipingi il terreno
+The ground under the objects is painted with the ground layer chosen	Il terreno sotto gli oggetti viene dipinto con lo strato del terreno scelto
+Material	Materiale
+One of the map's ground layers (the Paint tool adds more)	Uno degli strati del terreno della mappa (lo strumento Colore ne aggiunge altri)
+Paint edge	Bordo della pittura
+How far out the paint fades round the objects' edge (0: a sharp edge)	Fin dove sfuma la pittura intorno al bordo degli oggetti (0: un bordo netto)
+Remove the objects afterwards	Rimuovi gli oggetti dopo
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	Attivo: gli oggetti spariscono quando il terreno ha preso la loro forma. Disattivo: restano dove sono (uno appoggiato sul terreno mantiene la sua altezza)
+Turn into ground	Trasforma in terreno
+The picked objects become the ground, as set above. One undo step	Gli oggetti scelti diventano il terreno, come impostato sopra. Un solo passo di annullamento
