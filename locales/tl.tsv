@@ -4979,3 +4979,51 @@ Starred splines are listed first	Unang nakalista ang mga paboritong spline
 along	pasulong
 against	pasalungat
 both ways	dalawang direksyon
+More of the bar's buttons: the window is too narrow for them	Iba pang button ng bar: masyadong makitid ang window para sa kanila
+Customize the bar: add, remove and order its buttons (or right-click the bar)	I-customize ang bar: magdagdag, mag-alis at mag-ayos ng mga button (o i-right-click ang bar)
+(empty: add commands to it in Customize)	(walang laman: magdagdag ng mga utos dito sa I-customize)
+Remove from the bar	Alisin sa bar
+Customize the bar…	I-customize ang bar…
+Names by the icons	Mga pangalan sa tabi ng icon
+Reset the bar to default	Ibalik sa default ang bar
+Standard	Karaniwan
+Customize the top bar	I-customize ang bar sa itaas
+Commands	Mga utos
+Adding to the group	Idinadagdag sa grupo
+Adding to the bar, before its right end	Idinadagdag sa bar, bago ang kanang dulo nito
+Switches on and off: shown pressed while on	Binubuksan at isinasara: mukhang nakapindot habang bukas
+Already in the bar	Nasa bar na
+Click + or double-click to add it	I-click ang + o i-double-click para idagdag
+The bar	Ang bar
+Names by the icons (icon and text)	Mga pangalan sa tabi ng icon (icon at teksto)
+Drag the handles to change the order; right-click a command to put it in a group	I-drag ang mga hawakan para baguhin ang ayos; i-right-click ang utos para ilagay sa grupo
+Separator	Panghati
+A line between buttons	Isang linya sa pagitan ng mga button
+A button that opens a menu of commands: choose it, then add commands to it	Button na nagbubukas ng menu ng mga utos: piliin ito, saka magdagdag ng mga utos
+Right end	Kanang dulo
+What comes after it stands at the bar's right end	Ang kasunod nito ay nasa kanang dulo ng bar
+Reset to default	Ibalik sa default
+The bar's buttons as openMapper first had them	Ang mga button ng bar gaya ng una sa openMapper
+Layout	Layout
+A new layout, starting from this one: switch between them by right-clicking the bar	Bagong layout batay dito: magpalipat-lipat sa pag-right-click sa bar
+Delete this layout	Burahin ang layout na ito
+Right end: what follows stands at the bar's right end	Kanang dulo: ang kasunod ay nasa kanang dulo ng bar
+The bar is empty: add commands from the list on the left	Walang laman ang bar: magdagdag ng mga utos mula sa listahan sa kaliwa
+Drag to move it	I-drag para ilipat
+no such command	walang ganitong utos
+Its name is shown by its icon: click for the icon only	Nakikita ang pangalan sa tabi ng icon: i-click para icon lang
+Show its name by its icon	Ipakita ang pangalan sa tabi ng icon
+No groups yet: add one below	Wala pang grupo: magdagdag sa ibaba
+Into the group	Sa grupo
+The group's name, in its button's help	Ang pangalan ng grupo, sa tulong ng button nito
+Remove the group and its commands from the bar	Alisin sa bar ang grupo at ang mga utos nito
+Commands chosen on the left go into this group: click to add to the bar instead	Ang mga utos na pinili sa kaliwa ay mapupunta sa grupong ito: i-click para idagdag sa bar
+Add the commands chosen on the left to this group	Idagdag sa grupong ito ang mga utos na pinili sa kaliwa
+Add here	Idagdag dito
+Remove from the group	Alisin sa grupo
+Take it out of the group, onto the bar	Ilabas sa grupo, papunta sa bar
+Empty: choose Add here, then commands on the left	Walang laman: piliin ang Idagdag dito, saka ang mga utos sa kaliwa
+In the panels	Sa mga panel
+Keyboard commands	Mga utos ng keyboard
+Hide objects	Itago ang mga object
+Hide roads and splines	Itago ang mga kalsada at spline

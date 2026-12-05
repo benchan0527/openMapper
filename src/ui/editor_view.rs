@@ -76,6 +76,7 @@ pub fn editor(root: &mut egui::Ui, st: &mut UiState, u: EditorUi, actions: &mut 
     st.merge.window(&ctx, ed, lib);
     st.plan.window(&ctx, ed);
     crate::ui_palette::window(&ctx, st, ed, actions);
+    super::quick_dialog::window(&ctx, st, ed);
     st.vcs.window(&ctx, ed, actions);
     if let Some(doc) = &ed.doc {
         crate::doc::safe::versions_window(&ctx, &mut st.versions_open, &doc.dir, actions);
@@ -471,128 +472,13 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
     });
 }
 
+/// The top bar: the Quick Actions the user chose (`quick_bar`; at first the buttons it
+/// always had), the map's name and the command search.
 pub(super) fn toolbar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, can_undo: bool, can_redo: bool, game_found: bool, actions: &mut Vec<Action>) {
-    // (the help names the keys as the user set them)
-    use crate::controls::{key_hint, key_text, Cmd};
     egui::Panel::top("toolbar").frame(Frame::new().fill(pal().panel).inner_margin(Margin::symmetric(6, 3)).stroke(Stroke::new(1.0, pal().border))).show(root, |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
-            let r = tool_button(ui, Icon::NewFile, false, true);
-            help(st, &r, tr("New map", "Новая карта"));
-            if r.clicked() {
-                st.new_map = Some(Default::default());
-            }
-            let r = tool_button(ui, Icon::Open, false, true);
-            help(st, &r, tr("Open a map", "Открыть карту"));
-            if r.clicked() {
-                actions.push(Action::OpenDialog);
-            }
-            let dirty = ed.doc.as_ref().map(|d| d.is_dirty()).unwrap_or(false);
-            let r = tool_button(ui, Icon::Save, false, true);
-            if dirty {
-                ui.painter().circle_filled(r.rect.right_top() + Vec2::new(-6.0, 6.0), 3.0, pal().accent);
-            }
-            help(st, &r, format!("{}{}{}", tr("Save", "Сохранить"), key_hint(Cmd::Save), if dirty { tr(": there are unsaved changes", ": есть несохранённые изменения") } else { "" }));
-            if r.clicked() {
-                actions.push(Action::Save);
-            }
-            let r = tool_button(ui, Icon::Import, false, true);
-            help(st, &r, tr("Import assets: a mod folder or .zip, a .obj / .x / .o3d model (or drop files on the window)", "Импорт ассетов: папка мода или .zip, модель .obj / .x / .o3d (или перетащите файлы в окно)"));
-            if r.clicked() {
-                actions.push(Action::Import);
-            }
-            ui.separator();
-            let r = tool_button(ui, Icon::Undo, false, can_undo);
-            help(st, &r, format!("{}{}{}", tr("Undo", "Отменить"), key_hint(Cmd::Undo), ed.history.undo_label().map(|l| format!(": {l}")).unwrap_or_default()));
-            if r.clicked() {
-                actions.push(Action::Undo);
-            }
-            let r = tool_button(ui, Icon::Redo, false, can_redo);
-            help(st, &r, format!("{}{}", tr("Redo", "Повторить"), key_hint(Cmd::Redo)));
-            if r.clicked() {
-                actions.push(Action::Redo);
-            }
-            ui.separator();
-            for t in Tool::ALL {
-                let on = ed.tool == t && (t != Tool::Select || ed.xform == crate::editor::Xform::Select);
-                let r = tool_button(ui, t.icon(), on, true);
-                help(st, &r, format!("{}{}", t.label(), key_hint(tool_cmd(t))));
-                if r.clicked() {
-                    ed.set_tool(t);
-                    if t == Tool::Select {
-                        ed.xform = crate::editor::Xform::Select;
-                    }
-                }
-                // (the three that work on what is selected stand by the Select tool)
-                if t == Tool::Select {
-                    for x in crate::editor::Xform::ALL.into_iter().skip(1) {
-                        let r = tool_button(ui, x.icon(), ed.tool == Tool::Select && ed.xform == x, true);
-                        help(st, &r, format!("{}{}", x.label(), x.cmd().map(key_hint).unwrap_or_default()));
-                        if r.clicked() {
-                            ed.set_tool(Tool::Select);
-                            ed.xform = if ed.xform == x { crate::editor::Xform::Select } else { x };
-                        }
-                    }
-                    let snap_on = ed.vertex_snap.is_some();
-                    let r = tool_button(ui, Icon::Snap, snap_on, true);
-                    help(st, &r, format!("{}{}", tr("Snap vertex to vertex", "Привязать вершину к вершине"), key_hint(Cmd::SnapVertex)));
-                    if r.clicked() {
-                        if snap_on {
-                            ed.cancel_vertex_snap();
-                        } else {
-                            ed.start_vertex_snap();
-                        }
-                    }
-                    let edge_snap_on = ed.edge_snap.is_some();
-                    let r_edge = tool_button(ui, Icon::Line, edge_snap_on, true);
-                    help(st, &r_edge, format!("{}{}", tr("Snap edge to edge", "Привязать ребро к ребру"), key_hint(Cmd::SnapEdge)));
-                    if r_edge.clicked() {
-                        if edge_snap_on {
-                            ed.cancel_edge_snap();
-                        } else {
-                            ed.start_edge_snap();
-                        }
-                    }
-                }
-            }
-            ui.separator();
-            let r = tool_button(ui, Icon::Tiles, ed.show_grid, true);
-            help(st, &r, format!("{}{}", tr("Tile grid", "Сетка тайлов"), key_hint(Cmd::TileGrid)));
-            if r.clicked() {
-                ed.show_grid = !ed.show_grid;
-            }
-            let r = tool_button(ui, Icon::Tree, ed.hide[0], true);
-            help(st, &r, if ed.hide[0] {
-                tr("Trees hidden: click to show trees in the view again", "Деревья скрыты: щёлкните, чтобы снова показать их на виде")
-            } else {
-                tr("Hide trees: hide 2D and 3D trees in the view so roads and crossings underneath are easy to see", "Скрыть деревья: спрятать 2D- и 3D-деревья на виде, чтобы было видно дороги и перекрёстки под ними")
-            });
-            if r.clicked() {
-                ed.hide[0] = !ed.hide[0];
-            }
-            let r = tool_button(ui, Icon::Objects, st.assets.open, true);
-            help(st, &r, format!("{}{}", tr("Assets: every object and road type, with pictures", "Ассеты: все объекты и типы дорог с картинками"), key_hint(Cmd::Assets)));
-            if r.clicked() {
-                st.assets.open = !st.assets.open;
-            }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                // (while a session runs the button closes it)
-                let running = crate::drive::running();
-                let label = if running { icons::labelled(Icon::Stop, tr("Close test drive", "Закрыть тест-драйв")) } else { icons::labelled(Icon::Play, tr("Test drive", "Тест-драйв")) };
-                let r = ui.add_enabled(game_found, egui::Button::new(label));
-                help(st, &r, if running { format!("{}{}", tr("Close the openOMSI session started from here", "Закрыть сессию openOMSI, запущенную отсюда"), key_hint(Cmd::TestDrive)) } else if game_found { format!("{}{}", tr("Choose where to start, the vehicle, the time and the weather, then drive the map in openOMSI", "Выбрать место старта, транспорт, время и погоду и проехать карту в openOMSI"), key_hint(Cmd::TestDrive)) } else { tr("openOMSI was not found: install it to test maps", "openOMSI не найден: установите его, чтобы проверять карты").to_string() });
-                if r.clicked() {
-                    actions.push(Action::Play);
-                }
-                r.context_menu(|ui| play_here_items(ui, game_found, actions));
-                if let Some(d) = &ed.doc {
-                    ui.label(RichText::new(d.display_name()).color(pal().text_dim));
-                }
-                ui.add_space(8.0);
-                if search_box(ui, &key_text(Cmd::Commands)).clicked() {
-                    st.palette.show();
-                }
-            });
+            super::quick_bar::quick_bar(ui, st, ed, super::quick_bar::BarFacts { can_undo, can_redo, game_found }, actions);
         });
     });
 }

@@ -4979,3 +4979,51 @@ Starred splines are listed first	Favori spline'lar önce listelenir
 along	yönünde
 against	ters yönde
 both ways	iki yönlü
+More of the bar's buttons: the window is too narrow for them	Çubuğun diğer düğmeleri: pencere onlar için çok dar
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Çubuğu özelleştir: düğme ekle, kaldır ve sırala (veya çubuğa sağ tıkla)
+(empty: add commands to it in Customize)	(boş: Özelleştir'de komut ekleyin)
+Remove from the bar	Çubuktan kaldır
+Customize the bar…	Çubuğu özelleştir…
+Names by the icons	Simgelerin yanında adlar
+Reset the bar to default	Çubuğu varsayılana döndür
+Standard	Standart
+Customize the top bar	Üst çubuğu özelleştir
+Commands	Komutlar
+Adding to the group	Gruba ekleniyor
+Adding to the bar, before its right end	Çubuğa, sağ ucundan önce ekleniyor
+Switches on and off: shown pressed while on	Açılır ve kapanır: açıkken basılı görünür
+Already in the bar	Zaten çubukta
+Click + or double-click to add it	Eklemek için + düğmesine veya iki kez tıklayın
+The bar	Çubuk
+Names by the icons (icon and text)	Simgelerin yanında adlar (simge ve metin)
+Drag the handles to change the order; right-click a command to put it in a group	Sırayı değiştirmek için tutamaçları sürükleyin; bir komuta sağ tıklayarak onu bir gruba koyun
+Separator	Ayırıcı
+A line between buttons	Düğmeler arasında bir çizgi
+A button that opens a menu of commands: choose it, then add commands to it	Komut menüsü açan bir düğme: onu seçin, sonra ona komut ekleyin
+Right end	Sağ uç
+What comes after it stands at the bar's right end	Ondan sonra gelenler çubuğun sağ ucunda durur
+Reset to default	Varsayılana döndür
+The bar's buttons as openMapper first had them	Çubuğun düğmeleri, openMapper'da ilk baştaki gibi
+Layout	Düzen
+A new layout, starting from this one: switch between them by right-clicking the bar	Bundan başlayan yeni bir düzen: çubuğa sağ tıklayarak aralarında geçiş yapın
+Delete this layout	Bu düzeni sil
+Right end: what follows stands at the bar's right end	Sağ uç: sonrakiler çubuğun sağ ucunda durur
+The bar is empty: add commands from the list on the left	Çubuk boş: soldaki listeden komut ekleyin
+Drag to move it	Taşımak için sürükleyin
+no such command	böyle bir komut yok
+Its name is shown by its icon: click for the icon only	Adı simgenin yanında gösteriliyor: yalnızca simge için tıklayın
+Show its name by its icon	Adını simgenin yanında göster
+No groups yet: add one below	Henüz grup yok: aşağıdan bir tane ekleyin
+Into the group	Gruba
+The group's name, in its button's help	Grubun adı, düğmesinin ipucunda
+Remove the group and its commands from the bar	Grubu ve komutlarını çubuktan kaldır
+Commands chosen on the left go into this group: click to add to the bar instead	Solda seçilen komutlar bu gruba gider: bunun yerine çubuğa eklemek için tıklayın
+Add the commands chosen on the left to this group	Solda seçilen komutları bu gruba ekle
+Add here	Buraya ekle
+Remove from the group	Gruptan kaldır
+Take it out of the group, onto the bar	Gruptan çıkarıp çubuğa koy
+Empty: choose Add here, then commands on the left	Boş: Buraya ekle'yi seçin, sonra soldan komutları
+In the panels	Panellerde
+Keyboard commands	Klavye komutları
+Hide objects	Nesneleri gizle
+Hide roads and splines	Yolları ve spline'ları gizle

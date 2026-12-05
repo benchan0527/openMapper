@@ -13,33 +13,110 @@ use crate::theme::pal;
 
 type Run = fn(&mut UiState, &mut Editor, &mut Vec<Action>);
 
-struct Command {
-    icon: Icon,
-    name: &'static str,
+pub(crate) struct Command {
+    /// What the settings keep it by (the top bar's Quick Actions): the English name, which
+    /// does not change with the language chosen; "key:" and its id for a keyboard command.
+    pub(crate) id: &'static str,
+    pub(crate) icon: Icon,
+    pub(crate) name: &'static str,
     /// Other words it is found by (both languages).
     words: &'static str,
     /// The default key, shown as the user has it now.
-    key: String,
+    pub(crate) key: String,
+    /// The menu it is listed under (`listed` says where each begins).
+    pub(crate) cat: Cat,
     run: Run,
     /// A keyboard command it runs instead of `run`.
     key_cmd: Option<crate::controls::Cmd>,
 }
 
+/// Where a command belongs, for the Quick Actions' list of them: the menus', then the
+/// features found in the panels and the commands only on keys.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Cat {
+    File,
+    Edit,
+    Tools,
+    Map,
+    View,
+    Help,
+    Language,
+    Panels,
+    Keys,
+}
+
+impl Cat {
+    pub(crate) const ALL: [Cat; 9] = [Cat::File, Cat::Edit, Cat::Tools, Cat::Map, Cat::View, Cat::Help, Cat::Language, Cat::Panels, Cat::Keys];
+
+    pub(crate) fn label(self) -> &'static str {
+        match self {
+            Cat::File => tr("File", "Файл"),
+            Cat::Edit => tr("Edit", "Правка"),
+            Cat::Tools => tr("Tools", "Инструменты"),
+            Cat::Map => tr("Map", "Карта"),
+            Cat::View => tr("View", "Вид"),
+            Cat::Help => tr("Help", "Справка"),
+            Cat::Language => tr("Language", "Язык"),
+            Cat::Panels => tr("In the panels", "В панелях"),
+            Cat::Keys => tr("Keyboard commands", "Команды клавиш"),
+        }
+    }
+}
+
 macro_rules! cmd {
     ($icon:expr_2021, $en:literal, $ru:literal, $words:literal, $key:literal, $run:expr_2021) => {
-        Command { icon: $icon, name: tr($en, $ru), words: concat!($en, " ", $ru, " ", $words), key: $key.to_string(), run: $run, key_cmd: None }
+        Command { id: $en, icon: $icon, name: tr($en, $ru), words: concat!($en, " ", $ru, " ", $words), key: $key.to_string(), cat: Cat::File, run: $run, key_cmd: None }
     };
 }
 
 macro_rules! lang_cmd {
     ($l:ident, $name:literal, $words:literal) => {
-        Command { icon: Icon::Translate, name: $name, words: concat!("language interface язык интерфейс ", $words), key: String::new(), run: |_, _, a| a.push(Action::SetLang(crate::i18n::Lang::$l)), key_cmd: None }
+        Command { id: concat!("lang:", $name), icon: Icon::Translate, name: $name, words: concat!("language interface язык интерфейс ", $words), key: String::new(), cat: Cat::Language, run: |_, _, a| a.push(Action::SetLang(crate::i18n::Lang::$l)), key_cmd: None }
     };
+}
+
+/// The first command of each menu in `listed`: the ones after it, up to the next, are its.
+/// (Kept apart from the list so a command added in its place needs nothing more.)
+const SECTIONS: [(&str, Cat); 8] = [
+    ("New map…", Cat::File),
+    ("Undo", Cat::Edit),
+    ("Select", Cat::Tools),
+    ("Map settings…", Cat::Map),
+    ("Saved views…", Cat::View),
+    ("Getting started", Cat::Help),
+    ("lang:English", Cat::Language),
+    ("Place a bus stop", Cat::Panels),
+];
+
+/// Every command (the search's, the top bar's Quick Actions').
+pub(crate) fn catalogue() -> Vec<Command> {
+    commands()
+}
+
+/// Runs a command as the search does: on the interface, the editor or as an action.
+pub(crate) fn run(c: &Command, st: &mut UiState, ed: &mut Editor, actions: &mut Vec<Action>) {
+    match c.key_cmd {
+        Some(k) => actions.push(Action::RunCmd(k)),
+        None => (c.run)(st, ed, actions),
+    }
+}
+
+/// The Select tool with no handles up (the toolbar's, the search's).
+fn plain_select(ed: &mut Editor) {
+    ed.set_tool(Tool::Select);
+    ed.xform = crate::editor::Xform::Select;
+}
+
+/// The handles to move, turn or scale what is selected, or none if they are up (the toolbar's
+/// buttons: unlike the key, never Blender's grab, which follows the pointer from the button).
+fn toggle_xform(ed: &mut Editor, x: crate::editor::Xform) {
+    ed.set_tool(Tool::Select);
+    ed.xform = if ed.xform == x { crate::editor::Xform::Select } else { x };
 }
 
 /// A command's key as the user has it: the list names the default keys, and one the user
 /// moved is shown where it is now.
-fn shown_key(default: &str) -> String {
+pub(crate) fn shown_key(default: &str) -> String {
     crate::controls::ALL.iter().find(|c| c.default().text() == default).map(|c| crate::controls::key_text(*c)).unwrap_or_else(|| default.to_string())
 }
 
@@ -57,12 +134,32 @@ fn commands() -> Vec<Command> {
         if all.iter().any(|x| x.key.split(" / ").any(|k| k == key) || x.name == c.label()) {
             continue;
         }
-        all.push(Command { icon: Icon::Keyboard, name: c.label(), words: c.id(), key, run: |_, _, _| {}, key_cmd: Some(c) });
+        all.push(Command { id: key_id(c), icon: Icon::Keyboard, name: c.label(), words: c.id(), key, cat: Cat::Keys, run: |_, _, _| {}, key_cmd: Some(c) });
     }
     all
 }
 
+/// A keyboard command's id among the commands ("key:" and the one the settings keep).
+pub(crate) fn key_id(c: crate::controls::Cmd) -> &'static str {
+    crate::controls::ALL.iter().position(|x| *x == c).map(|i| KEY_IDS[i]).unwrap_or("key:")
+}
+
+/// "key:" and each keyboard command's id, in `controls::ALL`'s order (`&'static` for the list).
+static KEY_IDS: std::sync::LazyLock<Vec<&'static str>> = std::sync::LazyLock::new(|| crate::controls::ALL.iter().map(|c| &*Box::leak(format!("key:{}", c.id()).into_boxed_str())).collect());
+
 fn listed() -> Vec<Command> {
+    let mut all = menus();
+    let mut cat = Cat::File;
+    for c in &mut all {
+        if let Some((_, k)) = SECTIONS.iter().find(|(first, _)| *first == c.id) {
+            cat = *k;
+        }
+        c.cat = cat;
+    }
+    all
+}
+
+fn menus() -> Vec<Command> {
     vec![
         // File
         cmd!(Icon::NewFile, "New map…", "Новая карта…", "create make start", "", |st, _, _| st.new_map = Some(Default::default())),
@@ -101,7 +198,10 @@ fn listed() -> Vec<Command> {
             st.outliner.open = true;
         }),
         // Tools
-        cmd!(Icon::Select, "Select", "Выбор", "tool move инструмент", "1", |_, ed, _| ed.set_tool(Tool::Select)),
+        cmd!(Icon::Select, "Select", "Выбор", "tool move инструмент", "1", |_, ed, _| plain_select(ed)),
+        cmd!(Icon::Move, "Move handles", "Ручки перемещения", "gizmo arrows translate гизмо стрелки переместить", "V", |_, ed, _| toggle_xform(ed, crate::editor::Xform::Move)),
+        cmd!(Icon::Rotate, "Rotate handles", "Ручки поворота", "gizmo ring turn гизмо кольцо повернуть", "C", |_, ed, _| toggle_xform(ed, crate::editor::Xform::Rotate)),
+        cmd!(Icon::Scale, "Scale handles", "Ручки масштаба", "gizmo size resize гизмо размер", "X", |_, ed, _| toggle_xform(ed, crate::editor::Xform::Scale)),
         cmd!(Icon::Road, "Roads", "Дороги", "tool draw street track rail spline инструмент рисовать улица рельсы сплайн", "2", |_, ed, _| ed.set_tool(Tool::Roads)),
         cmd!(Icon::Objects, "Objects", "Объекты", "tool place building house инструмент поставить здание дом", "3", |_, ed, _| ed.set_tool(Tool::Objects)),
         cmd!(Icon::Sensors, "Game logic", "Служебное", "tool инструмент игровая логика", "4", |_, ed, _| ed.set_tool(Tool::Logic)),
@@ -109,6 +209,7 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Paint, "Paint", "Покраска", "tool ground texture инструмент текстура земли", "6", |_, ed, _| ed.set_tool(Tool::Paint)),
         cmd!(Icon::Tiles, "Tiles", "Тайлы", "tool add remove grow инструмент добавить удалить", "7", |_, ed, _| ed.set_tool(Tool::Tiles)),
         cmd!(Icon::Road, "Road types and junctions…", "Типы дорог и перекрёстки…", "road types spline editor preview junctions сплайн редактор просмотр", "", |_, _, a| a.push(Action::RoadTypes)),
+        cmd!(Icon::Profile, "Spline editor…", "Редактор сплайнов…", "sli profile road type cross section профиль тип дороги поперечное сечение", "", |_, _, a| a.push(Action::SplineEditor(None))),
         cmd!(Icon::Crossing, "Crossing editor…", "Редактор перекрёстков…", "crossing paths lights blocks object перекрёсток пути светофор блокировки объект", "", |_, _, a| a.push(Action::CrossingPaths)),
         cmd!(Icon::Junction, "Complex junction editor…", "Редактор сложных перекрёстков…", "custom junction top view splines markings кастомный перекрёсток вид сверху разметка", "", |_, _, a| a.push(Action::ComplexJunctions)),
         cmd!(Icon::Texture, "PBR maps for a picture…", "PBR-карты для картинки…", "normal roughness нормали", "", |_, _, a| a.push(Action::PbrMaker)),
@@ -181,6 +282,8 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Flatten, "Flatten the terrain (roads follow)", "Убрать рельеф (дороги подстроятся)", "level flat ровно плоский", "", |_, _, a| a.push(Action::FlattenTerrain)),
         cmd!(Icon::Texture, "Ground textures…", "Текстуры земли…", "paint layers покраска слои", "", |_, ed, _| ed.set_tool(Tool::Paint)),
         cmd!(Icon::Tree, "Hide trees", "Скрыть деревья", "trees foliage bushes show hide деревья кусты скрыть показать", "", |_, ed, _| ed.hide[0] = !ed.hide[0]),
+        cmd!(Icon::Building, "Hide objects", "Скрыть объекты", "buildings houses show hide здания дома скрыть показать", "", |_, ed, _| ed.hide[1] = !ed.hide[1]),
+        cmd!(Icon::Road, "Hide roads and splines", "Скрыть дороги и сплайны", "streets tracks show hide улицы пути скрыть показать", "", |_, ed, _| ed.hide[2] = !ed.hide[2]),
         cmd!(Icon::Camera, "Save a picture of the view", "Сохранить картинку вида", "screenshot скриншот", "F12", |_, _, a| a.push(Action::ViewPicture)),
         cmd!(Icon::Import, "Import the map's thumbnail", "Импорт картинки карты", "picture.jpg thumbnail превью", "", |_, _, a| a.push(Action::ImportMapPicture)),
         // Help
@@ -388,7 +491,7 @@ pub fn window(ctx: &egui::Context, st: &mut UiState, ed: &mut Editor, actions: &
     if up {
         p.chosen = p.chosen.saturating_sub(1);
     }
-    let mut run: Option<usize> = enter.then_some(p.chosen);
+    let mut pick: Option<usize> = enter.then_some(p.chosen);
     let width = 440.0;
     let area = egui::Area::new(egui::Id::new("command palette")).anchor(egui::Align2::CENTER_TOP, Vec2::new(0.0, 90.0)).order(egui::Order::Foreground).show(ctx, |ui| {
         egui::Frame::popup(ui.style()).show(ui, |ui| {
@@ -423,7 +526,7 @@ pub fn window(ctx: &egui::Context, st: &mut UiState, ed: &mut Editor, actions: &
                         ui.painter().text(rect.right_center() - Vec2::new(8.0, 0.0), egui::Align2::RIGHT_CENTER, shown_key(&c.key), egui::FontId::proportional(11.5), pal().text_dim);
                     }
                     if resp.clicked() {
-                        run = Some(i);
+                        pick = Some(i);
                     }
                 }
             });
@@ -434,17 +537,13 @@ pub fn window(ctx: &egui::Context, st: &mut UiState, ed: &mut Editor, actions: &
     if esc || outside {
         p.open = false;
     }
-    if let Some(c) = run.and_then(|i| list.get(i)) {
-        let (f, key_cmd) = (c.run, c.key_cmd);
+    if let Some(c) = pick.and_then(|i| list.get(i)) {
         let name = c.name;
         p.open = false;
         p.recent.retain(|r| *r != name);
         p.recent.insert(0, name);
         p.recent.truncate(5);
-        match key_cmd {
-            Some(k) => actions.push(Action::RunCmd(k)),
-            None => f(st, ed, actions),
-        }
+        run(c, st, ed, actions);
     }
 }
 

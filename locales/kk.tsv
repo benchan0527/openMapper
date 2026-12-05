@@ -4979,3 +4979,51 @@ Starred splines are listed first	Таңдаулы сплайндар бірін�
 along	бағытымен
 against	қарсы
 both ways	екі бағытта
+More of the bar's buttons: the window is too narrow for them	Панельдің басқа батырмалары: терезе олар үшін тым тар
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Панельді баптау: батырмаларды қосу, алып тастау және реттеу (немесе панельде оң жақ шерту)
+(empty: add commands to it in Customize)	(бос: «Баптау» ішінде оған командалар қосыңыз)
+Remove from the bar	Панельден алып тастау
+Customize the bar…	Панельді баптау…
+Names by the icons	Белгішелер жанындағы атаулар
+Reset the bar to default	Панельді әдепкіге қайтару
+Standard	Стандартты
+Customize the top bar	Жоғарғы панельді баптау
+Commands	Командалар
+Adding to the group	Топқа қосылады
+Adding to the bar, before its right end	Панельге, оның оң жақ шетінің алдына қосылады
+Switches on and off: shown pressed while on	Қосылады және өшіріледі: қосулы кезде басылған болып көрінеді
+Already in the bar	Панельде бар
+Click + or double-click to add it	Қосу үшін + басыңыз немесе екі рет шертіңіз
+The bar	Панель
+Names by the icons (icon and text)	Белгішелер жанындағы атаулар (белгіше және мәтін)
+Drag the handles to change the order; right-click a command to put it in a group	Ретін өзгерту үшін тұтқалардан сүйреңіз; командаға оң жақ шерту: оны топқа салу
+Separator	Бөлгіш
+A line between buttons	Батырмалар арасындағы сызық
+A button that opens a menu of commands: choose it, then add commands to it	Командалар мәзірін ашатын батырма: оны таңдап, оған командалар қосыңыз
+Right end	Оң жақ шет
+What comes after it stands at the bar's right end	Одан кейінгісі панельдің оң жақ шетінде тұрады
+Reset to default	Әдепкіге қайтару
+The bar's buttons as openMapper first had them	Панель батырмалары openMapper-де алғашында қандай болса, сондай
+Layout	Жиын
+A new layout, starting from this one: switch between them by right-clicking the bar	Осыдан басталатын жаңа жиын: панельде оң жақ шертумен ауыстырылады
+Delete this layout	Бұл жиынды жою
+Right end: what follows stands at the bar's right end	Оң жақ шет: келесісі панельдің оң жақ шетінде тұрады
+The bar is empty: add commands from the list on the left	Панель бос: сол жақтағы тізімнен командалар қосыңыз
+Drag to move it	Жылжыту үшін сүйреңіз
+no such command	мұндай команда жоқ
+Its name is shown by its icon: click for the icon only	Атауы белгіше жанында көрсетілген: тек белгішені қалдыру үшін шертіңіз
+Show its name by its icon	Атауын белгіше жанында көрсету
+No groups yet: add one below	Әзірге топтар жоқ: төменнен қосыңыз
+Into the group	Топқа
+The group's name, in its button's help	Топ атауы, оның батырмасының кеңесінде
+Remove the group and its commands from the bar	Топты және оның командаларын панельден алып тастау
+Commands chosen on the left go into this group: click to add to the bar instead	Сол жақтағы командалар осы топқа қосылады: панельге қосу үшін шертіңіз
+Add the commands chosen on the left to this group	Сол жақта таңдалған командаларды осы топқа қосу
+Add here	Осында
+Remove from the group	Топтан алып тастау
+Take it out of the group, onto the bar	Топтан шығарып, панельге қою
+Empty: choose Add here, then commands on the left	Бос: «Осында» басып, сосын сол жақтан командаларды таңдаңыз
+In the panels	Панельдерде
+Keyboard commands	Пернелер командалары
+Hide objects	Нысандарды жасыру
+Hide roads and splines	Жолдар мен сплайндарды жасыру

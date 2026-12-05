@@ -4979,3 +4979,51 @@ Starred splines are listed first	Gli spline preferiti sono elencati per primi
 along	nel senso
 against	in senso opposto
 both ways	in entrambi i sensi
+More of the bar's buttons: the window is too narrow for them	Altri pulsanti della barra: la finestra è troppo stretta per loro
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Personalizza la barra: aggiungi, rimuovi e ordina i pulsanti (o clic destro sulla barra)
+(empty: add commands to it in Customize)	(vuoto: aggiungi comandi in Personalizza)
+Remove from the bar	Rimuovi dalla barra
+Customize the bar…	Personalizza la barra…
+Names by the icons	Nomi accanto alle icone
+Reset the bar to default	Ripristina la barra predefinita
+Standard	Standard
+Customize the top bar	Personalizza la barra superiore
+Commands	Comandi
+Adding to the group	Aggiunta al gruppo
+Adding to the bar, before its right end	Aggiunta alla barra, prima della sua estremità destra
+Switches on and off: shown pressed while on	Si attiva e disattiva: appare premuto mentre è attivo
+Already in the bar	Già nella barra
+Click + or double-click to add it	Fai clic su + o doppio clic per aggiungerlo
+The bar	La barra
+Names by the icons (icon and text)	Nomi accanto alle icone (icona e testo)
+Drag the handles to change the order; right-click a command to put it in a group	Trascina le maniglie per cambiare l'ordine; clic destro su un comando per metterlo in un gruppo
+Separator	Separatore
+A line between buttons	Una linea tra i pulsanti
+A button that opens a menu of commands: choose it, then add commands to it	Un pulsante che apre un menu di comandi: sceglilo, poi aggiungici comandi
+Right end	Estremità destra
+What comes after it stands at the bar's right end	Ciò che viene dopo sta all'estremità destra della barra
+Reset to default	Ripristina predefinito
+The bar's buttons as openMapper first had them	I pulsanti della barra come openMapper li aveva all'inizio
+Layout	Layout
+A new layout, starting from this one: switch between them by right-clicking the bar	Un nuovo layout a partire da questo: passa dall'uno all'altro con clic destro sulla barra
+Delete this layout	Elimina questo layout
+Right end: what follows stands at the bar's right end	Estremità destra: ciò che segue sta all'estremità destra della barra
+The bar is empty: add commands from the list on the left	La barra è vuota: aggiungi comandi dall'elenco a sinistra
+Drag to move it	Trascina per spostarlo
+no such command	comando inesistente
+Its name is shown by its icon: click for the icon only	Il nome è mostrato accanto all'icona: fai clic per lasciare solo l'icona
+Show its name by its icon	Mostra il nome accanto all'icona
+No groups yet: add one below	Ancora nessun gruppo: aggiungine uno sotto
+Into the group	Nel gruppo
+The group's name, in its button's help	Il nome del gruppo, nell'aiuto del suo pulsante
+Remove the group and its commands from the bar	Rimuovi il gruppo e i suoi comandi dalla barra
+Commands chosen on the left go into this group: click to add to the bar instead	I comandi scelti a sinistra vanno in questo gruppo: fai clic per aggiungere alla barra
+Add the commands chosen on the left to this group	Aggiungi a questo gruppo i comandi scelti a sinistra
+Add here	Aggiungi qui
+Remove from the group	Rimuovi dal gruppo
+Take it out of the group, onto the bar	Toglilo dal gruppo, sulla barra
+Empty: choose Add here, then commands on the left	Vuoto: scegli Aggiungi qui, poi comandi a sinistra
+In the panels	Nei pannelli
+Keyboard commands	Comandi da tastiera
+Hide objects	Nascondi oggetti
+Hide roads and splines	Nascondi strade e spline

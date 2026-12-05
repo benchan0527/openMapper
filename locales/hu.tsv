@@ -4979,3 +4979,51 @@ Starred splines are listed first	A kedvenc spline-ok vannak elöl
 along	menetirányban
 against	szemben
 both ways	mindkét irányban
+More of the bar's buttons: the window is too narrow for them	A sáv további gombjai: az ablak túl keskeny hozzájuk
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Sáv testreszabása: gombok hozzáadása, eltávolítása és sorrendje (vagy jobb klikk a sávon)
+(empty: add commands to it in Customize)	(üres: adjon hozzá parancsokat a Testreszabásban)
+Remove from the bar	Eltávolítás a sávról
+Customize the bar…	Sáv testreszabása…
+Names by the icons	Nevek az ikonok mellett
+Reset the bar to default	Sáv visszaállítása alapértelmezettre
+Standard	Alapértelmezett
+Customize the top bar	A felső sáv testreszabása
+Commands	Parancsok
+Adding to the group	Hozzáadás a csoporthoz
+Adding to the bar, before its right end	Hozzáadás a sávhoz, a jobb vége elé
+Switches on and off: shown pressed while on	Be- és kikapcsolható: bekapcsolva lenyomva látszik
+Already in the bar	Már a sávon van
+Click + or double-click to add it	Kattintson a + jelre vagy duplán a hozzáadáshoz
+The bar	A sáv
+Names by the icons (icon and text)	Nevek az ikonok mellett (ikon és szöveg)
+Drag the handles to change the order; right-click a command to put it in a group	Húzza a fogantyúkat a sorrend módosításához; jobb klikk egy parancson: csoportba tétel
+Separator	Elválasztó
+A line between buttons	Vonal a gombok között
+A button that opens a menu of commands: choose it, then add commands to it	Parancsmenüt nyitó gomb: válassza ki, majd adjon hozzá parancsokat
+Right end	Jobb vég
+What comes after it stands at the bar's right end	Ami utána jön, a sáv jobb végén áll
+Reset to default	Alapértelmezett visszaállítása
+The bar's buttons as openMapper first had them	A sáv gombjai úgy, ahogy az openMapperben eredetileg voltak
+Layout	Elrendezés
+A new layout, starting from this one: switch between them by right-clicking the bar	Új elrendezés ebből kiindulva: a sávon jobb klikkel lehet váltani
+Delete this layout	Elrendezés törlése
+Right end: what follows stands at the bar's right end	Jobb vég: ami következik, a sáv jobb végén áll
+The bar is empty: add commands from the list on the left	A sáv üres: adjon hozzá parancsokat a bal oldali listából
+Drag to move it	Húzza az áthelyezéshez
+no such command	nincs ilyen parancs
+Its name is shown by its icon: click for the icon only	A neve az ikon mellett látszik: kattintson, hogy csak az ikon maradjon
+Show its name by its icon	Név megjelenítése az ikon mellett
+No groups yet: add one below	Még nincsenek csoportok: adjon hozzá egyet lent
+Into the group	A csoportba
+The group's name, in its button's help	A csoport neve, a gombja súgójában
+Remove the group and its commands from the bar	A csoport és parancsai eltávolítása a sávról
+Commands chosen on the left go into this group: click to add to the bar instead	A bal oldalon választott parancsok ebbe a csoportba kerülnek: kattintson, hogy inkább a sávra kerüljenek
+Add the commands chosen on the left to this group	A bal oldalon választott parancsok hozzáadása ehhez a csoporthoz
+Add here	Ide
+Remove from the group	Eltávolítás a csoportból
+Take it out of the group, onto the bar	Kivétel a csoportból a sávra
+Empty: choose Add here, then commands on the left	Üres: válassza az Ide gombot, majd parancsokat bal oldalt
+In the panels	A panelekben
+Keyboard commands	Billentyűparancsok
+Hide objects	Objektumok elrejtése
+Hide roads and splines	Utak és spline-ok elrejtése

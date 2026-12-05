@@ -4975,3 +4975,51 @@ Starred splines are listed first	收藏的样条排在最前
 along	顺向
 against	逆向
 both ways	双向
+More of the bar's buttons: the window is too narrow for them	工具栏的更多按钮：窗口太窄，放不下
+Customize the bar: add, remove and order its buttons (or right-click the bar)	自定义工具栏：添加、移除和排列按钮（或右键单击工具栏）
+(empty: add commands to it in Customize)	（空：在“自定义”中添加命令）
+Remove from the bar	从工具栏移除
+Customize the bar…	自定义工具栏…
+Names by the icons	图标旁显示名称
+Reset the bar to default	将工具栏恢复默认
+Standard	标准
+Customize the top bar	自定义顶部工具栏
+Commands	命令
+Adding to the group	正在添加到分组
+Adding to the bar, before its right end	正在添加到工具栏右端之前
+Switches on and off: shown pressed while on	开关切换：开启时显示为按下
+Already in the bar	已在工具栏中
+Click + or double-click to add it	单击 + 或双击以添加
+The bar	工具栏
+Names by the icons (icon and text)	图标旁显示名称（图标和文字）
+Drag the handles to change the order; right-click a command to put it in a group	拖动手柄改变顺序；右键单击命令可将其放入分组
+Separator	分隔线
+A line between buttons	按钮之间的线
+A button that opens a menu of commands: choose it, then add commands to it	打开命令菜单的按钮：选中它，然后向其中添加命令
+Right end	右端
+What comes after it stands at the bar's right end	其后的内容位于工具栏右端
+Reset to default	恢复默认
+The bar's buttons as openMapper first had them	openMapper 最初的工具栏按钮
+Layout	布局
+A new layout, starting from this one: switch between them by right-clicking the bar	以此为基础的新布局：右键单击工具栏切换
+Delete this layout	删除此布局
+Right end: what follows stands at the bar's right end	右端：后面的内容位于工具栏右端
+The bar is empty: add commands from the list on the left	工具栏为空：从左侧列表添加命令
+Drag to move it	拖动以移动
+no such command	没有此命令
+Its name is shown by its icon: click for the icon only	名称显示在图标旁：单击则只显示图标
+Show its name by its icon	在图标旁显示名称
+No groups yet: add one below	还没有分组：在下方添加一个
+Into the group	放入分组
+The group's name, in its button's help	分组名称，显示在其按钮的提示中
+Remove the group and its commands from the bar	从工具栏移除该分组及其命令
+Commands chosen on the left go into this group: click to add to the bar instead	左侧选中的命令会放入此分组：单击改为添加到工具栏
+Add the commands chosen on the left to this group	将左侧选中的命令添加到此分组
+Add here	添加到此
+Remove from the group	从分组移除
+Take it out of the group, onto the bar	移出分组，放到工具栏
+Empty: choose Add here, then commands on the left	空：选择“添加到此”，再选左侧的命令
+In the panels	面板中
+Keyboard commands	键盘命令
+Hide objects	隐藏物体
+Hide roads and splines	隐藏道路和Spline线

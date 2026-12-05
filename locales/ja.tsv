@@ -4979,3 +4979,51 @@ Starred splines are listed first	お気に入りのスプラインが先頭に�
 along	順方向
 against	逆方向
 both ways	両方向
+More of the bar's buttons: the window is too narrow for them	バーのほかのボタン：ウィンドウが狭くて表示できません
+Customize the bar: add, remove and order its buttons (or right-click the bar)	バーをカスタマイズ：ボタンの追加・削除・並べ替え（またはバーを右クリック）
+(empty: add commands to it in Customize)	（空：「カスタマイズ」でコマンドを追加してください）
+Remove from the bar	バーから削除
+Customize the bar…	バーをカスタマイズ…
+Names by the icons	アイコンの横に名前
+Reset the bar to default	バーを既定に戻す
+Standard	標準
+Customize the top bar	上部バーのカスタマイズ
+Commands	コマンド
+Adding to the group	グループに追加
+Adding to the bar, before its right end	バーの右端の手前に追加
+Switches on and off: shown pressed while on	オン・オフを切り替え：オンの間は押された状態で表示
+Already in the bar	すでにバーにあります
+Click + or double-click to add it	＋をクリックするかダブルクリックで追加
+The bar	バー
+Names by the icons (icon and text)	アイコンの横に名前（アイコンとテキスト）
+Drag the handles to change the order; right-click a command to put it in a group	ハンドルをドラッグして順番を変更、コマンドを右クリックでグループに入れます
+Separator	区切り線
+A line between buttons	ボタンの間の線
+A button that opens a menu of commands: choose it, then add commands to it	コマンドのメニューを開くボタン：選んでからコマンドを追加します
+Right end	右端
+What comes after it stands at the bar's right end	これより後ろはバーの右端に並びます
+Reset to default	既定に戻す
+The bar's buttons as openMapper first had them	openMapper の最初のバーのボタン
+Layout	レイアウト
+A new layout, starting from this one: switch between them by right-clicking the bar	これをもとにした新しいレイアウト：バーを右クリックして切り替えます
+Delete this layout	このレイアウトを削除
+Right end: what follows stands at the bar's right end	右端：これより後ろはバーの右端に並びます
+The bar is empty: add commands from the list on the left	バーは空です：左の一覧からコマンドを追加してください
+Drag to move it	ドラッグして移動
+no such command	そのようなコマンドはありません
+Its name is shown by its icon: click for the icon only	アイコンの横に名前を表示中：クリックでアイコンのみ
+Show its name by its icon	アイコンの横に名前を表示
+No groups yet: add one below	まだグループがありません：下から追加してください
+Into the group	グループへ
+The group's name, in its button's help	グループの名前（ボタンのヘルプに表示）
+Remove the group and its commands from the bar	グループとそのコマンドをバーから削除
+Commands chosen on the left go into this group: click to add to the bar instead	左で選んだコマンドはこのグループに入ります：クリックでバーへの追加に戻す
+Add the commands chosen on the left to this group	左で選んだコマンドをこのグループに追加
+Add here	ここへ追加
+Remove from the group	グループから削除
+Take it out of the group, onto the bar	グループから出してバーへ
+Empty: choose Add here, then commands on the left	空：「ここへ追加」を押してから左のコマンドを選んでください
+In the panels	パネル内
+Keyboard commands	キーボードコマンド
+Hide objects	オブジェクトを非表示
+Hide roads and splines	道路とスプラインを非表示

@@ -4979,3 +4979,51 @@ Starred splines are listed first	Oblíbené splajny jsou v seznamu první
 along	po směru
 against	proti směru
 both ways	oběma směry
+More of the bar's buttons: the window is too narrow for them	Další tlačítka lišty: okno je pro ně příliš úzké
+Customize the bar: add, remove and order its buttons (or right-click the bar)	Přizpůsobit lištu: přidat, odebrat a seřadit tlačítka (nebo pravý klik na lištu)
+(empty: add commands to it in Customize)	(prázdná: přidejte do ní příkazy v Přizpůsobit)
+Remove from the bar	Odebrat z lišty
+Customize the bar…	Přizpůsobit lištu…
+Names by the icons	Názvy u ikon
+Reset the bar to default	Obnovit výchozí lištu
+Standard	Standardní
+Customize the top bar	Přizpůsobit horní lištu
+Commands	Příkazy
+Adding to the group	Přidává se do skupiny
+Adding to the bar, before its right end	Přidává se na lištu, před její pravý konec
+Switches on and off: shown pressed while on	Zapíná se a vypíná: zobrazen stisknutý, dokud je zapnutý
+Already in the bar	Už na liště
+Click + or double-click to add it	Klikněte na + nebo dvakrát klikněte pro přidání
+The bar	Lišta
+Names by the icons (icon and text)	Názvy u ikon (ikona a text)
+Drag the handles to change the order; right-click a command to put it in a group	Táhněte za úchyty pro změnu pořadí; pravý klik na příkaz: vložit jej do skupiny
+Separator	Oddělovač
+A line between buttons	Čára mezi tlačítky
+A button that opens a menu of commands: choose it, then add commands to it	Tlačítko, které otevře nabídku příkazů: vyberte jej a přidávejte do něj příkazy
+Right end	Pravý konec
+What comes after it stands at the bar's right end	Co je za ním, stojí u pravého konce lišty
+Reset to default	Obnovit výchozí
+The bar's buttons as openMapper first had them	Tlačítka lišty tak, jak je openMapper měl na začátku
+Layout	Rozvržení
+A new layout, starting from this one: switch between them by right-clicking the bar	Nové rozvržení vycházející z tohoto: přepínají se pravým klikem na lištu
+Delete this layout	Smazat toto rozvržení
+Right end: what follows stands at the bar's right end	Pravý konec: co následuje, stojí u pravého konce lišty
+The bar is empty: add commands from the list on the left	Lišta je prázdná: přidejte příkazy ze seznamu vlevo
+Drag to move it	Táhněte pro přesun
+no such command	takový příkaz neexistuje
+Its name is shown by its icon: click for the icon only	Název je zobrazen u ikony: klikněte pro jen ikonu
+Show its name by its icon	Zobrazit název u ikony
+No groups yet: add one below	Zatím žádné skupiny: přidejte jednu dole
+Into the group	Do skupiny
+The group's name, in its button's help	Název skupiny, v nápovědě jejího tlačítka
+Remove the group and its commands from the bar	Odebrat skupinu a její příkazy z lišty
+Commands chosen on the left go into this group: click to add to the bar instead	Příkazy vybrané vlevo jdou do této skupiny: klikněte pro přidávání na lištu
+Add the commands chosen on the left to this group	Přidávat příkazy vybrané vlevo do této skupiny
+Add here	Sem
+Remove from the group	Odebrat ze skupiny
+Take it out of the group, onto the bar	Vyjmout ze skupiny na lištu
+Empty: choose Add here, then commands on the left	Prázdná: zvolte Sem, pak příkazy vlevo
+In the panels	V panelech
+Keyboard commands	Příkazy kláves
+Hide objects	Skrýt objekty
+Hide roads and splines	Skrýt silnice a splajny
