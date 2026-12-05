@@ -310,23 +310,60 @@ impl Editor {
         if len > 1e-6 { (b.z - a.z) / len * 100.0 } else { 0.0 }
     }
 
+    /// A stroke of the plant brush starts (the mouse is pressed): one undo step until it ends.
+    pub(super) fn begin_plant_stroke(&mut self) {
+        self.history.begin(if self.plant_erase { tr("Clear plants", "Убрать растения") } else { tr("Plant", "Посадка") });
+        self.drag = Drag::Brush;
+        self.plant_ground = Some(crate::scatter::ground::Ground::new(self.known_half.clone()));
+        self.plant_scales.clear();
+    }
+
+    /// A stroke of the plant brush along `path`, as a mouse held down paints it, a tenth of a
+    /// second every quarter of the brush (checks and scripts). One undo step.
+    pub fn paint_plants(&mut self, assets: &mut Assets, path: &[DVec2]) {
+        let Some(first) = path.first() else { return };
+        let z = |ed: &Editor, p: DVec2| ed.doc.as_ref().map(|d| d.ground(p)).unwrap_or(0.0);
+        self.cursor = Some(first.extend(z(self, *first)));
+        self.begin_plant_stroke();
+        let step = (self.brush_radius as f64 * 0.25).max(0.5);
+        let mut at = *first;
+        for p in path {
+            let n = ((*p - at).length() / step).ceil().max(1.0) as usize;
+            for i in 1..=n {
+                let q = at.lerp(*p, i as f64 / n as f64);
+                self.cursor = Some(q.extend(z(self, q)));
+                self.tick(assets, 0.1, true);
+            }
+            at = *p;
+        }
+        self.tick(assets, 0.0, false);
+    }
+
     /// The plant brush held over `c` for `dt` seconds.
     pub(super) fn brush_plants(&mut self, assets: &mut Assets, c: DVec2, dt: f64) {
         let mix: Vec<String> = if self.plant_mix.is_empty() { self.object_type.iter().cloned().collect() } else { self.plant_mix.clone() };
         let r = self.brush_radius as f64;
+        let flow = (self.scatter.flow as f64).clamp(0.05, 1.0);
         let Some(doc) = self.doc.as_mut() else { return };
         if self.plant_erase {
-            crate::plants::clear(doc, &mut self.history, assets, c, r, &mix);
+            // (full flow clears at once; less takes a share of them each moment)
+            let chance = if flow >= 0.999 { 1.0 } else { (flow * flow * 8.0 * dt).min(1.0) };
+            crate::plants::clear(doc, &mut self.history, assets, c, r, &mix, &self.scatter, chance, &mut self.plant_rng);
             return;
         }
         if mix.is_empty() {
             self.toast(tr("Pick a tree in the catalogue (or add some to the mix) first", "Сначала выберите дерево в каталоге (или добавьте в смесь)"));
             return;
         }
-        // (about as many tries a second as the circle holds plants: it fills in a moment)
+        // (at full flow about as many tries a second as the circle holds plants: it fills in
+        // a moment)
         let room = std::f64::consts::PI * r * r / (self.plant_spacing * self.plant_spacing);
-        let tries = (room * dt * 3.0).ceil().clamp(1.0, 200.0) as usize;
-        crate::plants::sow(doc, &mut self.history, assets, c, r, self.plant_spacing, &mix, &mut self.plant_rng, tries);
+        let tries = (room * dt * 6.0 * flow * flow).ceil().clamp(1.0, 400.0) as usize;
+        let mut ground = self.plant_ground.take().unwrap_or_else(|| crate::scatter::ground::Ground::new(self.known_half.clone()));
+        let s = crate::plants::Sowing { mix: &mix, opts: &self.scatter, spacing: self.plant_spacing, heading: self.place_heading };
+        let put = crate::plants::sow(doc, &mut self.history, assets, &mut ground, &s, c, r, &mut self.plant_rng, tries);
+        self.plant_ground = Some(ground);
+        self.plant_scales.extend(put.into_iter().filter(|p| (p.scale - 1.0).abs() > 1e-6).map(|p| (Sel::Object(p.tile, p.id), DVec3::splat(p.scale))));
     }
 
     pub(super) fn brush_paint(&mut self, c: DVec2, dt: f64) {

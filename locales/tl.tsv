@@ -4949,3 +4949,64 @@ main road	pangunahing kalsada
 give way	magbigay-daan
 never green	hindi kailanman berde
 green in stage	berde sa yugto
+Plant along a line	Magtanim sa isang linya
+Avenue	Avenue
+Scrub on slopes	Palumpong sa slope
+Wood	Kagubatan
+Put the palette's items down	Ilagay ang mga item ng palette
+Take items away; what goes is chosen below	Alisin ang mga item; pinipili sa ibaba kung alin ang aalisin
+Paint with the mouse held down; Shift+wheel: size	Magpinta habang pinipindot ang mouse; Shift+wheel: laki
+Along a line	Sa isang linya
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	I-click ang isang linya (avenue, halamang-bakod, hanay ng poste); Enter o click sa huling punto nito ang maglalagay ng mga item sa kahabaan nito
+How far the items stand from one another: the less, the denser	Gaano kalayo ang mga item sa isa't isa: mas maliit, mas siksik
+Falloff	Falloff
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	Ang panlabas na bahagi ng bilog (ipinapakita ng putol-putol na singsing kung saan ito nagsisimula) ay mas kalat magtanim at mas mabagal magbura
+Flow	Flow
+How fast the brush fills or clears while held: at 100 % it clears at once	Gaano kabilis pumupuno o nagbubura ang brush habang pinipindot: sa 100 % agad itong nagbubura
+None kept yet	Wala pang naitabi
+keeps the palette	pinananatili ang palette
+in the palette	sa palette
+Brushes kept under a name: the palette and every setting	Mga brush na itinabi sa isang pangalan: ang palette at bawat setting
+Keep the brush as a preset…	Itabi ang brush bilang preset…
+Throw a preset away	Itapon ang isang preset
+Name of the preset	Pangalan ng preset
+Keep (a preset of this name is replaced)	Itabi (papalitan ang preset na may ganitong pangalan)
+Preset kept	Naitabi ang preset
+Only the palette	Palette lang
+Trees and the palette	Mga puno at ang palette
+Every object	Bawat object
+Takes:	Inaalis:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	Hindi inaalis ng Bawat object ang mga start point, mga object na kinakabitan ng iba at mga object na may traffic path (mga hintuan, paradahan)
+How often it is picked against the others; 0: never	Gaano kadalas itong napipili kumpara sa iba; 0: hindi kailanman
+Along the line	Sa kahabaan ng linya
+From the line	Mula sa linya
+Rows this far from the line; 0: on the line itself	Mga hanay na ganito kalayo sa linya; 0: sa mismong linya
+Sideways	Patagilid
+Each item shifted sideways at random up to this far	Bawat item ay random na inuusog patagilid hanggang ganito kalayo
+Rows on both sides	Hanay sa magkabilang gilid
+A row either side of the line (else only on its right)	Isang hanay sa bawat gilid ng linya (kung hindi, sa kanan lang)
+Turned along the line	Nakaharap sa linya
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Bawat item ay nakaharap sa kahabaan ng linya, pabaligtad ang hanay sa kaliwa (nagdadagdag ng ikot ang R); kung hindi, ayon sa ikot sa ibaba
+How items stand	Paano nakatayo ang mga item
+Turn ±	Ikot ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Bawat item ay random na iniikot hanggang ganito kalayo sa magkabilang panig ng heading (iniikot ito ng R); 180°: kahit saan
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Bawat item ay may random na laki sa pagitan ng mga ito, sa hakbang na 0.1: bawat laki ay naka-scale na kopya ng file ng object
+Lean	Hilig
+Each item leant at random up to this far	Bawat item ay random na ikinikiling hanggang ganito kalayo
+Tilted with the slope	Nakahilig ayon sa slope
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Kumikiling ang mga item gaya ng lupa sa ilalim nila (kung hindi, tuwid silang nakatayo: tuwid tumubo ang mga puno)
+Where items go	Saan napupunta ang mga item
+Not on roads, nor within	Wala sa kalsada, ni sa loob ng
+Keeps off roads, rails and paths, and this far round them	Iniiwasan ang mga kalsada, riles at landas, at ganito kalayo sa paligid nila
+Not in water	Wala sa tubig
+Keeps off where a tile's water covers the ground	Iniiwasan kung saan tinatakpan ng tubig ng tile ang lupa
+Not on objects, nor within	Wala sa object, ni sa loob ng
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Iniiwasan ang ground plan ng ibang object (bahay, hintuan, bakod) at ganito kalayo sa paligid nito
+Not where the ground is steeper than this; 90°: anywhere	Hindi kung saan mas matarik ang lupa kaysa rito; 90°: kahit saan
+Only between heights	Sa pagitan lang ng mga taas
+Only where the ground is between these heights (above the sea, as the map gives them)	Kung saan lang nasa pagitan ng mga taas na ito ang lupa (mula sa dagat, gaya ng nasa mapa)
+Only on these ground textures:	Sa mga ground texture na ito lang:
+None ticked: on any ground. A texture shows where it is painted over half	Walang naka-tick: sa anumang lupa. Bilang ang texture kung saan ito nakapinta nang higit sa kalahati
+The map has no ground textures	Walang ground texture ang mapa
+not on this map (left out)	wala sa mapang ito (hindi isinama)
+Forget them	Kalimutan ang mga ito

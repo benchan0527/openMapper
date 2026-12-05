@@ -4949,3 +4949,64 @@ main road	मुख्य
 give way	रास्ता दें
 never green	कभी हरा नहीं
 green in stage	हरा, चरण
+Plant along a line	लाइन के साथ पौधे लगाएँ
+Avenue	वृक्ष-मार्ग
+Scrub on slopes	ढलानों पर झाड़ियाँ
+Wood	जंगल
+Put the palette's items down	पैलेट के आइटम रखें
+Take items away; what goes is chosen below	आइटम हटाएँ; क्या हटेगा, यह नीचे चुना जाता है
+Paint with the mouse held down; Shift+wheel: size	माउस दबाए रखकर पेंट करें; Shift+व्हील: आकार
+Along a line	लाइन के साथ
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	क्लिक करके एक लाइन बनाएँ (वृक्ष-मार्ग, झाड़ियों की बाड़, खंभों की कतार); Enter या उसके आख़िरी पॉइंट पर क्लिक उसके साथ-साथ आइटम रख देता है
+How far the items stand from one another: the less, the denser	आइटम एक-दूसरे से कितनी दूर हों: जितना कम, उतना घना
+Falloff	फ़ॉलऑफ़
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	घेरे का बाहरी हिस्सा (डैश वाला छल्ला दिखाता है कि वह कहाँ शुरू होता है) कम घना बोता है और धीरे हटाता है
+Flow	फ़्लो
+How fast the brush fills or clears while held: at 100 % it clears at once	दबाए रखने पर ब्रश कितनी तेज़ी से भरता या हटाता है: 100 % पर तुरंत हटाता है
+None kept yet	अभी कोई सहेजा नहीं
+keeps the palette	पैलेट वही रहता है
+in the palette	पैलेट में
+Brushes kept under a name: the palette and every setting	नाम से सहेजे गए ब्रश: पैलेट और हर सेटिंग
+Keep the brush as a preset…	ब्रश को प्रीसेट के रूप में सहेजें…
+Throw a preset away	प्रीसेट हटाएँ
+Name of the preset	प्रीसेट का नाम
+Keep (a preset of this name is replaced)	सहेजें (इस नाम का प्रीसेट बदल दिया जाता है)
+Preset kept	प्रीसेट सहेजा गया
+Only the palette	केवल पैलेट
+Trees and the palette	पेड़ और पैलेट
+Every object	हर ऑब्जेक्ट
+Takes:	हटाता है:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	"हर ऑब्जेक्ट" स्टार्ट पॉइंट, वे ऑब्जेक्ट जिन पर दूसरे टिके हैं, और ट्रैफ़िक पथ वाले ऑब्जेक्ट (स्टॉप, पार्किंग) छोड़ देता है
+How often it is picked against the others; 0: never	दूसरों की तुलना में यह कितनी बार चुना जाता है; 0: कभी नहीं
+Along the line	लाइन के साथ
+From the line	लाइन से
+Rows this far from the line; 0: on the line itself	लाइन से इतनी दूरी पर कतारें; 0: लाइन पर ही
+Sideways	बगल में
+Each item shifted sideways at random up to this far	हर आइटम बेतरतीब ढंग से बगल में इतनी दूर तक खिसकाया जाता है
+Rows on both sides	दोनों ओर कतारें
+A row either side of the line (else only on its right)	लाइन के दोनों ओर एक-एक कतार (वरना केवल उसकी दाईं ओर)
+Turned along the line	लाइन की दिशा में घुमाए
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	हर आइटम लाइन की दिशा में मुँह करता है, बाईं कतार उल्टी ओर (R एक घुमाव जोड़ता है); वरना जैसा नीचे का घुमाव कहता है
+How items stand	आइटम कैसे खड़े हों
+Turn ±	घुमाव ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	हर आइटम दिशा से किसी भी ओर इतने तक बेतरतीब घुमाया जाता है (R उसे घुमाता है); 180°: किसी भी ओर
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	हर आइटम इनके बीच बेतरतीब आकार का, 0.1 के कदमों में: हर आकार ऑब्जेक्ट की फ़ाइल की स्केल की गई कॉपी है
+Lean	झुकाव
+Each item leant at random up to this far	हर आइटम इतने तक बेतरतीब झुकाया जाता है
+Tilted with the slope	ढलान के साथ झुका
+Items lean as the ground under them does (else they stand upright: trees grow upright)	आइटम अपने नीचे की ज़मीन की तरह झुकते हैं (वरना सीधे खड़े रहते हैं: पेड़ सीधे उगते हैं)
+Where items go	आइटम कहाँ जाएँ
+Not on roads, nor within	सड़कों पर नहीं, न इतनी दूरी में
+Keeps off roads, rails and paths, and this far round them	सड़कों, रेलों और रास्तों से, और उनके चारों ओर इतनी दूरी तक दूर रहता है
+Not in water	पानी में नहीं
+Keeps off where a tile's water covers the ground	वहाँ से दूर रहता है जहाँ टाइल का पानी ज़मीन को ढकता है
+Not on objects, nor within	ऑब्जेक्ट पर नहीं, न इतनी दूरी में
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	दूसरे ऑब्जेक्ट (घर, स्टॉप, बाड़) के ज़मीनी नक्शे से, और उसके चारों ओर इतनी दूरी तक दूर रहता है
+Not where the ground is steeper than this; 90°: anywhere	जहाँ ज़मीन इससे ज़्यादा खड़ी हो वहाँ नहीं; 90°: कहीं भी
+Only between heights	केवल ऊँचाइयों के बीच
+Only where the ground is between these heights (above the sea, as the map gives them)	केवल जहाँ ज़मीन इन ऊँचाइयों के बीच हो (समुद्र से ऊपर, जैसे मैप देता है)
+Only on these ground textures:	केवल इन ज़मीन के टेक्सचर पर:
+None ticked: on any ground. A texture shows where it is painted over half	कुछ भी टिक नहीं: किसी भी ज़मीन पर। टेक्सचर वहाँ गिना जाता है जहाँ वह आधे से ज़्यादा पेंट हो
+The map has no ground textures	मैप में ज़मीन के टेक्सचर नहीं हैं
+not on this map (left out)	इस मैप में नहीं (छोड़े गए)
+Forget them	इन्हें भूल जाएँ

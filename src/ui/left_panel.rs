@@ -313,60 +313,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
         // the plant brush
         check(ui, &mut ed.plant_brush, icons::labelled(Icon::Tree, tr("Plant brush: sow trees by painting", "Кисть растений: сажать деревья кистью")));
         if ed.plant_brush {
-            ui.horizontal(|ui| {
-                ui.add_space(18.0);
-                if radio(ui, !ed.plant_erase, tr("Sow", "Сажать")).clicked() {
-                    ed.plant_erase = false;
-                }
-                if radio(ui, ed.plant_erase, tr("Clear", "Убирать")).clicked() {
-                    ed.plant_erase = true;
-                }
-            });
-            ui.horizontal(|ui| {
-                ui.add_space(18.0);
-                if radio(ui, !ed.plant_area, tr("With the brush", "Кистью")).clicked() {
-                    ed.plant_area = false;
-                    ed.plant_outline.clear();
-                }
-                if radio(ui, ed.plant_area, tr("In an outline", "По контуру")).on_hover_text(tr("Click round an area (a wood, a park, a garden) and it is filled at once, or cleared", "Обведите участок (лес, парк, сад) кликами: он засаживается сразу целиком или очищается")).clicked() {
-                    ed.plant_area = true;
-                }
-            });
-            if let Some(n) = ed.plant_outline_estimate() {
-                ui.label(RichText::new(format!("{} {n} {}", tr("About", "Около"), tr("plants (Enter: plant)", "растений (Enter: посадить)"))).small().color(pal().text_dim));
-            }
-            egui::Grid::new("plants").num_columns(2).spacing(Vec2::new(8.0, 4.0)).show(ui, |ui| {
-                if !ed.plant_area {
-                    ui.label(tr("Size", "Размер"));
-                    ui.add(egui::Slider::new(&mut ed.brush_radius, 3.0..=150.0).suffix(" m"));
-                    ui.end_row();
-                }
-                ui.label(tr("Apart", "Расстояние"));
-                ui.add(egui::Slider::new(&mut ed.plant_spacing, 1.0..=40.0).suffix(" m"));
-                ui.end_row();
-            });
-            if ed.plant_mix.is_empty() {
-                ui.label(RichText::new(tr("Sows the object chosen below. Shift+click entries (or right-click: \"Add to the plant mix\") to select several at random. Clearing takes trees and the mix's objects.", "Сажает объект, выбранный ниже. Shift+клик по пунктам (или правый клик: «Добавить в смесь»), чтобы выбрать несколько вперемешку. Кисть «Убирать» убирает деревья и объекты смеси.")).small().color(pal().text_dim));
-            } else {
-                ui.horizontal(|ui| {
-                    ui.label(RichText::new(tr("Mix (picked at random):", "Смесь (вперемешку):")).small().color(pal().text_dim));
-                    if ui.small_button(tr("Clear", "Очистить")).clicked() {
-                        ed.plant_mix.clear();
-                    }
-                });
-                let mut drop = None;
-                for (i, rel) in ed.plant_mix.iter().enumerate() {
-                    ui.horizontal(|ui| {
-                        ui.label(RichText::new(lib.find(rel).map(|a| a.name.clone()).unwrap_or_else(|| rel.clone())).small());
-                        if icons::small(ui, Icon::Delete, tr("Out of the mix", "Убрать из смеси")).clicked() {
-                            drop = Some(i);
-                        }
-                    });
-                }
-                if let Some(i) = drop {
-                    ed.plant_mix.remove(i);
-                }
-            }
+            super::scatter_panel::plant_brush(ui, ed, lib);
         }
     }
     let selected = if logic == Some(LogicMode::Paths) { ed.path_type.clone() } else if kind == Kind::Spline { ed.road_type.clone() } else { ed.object_type.clone() };

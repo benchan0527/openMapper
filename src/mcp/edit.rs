@@ -244,6 +244,16 @@ impl Server {
             "plant_erase" => e.plant_erase = flag()?,
             "plant_area" => e.plant_area = flag()?,
             "plant_spacing" => e.plant_spacing = num()?.max(0.5),
+            "plant_line" => e.plant_line = flag()?,
+            "plant_options" => {
+                // (the keys given over the options as they are)
+                let mut cur = serde_json::to_value(&e.scatter).map_err(|x| x.to_string())?;
+                let add = v.as_object().ok_or("plant_options is an object of the brush's options")?;
+                for (k, x) in add {
+                    cur[k] = x.clone();
+                }
+                e.scatter = serde_json::from_value(cur).map_err(|x| format!("plant_options: {x}"))?;
+            }
             "stop_both_sides" => e.stop_both_sides = flag()?,
             "stop_kind" => e.stop_kind = stop_kind_of(&text()?),
             "parking_row" => e.parking_row = flag()?,
@@ -1436,7 +1446,25 @@ impl Server {
         if let Some(s) = a.f64("spacing") {
             self.ed.plant_spacing = s.max(0.5);
         }
-        let r = if a.get("area").is_some() {
+        if let Some(o) = a.get("options") {
+            let mut cur = serde_json::to_value(&self.ed.scatter).map_err(|x| x.to_string())?;
+            for (k, x) in o.as_object().ok_or("options is an object of the brush's options")? {
+                cur[k] = x.clone();
+            }
+            self.ed.scatter = serde_json::from_value(cur).map_err(|x| format!("options: {x}"))?;
+        }
+        let r = if a.get("line").is_some() {
+            let pts = self.points(a, "line")?;
+            if pts.len() < 2 {
+                return Err("a line needs two points or more".into());
+            }
+            self.ed.plant_area = false;
+            self.ed.plant_line = true;
+            self.ed.cancel();
+            self.ed.plant_outline = pts;
+            let n = self.ed.finish_plant_outline(&mut self.assets);
+            json!({ "planted": n })
+        } else if a.get("area").is_some() {
             let pts = self.points(a, "area")?;
             if pts.len() < 3 {
                 return Err("an area needs three points or more".into());
@@ -1461,6 +1489,7 @@ impl Server {
         };
         self.ed.plant_brush = false;
         self.ed.plant_area = false;
+        self.ed.plant_line = false;
         self.ed.plant_erase = false;
         Ok(r)
     }

@@ -185,7 +185,15 @@ impl Editor {
                     }
                 }
                 Drag::Reshape(k, id, _) => self.finish_reshape(k, id),
-                Drag::Brush => self.history.commit(),
+                Drag::Brush => {
+                    self.plant_ground = None;
+                    // (the sizes a plant stroke gave are made by the app, in the stroke's step)
+                    if self.plant_scales.is_empty() {
+                        self.history.commit();
+                    } else {
+                        self.scale_requests.append(&mut self.plant_scales);
+                    }
+                }
             }
             return;
         }

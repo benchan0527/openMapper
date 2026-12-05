@@ -4949,3 +4949,64 @@ main road	주도로
 give way	양보
 never green	녹색 없음
 green in stage	녹색 단계
+Plant along a line	선을 따라 심기
+Avenue	가로수길
+Scrub on slopes	경사면 덤불
+Wood	숲
+Put the palette's items down	팔레트 항목 배치
+Take items away; what goes is chosen below	항목 제거. 무엇을 제거할지는 아래에서 선택
+Paint with the mouse held down; Shift+wheel: size	마우스를 누른 채 칠하기. Shift+휠: 크기
+Along a line	선을 따라
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	클릭으로 선을 그립니다(가로수길, 생울타리, 기둥 줄). Enter 또는 마지막 점을 클릭하면 선을 따라 항목을 배치합니다
+How far the items stand from one another: the less, the denser	항목 사이의 거리: 작을수록 빽빽합니다
+Falloff	감쇠
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	원의 바깥 부분(점선 고리가 시작 위치를 표시)은 더 듬성듬성 심고 더 천천히 지웁니다
+Flow	흐름
+How fast the brush fills or clears while held: at 100 % it clears at once	누르고 있는 동안 브러시가 채우거나 지우는 속도: 100 %이면 즉시 지웁니다
+None kept yet	아직 없음
+keeps the palette	팔레트 유지
+in the palette	개 팔레트 항목
+Brushes kept under a name: the palette and every setting	이름으로 저장한 브러시: 팔레트와 모든 설정
+Keep the brush as a preset…	브러시를 프리셋으로 저장…
+Throw a preset away	프리셋 삭제
+Name of the preset	프리셋 이름
+Keep (a preset of this name is replaced)	저장(같은 이름의 프리셋은 교체됨)
+Preset kept	프리셋 저장됨
+Only the palette	팔레트만
+Trees and the palette	나무와 팔레트
+Every object	모든 오브젝트
+Takes:	대상:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	'모든 오브젝트'도 시작점, 다른 오브젝트가 붙어 있는 오브젝트, 교통 경로가 있는 오브젝트(정류장, 주차장)는 남깁니다
+How often it is picked against the others; 0: never	다른 항목에 비해 선택되는 빈도. 0: 선택 안 됨
+Along the line	선을 따라
+From the line	선에서 거리
+Rows this far from the line; 0: on the line itself	선에서 이 거리만큼 떨어진 줄. 0: 선 위
+Sideways	옆으로
+Each item shifted sideways at random up to this far	각 항목을 최대 이 거리까지 무작위로 옆으로 이동
+Rows on both sides	양쪽에 줄
+A row either side of the line (else only on its right)	선의 양쪽에 한 줄씩(아니면 오른쪽만)
+Turned along the line	선 방향으로 회전
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	각 항목이 선 방향을 향하고 왼쪽 줄은 반대 방향을 향합니다(R로 회전 추가). 아니면 아래 회전 설정을 따릅니다
+How items stand	항목 놓는 방식
+Turn ±	회전 ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	각 항목을 향한 방향에서 양쪽으로 최대 이 각도까지 무작위 회전(R로 회전). 180°: 아무 방향
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	각 항목의 크기는 이 범위에서 0.1 단위로 무작위: 각 크기는 오브젝트 파일의 크기 조정 사본입니다
+Lean	기울기
+Each item leant at random up to this far	각 항목을 최대 이 각도까지 무작위로 기울임
+Tilted with the slope	경사에 맞춰 기울이기
+Items lean as the ground under them does (else they stand upright: trees grow upright)	항목이 아래 지면처럼 기웁니다(아니면 똑바로 섭니다. 나무는 똑바로 자랍니다)
+Where items go	항목 위치
+Not on roads, nor within	도로 위와 주변 제외
+Keeps off roads, rails and paths, and this far round them	도로, 선로, 길과 그 주변 이 거리 안에는 놓지 않습니다
+Not in water	물속 제외
+Keeps off where a tile's water covers the ground	타일의 물이 지면을 덮는 곳에는 놓지 않습니다
+Not on objects, nor within	오브젝트 위와 주변 제외
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	다른 오브젝트(건물, 정류장, 울타리)의 바닥 영역과 그 주변 이 거리 안에는 놓지 않습니다
+Not where the ground is steeper than this; 90°: anywhere	지면이 이보다 가파른 곳은 제외. 90°: 어디든
+Only between heights	높이 범위 안만
+Only where the ground is between these heights (above the sea, as the map gives them)	지면이 이 높이 사이인 곳만(맵에 주어진 해발 높이)
+Only on these ground textures:	다음 지면 텍스처에만:
+None ticked: on any ground. A texture shows where it is painted over half	아무것도 체크하지 않으면 모든 지면. 텍스처는 절반 넘게 칠해진 곳으로 판정합니다
+The map has no ground textures	맵에 지면 텍스처가 없습니다
+not on this map (left out)	개는 이 맵에 없음(제외)
+Forget them	목록에서 지우기

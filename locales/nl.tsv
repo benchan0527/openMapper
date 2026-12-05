@@ -4950,3 +4950,64 @@ main road	hoofdweg
 give way	voorrang geven
 never green	nooit groen
 green in stage	groen in fase
+Plant along a line	Planten langs een lijn
+Avenue	Laan
+Scrub on slopes	Struiken op hellingen
+Wood	Bos
+Put the palette's items down	De elementen van het palet neerzetten
+Take items away; what goes is chosen below	Elementen weghalen; wat weggaat kies je hieronder
+Paint with the mouse held down; Shift+wheel: size	Verf met ingedrukte muisknop; Shift+wiel: grootte
+Along a line	Langs een lijn
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	Klik een lijn uit (een laan, een heg, een rij paaltjes); Enter of een klik op het laatste punt zet de elementen erlangs neer
+How far the items stand from one another: the less, the denser	Hoe ver de elementen van elkaar staan: hoe minder, hoe dichter
+Falloff	Afzwakking
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	Het buitenste deel van de cirkel (de gestreepte ring toont waar het begint) zaait ijler en wist langzamer
+Flow	Stroom
+How fast the brush fills or clears while held: at 100 % it clears at once	Hoe snel de kwast vult of wist terwijl je hem vasthoudt: bij 100 % wist hij meteen
+None kept yet	Nog geen opgeslagen
+keeps the palette	behoudt het palet
+in the palette	in het palet
+Brushes kept under a name: the palette and every setting	Onder een naam bewaarde kwasten: het palet en alle instellingen
+Keep the brush as a preset…	Kwast als voorinstelling opslaan…
+Throw a preset away	Een voorinstelling weggooien
+Name of the preset	Naam van de voorinstelling
+Keep (a preset of this name is replaced)	Opslaan (een voorinstelling met deze naam wordt vervangen)
+Preset kept	Voorinstelling opgeslagen
+Only the palette	Alleen het palet
+Trees and the palette	Bomen en het palet
+Every object	Elk object
+Takes:	Neemt:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	"Elk object" laat startpunten staan, objecten waaraan andere hangen en objecten met verkeerspaden (haltes, parkeerplaatsen)
+How often it is picked against the others; 0: never	Hoe vaak het gekozen wordt ten opzichte van de andere; 0: nooit
+Along the line	Langs de lijn
+From the line	Vanaf de lijn
+Rows this far from the line; 0: on the line itself	Rijen op deze afstand van de lijn; 0: op de lijn zelf
+Sideways	Zijwaarts
+Each item shifted sideways at random up to this far	Elk element willekeurig zijwaarts verschoven tot zo ver
+Rows on both sides	Rijen aan beide kanten
+A row either side of the line (else only on its right)	Een rij aan elke kant van de lijn (anders alleen rechts ervan)
+Turned along the line	Gedraaid langs de lijn
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	Elk element kijkt langs de lijn, de rij links de andere kant op (R voegt een draai toe); anders zoals de draai hieronder zegt
+How items stand	Hoe elementen staan
+Turn ±	Draaien ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	Elk element willekeurig tot zo ver naar weerszijden van de richting gedraaid (R draait het); 180°: elke kant op
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	Elk element een willekeurige grootte hiertussen, in stappen van 0.1: elke grootte is een geschaalde kopie van het objectbestand
+Lean	Scheefstand
+Each item leant at random up to this far	Elk element willekeurig tot zo ver scheef gezet
+Tilted with the slope	Meehellen met de helling
+Items lean as the ground under them does (else they stand upright: trees grow upright)	Elementen hellen mee met de grond eronder (anders staan ze rechtop: bomen groeien rechtop)
+Where items go	Waar elementen komen
+Not on roads, nor within	Niet op wegen, noch binnen
+Keeps off roads, rails and paths, and this far round them	Blijft van wegen, rails en paden af, en zo ver eromheen
+Not in water	Niet in water
+Keeps off where a tile's water covers the ground	Blijft weg waar het water van een tegel de grond bedekt
+Not on objects, nor within	Niet op objecten, noch binnen
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	Blijft van het grondvlak van andere objecten (huizen, haltes, hekken) af, en zo ver eromheen
+Not where the ground is steeper than this; 90°: anywhere	Niet waar de grond steiler is dan dit; 90°: overal
+Only between heights	Alleen tussen hoogtes
+Only where the ground is between these heights (above the sea, as the map gives them)	Alleen waar de grond tussen deze hoogtes ligt (boven zeeniveau, zoals de kaart ze geeft)
+Only on these ground textures:	Alleen op deze grondtexturen:
+None ticked: on any ground. A texture shows where it is painted over half	Niets aangevinkt: op elke grond. Een textuur telt waar hij voor meer dan de helft is geverfd
+The map has no ground textures	De kaart heeft geen grondtexturen
+not on this map (left out)	niet op deze kaart (weggelaten)
+Forget them	Vergeten

@@ -4949,3 +4949,64 @@ main road	สายหลัก
 give way	ให้ทาง
 never green	ไม่เคยเขียว
 green in stage	เขียวในเฟส
+Plant along a line	ปลูกตามแนวเส้น
+Avenue	แนวต้นไม้ริมถนน
+Scrub on slopes	พุ่มไม้บนเนิน
+Wood	ป่า
+Put the palette's items down	วางวัตถุในพาเลตลงไป
+Take items away; what goes is chosen below	นำวัตถุออก; สิ่งที่จะถูกนำออกเลือกได้ด้านล่าง
+Paint with the mouse held down; Shift+wheel: size	ระบายโดยกดเมาส์ค้างไว้; Shift+ล้อเมาส์: ขนาด
+Along a line	ตามแนวเส้น
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	คลิกวางเส้น (แนวต้นไม้ริมถนน แนวรั้วต้นไม้ แถวเสา); Enter หรือคลิกที่จุดสุดท้ายจะวางวัตถุเรียงไปตามเส้น
+How far the items stand from one another: the less, the denser	วัตถุตั้งห่างกันเท่าไร: ยิ่งน้อยยิ่งหนาแน่น
+Falloff	ลดหลั่นขอบ
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	ส่วนนอกของวงกลม (วงเส้นประแสดงจุดที่เริ่ม) หว่านบางกว่าและล้างช้ากว่า
+Flow	อัตราไหล
+How fast the brush fills or clears while held: at 100 % it clears at once	แปรงเติมหรือล้างเร็วแค่ไหนขณะกดค้าง: ที่ 100 % จะล้างทันที
+None kept yet	ยังไม่มีที่เก็บไว้
+keeps the palette	คงพาเลตเดิม
+in the palette	ในพาเลต
+Brushes kept under a name: the palette and every setting	แปรงที่เก็บไว้ภายใต้ชื่อ: พาเลตและทุกการตั้งค่า
+Keep the brush as a preset…	เก็บแปรงเป็นชุดที่ตั้งไว้…
+Throw a preset away	ทิ้งชุดที่ตั้งไว้
+Name of the preset	ชื่อของชุดที่ตั้งไว้
+Keep (a preset of this name is replaced)	เก็บ (ชุดที่ตั้งไว้ชื่อนี้จะถูกแทนที่)
+Preset kept	เก็บชุดที่ตั้งไว้แล้ว
+Only the palette	เฉพาะพาเลต
+Trees and the palette	ต้นไม้และพาเลต
+Every object	ทุกวัตถุ
+Takes:	นำออก:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	ทุกวัตถุ จะเว้นจุดเริ่มต้น วัตถุที่วัตถุอื่นยึดติดอยู่ และวัตถุที่มีเส้นทางจราจร (ป้าย ที่จอดรถ) ไว้
+How often it is picked against the others; 0: never	ถูกเลือกบ่อยแค่ไหนเมื่อเทียบกับอันอื่น; 0: ไม่เลย
+Along the line	ตามแนวเส้น
+From the line	ห่างจากเส้น
+Rows this far from the line; 0: on the line itself	แถวห่างจากเส้นเท่านี้; 0: บนเส้นพอดี
+Sideways	ด้านข้าง
+Each item shifted sideways at random up to this far	แต่ละวัตถุเลื่อนไปด้านข้างแบบสุ่มได้ไม่เกินเท่านี้
+Rows on both sides	แถวทั้งสองฝั่ง
+A row either side of the line (else only on its right)	ฝั่งละหนึ่งแถวของเส้น (มิฉะนั้นเฉพาะทางขวา)
+Turned along the line	หันตามเส้น
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	แต่ละวัตถุหันไปตามเส้น แถวทางซ้ายหันกลับทาง (R เพิ่มการหมุน); มิฉะนั้นตามการหมุนด้านล่าง
+How items stand	การตั้งวัตถุ
+Turn ±	หมุน ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	แต่ละวัตถุหมุนแบบสุ่มได้ไม่เกินเท่านี้ทั้งสองทางจากทิศทาง (R หมุนมัน); 180°: ทางใดก็ได้
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	แต่ละวัตถุมีขนาดสุ่มระหว่างค่าเหล่านี้ ทีละ 0.1: แต่ละขนาดคือสำเนาที่ปรับขนาดของไฟล์วัตถุ
+Lean	เอียง
+Each item leant at random up to this far	แต่ละวัตถุเอียงแบบสุ่มได้ไม่เกินเท่านี้
+Tilted with the slope	เอียงตามความลาด
+Items lean as the ground under them does (else they stand upright: trees grow upright)	วัตถุเอียงตามพื้นข้างใต้ (มิฉะนั้นตั้งตรง: ต้นไม้โตตั้งตรง)
+Where items go	ตำแหน่งที่วางวัตถุ
+Not on roads, nor within	ไม่บนถนน และไม่ใกล้กว่า
+Keeps off roads, rails and paths, and this far round them	หลีกเลี่ยงถนน ราง และทางเดิน และระยะเท่านี้รอบ ๆ
+Not in water	ไม่ในน้ำ
+Keeps off where a tile's water covers the ground	หลีกเลี่ยงบริเวณที่น้ำของไทล์ปกคลุมพื้น
+Not on objects, nor within	ไม่บนวัตถุ และไม่ใกล้กว่า
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	หลีกเลี่ยงผังพื้นของวัตถุอื่น (บ้าน ป้าย รั้ว) และระยะเท่านี้รอบ ๆ
+Not where the ground is steeper than this; 90°: anywhere	ไม่วางที่พื้นชันกว่านี้; 90°: ที่ใดก็ได้
+Only between heights	เฉพาะระหว่างความสูง
+Only where the ground is between these heights (above the sea, as the map gives them)	เฉพาะที่พื้นอยู่ระหว่างความสูงเหล่านี้ (เหนือระดับน้ำทะเล ตามที่แผนที่กำหนด)
+Only on these ground textures:	เฉพาะบนพื้นผิวพื้นดินเหล่านี้:
+None ticked: on any ground. A texture shows where it is painted over half	ไม่ได้ติ๊กเลย: บนพื้นใดก็ได้ พื้นผิวจะนับในจุดที่ทาไว้เกินครึ่ง
+The map has no ground textures	แผนที่ไม่มีพื้นผิวพื้นดิน
+not on this map (left out)	ไม่มีในแผนที่นี้ (ข้ามไป)
+Forget them	ลืมพวกนี้
