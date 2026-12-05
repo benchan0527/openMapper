@@ -70,7 +70,17 @@ fn tool_body(
         Tool::Terrain => terrain_panel(ui, st, ed, actions),
         // (with many layers and the auto-paint below them it is taller than a short window)
         Tool::Paint => {
-            egui::ScrollArea::vertical().id_salt("paint scroll").auto_shrink([false, true]).show(ui, |ui| paint_panel(ui, st, ed, swatches, wanted_swatches, actions));
+            // (as wide as the panel is set and no wider: the brush's sliders and number boxes
+            // took more than a narrowed panel, a scroll area grew to them and the panel with
+            // it, and it could not be made narrower again while Paint was open, #167)
+            let w = ui.available_width();
+            egui::ScrollArea::vertical().id_salt("paint scroll").max_width(w).auto_shrink([false, true]).show(ui, |ui| {
+                // (inside the scroll bar: what is left of the width beside it)
+                let inner = ui.available_width();
+                ui.set_max_width(inner);
+                ui.spacing_mut().slider_width = (inner - 150.0).clamp(50.0, 200.0);
+                paint_panel(ui, st, ed, swatches, wanted_swatches, actions)
+            });
         }
         Tool::Tiles => {
             let n = ed.doc.as_ref().map(|d| d.tiles.len()).unwrap_or(0);
@@ -709,8 +719,10 @@ pub(super) fn paint_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, 
     let reveal = seen != Some(ed.paint_layer);
     ui.data_mut(|d| d.insert_temp(seen_id, ed.paint_layer));
     Frame::new().fill(pal().field).stroke(Stroke::new(1.0, pal().border)).show(ui, |ui| {
-        ui.set_width(ui.available_width());
-        egui::ScrollArea::vertical().id_salt("ground layers").max_height(ROW * 8.0).auto_shrink([false, true]).show(ui, |ui| {
+        let w = ui.available_width();
+        ui.set_width(w);
+        // (its scroll bar inside that width, not beside it: #167)
+        egui::ScrollArea::vertical().id_salt("ground layers").max_height(ROW * 8.0).max_width(w).auto_shrink([false, true]).show(ui, |ui| {
             ui.spacing_mut().item_spacing.y = 0.0;
             for i in 0..n {
                 let g = &doc.global.ground_textures[i];
@@ -740,7 +752,8 @@ pub(super) fn paint_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, 
             }
         });
     });
-    ui.horizontal(|ui| {
+    // (wraps on a narrow panel rather than widening it, #167)
+    ui.horizontal_wrapped(|ui| {
         if ui.button(icons::labelled(Icon::Add, tr("Add…", "Добавить…"))).clicked() {
             st.texture_picker = Some(String::new());
             st.texture_pick_for = None;
