@@ -176,12 +176,12 @@ impl App {
         let (dir, _) = editable::folder_of(roots, rel);
         crate::hot::own_change();
         if let Some(a) = &mut self.assets {
-            a.forget_object(rel, &dir);
-            // (read it back before the frame draws, or the object is missing until the load arrives)
-            let _ = a.object_wait(rel, 2000);
+            // (read again in place, the old model and pictures drawn until the new ones are
+            // here; the model waited for, that the next frame draws the new one)
+            a.reread_object(rel, Some(&dir), 2000);
         }
         if let Some(g) = &mut self.gfx {
-            g.renderer.forget_model(rel, &dir);
+            g.renderer.model_written(rel);
         }
     }
 

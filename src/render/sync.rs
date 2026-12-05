@@ -20,6 +20,10 @@ impl Renderer {
         if crate::gpu::take_out_of_memory() {
             self.free_memory();
         }
+        // (pictures read again: put up in place of the old ones before anything is drawn)
+        for p in std::mem::take(&mut assets.replaced_textures) {
+            self.replace_texture(device, queue, assets, &p);
+        }
         // the map's anchor: a tile corner in its middle (everything on the GPU is relative to it)
         if self.anchor_for != doc.global_rev || !self.anchored {
             let keys: Vec<TileKey> = doc.tiles.keys().copied().collect();
@@ -30,6 +34,7 @@ impl Renderer {
                     self.anchor = DVec3::new(o.x, o.y, 0.0);
                     self.tiles.clear();
                     self.splines.clear();
+                    self.spline_swaps.clear();
                     self.chunks.clear();
                     self.editor_chunks.clear();
                     self.builder.reset();
@@ -158,7 +163,8 @@ impl Renderer {
         // objects: instance lists are made again when anything about them changed (not
         // when only the selection or the hover moves: those just tint a few instances)
         // (while models come in, the tiles look again a few times a second, not each frame)
-        let assets_now = (assets.objects.len(), assets.pending);
+        // (and when models read before were replaced by their files read again)
+        let assets_now = (assets.objects.len(), assets.pending, assets.rev);
         if assets_now != self.assets_seen && (assets.pending == 0 || self.assets_seen_at.elapsed().as_millis() > 400) {
             self.assets_seen = assets_now;
             self.assets_seen_at = std::time::Instant::now();
@@ -272,6 +278,8 @@ impl Renderer {
             }
             queue.write_buffer(self.scene_buf.as_ref().unwrap(), 0, bytes);
         }
+        // (models and roads read again whose materials are not up yet: put up, then swapped in)
+        self.put_up_swaps(device, queue, assets);
         // the selected and the hovered object: their instances tinted in place
         let mut want: Vec<(Sel, [f32; 4])> = Vec::new();
         if let Some(s) = extras.selected {
@@ -343,25 +351,39 @@ impl Renderer {
         let taken = self.builder.take();
         let picked = extras.selected_more.iter().fold(extras.selected_more.len() as u64, |a, s| a.wrapping_add(hash_of(s)));
         let stamp = self.splines_stamp(extras, assets, picked, anchor);
-        let quiet = taken.is_empty() && self.builder.busy() == 0 && self.splines_quiet.as_ref().is_some_and(|q| q.0 == stamp);
+        let quiet = taken.is_empty() && self.spline_swaps.is_empty() && self.builder.busy() == 0 && self.splines_quiet.as_ref().is_some_and(|q| q.0 == stamp);
         let (spline_instances, mut complete) = if let (true, Some(q)) = (quiet, &self.splines_quiet) {
             (q.1.clone(), q.2)
         } else {
             let mut alive: Vec<(TileKey, i64)> = Vec::new();
             let mut complete = assets.pending == 0;
-            for (key, e) in taken {
+            // (a road built again of its type's new read takes the old mesh's place once its
+            // materials are put up: until then the old one is drawn; a newer build of one
+            // waiting takes its place)
+            let mut waiting = std::mem::take(&mut self.spline_swaps);
+            waiting.retain(|(k, _)| !taken.iter().any(|(t, _)| t == k));
+            for (key, e) in waiting.into_iter().chain(taken) {
+                // (a mesh of its own, or its part of the tile's chunk)
+                let built = |e: &SplineEntry| e.mesh.is_some() || e.cpu.is_some();
+                if built(&e) && self.splines.get(&key).is_some_and(built) && !self.mats_ready(e.materials.iter()) {
+                    self.spline_swaps.push((key, e));
+                    complete = false;
+                    continue;
+                }
                 self.note_spline_materials(&e.materials);
                 self.splines.insert(key, e);
                 self.warm_pending = true;
             }
             let start = std::time::Instant::now();
             let mut spline_instances: Vec<Instance> = Vec::new();
-            // (each tile's splines' hashes, made again only when the tile changed)
+            // (each tile's splines' hashes, made again only when the tile changed, or spline
+            // types were read again: a road is built again of its type's new read, and drawn
+            // as it was until then)
             for (k, t) in &disp {
-                let rev = self.display.get(k).map(|d| d.0).unwrap_or(0);
+                let rev = hash_of(&(self.display.get(k).map(|d| d.0).unwrap_or(0), assets.rev));
                 if self.spline_hashes.get(k).map(|(r, _)| *r != rev).unwrap_or(true) {
                     let org = tile_origin(*k);
-                    let v: Vec<u64> = t.splines.iter().map(|s| spline_hash(s, org)).collect();
+                    let v: Vec<u64> = t.splines.iter().map(|s| spline_key(s, org, assets)).collect();
                     self.spline_hashes.insert(*k, (rev, std::sync::Arc::new(v)));
                 }
             }
@@ -372,7 +394,7 @@ impl Renderer {
                 let hashes = self.spline_hashes.get(k).map(|(_, v)| v.clone()).unwrap_or_default();
                 for (i, s) in t.splines.iter().enumerate().filter(|(_, s)| !s.deleted && !s.file.trim().is_empty()) {
                     alive.push((*k, s.id));
-                    let h = hashes.get(i).copied().unwrap_or_else(|| spline_hash(s, org));
+                    let h = hashes.get(i).copied().unwrap_or_else(|| spline_key(s, org, assets));
                     let sel = Some(Sel::Spline(*k, s.id));
                     let tint = if extras.selected == sel || extras.selected_more.contains(&Sel::Spline(*k, s.id)) {
                         SELECTED
@@ -485,6 +507,25 @@ impl Renderer {
             } else if assets.object_failed(&g.rel) {
                 ghost_groups.entry("\u{0}marker".into()).or_default().1.push(Pending { inst: Instance::new(object_matrix(g.world - anchor, g.rot), g.tint), radius: 2.0, sel: None });
             }
+        }
+        // (a model not on disk yet: a custom shape being changed, drawn with its pictures while
+        // its map object waits for the files; its mesh is put up again only when it was made
+        // again, its pictures and materials are the ones the map's objects share)
+        for l in &extras.live {
+            self.model(device, &l.key, &l.model);
+            for m in l.model.parts.iter().flat_map(|p| p.materials.iter()) {
+                if !self.materials.contains_key(&mat_key_with(m, effective_alpha(m, &self.picture_alpha))) {
+                    self.material(device, queue, assets, m);
+                }
+            }
+            let tint = if extras.selected == Some(l.sel) || extras.selected_more.contains(&l.sel) {
+                SELECTED
+            } else if extras.hover == Some(l.sel) {
+                HOVERED
+            } else {
+                [0.0; 4]
+            };
+            push_object(&mut ghost_groups, &l.key, &l.model, None, (glam::DMat4::from_translation(-anchor) * l.place).as_mat4(), tint, None, true);
         }
         if !self.ghost_spline_meshes.is_empty() || !extras.ghost_splines.is_empty() || !ghost_groups.is_empty() {
             self.warm_pending = true;
@@ -691,6 +732,14 @@ impl Renderer {
     /// What the splines' instances hang on, besides the scene's key: the selection (`picked`
     /// is the extra picks' hash), what is built and loaded, where the map is anchored.
     fn splines_stamp(&self, extras: &FrameExtras, assets: &Assets, picked: u64, anchor: DVec3) -> u64 {
-        hash_of(&(self.scene_key, extras.selected, extras.hover, picked, self.splines.len(), self.chunks.len(), self.editor_chunks.len(), assets.splines.len(), assets.pending, anchor.x.to_bits(), anchor.y.to_bits()))
+        hash_of(&(self.scene_key, extras.selected, extras.hover, picked, self.splines.len(), self.chunks.len(), self.editor_chunks.len(), assets.splines.len(), assets.pending, assets.rev, anchor.x.to_bits(), anchor.y.to_bits()))
+    }
+}
+
+/// A spline's hash with how many times its type was read again: built again when either changed.
+fn spline_key(s: &MapSpline, org: DVec2, assets: &Assets) -> u64 {
+    match assets.spline_swaps(&s.file) {
+        0 => spline_hash(s, org),
+        n => hash_of(&(spline_hash(s, org), n)),
     }
 }
