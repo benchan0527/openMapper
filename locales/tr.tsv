@@ -4949,3 +4949,42 @@ main road	ana yol
 give way	yol verir
 never green	hiç yeşil yok
 green in stage	evrede yeşil
+Edit in spline editor…	Spline düzenleyicide düzenle…
+Open this spline's .sli in the spline editor	Bu spline'ın .sli dosyasını spline düzenleyicide aç
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Spline düzenleyiciyi yeni bir spline ile aç: kesitini çiz, doku ve şerit ver, kaydet ve onunla inşa et
+Edit…	Düzenle…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Bu yol türünü spline düzenleyicide aç: yüzeyleri, dokuları, şeritleri ve yükseklikleri (OMSI 2 kurulumundaki bir spline içerik klasörüne kaydedilir)
+Draw roads of this type with the Roads tool	Bu türdeki yolları Yollar aracıyla çiz
+Pick a road type on the left, or start a new spline.	Soldan bir yol türü seç ya da yeni bir spline başlat.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Bu yol türü için ilk önerilen kavşak parçası: kurulumdakilerden biri ya da openMapper'ın ölçüye göre yaptığı
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Kapalı: bu türdeki yollar diğerlerinin üzerinden kavşaksız geçer (köprü, otoyol)
+How large the kerb's curve is at this road type's junction corners	Bu yol türünün kavşak köşelerinde bordür kavisinin ne kadar büyük olduğu
+Its junctions get traffic lights and their program when they are made	Kavşakları yapılırken trafik ışıkları ve programlarını alır
+Its junctions get a zebra crossing with its paths on each road coming in	Kavşakları gelen her yolda yollarıyla birlikte bir yaya geçidi alır
+Preview of the road type	Yol türünün önizlemesi
+Pick a road type in the list below to see it here.	Burada görmek için aşağıdaki listeden bir yol türü seç.
+tracks	raylar
+no lanes	şerit yok
+Could not read the spline's file	Spline dosyası okunamadı
+Drag to turn the road round	Yolu döndürmek için sürükle
+Nothing drawn: a spline only the AI uses	Görünen bir şey yok: yalnızca yapay zekâ için bir spline
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	İçerikten resimli bir listeden spline seç (ya da herhangi bir yerdeki .sli dosyası)
+Search by name or folder	Ada veya klasöre göre ara
+Letters of the spline's name or of its folder	Spline'ın adından veya klasöründen harfler
+Clear the search	Aramayı temizle
+Every spline	Tüm spline'lar
+Which splines to list: roads, tracks, footpaths, fences or every one	Hangi spline'lar listelensin: yollar, raylar, kaldırımlar, çitler ya da hepsi
+Mine	Benimkiler
+Only the content folder's own splines: mods, imports and those made in the spline editor	Yalnızca içerik klasörünün kendi spline'ları: modlar, içe aktarılanlar ve spline düzenleyicide yapılanlar
+Nothing found: try fewer letters, or every spline	Bir şey bulunamadı: daha az harf ya da tüm spline'ları dene
+Open a spline	Bir spline aç
+Pick a spline on the left to see it here.	Burada görmek için soldan bir spline seç.
+Open the picked spline in the spline editor (a double click on it does the same)	Seçili spline'ı spline düzenleyicide aç (üzerine çift tıklamak da aynısını yapar)
+From a file…	Dosyadan…
+Choose a .sli file anywhere on the disk	Diskte herhangi bir yerden .sli dosyası seç
+Close without opening anything	Hiçbir şey açmadan kapat
+Click: show it · double-click: open it · right-click: more	Tıkla: göster · çift tıkla: aç · sağ tıkla: daha fazla
+Starred splines are listed first	Favori spline'lar önce listelenir
+along	yönünde
+against	ters yönde
+both ways	iki yönlü

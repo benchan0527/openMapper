@@ -224,3 +224,25 @@ fn the_window_and_its_views_keep_their_place() {
         assert_eq!(first, now, "{views:?}");
     }
 }
+
+/// Open… lists the content's splines with the one open picked.
+#[test]
+fn open_lists_the_splines_with_the_open_one_picked() {
+    let base = std::env::temp_dir().join(format!("openmapper-spline-open-{}", std::process::id()));
+    let (omsi, content) = (base.join("OMSI 2"), base.join("content"));
+    std::fs::create_dir_all(content.join("Splines/mine")).unwrap();
+    std::fs::create_dir_all(&omsi).unwrap();
+    let file = content.join("Splines/mine/kerb.sli");
+    std::fs::write(&file, KERB).unwrap();
+    let roots = crate::install::Roots { omsi, content };
+    let mut ed = SplineEditor::default();
+    ed.open_rel("Splines\\mine\\kerb.sli", Some(&roots));
+    assert!(ed.open && ed.path.is_some());
+    ed.show_picker(Some(&roots));
+    assert!(ed.picker.open);
+    assert_eq!(ed.picker.picked.as_deref().map(str::to_lowercase).as_deref(), Some("splines\\mine\\kerb.sli"));
+    // a new spline: nothing to ask, the starter is there and has no file
+    ed.new_spline();
+    assert!(ed.path.is_none() && !ed.doc.profiles.is_empty());
+    let _ = std::fs::remove_dir_all(&base);
+}

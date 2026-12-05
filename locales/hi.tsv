@@ -4949,3 +4949,42 @@ main road	मुख्य
 give way	रास्ता दें
 never green	कभी हरा नहीं
 green in stage	हरा, चरण
+Edit in spline editor…	स्प्लाइन संपादक में संपादित करें…
+Open this spline's .sli in the spline editor	इस स्प्लाइन की .sli स्प्लाइन संपादक में खोलें
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	स्प्लाइन संपादक को नई स्प्लाइन पर खोलें: उसका क्रॉस-सेक्शन बनाएँ, टेक्सचर और लेन दें, सहेजें और उससे बनाएँ
+Edit…	संपादित करें…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	इस सड़क प्रकार को स्प्लाइन संपादक में खोलें: इसकी सतहें, टेक्सचर, लेन और ऊँचाइयाँ (OMSI 2 इंस्टॉलेशन की स्प्लाइन कंटेंट फ़ोल्डर में सहेजी जाती है)
+Draw roads of this type with the Roads tool	इस प्रकार की सड़कें सड़क टूल से बनाएँ
+Pick a road type on the left, or start a new spline.	बाईं ओर एक सड़क प्रकार चुनें, या नई स्प्लाइन शुरू करें।
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	इस सड़क प्रकार के लिए सबसे पहले सुझाया जाने वाला जंक्शन हिस्सा: इंस्टॉलेशन का कोई एक, या openMapper द्वारा नाप से बना
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	बंद: इस प्रकार की सड़कें बिना जंक्शन के दूसरी सड़कों के ऊपर से गुज़रती हैं (पुल, एक्सप्रेसवे)
+How large the kerb's curve is at this road type's junction corners	इस सड़क प्रकार के जंक्शन कोनों पर कर्ब का घुमाव कितना बड़ा है
+Its junctions get traffic lights and their program when they are made	इसके जंक्शन बनते समय ट्रैफ़िक लाइट और उनका प्रोग्राम पाते हैं
+Its junctions get a zebra crossing with its paths on each road coming in	इसके जंक्शन हर आने वाली सड़क पर अपने रास्तों के साथ ज़ेब्रा क्रॉसिंग पाते हैं
+Preview of the road type	सड़क प्रकार का पूर्वावलोकन
+Pick a road type in the list below to see it here.	यहाँ देखने के लिए नीचे की सूची में एक सड़क प्रकार चुनें।
+tracks	पटरियाँ
+no lanes	कोई लेन नहीं
+Could not read the spline's file	स्प्लाइन की फ़ाइल पढ़ी नहीं जा सकी
+Drag to turn the road round	सड़क घुमाने के लिए खींचें
+Nothing drawn: a spline only the AI uses	कुछ नहीं दिखता: केवल AI के लिए स्प्लाइन
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	कंटेंट की स्प्लाइन चित्रों वाली सूची से चुनें (या कहीं भी कोई .sli फ़ाइल)
+Search by name or folder	नाम या फ़ोल्डर से खोजें
+Letters of the spline's name or of its folder	स्प्लाइन के नाम या उसके फ़ोल्डर के अक्षर
+Clear the search	खोज साफ़ करें
+Every spline	सभी स्प्लाइन
+Which splines to list: roads, tracks, footpaths, fences or every one	कौन-सी स्प्लाइन दिखाएँ: सड़कें, पटरियाँ, फुटपाथ, बाड़ या सभी
+Mine	मेरी
+Only the content folder's own splines: mods, imports and those made in the spline editor	केवल कंटेंट फ़ोल्डर की अपनी स्प्लाइन: मॉड, इम्पोर्ट और स्प्लाइन संपादक में बनी
+Nothing found: try fewer letters, or every spline	कुछ नहीं मिला: कम अक्षर या सभी स्प्लाइन आज़माएँ
+Open a spline	स्प्लाइन खोलें
+Pick a spline on the left to see it here.	यहाँ देखने के लिए बाईं ओर एक स्प्लाइन चुनें।
+Open the picked spline in the spline editor (a double click on it does the same)	चुनी हुई स्प्लाइन स्प्लाइन संपादक में खोलें (उस पर डबल-क्लिक भी यही करता है)
+From a file…	फ़ाइल से…
+Choose a .sli file anywhere on the disk	डिस्क पर कहीं से भी .sli फ़ाइल चुनें
+Close without opening anything	कुछ खोले बिना बंद करें
+Click: show it · double-click: open it · right-click: more	क्लिक: दिखाएँ · डबल-क्लिक: खोलें · राइट-क्लिक: और
+Starred splines are listed first	पसंदीदा स्प्लाइन पहले दिखती हैं
+along	साथ की दिशा में
+against	उलटी दिशा में
+both ways	दोनों दिशाओं में

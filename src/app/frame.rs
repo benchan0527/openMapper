@@ -348,7 +348,8 @@ impl App {
                 self.tt.window(&ctx, &mut self.ed, self.roots.as_ref(), &mut actions);
                 self.traffic.window(&ctx, &mut self.ed, self.roots.as_ref());
                 self.pbr.window(&ctx, self.roots.as_ref(), &mut actions);
-                self.road_types.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), &mut actions);
+                let mut shelf = crate::ui_spline::pick::Shelf { lib: &self.lib, thumbs: &g.renderer.thumbs, wanted: &mut wanted_thumbs, favourites: &self.ui.favourites, recent: &self.ui.recent_assets, roots: self.roots.as_ref() };
+                self.road_types.window(&ctx, &mut self.ed, &mut shelf, &mut actions);
                 self.cj.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), self.cam.target.truncate(), &mut actions);
                 self.crossing.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), &mut actions);
                 self.sync_crossing_nearby();
@@ -395,6 +396,8 @@ impl App {
                 _ => None,
             };
             self.spline_ed.window(&ctx, self.roots.as_ref(), selected_spline_rel.as_deref(), &mut actions);
+            let mut shelf = crate::ui_spline::pick::Shelf { lib: &self.lib, thumbs: &g.renderer.thumbs, wanted: &mut wanted_thumbs, favourites: &self.ui.favourites, recent: &self.ui.recent_assets, roots: self.roots.as_ref() };
+            self.spline_ed.picker_window(&ctx, &mut shelf, &mut actions);
             crate::ui_uv::window(&ctx, &mut self.ui.uv, &mut self.ui.uv_open, &mut self.ed, self.roots.as_ref());
             crate::ui_collab::window(&ctx, &mut self.collab, &mut self.ed);
             self.importer.window(&ctx, self.roots.as_ref());

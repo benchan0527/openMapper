@@ -10,7 +10,9 @@
 //! not show stays as it was written.
 
 mod files;
+pub(crate) mod look;
 mod panel;
+pub(crate) mod pick;
 mod strip;
 mod view;
 mod view2d;
@@ -173,6 +175,8 @@ pub struct SplineEditor {
     /// How the views laid the cross-section out last frame (the tests find things by it).
     pub(crate) last_flat: Option<view2d::Flat>,
     pub(crate) last_eye: Option<view3d::Eye>,
+    /// The list of the content's splines Open… shows.
+    pub picker: pick::Picker,
 }
 
 impl Default for SplineEditor {
@@ -218,6 +222,7 @@ impl Default for SplineEditor {
             menu_at: None,
             last_flat: None,
             last_eye: None,
+            picker: Default::default(),
         }
     }
 }
@@ -239,6 +244,33 @@ impl SplineEditor {
             return;
         }
         self.ask(Pending::Open(path));
+    }
+
+    /// Open the window on a new spline (asking first about changes not saved).
+    pub fn new_spline(&mut self) {
+        self.open = true;
+        self.ask(Pending::New);
+    }
+
+    /// The list of splines to open, shown with the spline that is open picked.
+    pub fn show_picker(&mut self, roots: Option<&Roots>) {
+        self.picker.open = true;
+        if let Some(rel) = self.path.as_deref().and_then(|p| panel::rel_of(p, roots)) {
+            self.picker.pick(&rel);
+        }
+    }
+
+    /// The window of the list of splines, when Open… showed it; what is chosen there opens
+    /// here.
+    pub fn picker_window(&mut self, ctx: &egui::Context, shelf: &mut pick::Shelf, actions: &mut Vec<Action>) {
+        match self.picker.window(ctx, shelf, actions) {
+            Some(pick::Opened::Rel(rel)) => self.open_rel(&rel, shelf.roots),
+            Some(pick::Opened::File(p)) => {
+                self.open = true;
+                self.ask(Pending::Open(p));
+            }
+            None => {}
+        }
     }
 
     /// Open the window on a file.
@@ -618,14 +650,8 @@ impl SplineEditor {
             if ui.button(icons::labelled(Icon::NewFile, tr("New", "Новый"))).on_hover_text(tr("Start a new spline: one face 3 m wide with a lane", "Начать новый сплайн: одна грань 3 м шириной с полосой")).clicked() {
                 self.ask(Pending::New);
             }
-            if ui.button(icons::labelled(Icon::Open, tr("Open…", "Открыть…"))).on_hover_text(tr("Open a .sli file", "Открыть файл .sli")).clicked() {
-                let mut d = rfd::FileDialog::new().add_filter("OMSI spline", &["sli"]);
-                if let Some(dir) = self.path.as_ref().and_then(|p| p.parent()).map(Path::to_path_buf).or_else(|| roots.map(|r| r.omsi.join("Splines"))) {
-                    d = d.set_directory(dir);
-                }
-                if let Some(p) = d.pick_file() {
-                    self.ask(Pending::Open(p));
-                }
+            if ui.button(icons::labelled(Icon::Open, tr("Open…", "Открыть…"))).on_hover_text(tr("Choose a spline of the content from a list with pictures (or a .sli file anywhere)", "Выбрать сплайн из списка контента с картинками (или файл .sli где угодно)")).clicked() {
+                self.show_picker(roots);
             }
             if let Some(rel) = selected {
                 let r = ui.button(icons::labelled(Icon::Road, tr("Selected road", "Выбранная дорога")));

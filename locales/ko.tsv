@@ -4949,3 +4949,42 @@ main road	주도로
 give way	양보
 never green	녹색 없음
 green in stage	녹색 단계
+Edit in spline editor…	스플라인 편집기에서 편집…
+Open this spline's .sli in the spline editor	이 스플라인의 .sli를 스플라인 편집기에서 열기
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	새 스플라인으로 스플라인 편집기 열기: 단면을 그리고 텍스처와 차로를 주고 저장한 뒤 그것으로 건설
+Edit…	편집…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	이 도로 유형을 스플라인 편집기에서 열기: 면, 텍스처, 차로, 높이 (OMSI 2 설치의 스플라인은 콘텐츠 폴더에 저장됩니다)
+Draw roads of this type with the Roads tool	이 유형의 도로를 도로 도구로 그리기
+Pick a road type on the left, or start a new spline.	왼쪽에서 도로 유형을 고르거나 새 스플라인을 시작하세요.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	이 도로 유형에 가장 먼저 제안되는 교차로 부품: 설치에 있는 것 또는 openMapper가 치수에 맞춰 만드는 것
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	끔: 이 유형의 도로는 교차로 없이 다른 도로 위를 지나갑니다 (다리, 고속도로)
+How large the kerb's curve is at this road type's junction corners	이 도로 유형의 교차로 모서리에서 연석 곡선의 크기
+Its junctions get traffic lights and their program when they are made	교차로를 만들 때 신호등과 그 프로그램을 받습니다
+Its junctions get a zebra crossing with its paths on each road coming in	교차로의 들어오는 각 도로에 경로가 있는 횡단보도를 받습니다
+Preview of the road type	도로 유형 미리 보기
+Pick a road type in the list below to see it here.	여기서 보려면 아래 목록에서 도로 유형을 고르세요.
+tracks	선로
+no lanes	차로 없음
+Could not read the spline's file	스플라인 파일을 읽을 수 없습니다
+Drag to turn the road round	끌어서 도로 돌리기
+Nothing drawn: a spline only the AI uses	보이는 것 없음: AI 전용 스플라인
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	그림이 있는 목록에서 콘텐츠의 스플라인 고르기 (또는 아무 곳의 .sli 파일)
+Search by name or folder	이름이나 폴더로 검색
+Letters of the spline's name or of its folder	스플라인 이름이나 폴더의 글자
+Clear the search	검색 지우기
+Every spline	모든 스플라인
+Which splines to list: roads, tracks, footpaths, fences or every one	표시할 스플라인: 도로, 선로, 보도, 울타리 또는 전부
+Mine	내 것
+Only the content folder's own splines: mods, imports and those made in the spline editor	콘텐츠 폴더 자체의 스플라인만: 모드, 가져온 것, 스플라인 편집기에서 만든 것
+Nothing found: try fewer letters, or every spline	찾지 못했습니다: 글자를 줄이거나 모든 스플라인을 시도하세요
+Open a spline	스플라인 열기
+Pick a spline on the left to see it here.	여기서 보려면 왼쪽에서 스플라인을 고르세요.
+Open the picked spline in the spline editor (a double click on it does the same)	고른 스플라인을 스플라인 편집기에서 열기 (두 번 클릭해도 같습니다)
+From a file…	파일에서…
+Choose a .sli file anywhere on the disk	디스크 아무 곳의 .sli 파일 고르기
+Close without opening anything	아무것도 열지 않고 닫기
+Click: show it · double-click: open it · right-click: more	클릭: 보기 · 두 번 클릭: 열기 · 오른쪽 클릭: 더 보기
+Starred splines are listed first	즐겨찾기 스플라인이 먼저 나열됩니다
+along	정방향
+against	역방향
+both ways	양방향

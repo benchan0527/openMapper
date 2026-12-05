@@ -327,17 +327,10 @@ impl App {
                 self.cam.target = DVec3::new(x, y, self.cam.target.z);
             }
         }
-        // OPENMAPPER_MAKER=1: the Road types window open on a new road type in the road maker
-        // (`pocket`: with a bus pocket)
-        if let Ok(m) = std::env::var("OPENMAPPER_MAKER") {
-            self.road_types.open_maker(m == "pocket");
-            if m == "marked" {
-                self.road_types.mark_maker();
-            }
-            if m == "canvas" {
-                self.road_types.mark_maker();
-                self.road_types.mark_canvas_sample();
-            }
+        // OPENMAPPER_ROAD_TYPES=<Splines\...\road.sli>: the Road types window open with that
+        // road type picked
+        if let Ok(rel) = std::env::var("OPENMAPPER_ROAD_TYPES") {
+            self.road_types.show_type(&rel);
         }
         // OPENMAPPER_PLAN=1: the plan's window open (screenshots)
         if std::env::var_os("OPENMAPPER_PLAN").is_some() {
@@ -1399,6 +1392,7 @@ impl App {
                 }
             }
             Action::RoadTypes => self.road_types.open = !self.road_types.open,
+            Action::SplineNew => self.spline_ed.new_spline(),
             Action::SplineEditor(rel) => {
                 if let Some(rel) = rel {
                     self.spline_ed.open_rel(&rel, self.roots.as_ref());

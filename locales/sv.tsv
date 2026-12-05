@@ -4949,3 +4949,42 @@ main road	huvudväg
 give way	lämnar företräde
 never green	aldrig grönt
 green in stage	grönt i fas
+Edit in spline editor…	Redigera i spline-editorn…
+Open this spline's .sli in the spline editor	Öppna den här splinens .sli i spline-editorn
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Öppna spline-editorn med en ny spline: rita dess tvärsnitt, ge den texturer och körfält, spara den och bygg med den
+Edit…	Redigera…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Öppna den här vägtypen i spline-editorn: ytor, texturer, körfält och höjder (en spline från OMSI 2-installationen sparas i innehållsmappen)
+Draw roads of this type with the Roads tool	Rita vägar av den här typen med verktyget Vägar
+Pick a road type on the left, or start a new spline.	Välj en vägtyp till vänster eller börja en ny spline.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Korsningsdelen som erbjuds först för den här vägtypen: en från installationen eller en som openMapper gör på mått
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Av: vägar av den här typen går över andra utan korsning (en bro, en motorväg)
+How large the kerb's curve is at this road type's junction corners	Hur stor kantstenens kurva är i korsningshörnen för den här vägtypen
+Its junctions get traffic lights and their program when they are made	Dess korsningar får trafikljus och deras program när de görs
+Its junctions get a zebra crossing with its paths on each road coming in	Dess korsningar får ett övergångsställe med sina vägar på varje inkommande väg
+Preview of the road type	Förhandsvisning av vägtypen
+Pick a road type in the list below to see it here.	Välj en vägtyp i listan nedan för att se den här.
+tracks	spår
+no lanes	inga körfält
+Could not read the spline's file	Splinens fil kunde inte läsas
+Drag to turn the road round	Dra för att vrida vägen
+Nothing drawn: a spline only the AI uses	Inget syns: en spline bara för AI:n
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Välj en spline ur innehållet i en lista med bilder (eller en .sli-fil var som helst)
+Search by name or folder	Sök på namn eller mapp
+Letters of the spline's name or of its folder	Bokstäver ur splinens namn eller dess mapp
+Clear the search	Rensa sökningen
+Every spline	Alla splines
+Which splines to list: roads, tracks, footpaths, fences or every one	Vilka splines som visas: vägar, spår, gångvägar, staket eller alla
+Mine	Mina
+Only the content folder's own splines: mods, imports and those made in the spline editor	Bara innehållsmappens egna splines: moddar, importer och de som gjorts i spline-editorn
+Nothing found: try fewer letters, or every spline	Inget hittades: prova färre bokstäver eller alla splines
+Open a spline	Öppna en spline
+Pick a spline on the left to see it here.	Välj en spline till vänster för att se den här.
+Open the picked spline in the spline editor (a double click on it does the same)	Öppna den valda splinen i spline-editorn (ett dubbelklick på den gör samma sak)
+From a file…	Från en fil…
+Choose a .sli file anywhere on the disk	Välj en .sli-fil var som helst på disken
+Close without opening anything	Stäng utan att öppna något
+Click: show it · double-click: open it · right-click: more	Klick: visa · dubbelklick: öppna · högerklick: mer
+Starred splines are listed first	Favoritsplines visas först
+along	med
+against	mot
+both ways	i båda riktningarna

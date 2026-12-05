@@ -4949,3 +4949,42 @@ main road	негізгі
 give way	жол бер
 never green	жасыл жоқ
 green in stage	фазадағы жасыл
+Edit in spline editor…	Сплайн редакторында түзету…
+Open this spline's .sli in the spline editor	Осы сплайнның .sli файлын сплайн редакторында ашу
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Сплайн редакторын жаңа сплайнмен ашу: қимасын салу, текстуралар мен жолақтар беру, сақтау және онымен салу
+Edit…	Түзету…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Осы жол түрін сплайн редакторында ашу: беттері, текстуралары, жолақтары және биіктіктері (OMSI 2 орнатуындағы сплайн контент қалтасына сақталады)
+Draw roads of this type with the Roads tool	Осы түрдегі жолдарды «Жолдар» құралымен салу
+Pick a road type on the left, or start a new spline.	Сол жақтан жол түрін таңдаңыз немесе жаңа сплайн бастаңыз.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Осы жол түріне бірінші ұсынылатын қиылыс бөлігі: орнатудағы біреуі немесе openMapper өлшеп жасайтыны
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Өшірулі: осы түрдегі жолдар басқаларының үстінен қиылыссыз өтеді (көпір, автомагистраль)
+How large the kerb's curve is at this road type's junction corners	Осы жол түрінің қиылыс бұрыштарындағы жиектас иінінің қаншалықты үлкен екені
+Its junctions get traffic lights and their program when they are made	Оның қиылыстары жасалғанда бағдаршамдар мен олардың бағдарламасын алады
+Its junctions get a zebra crossing with its paths on each road coming in	Оның қиылыстары кіретін әр жолда жолдарымен бірге жаяу жүргінші өткелін алады
+Preview of the road type	Жол түрін алдын ала қарау
+Pick a road type in the list below to see it here.	Мұнда көру үшін төмендегі тізімнен жол түрін таңдаңыз.
+tracks	рельс жолдары
+no lanes	жолақсыз
+Could not read the spline's file	Сплайн файлын оқу мүмкін болмады
+Drag to turn the road round	Жолды бұру үшін сүйреңіз
+Nothing drawn: a spline only the AI uses	Ештеңе көрінбейді: тек ЖИ-ге арналған сплайн
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Контенттегі сплайнды суреттері бар тізімнен таңдау (немесе кез келген жердегі .sli файлы)
+Search by name or folder	Атауы немесе қалтасы бойынша іздеу
+Letters of the spline's name or of its folder	Сплайн атауының немесе оның қалтасының әріптері
+Clear the search	Іздеуді тазалау
+Every spline	Барлық сплайндар
+Which splines to list: roads, tracks, footpaths, fences or every one	Қандай сплайндарды көрсету: жолдар, рельс жолдары, жаяу жолдар, қоршаулар немесе бәрі
+Mine	Менікі
+Only the content folder's own splines: mods, imports and those made in the spline editor	Контент қалтасының өз сплайндары ғана: модтар, импорт және сплайн редакторында жасалғандар
+Nothing found: try fewer letters, or every spline	Ештеңе табылмады: азырақ әріп немесе барлық сплайндарды байқап көріңіз
+Open a spline	Сплайн ашу
+Pick a spline on the left to see it here.	Мұнда көру үшін сол жақтан сплайн таңдаңыз.
+Open the picked spline in the spline editor (a double click on it does the same)	Таңдалған сплайнды сплайн редакторында ашу (оны екі рет басу да солай істейді)
+From a file…	Файлдан…
+Choose a .sli file anywhere on the disk	Дискінің кез келген жерінен .sli файлын таңдау
+Close without opening anything	Ештеңе ашпай жабу
+Click: show it · double-click: open it · right-click: more	Басу: көрсету · екі рет басу: ашу · оң жақ батырма: тағы
+Starred splines are listed first	Таңдаулы сплайндар бірінші көрсетіледі
+along	бағытымен
+against	қарсы
+both ways	екі бағытта

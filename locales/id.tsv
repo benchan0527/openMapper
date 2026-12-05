@@ -4949,3 +4949,42 @@ main road	jalan utama
 give way	beri jalan
 never green	tak pernah hijau
 green in stage	hijau di fase
+Edit in spline editor…	Sunting di editor spline…
+Open this spline's .sli in the spline editor	Buka .sli spline ini di editor spline
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Buka editor spline dengan spline baru: gambar penampangnya, beri tekstur dan lajur, simpan, lalu bangun dengannya
+Edit…	Sunting…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Buka jenis jalan ini di editor spline: muka, tekstur, lajur, dan ketinggiannya (spline dari instalasi OMSI 2 disimpan ke folder konten)
+Draw roads of this type with the Roads tool	Gambar jalan jenis ini dengan alat Jalan
+Pick a road type on the left, or start a new spline.	Pilih jenis jalan di kiri, atau mulai spline baru.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Bagian persimpangan yang ditawarkan pertama untuk jenis jalan ini: salah satu dari instalasi, atau yang dibuat openMapper sesuai ukuran
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Mati: jalan jenis ini melintas di atas jalan lain tanpa persimpangan (jembatan, jalan tol)
+How large the kerb's curve is at this road type's junction corners	Seberapa besar lengkung trotoar di sudut persimpangan jenis jalan ini
+Its junctions get traffic lights and their program when they are made	Persimpangannya mendapat lampu lalu lintas dan programnya saat dibuat
+Its junctions get a zebra crossing with its paths on each road coming in	Persimpangannya mendapat zebra cross dengan jalurnya di setiap jalan yang masuk
+Preview of the road type	Pratinjau jenis jalan
+Pick a road type in the list below to see it here.	Pilih jenis jalan di daftar bawah untuk melihatnya di sini.
+tracks	rel
+no lanes	tanpa lajur
+Could not read the spline's file	File spline tidak dapat dibaca
+Drag to turn the road round	Seret untuk memutar jalan
+Nothing drawn: a spline only the AI uses	Tidak ada yang terlihat: spline khusus AI
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Pilih spline dari konten di daftar bergambar (atau file .sli di mana saja)
+Search by name or folder	Cari berdasarkan nama atau folder
+Letters of the spline's name or of its folder	Huruf dari nama spline atau foldernya
+Clear the search	Hapus pencarian
+Every spline	Semua spline
+Which splines to list: roads, tracks, footpaths, fences or every one	Spline mana yang ditampilkan: jalan, rel, trotoar, pagar, atau semuanya
+Mine	Milikku
+Only the content folder's own splines: mods, imports and those made in the spline editor	Hanya spline milik folder konten: mod, impor, dan yang dibuat di editor spline
+Nothing found: try fewer letters, or every spline	Tidak ditemukan: coba lebih sedikit huruf, atau semua spline
+Open a spline	Buka spline
+Pick a spline on the left to see it here.	Pilih spline di kiri untuk melihatnya di sini.
+Open the picked spline in the spline editor (a double click on it does the same)	Buka spline yang dipilih di editor spline (klik ganda padanya juga sama)
+From a file…	Dari file…
+Choose a .sli file anywhere on the disk	Pilih file .sli di mana saja pada disk
+Close without opening anything	Tutup tanpa membuka apa pun
+Click: show it · double-click: open it · right-click: more	Klik: tampilkan · klik ganda: buka · klik kanan: lainnya
+Starred splines are listed first	Spline favorit ditampilkan lebih dulu
+along	searah
+against	berlawanan
+both ways	dua arah

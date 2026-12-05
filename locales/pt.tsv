@@ -4949,3 +4949,42 @@ main road	principal
 give way	dê a preferência
 never green	nunca verde
 green in stage	verde na fase
+Edit in spline editor…	Editar no editor de splines…
+Open this spline's .sli in the spline editor	Abrir o .sli deste spline no editor de splines
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Abrir o editor de splines com um spline novo: desenhar o corte, dar texturas e faixas, salvar e construir com ele
+Edit…	Editar…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Abrir este tipo de estrada no editor de splines: faces, texturas, faixas e alturas (um spline da instalação do OMSI 2 é salvo na pasta de conteúdo)
+Draw roads of this type with the Roads tool	Desenhar estradas deste tipo com a ferramenta Estradas
+Pick a road type on the left, or start a new spline.	Escolha um tipo de estrada à esquerda ou comece um spline novo.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	A peça de cruzamento oferecida primeiro para este tipo de estrada: uma da instalação ou uma que o openMapper faz sob medida
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Desligado: estradas deste tipo passam sobre as outras sem cruzamento (uma ponte, uma autoestrada)
+How large the kerb's curve is at this road type's junction corners	O tamanho da curva do meio-fio nos cantos dos cruzamentos deste tipo de estrada
+Its junctions get traffic lights and their program when they are made	Seus cruzamentos recebem semáforos e o programa deles ao serem feitos
+Its junctions get a zebra crossing with its paths on each road coming in	Seus cruzamentos recebem uma faixa de pedestres com seus caminhos em cada estrada que chega
+Preview of the road type	Prévia do tipo de estrada
+Pick a road type in the list below to see it here.	Escolha um tipo de estrada na lista abaixo para vê-lo aqui.
+tracks	trilhos
+no lanes	sem faixas
+Could not read the spline's file	Não foi possível ler o arquivo do spline
+Drag to turn the road round	Arraste para girar a estrada
+Nothing drawn: a spline only the AI uses	Nada visível: um spline só para a IA
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Escolher um spline do conteúdo numa lista com imagens (ou um arquivo .sli em qualquer lugar)
+Search by name or folder	Buscar por nome ou pasta
+Letters of the spline's name or of its folder	Letras do nome do spline ou da pasta dele
+Clear the search	Limpar a busca
+Every spline	Todos os splines
+Which splines to list: roads, tracks, footpaths, fences or every one	Quais splines mostrar: estradas, trilhos, calçadas, cercas ou todos
+Mine	Meus
+Only the content folder's own splines: mods, imports and those made in the spline editor	Só os splines próprios da pasta de conteúdo: mods, importações e os feitos no editor de splines
+Nothing found: try fewer letters, or every spline	Nada encontrado: tente menos letras ou todos os splines
+Open a spline	Abrir um spline
+Pick a spline on the left to see it here.	Escolha um spline à esquerda para vê-lo aqui.
+Open the picked spline in the spline editor (a double click on it does the same)	Abrir o spline escolhido no editor de splines (um clique duplo nele faz o mesmo)
+From a file…	De um arquivo…
+Choose a .sli file anywhere on the disk	Escolher um arquivo .sli em qualquer lugar do disco
+Close without opening anything	Fechar sem abrir nada
+Click: show it · double-click: open it · right-click: more	Clique: mostrar · clique duplo: abrir · clique direito: mais
+Starred splines are listed first	Splines favoritos aparecem primeiro
+along	no sentido
+against	em sentido contrário
+both ways	nos dois sentidos

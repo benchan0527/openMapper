@@ -4945,3 +4945,42 @@ main road	主路
 give way	让行
 never green	无绿灯
 green in stage	相位绿灯
+Edit in spline editor…	在样条编辑器中编辑…
+Open this spline's .sli in the spline editor	在样条编辑器中打开此样条的 .sli
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	用新样条打开样条编辑器：绘制其横断面，赋予纹理和车道，保存后用它建造
+Edit…	编辑…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	在样条编辑器中打开此道路类型：面、纹理、车道和高度（OMSI 2 安装中的样条会保存到内容文件夹）
+Draw roads of this type with the Roads tool	用道路工具绘制此类型的道路
+Pick a road type on the left, or start a new spline.	在左侧选择道路类型，或新建一个样条。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	此道路类型首先推荐的路口部件：安装中的某一个，或由 openMapper 按尺寸制作的
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	关闭：此类型的道路从其他道路上方经过，不形成路口（桥梁、高速公路）
+How large the kerb's curve is at this road type's junction corners	此道路类型路口转角处路缘弧线的大小
+Its junctions get traffic lights and their program when they are made	其路口在创建时获得信号灯及其程序
+Its junctions get a zebra crossing with its paths on each road coming in	其路口在每条驶入道路上获得带路径的斑马线
+Preview of the road type	道路类型预览
+Pick a road type in the list below to see it here.	在下方列表中选择道路类型以在此查看。
+tracks	轨道
+no lanes	无车道
+Could not read the spline's file	无法读取样条文件
+Drag to turn the road round	拖动以旋转道路
+Nothing drawn: a spline only the AI uses	看不到任何东西：仅供 AI 使用的样条
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	从带图片的列表中选择内容里的样条（或任意位置的 .sli 文件）
+Search by name or folder	按名称或文件夹搜索
+Letters of the spline's name or of its folder	样条名称或其文件夹中的字母
+Clear the search	清除搜索
+Every spline	所有样条
+Which splines to list: roads, tracks, footpaths, fences or every one	列出哪些样条：道路、轨道、人行道、围栏或全部
+Mine	我的
+Only the content folder's own splines: mods, imports and those made in the spline editor	仅内容文件夹自有的样条：模组、导入的以及在样条编辑器中制作的
+Nothing found: try fewer letters, or every spline	未找到：试试更少的字母，或所有样条
+Open a spline	打开样条
+Pick a spline on the left to see it here.	在左侧选择样条以在此查看。
+Open the picked spline in the spline editor (a double click on it does the same)	在样条编辑器中打开所选样条（双击它效果相同）
+From a file…	从文件…
+Choose a .sli file anywhere on the disk	选择磁盘上任意位置的 .sli 文件
+Close without opening anything	关闭且不打开任何内容
+Click: show it · double-click: open it · right-click: more	单击：显示 · 双击：打开 · 右键：更多
+Starred splines are listed first	收藏的样条排在最前
+along	顺向
+against	逆向
+both ways	双向

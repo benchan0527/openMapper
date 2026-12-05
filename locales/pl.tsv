@@ -4949,3 +4949,42 @@ main road	główna
 give way	ustępuje
 never green	nigdy zielone
 green in stage	zielone w fazie
+Edit in spline editor…	Edytuj w edytorze splajnów…
+Open this spline's .sli in the spline editor	Otwórz plik .sli tego splajnu w edytorze splajnów
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Otwórz edytor splajnów z nowym splajnem: narysuj przekrój, nadaj tekstury i pasy, zapisz i buduj nim
+Edit…	Edytuj…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Otwórz ten typ drogi w edytorze splajnów: ściany, tekstury, pasy i wysokości (splajn z instalacji OMSI 2 zapisuje się w folderze zawartości)
+Draw roads of this type with the Roads tool	Rysuj drogi tego typu narzędziem Drogi
+Pick a road type on the left, or start a new spline.	Wybierz typ drogi po lewej lub zacznij nowy splajn.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Element skrzyżowania proponowany jako pierwszy dla tego typu drogi: z instalacji albo zrobiony przez openMapper na miarę
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Wył.: drogi tego typu przechodzą nad innymi bez skrzyżowania (most, autostrada)
+How large the kerb's curve is at this road type's junction corners	Jak duży jest łuk krawężnika w narożnikach skrzyżowań tego typu drogi
+Its junctions get traffic lights and their program when they are made	Jego skrzyżowania dostają przy tworzeniu sygnalizację i jej program
+Its junctions get a zebra crossing with its paths on each road coming in	Jego skrzyżowania dostają przejście dla pieszych ze ścieżkami na każdej dochodzącej drodze
+Preview of the road type	Podgląd typu drogi
+Pick a road type in the list below to see it here.	Wybierz typ drogi z listy poniżej, aby zobaczyć go tutaj.
+tracks	tory
+no lanes	bez pasów
+Could not read the spline's file	Nie udało się odczytać pliku splajnu
+Drag to turn the road round	Przeciągnij, aby obrócić drogę
+Nothing drawn: a spline only the AI uses	Nic nie widać: splajn tylko dla SI
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Wybierz splajn zawartości z listy z obrazkami (lub plik .sli gdziekolwiek)
+Search by name or folder	Szukaj po nazwie lub folderze
+Letters of the spline's name or of its folder	Litery z nazwy splajnu lub jego folderu
+Clear the search	Wyczyść wyszukiwanie
+Every spline	Wszystkie splajny
+Which splines to list: roads, tracks, footpaths, fences or every one	Które splajny pokazać: drogi, tory, chodniki, ogrodzenia lub wszystkie
+Mine	Moje
+Only the content folder's own splines: mods, imports and those made in the spline editor	Tylko własne splajny folderu zawartości: mody, importy i zrobione w edytorze splajnów
+Nothing found: try fewer letters, or every spline	Nic nie znaleziono: spróbuj mniej liter lub wszystkich splajnów
+Open a spline	Otwórz splajn
+Pick a spline on the left to see it here.	Wybierz splajn po lewej, aby zobaczyć go tutaj.
+Open the picked spline in the spline editor (a double click on it does the same)	Otwórz wybrany splajn w edytorze splajnów (podwójne kliknięcie robi to samo)
+From a file…	Z pliku…
+Choose a .sli file anywhere on the disk	Wybierz plik .sli gdziekolwiek na dysku
+Close without opening anything	Zamknij bez otwierania czegokolwiek
+Click: show it · double-click: open it · right-click: more	Klik: pokaż · podwójny klik: otwórz · prawy klik: więcej
+Starred splines are listed first	Ulubione splajny są na początku listy
+along	zgodnie
+against	pod prąd
+both ways	w obu kierunkach

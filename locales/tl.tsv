@@ -4949,3 +4949,42 @@ main road	pangunahing kalsada
 give way	magbigay-daan
 never green	hindi kailanman berde
 green in stage	berde sa yugto
+Edit in spline editor…	I-edit sa spline editor…
+Open this spline's .sli in the spline editor	Buksan ang .sli ng spline na ito sa spline editor
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Buksan ang spline editor sa bagong spline: iguhit ang cross-section nito, bigyan ng texture at lane, i-save, at magtayo gamit ito
+Edit…	I-edit…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Buksan ang uri ng kalsadang ito sa spline editor: mga face, texture, lane at taas nito (ang spline ng OMSI 2 installation ay sine-save sa content folder)
+Draw roads of this type with the Roads tool	Gumuhit ng mga kalsadang ganitong uri gamit ang Roads tool
+Pick a road type on the left, or start a new spline.	Pumili ng uri ng kalsada sa kaliwa, o magsimula ng bagong spline.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Ang junction piece na unang iniaalok para sa uri ng kalsadang ito: isa sa installation, o isang ginagawa ng openMapper ayon sa sukat
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Off: ang mga kalsadang ganitong uri ay dumadaan sa ibabaw ng iba nang walang junction (tulay, expressway)
+How large the kerb's curve is at this road type's junction corners	Gaano kalaki ang kurba ng kerb sa mga kanto ng junction ng uri ng kalsadang ito
+Its junctions get traffic lights and their program when they are made	Nagkakaroon ng traffic light at programa nito ang mga junction nito kapag ginagawa
+Its junctions get a zebra crossing with its paths on each road coming in	Nagkakaroon ng zebra crossing kasama ang mga path nito ang mga junction nito sa bawat kalsadang pumapasok
+Preview of the road type	Preview ng uri ng kalsada
+Pick a road type in the list below to see it here.	Pumili ng uri ng kalsada sa listahan sa ibaba para makita ito rito.
+tracks	mga riles
+no lanes	walang lane
+Could not read the spline's file	Hindi mabasa ang file ng spline
+Drag to turn the road round	I-drag para paikutin ang kalsada
+Nothing drawn: a spline only the AI uses	Walang nakikita: spline para lang sa AI
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Pumili ng spline ng content mula sa listahang may larawan (o .sli file kahit saan)
+Search by name or folder	Maghanap ayon sa pangalan o folder
+Letters of the spline's name or of its folder	Mga titik ng pangalan ng spline o ng folder nito
+Clear the search	I-clear ang paghahanap
+Every spline	Lahat ng spline
+Which splines to list: roads, tracks, footpaths, fences or every one	Aling mga spline ang ililista: kalsada, riles, bangketa, bakod o lahat
+Mine	Akin
+Only the content folder's own splines: mods, imports and those made in the spline editor	Ang sariling spline lang ng content folder: mga mod, import at ang mga ginawa sa spline editor
+Nothing found: try fewer letters, or every spline	Walang nahanap: subukan ang mas kaunting titik, o lahat ng spline
+Open a spline	Magbukas ng spline
+Pick a spline on the left to see it here.	Pumili ng spline sa kaliwa para makita ito rito.
+Open the picked spline in the spline editor (a double click on it does the same)	Buksan ang napiling spline sa spline editor (pareho rin ang double-click dito)
+From a file…	Mula sa file…
+Choose a .sli file anywhere on the disk	Pumili ng .sli file kahit saan sa disk
+Close without opening anything	Isara nang walang binubuksan
+Click: show it · double-click: open it · right-click: more	Click: ipakita · double-click: buksan · right-click: higit pa
+Starred splines are listed first	Unang nakalista ang mga paboritong spline
+along	pasulong
+against	pasalungat
+both ways	dalawang direksyon

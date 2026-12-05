@@ -4950,3 +4950,42 @@ main road	hoofdweg
 give way	voorrang geven
 never green	nooit groen
 green in stage	groen in fase
+Edit in spline editor…	Bewerken in de spline-editor…
+Open this spline's .sli in the spline editor	De .sli van deze spline openen in de spline-editor
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	De spline-editor openen met een nieuwe spline: de doorsnede tekenen, texturen en rijstroken geven, opslaan en ermee bouwen
+Edit…	Bewerken…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Dit wegtype openen in de spline-editor: vlakken, texturen, rijstroken en hoogtes (een spline van de OMSI 2-installatie wordt in de contentmap opgeslagen)
+Draw roads of this type with the Roads tool	Wegen van dit type tekenen met het gereedschap Wegen
+Pick a road type on the left, or start a new spline.	Kies links een wegtype of begin een nieuwe spline.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Het kruispuntstuk dat voor dit wegtype het eerst wordt aangeboden: een uit de installatie of een dat openMapper op maat maakt
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Uit: wegen van dit type gaan zonder kruispunt over andere heen (een brug, een snelweg)
+How large the kerb's curve is at this road type's junction corners	Hoe groot de bocht van de stoeprand is op de kruispunthoeken van dit wegtype
+Its junctions get traffic lights and their program when they are made	Zijn kruispunten krijgen bij het maken verkeerslichten en hun programma
+Its junctions get a zebra crossing with its paths on each road coming in	Zijn kruispunten krijgen op elke inkomende weg een zebrapad met zijn paden
+Preview of the road type	Voorbeeld van het wegtype
+Pick a road type in the list below to see it here.	Kies een wegtype in de lijst hieronder om het hier te zien.
+tracks	sporen
+no lanes	geen rijstroken
+Could not read the spline's file	Het bestand van de spline kon niet worden gelezen
+Drag to turn the road round	Sleep om de weg te draaien
+Nothing drawn: a spline only the AI uses	Niets te zien: een spline alleen voor de AI
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Een spline uit de content kiezen in een lijst met afbeeldingen (of een .sli-bestand ergens anders)
+Search by name or folder	Zoeken op naam of map
+Letters of the spline's name or of its folder	Letters uit de naam van de spline of van zijn map
+Clear the search	Zoekopdracht wissen
+Every spline	Alle splines
+Which splines to list: roads, tracks, footpaths, fences or every one	Welke splines tonen: wegen, sporen, voetpaden, hekken of alle
+Mine	Mijn
+Only the content folder's own splines: mods, imports and those made in the spline editor	Alleen de eigen splines van de contentmap: mods, imports en die in de spline-editor gemaakt
+Nothing found: try fewer letters, or every spline	Niets gevonden: probeer minder letters of alle splines
+Open a spline	Een spline openen
+Pick a spline on the left to see it here.	Kies links een spline om hem hier te zien.
+Open the picked spline in the spline editor (a double click on it does the same)	De gekozen spline openen in de spline-editor (dubbelklikken erop doet hetzelfde)
+From a file…	Uit een bestand…
+Choose a .sli file anywhere on the disk	Een .sli-bestand ergens op de schijf kiezen
+Close without opening anything	Sluiten zonder iets te openen
+Click: show it · double-click: open it · right-click: more	Klik: tonen · dubbelklik: openen · rechtsklik: meer
+Starred splines are listed first	Favoriete splines staan bovenaan
+along	mee
+against	tegen
+both ways	in beide richtingen

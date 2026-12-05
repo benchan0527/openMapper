@@ -4949,3 +4949,42 @@ main road	สายหลัก
 give way	ให้ทาง
 never green	ไม่เคยเขียว
 green in stage	เขียวในเฟส
+Edit in spline editor…	แก้ไขในตัวแก้ไข Spline…
+Open this spline's .sli in the spline editor	เปิดไฟล์ .sli ของ spline นี้ในตัวแก้ไข Spline
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	เปิดตัวแก้ไข Spline ด้วย spline ใหม่: วาดภาพตัดขวาง ใส่เท็กซ์เจอร์และช่องจราจร บันทึก แล้วสร้างด้วยมัน
+Edit…	แก้ไข…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	เปิดชนิดถนนนี้ในตัวแก้ไข Spline: หน้า เท็กซ์เจอร์ ช่องจราจร และความสูง (spline จากการติดตั้ง OMSI 2 จะถูกบันทึกลงโฟลเดอร์คอนเทนต์)
+Draw roads of this type with the Roads tool	วาดถนนชนิดนี้ด้วยเครื่องมือถนน
+Pick a road type on the left, or start a new spline.	เลือกชนิดถนนทางซ้าย หรือเริ่ม spline ใหม่
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	ชิ้นส่วนทางแยกที่เสนอเป็นอันดับแรกสำหรับชนิดถนนนี้: ชิ้นหนึ่งจากการติดตั้ง หรือชิ้นที่ openMapper ทำตามขนาด
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	ปิด: ถนนชนิดนี้ผ่านเหนือถนนอื่นโดยไม่มีทางแยก (สะพาน ทางด่วน)
+How large the kerb's curve is at this road type's junction corners	ความโค้งของขอบทางที่มุมทางแยกของถนนชนิดนี้ใหญ่แค่ไหน
+Its junctions get traffic lights and their program when they are made	ทางแยกของมันได้ไฟจราจรพร้อมโปรแกรมเมื่อสร้าง
+Its junctions get a zebra crossing with its paths on each road coming in	ทางแยกของมันได้ทางม้าลายพร้อมเส้นทางบนทุกถนนที่เข้ามา
+Preview of the road type	ตัวอย่างชนิดถนน
+Pick a road type in the list below to see it here.	เลือกชนิดถนนในรายการด้านล่างเพื่อดูที่นี่
+tracks	ราง
+no lanes	ไม่มีช่องจราจร
+Could not read the spline's file	อ่านไฟล์ของ spline ไม่ได้
+Drag to turn the road round	ลากเพื่อหมุนถนน
+Nothing drawn: a spline only the AI uses	ไม่มีอะไรให้เห็น: spline สำหรับ AI เท่านั้น
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	เลือก spline ของคอนเทนต์จากรายการที่มีรูปภาพ (หรือไฟล์ .sli ที่ใดก็ได้)
+Search by name or folder	ค้นหาตามชื่อหรือโฟลเดอร์
+Letters of the spline's name or of its folder	ตัวอักษรในชื่อ spline หรือชื่อโฟลเดอร์
+Clear the search	ล้างการค้นหา
+Every spline	spline ทั้งหมด
+Which splines to list: roads, tracks, footpaths, fences or every one	แสดง spline แบบไหน: ถนน ราง ทางเท้า รั้ว หรือทั้งหมด
+Mine	ของฉัน
+Only the content folder's own splines: mods, imports and those made in the spline editor	เฉพาะ spline ของโฟลเดอร์คอนเทนต์เอง: ม็อด ที่นำเข้า และที่ทำในตัวแก้ไข Spline
+Nothing found: try fewer letters, or every spline	ไม่พบอะไร: ลองใช้ตัวอักษรน้อยลง หรือ spline ทั้งหมด
+Open a spline	เปิด spline
+Pick a spline on the left to see it here.	เลือก spline ทางซ้ายเพื่อดูที่นี่
+Open the picked spline in the spline editor (a double click on it does the same)	เปิด spline ที่เลือกในตัวแก้ไข Spline (ดับเบิลคลิกที่มันก็ได้ผลเหมือนกัน)
+From a file…	จากไฟล์…
+Choose a .sli file anywhere on the disk	เลือกไฟล์ .sli ที่ใดก็ได้บนดิสก์
+Close without opening anything	ปิดโดยไม่เปิดอะไร
+Click: show it · double-click: open it · right-click: more	คลิก: แสดง · ดับเบิลคลิก: เปิด · คลิกขวา: เพิ่มเติม
+Starred splines are listed first	spline ที่ชื่นชอบจะแสดงก่อน
+along	ตามทิศ
+against	สวนทิศ
+both ways	สองทิศทาง

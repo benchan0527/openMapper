@@ -301,6 +301,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
             ui.label(RichText::new(tr("Building with:", "Строится:")).color(pal().text_dim));
             ui.label(RichText::new(current.unwrap_or_else(|| tr("nothing chosen", "ничего не выбрано").to_string())).strong().color(pal().text_strong));
         });
+        crate::ui_roads::panel_card(ui, &mut st.road_look, ed.road_type.as_deref(), actions);
     } else {
         check(ui, &mut ed.align_to_road, tr("Line up with the nearest road (Shift: put it freely)", "Выравнивать по ближайшей дороге (Shift: ставить свободно)"));
         if ed.align_to_road {
@@ -462,6 +463,10 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
                         }
                         ui.close();
                     }
+                }
+                if kind == Kind::Spline && logic.is_none() && ui.button(icons::labelled(Icon::Profile, tr("Edit in spline editor…", "Править в редакторе сплайнов…"))).on_hover_text(tr("Open this spline's .sli in the spline editor", "Открыть .sli этого сплайна в редакторе сплайнов")).clicked() {
+                    actions.push(Action::SplineEditor(Some(a.rel.clone())));
+                    ui.close();
                 }
                 let text = if starred { tr("Remove from favourites", "Убрать из избранного") } else { tr("Add to favourites", "Добавить в избранное") };
                 if ui.button(icons::labelled(Icon::Star, text)).clicked() {

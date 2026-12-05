@@ -4949,3 +4949,42 @@ main road	principal
 give way	cedeix
 never green	mai verd
 green in stage	verd a la fase
+Edit in spline editor…	Edita a l’editor d’splines…
+Open this spline's .sli in the spline editor	Obre el .sli d’aquesta spline a l’editor d’splines
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Obre l’editor d’splines amb una spline nova: dibuixa’n la secció, dona-li textures i carrils, desa-la i construeix-hi
+Edit…	Edita…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Obre aquest tipus de carretera a l’editor d’splines: cares, textures, carrils i alçades (una spline de la instal·lació d’OMSI 2 es desa a la carpeta de contingut)
+Draw roads of this type with the Roads tool	Dibuixa carreteres d’aquest tipus amb l’eina Carreteres
+Pick a road type on the left, or start a new spline.	Tria un tipus de carretera a l’esquerra o comença una spline nova.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	La peça de creuament que s’ofereix primer per a aquest tipus de carretera: una de la instal·lació o una que openMapper fa a mida
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Desactivat: les carreteres d’aquest tipus passen per sobre de les altres sense creuament (un pont, una autopista)
+How large the kerb's curve is at this road type's junction corners	Com de gran és la corba de la vorada als angles dels creuaments d’aquest tipus de carretera
+Its junctions get traffic lights and their program when they are made	Els seus creuaments reben semàfors i el seu programa quan es fan
+Its junctions get a zebra crossing with its paths on each road coming in	Els seus creuaments reben un pas de vianants amb els seus camins a cada carretera que hi arriba
+Preview of the road type	Previsualització del tipus de carretera
+Pick a road type in the list below to see it here.	Tria un tipus de carretera a la llista de sota per veure’l aquí.
+tracks	vies
+no lanes	sense carrils
+Could not read the spline's file	No s’ha pogut llegir el fitxer de l’spline
+Drag to turn the road round	Arrossega per girar la carretera
+Nothing drawn: a spline only the AI uses	No es veu res: una spline només per a la IA
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Tria una spline del contingut d’una llista amb imatges (o un fitxer .sli a qualsevol lloc)
+Search by name or folder	Cerca per nom o carpeta
+Letters of the spline's name or of its folder	Lletres del nom de l’spline o de la seva carpeta
+Clear the search	Esborra la cerca
+Every spline	Totes les splines
+Which splines to list: roads, tracks, footpaths, fences or every one	Quines splines es mostren: carreteres, vies, voreres, tanques o totes
+Mine	Meves
+Only the content folder's own splines: mods, imports and those made in the spline editor	Només les splines pròpies de la carpeta de contingut: mods, importacions i les fetes a l’editor d’splines
+Nothing found: try fewer letters, or every spline	No s’ha trobat res: prova amb menys lletres o amb totes les splines
+Open a spline	Obre una spline
+Pick a spline on the left to see it here.	Tria una spline a l’esquerra per veure-la aquí.
+Open the picked spline in the spline editor (a double click on it does the same)	Obre l’spline triada a l’editor d’splines (un doble clic a sobre fa el mateix)
+From a file…	D’un fitxer…
+Choose a .sli file anywhere on the disk	Tria un fitxer .sli a qualsevol lloc del disc
+Close without opening anything	Tanca sense obrir res
+Click: show it · double-click: open it · right-click: more	Clic: mostra-la · doble clic: obre-la · clic dret: més
+Starred splines are listed first	Les splines preferides surten primer
+along	a favor
+against	en contra
+both ways	en tots dos sentits

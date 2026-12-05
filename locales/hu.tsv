@@ -4949,3 +4949,42 @@ main road	főút
 give way	elsőbbséget ad
 never green	soha zöld
 green in stage	zöld a fázisban
+Edit in spline editor…	Szerkesztés a spline-szerkesztőben…
+Open this spline's .sli in the spline editor	A spline .sli fájljának megnyitása a spline-szerkesztőben
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	A spline-szerkesztő megnyitása egy új spline-nal: rajzold meg a keresztmetszetét, adj neki textúrákat és sávokat, mentsd, és építs vele
+Edit…	Szerkesztés…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Ennek az úttípusnak a megnyitása a spline-szerkesztőben: lapok, textúrák, sávok és magasságok (az OMSI 2 telepítés spline-ja a tartalommappába mentődik)
+Draw roads of this type with the Roads tool	Ilyen típusú utak rajzolása az Utak eszközzel
+Pick a road type on the left, or start a new spline.	Válassz bal oldalt egy úttípust, vagy kezdj egy új spline-t.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Az ehhez az úttípushoz elsőként felkínált csomópontelem: a telepítés egyike, vagy egy, amit az openMapper méretre készít
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Ki: az ilyen típusú utak csomópont nélkül haladnak át a többi felett (híd, autópálya)
+How large the kerb's curve is at this road type's junction corners	Mekkora a szegély íve ennek az úttípusnak a csomóponti sarkain
+Its junctions get traffic lights and their program when they are made	A csomópontjai létrehozáskor jelzőlámpákat és programot kapnak
+Its junctions get a zebra crossing with its paths on each road coming in	A csomópontjai minden beérkező úton zebrát kapnak az útvonalaival
+Preview of the road type	Az úttípus előnézete
+Pick a road type in the list below to see it here.	Válassz egy úttípust a lenti listából, hogy itt lásd.
+tracks	vágányok
+no lanes	nincs sáv
+Could not read the spline's file	A spline fájlja nem olvasható
+Drag to turn the road round	Húzd az út elforgatásához
+Nothing drawn: a spline only the AI uses	Nem látszik semmi: csak az MI-nek szóló spline
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Spline választása a tartalomból képes listából (vagy egy .sli fájl bárhonnan)
+Search by name or folder	Keresés név vagy mappa szerint
+Letters of the spline's name or of its folder	Betűk a spline nevéből vagy a mappájából
+Clear the search	Keresés törlése
+Every spline	Minden spline
+Which splines to list: roads, tracks, footpaths, fences or every one	Mely spline-ok látszódjanak: utak, vágányok, járdák, kerítések vagy mind
+Mine	Saját
+Only the content folder's own splines: mods, imports and those made in the spline editor	Csak a tartalommappa saját spline-jai: modok, importok és a spline-szerkesztőben készültek
+Nothing found: try fewer letters, or every spline	Nincs találat: próbálj kevesebb betűt vagy minden spline-t
+Open a spline	Spline megnyitása
+Pick a spline on the left to see it here.	Válassz bal oldalt egy spline-t, hogy itt lásd.
+Open the picked spline in the spline editor (a double click on it does the same)	A kiválasztott spline megnyitása a spline-szerkesztőben (dupla kattintás rá ugyanezt teszi)
+From a file…	Fájlból…
+Choose a .sli file anywhere on the disk	Egy .sli fájl választása bárhonnan a lemezről
+Close without opening anything	Bezárás anélkül, hogy bármi megnyílna
+Click: show it · double-click: open it · right-click: more	Kattintás: mutasd · dupla kattintás: nyisd meg · jobb kattintás: több
+Starred splines are listed first	A kedvenc spline-ok vannak elöl
+along	menetirányban
+against	szemben
+both ways	mindkét irányban

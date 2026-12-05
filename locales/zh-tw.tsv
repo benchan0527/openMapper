@@ -4944,3 +4944,42 @@ main road	主要道路
 give way	讓行
 never green	無綠燈
 green in stage	燈號階段綠燈
+Edit in spline editor…	在 Spline 編輯器中編輯…
+Open this spline's .sli in the spline editor	在 Spline 編輯器中開啟此 spline 的 .sli
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	以新 spline 開啟 Spline 編輯器：繪畫其橫切面，加上紋理和行車線，儲存後用它興建
+Edit…	編輯…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	在 Spline 編輯器中開啟此道路類型：面、紋理、行車線和高度（OMSI 2 安裝中的 spline 會儲存到內容資料夾）
+Draw roads of this type with the Roads tool	用道路工具繪畫此類型的道路
+Pick a road type on the left, or start a new spline.	在左邊選擇道路類型，或開始新的 spline。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	此道路類型首先建議的路口部件：安裝中的其中一個，或由 openMapper 度身製作的
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	關閉：此類型的道路在其他道路上方經過，不形成路口（橋樑、快速公路）
+How large the kerb's curve is at this road type's junction corners	此道路類型路口轉角處路邊石弧線的大小
+Its junctions get traffic lights and their program when they are made	其路口在建立時獲得紅綠燈及其程式
+Its junctions get a zebra crossing with its paths on each road coming in	其路口在每條駛入道路上獲得連路徑的斑馬線
+Preview of the road type	道路類型預覽
+Pick a road type in the list below to see it here.	在下方清單中選擇道路類型以在此查看。
+tracks	路軌
+no lanes	沒有行車線
+Could not read the spline's file	無法讀取 spline 的檔案
+Drag to turn the road round	拖動以旋轉道路
+Nothing drawn: a spline only the AI uses	看不到任何東西：只供 AI 使用的 spline
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	從附圖片的清單中選擇內容裏的 spline（或任何位置的 .sli 檔案）
+Search by name or folder	按名稱或資料夾搜尋
+Letters of the spline's name or of its folder	spline 名稱或其資料夾中的字母
+Clear the search	清除搜尋
+Every spline	所有 spline
+Which splines to list: roads, tracks, footpaths, fences or every one	列出哪些 spline：道路、路軌、行人路、圍欄或全部
+Mine	我的
+Only the content folder's own splines: mods, imports and those made in the spline editor	只限內容資料夾本身的 spline：模組、匯入的以及在 Spline 編輯器中製作的
+Nothing found: try fewer letters, or every spline	找不到：試試較少字母，或所有 spline
+Open a spline	開啟 spline
+Pick a spline on the left to see it here.	在左邊選擇 spline 以在此查看。
+Open the picked spline in the spline editor (a double click on it does the same)	在 Spline 編輯器中開啟所選的 spline（按兩下它效果相同）
+From a file…	從檔案…
+Choose a .sli file anywhere on the disk	選擇磁碟上任何位置的 .sli 檔案
+Close without opening anything	關閉而不開啟任何東西
+Click: show it · double-click: open it · right-click: more	按一下：顯示 · 按兩下：開啟 · 右鍵：更多
+Starred splines are listed first	我的最愛 spline 排在最前
+along	順向
+against	逆向
+both ways	雙向

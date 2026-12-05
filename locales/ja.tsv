@@ -4949,3 +4949,42 @@ main road	幹線
 give way	譲る
 never green	青なし
 green in stage	フェーズで青
+Edit in spline editor…	スプラインエディターで編集…
+Open this spline's .sli in the spline editor	このスプラインの .sli をスプラインエディターで開く
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	新しいスプラインでスプラインエディターを開く：断面を描き、テクスチャと車線を付け、保存してそれで建設する
+Edit…	編集…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	この道路タイプをスプラインエディターで開く：面、テクスチャ、車線、高さ（OMSI 2 インストールのスプラインはコンテンツフォルダーに保存されます）
+Draw roads of this type with the Roads tool	このタイプの道路を道路ツールで描く
+Pick a road type on the left, or start a new spline.	左で道路タイプを選ぶか、新しいスプラインを始めてください。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	この道路タイプに最初に提案される交差点パーツ：インストールのもの、または openMapper が寸法に合わせて作るもの
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	オフ：このタイプの道路は交差点なしで他の道路の上を通る（橋、高速道路）
+How large the kerb's curve is at this road type's junction corners	この道路タイプの交差点の角での縁石のカーブの大きさ
+Its junctions get traffic lights and their program when they are made	作成時に交差点へ信号機とそのプログラムを付ける
+Its junctions get a zebra crossing with its paths on each road coming in	交差点の各流入路に、経路付きの横断歩道を付ける
+Preview of the road type	道路タイプのプレビュー
+Pick a road type in the list below to see it here.	ここに表示するには、下のリストで道路タイプを選んでください。
+tracks	線路
+no lanes	車線なし
+Could not read the spline's file	スプラインのファイルを読み込めませんでした
+Drag to turn the road round	ドラッグで道路を回転
+Nothing drawn: a spline only the AI uses	何も見えません：AI 専用のスプライン
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	コンテンツのスプラインを画像付きのリストから選ぶ（または任意の場所の .sli ファイル）
+Search by name or folder	名前またはフォルダーで検索
+Letters of the spline's name or of its folder	スプラインの名前またはフォルダーの文字
+Clear the search	検索をクリア
+Every spline	すべてのスプライン
+Which splines to list: roads, tracks, footpaths, fences or every one	表示するスプライン：道路、線路、歩道、フェンス、またはすべて
+Mine	自分の
+Only the content folder's own splines: mods, imports and those made in the spline editor	コンテンツフォルダー独自のスプラインのみ：MOD、インポート、スプラインエディターで作ったもの
+Nothing found: try fewer letters, or every spline	見つかりません：文字を減らすか、すべてのスプラインを試してください
+Open a spline	スプラインを開く
+Pick a spline on the left to see it here.	ここに表示するには、左でスプラインを選んでください。
+Open the picked spline in the spline editor (a double click on it does the same)	選んだスプラインをスプラインエディターで開く（ダブルクリックでも同じ）
+From a file…	ファイルから…
+Choose a .sli file anywhere on the disk	ディスク上の任意の .sli ファイルを選ぶ
+Close without opening anything	何も開かずに閉じる
+Click: show it · double-click: open it · right-click: more	クリック：表示 · ダブルクリック：開く · 右クリック：その他
+Starred splines are listed first	お気に入りのスプラインが先頭に表示されます
+along	順方向
+against	逆方向
+both ways	両方向

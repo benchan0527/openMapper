@@ -4947,3 +4947,42 @@ main road	головна
 give way	поступись
 never green	немає зеленого
 green in stage	зелений у фазі
+Edit in spline editor…	Правити в редакторі сплайнів…
+Open this spline's .sli in the spline editor	Відкрити .sli цього сплайна в редакторі сплайнів
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	Відкрити редактор сплайнів на новому сплайні: намалювати переріз, дати текстури й смуги, зберегти та будувати ним
+Edit…	Правити…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Відкрити цей тип дороги в редакторі сплайнів: грані, текстури, смуги та висоти (сплайн з установки OMSI 2 зберігається в теку контенту)
+Draw roads of this type with the Roads tool	Малювати дороги цього типу інструментом «Дороги»
+Pick a road type on the left, or start a new spline.	Виберіть тип дороги ліворуч або почніть новий сплайн.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Елемент перехрестя, що пропонується першим для цього типу дороги: з установки або зроблений openMapper на мірку
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	Вимк.: дороги цього типу проходять над іншими без перехрестя (міст, автомагістраль)
+How large the kerb's curve is at this road type's junction corners	Наскільки великий вигин бордюру на кутах перехресть цього типу дороги
+Its junctions get traffic lights and their program when they are made	Його перехрестя під час створення отримують світлофори з програмою
+Its junctions get a zebra crossing with its paths on each road coming in	Його перехрестя отримують зебру зі шляхами на кожній дорозі, що входить
+Preview of the road type	Перегляд типу дороги
+Pick a road type in the list below to see it here.	Виберіть тип дороги в списку нижче, щоб побачити його тут.
+tracks	колії
+no lanes	без смуг
+Could not read the spline's file	Не вдалося прочитати файл сплайна
+Drag to turn the road round	Тягніть, щоб повернути дорогу
+Nothing drawn: a spline only the AI uses	Нічого не видно: сплайн лише для ШІ
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	Вибрати сплайн контенту зі списку з картинками (або файл .sli будь-де)
+Search by name or folder	Пошук за назвою або текою
+Letters of the spline's name or of its folder	Літери назви сплайна або його теки
+Clear the search	Очистити пошук
+Every spline	Усі сплайни
+Which splines to list: roads, tracks, footpaths, fences or every one	Які сплайни показувати: дороги, колії, тротуари, паркани або всі
+Mine	Мої
+Only the content folder's own splines: mods, imports and those made in the spline editor	Лише власні сплайни теки контенту: моди, імпорт і зроблені в редакторі сплайнів
+Nothing found: try fewer letters, or every spline	Нічого не знайдено: спробуйте менше літер або всі сплайни
+Open a spline	Відкрити сплайн
+Pick a spline on the left to see it here.	Виберіть сплайн ліворуч, щоб побачити його тут.
+Open the picked spline in the spline editor (a double click on it does the same)	Відкрити вибраний сплайн у редакторі сплайнів (подвійний клік по ньому робить те саме)
+From a file…	З файлу…
+Choose a .sli file anywhere on the disk	Вибрати файл .sli будь-де на диску
+Close without opening anything	Закрити, нічого не відкриваючи
+Click: show it · double-click: open it · right-click: more	Клік: показати · подвійний клік: відкрити · правий клік: ще
+Starred splines are listed first	Обрані сплайни показуються першими
+along	за ходом
+against	проти
+both ways	в обидва боки
