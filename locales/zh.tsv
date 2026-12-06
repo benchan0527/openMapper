@@ -5223,3 +5223,263 @@ Own:	自定义：
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	角度步长：方向吸附到的角度以及 R 旋转的角度（选一个，或在列表下方输入自己的值）
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	网格步长：物体和点吸附位置之间的间距（选一个，或在列表下方输入自己的值）
 Type any value (or drag)	输入任意值（或拖动）
+Priority road	主路
+Give way	让行
+No sign	无标志
+Overtaking ban	禁止超车
+This road has no lanes for cars	这条道路没有汽车车道
+The road has that already	道路已经有了
+Road pieces changed:	已更改的道路段:
+The arm has that sign already	这个入口已经有这个标志
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	点击道路进入 openMapper 所建路口的地方，或把标志拖到上面
+Traffic rules	交通规则
+No overtaking	禁止超车
+Right of way	通行权
+Overtaking	超车
+Its traffic straight on and round the kerb goes first	其直行和向路缘一侧转弯的车辆先行
+Its traffic waits for the others	其车辆等待其他车辆
+No rule: who comes first goes first	无规则：先到先行
+As the junction's main road gives it: the road through goes first, the others give way	按路口的主路决定：贯通的道路先行，其他道路让行
+Junctions made before have no right of way written until they are made again	之前建的路口在重建之前没有写入通行权
+A click bans overtaking on the road's lanes for cars	点击即在道路的汽车车道上禁止超车
+Eraser: a click takes the rule away	橡皮擦：点击即移除规则
+The whole road (or Shift + click, double-click)	整条道路（或 Shift + 点击、双击）
+Lanes coloured by	车道颜色依据
+Traffic density	交通密度
+whole road	整条道路
+No trucks	禁止卡车
+Traffic rules of a road type	道路类型的交通规则
+Traffic rules for it	它的交通规则
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	交通规则可设给内容文件夹中的道路类型(在此制作,或由样条编辑器保存到那里)。安装中类型的道路保留每条道路上设置的规则。
+Every lane	每条车道
+Not set	未设置
+As every lane	同每条车道
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	放到从现在起建造的此类型道路上(绘制、复制、切开、导入),按每条车道的路径编号:镜像的道路在相同车道上。道路已有的规则,无论是手动设置还是从切出它的道路保留下来的,都会保留。
+Apply to all roads of this type	应用到此类型的所有道路
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	一步将这些规则放到地图上此类型的每条道路:取代它们相同种类的规则
+Traffic rules set on road pieces:	已设置交通规则的道路段:
+Lanes through the junction	通过路口的车道
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	点击一条驶入车道(圆点),再点击一条驶出车道(圆圈),即可连接两者,或移除两者之间的路径。驶入车道会画上相应的箭头。
+Automatic: each lane leads on as the junction matches them	自动:每条车道按路口的配对继续行驶
+Lanes coming in that lead nowhere:	无处可去的驶入车道:
+Reset to automatic	重置为自动
+Junction lanes leading nowhere	无处可去的路口车道
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	通过某个 openMapper 路口的车道是手动选择的,而有一条驶入车道不通往任何驶出车道:其上的车流会停在路口。请选中该路口,在“通过路口的车道”中把这条车道连到一条驶出车道,或重置为自动。
+lane from the right	从右数的车道
+no lane beside it: the car stays put	旁边没有车道：车辆停着不动
+in the lane	在车道上
+on the wrong side of the lane	在车道的错误一侧
+from the lane	距车道
+facing against the traffic	逆着车流方向
+to the lane	相对车道
+at a lane's end	在车道尽头
+beside a lane closed to cars	在禁止车辆通行的车道旁
+car park	停车位
+row of car parks	一排停车位
+car parks stay empty	个停车位保持空置
+not installed, in	未安装，位于
+Car parks openOMSI's cars cannot use	openOMSI 车辆无法使用的停车位
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	只有当车位位于最近车道右侧 1.2 至 4.2 米（靠左行驶时为左侧）、朝向车道行进方向（12° 以内）、距车道起点至少 8 米且距终点至少 4 米、并且车道对车辆开放时，openOMSI 的车辆才会停进车位并再驶出。每段道路都是独立的车道，所以两段道路接缝旁的车位就在车道尽头：把它挪动几米。停在车道上的车会挡住交通。旁边没有车道的车位会一直留着车，这对远离街道的停车场来说没问题。“修复”会把车位转向车流方向，或移到路缘边。
+Parking lists	停车列表
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	停车位从地图的停车列表中取车（parklist_p.txt；第一个字符串为 n 的停车位用 parklist_p_n.txt）。没有列表或列表为空时，停车位保持空置；列表中未安装的车辆会被略过。在 地图 > 交通与 AI 中编辑列表，或用“修复”复制 OMSI 2 自带地图的列表（已安装的车辆）。
+Parking list from OMSI 2's maps	来自 OMSI 2 地图的停车列表
+Contour lines	等高线
+Show contour lines	显示等高线
+Spacing by the zoom	按缩放调整间距
+Colour by height	按高度着色
+ground	地面
+Contour lines over the terrain (right-click: spacing)	地形上的等高线（右键：间距）
+thick every	粗线每
+turning off	侧向
+straight on	直向
+switch	道岔
+New signal route	新建信号进路
+Pick it in the view	在视图中选取
+Ends at	终点
+the next signal	下一个信号
+the signal	该信号
+the track piece	轨道段
+Overlap	保护区段
+Track pieces past the target signal the route keeps clear too	进路在目标信号之后同样保持空闲的轨道段
+Ways over the rails (the one chosen in orange):	沿钢轨的路径（选中的为橙色）：
+There may be more ways: pick a track piece to end at for another one.	可能还有更多路径：选取一个作为终点的轨道段以得到另一条。
+No rail runs beside the signal (within 6 m) in the way it faces.	信号旁（6 米内）没有沿其朝向延伸的钢轨。
+The target has no rail beside it.	目标旁没有钢轨。
+No way within 5 km.	5 公里内没有路径。
+No rail leads there from the signal in the way it faces.	从信号沿其朝向没有钢轨通往那里。
+Pick the signal in the view.	在视图中选取信号。
+Create route	创建进路
+No track there: click on a rail	那里没有轨道：请点击钢轨
+Not a signal: click on one	不是信号：请点击一个信号
+signal	信号
+New route from a signal…	从信号新建进路…
+Pick the signal, and the rails are searched from it for the ways to the next signal	选取信号后，会从它开始沿钢轨搜索到下一个信号的路径
+Make the junctions of a road type again	重建道路类型的路口
+Rows of objects of a road type	道路类型的物体行
+its rows of objects changed: lay them on all roads of this type in the Road types window	它的物体行已更改：请在“道路类型”窗口中将其铺到此类型的所有道路上
+no car park object in the catalogue for its parking lanes	目录中没有可用于其停车道的停车位物体
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	地图上按其旧形状生成的路口（道路类型：重建此类型的路口）：
+Bike lane	自行车道
+Parking lane	停车道
+Tram track	有轨电车轨道
+Asphalt grey	沥青灰
+No line	无标线
+Solid line	实线
+Lanes of a kind	特殊车道
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	自有颜色，每 25 米画一辆自行车，靠行车道一侧有一条宽线。无路径：汽车不会驶入（OMSI 没有自行车）。
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	行车道的沥青和一条细线，无路径。停着的汽车是一行停车位，道路类型在修建其道路时沿它铺设：把 Spline 保存到内容文件夹，“道路类型”窗口会保留这一行。
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	嵌在沥青中的槽型轨和一条轨道路径。在汽车车道上两者共用，各有自己的路径；在独立车道上，汽车也可以行驶。
+Car lane	汽车车道
+A lane of its own	独立车道
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	把轨道铺在汽车车道上（汽车与电车共用），或插入一条独立车道
+Goes in at	插入位置
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	横向插入的位置，Spline 线右侧的米数：其外侧的部分按其宽度向外移动
+The lane lies right of that place	车道位于该位置右侧
+The lane lies left of that place	车道位于该位置左侧
+Roadway's edge	行车道边缘
+The edge of the roadway on that side, where its kerb starts	该侧行车道的边缘，即路缘开始处
+Selected corner	所选顶点
+Where the selected corner stands across	所选顶点在横向上的位置
+Way	方向
+A bike painted on it	画一辆自行车
+Cars drive on it too	汽车也在上面行驶
+A car path along the track as well, the way the trams run	沿轨道再加一条汽车路径，方向与电车相同
+Put it in	插入
+Put the lane into the cross-section (Ctrl+Z takes it back)	将车道插入横断面（Ctrl+Z 撤销）
+The spline's line	Spline 线
+Left edge	左边缘
+Right edge	右边缘
+Lane	车道
+From there, to the right of the road type's way; negative: left	从那里起，沿道路类型方向向右；负数：向左
+Free at each end	两端留空
+Kept free at the start and the end of each road	每条道路的起点和终点留空
+Objects along its roads	沿其道路的物体
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	物体行可赋给内容文件夹中的道路类型（在此创建，或由样条编辑器保存到那里）。
+car parks of a parking lane	停车道的停车位
+Use the object chosen in the catalogue for this row	本行改用目录中选中的物体
+Take the row away (laying the rows on all roads again takes it off them)	删除此行（再次在所有道路上铺设各行时会将其移除）
+Across the road type:	道路类型横向：
+Add a row of	添加一行：
+A row of the object chosen in the catalogue, beside the right edge of the road type	目录中选中物体的一行，位于道路类型右边缘旁
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	在“物体”工具的目录中选择一个物体（树、路灯、护柱）以添加它的一行。
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	沿此后修建的此类型道路铺设，按类型的设定放在各侧：镜像的道路放在另一侧。铺到此类型的所有道路上时，类型之前铺的行会被替换，手动放置的行保留。
+Lay on all roads of this type	铺到此类型的所有道路上
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	一步内沿地图上此类型的每条道路铺设这些行：替换那里此类型的行
+Rebuild junctions of this type	重建此类型的路口
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	修改道路类型后（宽度、车道或路缘）：一步内按当前类型重建其道路进入的 openMapper 路口
+No junction of openMapper's has a road of this type	没有任何 openMapper 路口有此类型的道路
+Traffic light conflicts	信号灯冲突
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	路口的信号灯程序让相互交叉的车流同时通行，在一股车流的绿灯和与之交叉的车流的绿灯之间留的时间太短，或者从不让某股车流通行。选中路口查看其信号配时方案，或在路口编辑器中打开它：时间轴会标出位置。
+The crossing's plate needs a content folder to be written into	人行横道的路面需要一个用来写入的内容文件夹
+A crossing goes into a road, not a track or a path	人行横道只能放在道路上，不能放在轨道或小路上
+Insert crossing	插入人行横道
+Crossing put in: cars give way to people on it	已插入人行横道：汽车会给上面的行人让行
+There is no room for a crossing here: too near the road's end or a junction	这里没有空间放人行横道：离道路尽头或路口太近
+{a} and {b} go at the same time, {s} s a cycle	{a} 和 {b} 同时通行，每周期 {s} 秒
+{a} and {b} cross on one light	{a} 和 {b} 在同一个灯下交叉
+Only {s} s from {a} to {b} (at least {n} s)	从 {a} 到 {b} 只有 {s} 秒（至少需要 {n} 秒）
+{a} is never green	{a} 从不亮绿灯
+Two phases	两相位
+Two phases and a turning phase	两相位加转弯相位
+Three phases (T junction)	三相位（丁字路口）
+Crossing on request	按钮式人行横道
+Walk across road {}	穿过道路 {} 的行人
+Main road, turning	主干道，转弯
+Side roads	次要道路
+Pedestrians	行人
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	勾选后在道路上按下：会在那里插入同一道路的一小段，带斑马线、降低的路缘石和横穿的小路，并与两侧的人行道相连。汽车会给上面的行人让行。撤销一次即可去掉；在它的属性里可以加信号灯或再去掉人行横道
+With lights on request	带按钮式信号灯
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	在人行横道旁等候的人按下之前一直对车辆亮绿灯的信号灯，带机动车灯头和两侧路缘的行人灯头
+Signal plan	信号配时方案
+proposed	推荐
+Green, stage	绿灯，相位
+All red	全红
+Remove the plan	移除方案
+Take the crossing out	去掉人行横道
+The piece goes and the road is joined across the gap again	这一段会被去掉，道路重新跨过缺口连接起来
+They cross	交叉
+They merge	合流
+The turn gives way	转弯让行
+No conflicts: no two crossing streams are green at once	无冲突：没有两股交叉的车流同时亮绿灯
+Conflicts	冲突
+A road with tracks gets no turning lane or island here	有轨道的道路在这里不设转弯车道或交通岛
+Only a road with traffic both ways gets a turning lane	只有双向通行的道路才能设转弯车道
+The road's lanes each way do not lie side by side	道路两个方向的车道不是并排的
+This road has no raised median to end as an island	这条道路没有可以收成交通岛的凸起中央分隔带
+The road is too short before the junction for the turning lane	路口前的道路太短，放不下转弯车道
+Right-turn lanes	右转车道
+Left-turn lanes	左转车道
+How long the road takes to widen for the lane	道路为这条车道逐渐加宽的长度
+Storage	待转段
+How long the lane runs at its full width, for the cars waiting to turn	车道以全宽延伸的长度，供等待转弯的车辆停留
+Usual lengths	常规长度
+Median ends as an island	中央分隔带收成交通岛
+The median stops short of the junction with a rounded, kerbed nose	中央分隔带在路口前以带路缘石的圆头结束
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	道路缩短渐变段和待转段的长度，由路口取代：更宽，车道画好标线，箭头按通过路口的车道绘制
+Tool: Traffic rules	工具：交通规则
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	在左侧选择一个标志，然后点击道路或路口的入口，或把标志拖到上面；Shift+点击可设置整条道路
+km/h	km/h
+Density	密度
+End of the speed limit	限速结束
+End of the overtaking ban	禁止超车结束
+Density as the map's own	密度同地图
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI 在该道路的汽车车道上不会更快行驶；玩家的巴士会显示限速
+The AI does not overtake on the road's lanes for cars	AI 不会在该道路的汽车车道上超车
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	车道获得多少 AI 交通，为地图自身的倍数：0 为无，2 为两倍
+A click takes the rule off the road	点击即从道路上移除规则
+Speed	速度
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	点击道路以将限速设置到其汽车车道上，或把标志拖到上面
+Click a road to set how much AI traffic its lanes get	点击道路以设置其车道获得多少 AI 交通
+Main	主路
+Auto	自动
+Ban	禁止
+Own speed	自定速度
+ km/h	 km/h
+Own factor	自定系数
+Put on	应用于
+This piece	此段
+Only the road piece clicked (between two of its points)	仅点击的路段（其两个点之间）
+Every piece of the road of that type, up to its junctions	该类型道路的每一段，直到其路口
+Shift+click or a double-click: the whole road	Shift+点击或双击：整条道路
+In the view	视图中
+speed	速度
+density	密度
+Signs on the lanes: speed limits and bans	车道上的标志：限速和禁令
+Beside the cursor: the rules of the road under it	光标旁：其下方道路的规则
+Rules by lane	按车道的规则
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	用“选择”工具选中道路（Shift+点击可追加），以在其中一条车道上设置规则、把一条车道的规则复制到其他车道，或将其保存为预设
+More for traffic	更多交通功能
+Rules of road types…	道路类型的规则…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	保存在道路类型中的限速、密度和巴士车道，适用于该类型的每条道路
+Traffic lights and their phases…	红绿灯及其相位…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	路口编辑器：哪个方向何时通行、方案的冲突、行人信号灯
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	跨路口连接的车道、转弯车道、量身定制的路口标志和信号灯
+The map's vehicles and how many of them drive, by the hour	地图的车辆以及每小时有多少在行驶
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	其他还有：通向无处的车道、相互冲突的信号灯、游戏无法使用的停车场
+no speed limit	无限速
+no overtaking	禁止超车
+priority	优先级
+trucks	卡车
+buses only	仅限巴士
+no cars	禁止小汽车
+now	当前
+set by hand	手动设置
+from the main road	来自主路
+No lanes for cars	没有汽车车道
+Click	点击
+Quick actions	快捷操作
+Ticked: on the top bar	已勾选：在顶部工具栏上
+Close this crossing	关闭此路口
+Save and close it	保存并关闭
+Close it without saving	不保存直接关闭
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	结束编辑此对象，返回地图的路口列表（有改动时会先询问）
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	地图的车场文件不在地图文件夹里，而在游戏同样能找到的地方：巴士的文件夹或内容的 HOFs 中：
+Copy into the map to edit	复制到地图中以编辑
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	保存地图时会将其副本放入地图文件夹（及内容的 HOFs）；巴士自己的文件不会被改动
+Signs of the roads' rules, a row on each piece	道路规则标志，每段一排
+Crossing editor: traffic lights…	路口编辑器：红绿灯…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	路口红绿灯的各阶段在路口编辑器的“红绿灯”页面编辑：哪个方向何时通行、方案的冲突、行人信号灯。请先选中路口，或在那里的列表中选取
+no arm of a junction made by openMapper here	此处没有 openMapper 建造的路口进口
+The arm under the cursor:	光标下的进口：
+automatic, from the main road	自动，按主路
+Point at a junction's arm: the tile of what it has now gets a tick	指向路口的进口：其当前设置的图块会打勾

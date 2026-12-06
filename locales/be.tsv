@@ -5227,3 +5227,263 @@ Own:	Сваё:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Крок вугла: да чаго прывязваецца кірунак і на колькі паварочвае R (выберыце або ўпішыце свой унізе спіса)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Крок сеткі: на якой адлегласці адно ад аднаго месцы, да якіх прывязваюцца аб'екты і пункты (выберыце або ўпішыце свой унізе спіса)
 Type any value (or drag)	Упішыце любое значэнне (або цягніце)
+Priority road	Галоўная дарога
+Give way	Саступіце дарогу
+No sign	Без знака
+Overtaking ban	Абгон забаронены
+This road has no lanes for cars	У гэтай дарогі няма палос для машын
+The road has that already	У дарогі гэта ўжо ёсць
+Road pieces changed:	Зменена кавалкаў дарогі:
+The arm has that sign already	У гэтага ўезду ўжо гэты знак
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Пстрыкніце дарогу там, дзе яна ўваходзіць у скрыжаванне, пабудаванае openMapper, або перацягніце на яе знак
+Traffic rules	Правілы руху
+No overtaking	Абгон забаронены
+Right of way	Права праезду
+Overtaking	Абгон
+Its traffic straight on and round the kerb goes first	Яго рух проста і ў бок бардзюра едзе першым
+Its traffic waits for the others	Яго рух чакае астатніх
+No rule: who comes first goes first	Без правіла: хто першым пад'ехаў, той і едзе
+As the junction's main road gives it: the road through goes first, the others give way	Як задае галоўная дарога скрыжавання: скразная дарога едзе першай, астатнія саступаюць
+Junctions made before have no right of way written until they are made again	У скрыжаванняў, пабудаваных раней, права праезду не запісана, пакуль іх не перабудуюць
+A click bans overtaking on the road's lanes for cars	Пстрычка забараняе абгон на палосах дарогі для машын
+Eraser: a click takes the rule away	Гумка: пстрычка прыбірае правіла
+The whole road (or Shift + click, double-click)	Уся дарога (або Shift + пстрычка, падвойная пстрычка)
+Lanes coloured by	Колер палос па
+Traffic density	Шчыльнасць руху
+whole road	уся дарога
+No trucks	Без грузавікоў
+Traffic rules of a road type	Правілы руху тыпу дарогі
+Traffic rules for it	Правілы руху для яе
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Правілы руху задаюцца тыпам дарог з папкі кантэнту (зробленым тут або захаваным туды рэдактарам сплайнаў). Дарогі тыпаў з усталёўкі захоўваюць правілы, зададзеныя на кожнай дарозе.
+Every lane	Усе палосы
+Not set	Не зададзена
+As every lane	Як у ўсіх палос
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Ставяцца на дарогі гэтага тыпу, пабудаваныя з гэтага моманту (намаляваныя, скапіраваныя, разрэзаныя, імпартаваныя), на кожную паласу па нумары яе шляху: у люстэркавай дарогі — на тыя ж палосы. Правілы, якія ў дарогі ўжо ёсць, зададзеныя ўручную або ад дарогі, з якой яе выразалі, застаюцца.
+Apply to all roads of this type	Ужыць да ўсіх дарог гэтага тыпу
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Паставіць гэтыя правілы на ўсе дарогі гэтага тыпу на карце адным крокам: замест іх правілаў тых жа відаў
+Traffic rules set on road pieces:	Правілы руху пастаўлены на кавалкі дарог:
+Lanes through the junction	Палосы праз скрыжаванне
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Пстрыкніце паласу ўезду (кропка), потым паласу выезду (кольца), каб злучыць іх або прыбраць шлях паміж імі. На палосах уезду з'явяцца адпаведныя намаляваныя стрэлкі.
+Automatic: each lane leads on as the junction matches them	Аўтаматычна: кожная паласа працягваецца так, як іх супастаўляе скрыжаванне
+Lanes coming in that lead nowhere:	Палосы ўезду, якія нікуды не вядуць:
+Reset to automatic	Скінуць на аўтаматычна
+Junction lanes leading nowhere	Палосы скрыжаванняў, што нікуды не вядуць
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Палосы праз скрыжаванне openMapper выбраны ўручную, і паласа ўезду не вядзе ні да адной паласы выезду: рух па ёй спыняецца на скрыжаванні. Вылучыце скрыжаванне і злучыце паласу з паласой выезду ў раздзеле «Палосы праз скрыжаванне» або скіньце іх на аўтаматычна.
+lane from the right	паласа справа
+no lane beside it: the car stays put	побач няма паласы: машына стаіць на месцы
+in the lane	на паласе
+on the wrong side of the lane	не з таго боку паласы
+from the lane	ад паласы
+facing against the traffic	супраць руху
+to the lane	да паласы
+at a lane's end	ля канца паласы
+beside a lane closed to cars	ля паласы, закрытай для машын
+car park	паркоўка
+row of car parks	рад парковак
+car parks stay empty	парковак застануцца пустымі
+not installed, in	не ўсталявана, у
+Car parks openOMSI's cars cannot use	Паркоўкі, якімі машыны openOMSI не карыстаюцца
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Машыны openOMSI заязджаюць на месца і выязджаюць з яго, толькі калі яно ляжыць за 1,2–4,2 м справа ад бліжэйшай паласы (злева пры левабаковым руху), глядзіць па ходзе паласы (да 12°), не бліжэй за 8 м ад пачатку паласы і 4 м ад яе канца, а палоса адкрытая для машын. Кожны ўчастак дарогі — асобная палоса, таму месца ля стыку двух участкаў стаіць ля канца паласы: пасуньце яго на некалькі метраў. Машына на паласе замінае руху. Месца без паласы побач трымае машыну заўсёды, што нармальна для стаянкі ўбаку ад вуліцы. «Выправіць» разверне месца па ходзе руху або паставіць яго да бардзюра.
+Parking lists	Спісы паркоўкі
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Паркоўка бярэ машыну са спіса паркоўкі карты (parklist_p.txt або parklist_p_n.txt для паркоўкі з першым радком n). Без спіса або з пустым спісам паркоўкі застаюцца пустымі; машына са спіса, якая не ўсталявана, прапускаецца. Змяніце спіс у Карта > Трафік і ШІ або «Выправіць» скапіюе спіс карт OMSI 2 (усталяваныя машыны).
+Parking list from OMSI 2's maps	Спіс паркоўкі з карт OMSI 2
+Contour lines	Гарызанталі
+Show contour lines	Паказваць гарызанталі
+Spacing by the zoom	Крок па маштабе
+Colour by height	Колер па вышыні
+ground	зямля
+Contour lines over the terrain (right-click: spacing)	Гарызанталі па-над рэльефам (правы клік: крок)
+thick every	тоўстыя кожныя
+turning off	на адгалінаванне
+straight on	проста
+switch	стрэлка
+New signal route	Новы маршрут сігналу
+Pick it in the view	Выбраць у акне віду
+Ends at	Заканчваецца
+the next signal	ля наступнага сігналу
+the signal	ля сігналу
+the track piece	на ўчастку шляху
+Overlap	Перакрыццё
+Track pieces past the target signal the route keeps clear too	Участкі шляху за мэтавым сігналам, якія маршрут таксама трымае вольнымі
+Ways over the rails (the one chosen in orange):	Шляхі па рэйках (выбраны аранжавым):
+There may be more ways: pick a track piece to end at for another one.	Шляхоў можа быць больш: выберыце ўчастак шляху, дзе скончыць, для іншага.
+No rail runs beside the signal (within 6 m) in the way it faces.	Побач з сігналам (да 6 м) няма рэек у той бок, куды ён глядзіць.
+The target has no rail beside it.	Ля мэты няма рэек.
+No way within 5 km.	Няма шляху ў межах 5 км.
+No rail leads there from the signal in the way it faces.	Ад сігналу ў яго бок туды не вядуць рэйкі.
+Pick the signal in the view.	Выберыце сігнал у акне віду.
+Create route	Стварыць маршрут
+No track there: click on a rail	Там няма шляху: пстрыкніце па рэйках
+Not a signal: click on one	Гэта не сігнал: пстрыкніце па сігнале
+signal	сігнал
+New route from a signal…	Новы маршрут ад сігналу…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Выберыце сігнал, і ад яго па рэйках будуць знойдзены шляхі да наступнага сігналу
+Make the junctions of a road type again	Перабудаваць скрыжаванні тыпу дарогі
+Rows of objects of a road type	Рады аб'ектаў тыпу дарогі
+its rows of objects changed: lay them on all roads of this type in the Road types window	яго рады аб'ектаў змяніліся: пакладзіце іх на ўсе дарогі гэтага тыпу ў акне «Тыпы дарог»
+no car park object in the catalogue for its parking lanes	у каталогу няма аб'екта паркоўкі для яго паркавальных палос
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	скрыжаванні на мапе, зробленыя па яго старой форме (Тыпы дарог: Перабудаваць скрыжаванні гэтага тыпу):
+Bike lane	Веласіпедная паласа
+Parking lane	Паркавальная паласа
+Tram track	Трамвайны пуць
+Asphalt grey	Шэры асфальт
+No line	Без лініі
+Solid line	Суцэльная лінія
+Lanes of a kind	Палосы асаблівага віду
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Свой колер, намаляваны веласіпед кожныя 25 м і шырокая лінія з боку праезнай часткі. Без шляху: машыны на яе не заязджаюць (веласіпедаў у OMSI няма).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Асфальт праезнай часткі і тонкая лінія, без шляху. Прыпаркаваныя машыны - рад парковак, які тып дарогі кладзе ўздоўж яе, калі будуюцца яго дарогі: захавайце сплайн у тэчку кантэнту, акно «Тыпы дарог» захоўвае гэты рад.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Жалабковыя рэйкі ў асфальце і рэйкавы шлях. На паласе для машын яны дзеляць яе, у кожнага свой шлях; на сваёй паласе па ёй могуць ездзіць і машыны.
+Car lane	Паласа для машын
+A lane of its own	Свая паласа
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Пакласці пуць на паласу для машын (машыны і трамваі дзеляць яе) або ўставіць асобную паласу
+Goes in at	Уставіць каля
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Дзе ўпоперак яна ўстаўляецца, метраў управа ад лініі сплайна: усё, што далей, адсоўваецца на яе шырыню
+The lane lies right of that place	Паласа кладзецца правей гэтага месца
+The lane lies left of that place	Паласа кладзецца лявей гэтага месца
+Roadway's edge	Край праезнай часткі
+The edge of the roadway on that side, where its kerb starts	Край праезнай часткі з гэтага боку, дзе пачынаецца бардзюр
+Selected corner	Выбраная вяршыня
+Where the selected corner stands across	Там, дзе ўпоперак стаіць выбраная вяршыня
+Way	Кірунак
+A bike painted on it	Намаляваны веласіпед
+Cars drive on it too	Па ім ездзяць і машыны
+A car path along the track as well, the way the trams run	Яшчэ і шлях для машын уздоўж пуці, у той самы бок, што і трамваі
+Put it in	Уставіць
+Put the lane into the cross-section (Ctrl+Z takes it back)	Уставіць паласу ў сячэнне (Ctrl+Z адмяняе)
+The spline's line	Лінія сплайна
+Left edge	Левы край
+Right edge	Правы край
+Lane	Паласа
+From there, to the right of the road type's way; negative: left	Адтуль, управа па кірунку тыпу дарогі; менш за нуль: улева
+Free at each end	Адступ на канцах
+Kept free at the start and the end of each road	Вольна ў пачатку і ў канцы кожнай дарогі
+Objects along its roads	Аб'екты ўздоўж яе дарог
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Рады аб'ектаў задаюцца тыпам дарог з тэчкі кантэнту (зробленым тут або захаваным туды рэдактарам сплайнаў).
+car parks of a parking lane	паркоўкі паркавальнай паласы
+Use the object chosen in the catalogue for this row	Узяць для гэтага рада аб'ект, выбраны ў каталогу
+Take the row away (laying the rows on all roads again takes it off them)	Прыбраць рад (паўторная ўкладка радоў на ўсе дарогі здыме яго з іх)
+Across the road type:	Упоперак тыпу дарогі:
+Add a row of	Дадаць рад:
+A row of the object chosen in the catalogue, beside the right edge of the road type	Рад аб'екта, выбранага ў каталогу, каля правага краю тыпу дарогі
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Выберыце аб'ект (дрэва, ліхтар, слупок) у каталогу інструмента «Аб'екты», каб дадаць яго рад.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Кладуцца ўздоўж дарог гэтага тыпу, пабудаваных адсюль, з таго боку, як у тыпу: у люстраной дарогі - з другога. Пры ўкладцы на ўсе дарогі гэтага тыпу ранейшыя рады тыпу замяняюцца, а пастаўленыя ўручную застаюцца.
+Lay on all roads of this type	Пакласці на ўсе дарогі гэтага тыпу
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Пакласці гэтыя рады ўздоўж усіх дарог гэтага тыпу на мапе адным крокам: замест радоў гэтага тыпу на іх
+Rebuild junctions of this type	Перабудаваць скрыжаванні гэтага тыпу
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Пасля змены тыпу дарогі (шырыні, палос або бардзюраў): нанова зрабіць скрыжаванні openMapper, у якія ўваходзяць яго дарогі, пад яго цяперашні, адным крокам
+No junction of openMapper's has a road of this type	Ні ў адно скрыжаванне openMapper не ўваходзіць дарога гэтага тыпу
+Traffic light conflicts	Канфлікты святлафораў
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Праграма святлафора скрыжавання прапускае патокі, што перасякаюцца, адначасова, пакідае занадта мала часу паміж зялёным аднаго патоку і таго, што яго перасякае, або ніколі не прапускае паток. Вылучыце скрыжаванне і паглядзіце яго план рэгулявання або адкрыйце яго ў рэдактары скрыжаванняў: часавая дыяграма пакажа дзе.
+The crossing's plate needs a content folder to be written into	Для пляцоўкі пераходу патрэбна тэчка кантэнту
+A crossing goes into a road, not a track or a path	Пераход ставіцца на дарогу, а не на каляіну ці сцежку
+Insert crossing	Уставіць пераход
+Crossing put in: cars give way to people on it	Пераход устаўлены: машыны саступаюць людзям на ім
+There is no room for a crossing here: too near the road's end or a junction	Тут няма месца для пераходу: занадта блізка да канца дарогі або скрыжавання
+{a} and {b} go at the same time, {s} s a cycle	{a} і {b} едуць адначасова, {s} с за цыкл
+{a} and {b} cross on one light	{a} і {b} перасякаюцца на адным святлафоры
+Only {s} s from {a} to {b} (at least {n} s)	Толькі {s} с ад {a} да {b} (трэба не менш за {n} с)
+{a} is never green	{a} ніколі не гарыць зялёным
+Two phases	Дзве фазы
+Two phases and a turning phase	Дзве фазы і фаза павароту
+Three phases (T junction)	Тры фазы (Т-падобнае скрыжаванне)
+Crossing on request	Пераход па выкліку
+Walk across road {}	Пешаходы праз дарогу {}
+Main road, turning	Галоўная дарога, паварот
+Side roads	Другарадныя дарогі
+Pedestrians	Пешаходы
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Уключыце і націсніце на дарогу: у яе ўстаўляецца кароткі кавалак той жа дарогі з зебрай, апушчанымі бардзюрамі і сцежкай упоперак, злучанай з тратуарамі з абодвух бакоў. Машыны саступаюць людзям на ім. Адна адмена прыбірае яго; у яго ўласцівасцях можна дадаць святлафор або прыбраць пераход
+With lights on request	Са святлафорам па выкліку
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Святлафор, які гарыць зялёным для транспарту, пакуль той, хто чакае каля пераходу, не выкліча, з галоўкамі для машын і для людзей на абодвух бардзюрах
+Signal plan	План рэгулявання
+proposed	прапанаваны
+Green, stage	Зялёны, фаза
+All red	Усім чырвоны
+Remove the plan	Прыбраць план
+Take the crossing out	Прыбраць пераход
+The piece goes and the road is joined across the gap again	Кавалак прыбіраецца, і дарога зноў злучаецца праз разрыў
+They cross	Перасякаюцца
+They merge	Зліваюцца
+The turn gives way	Паварот саступае
+No conflicts: no two crossing streams are green at once	Канфліктаў няма: ніякія два патокі, што перасякаюцца, не маюць зялёнага адначасова
+Conflicts	Канфлікты
+A road with tracks gets no turning lane or island here	Дарозе з рэйкамі тут не робіцца паласа павароту або выспа
+Only a road with traffic both ways gets a turning lane	Паласа павароту робіцца толькі на дарозе з рухам у абодва бакі
+The road's lanes each way do not lie side by side	Палосы дарогі ў розныя бакі не ляжаць побач
+This road has no raised median to end as an island	У гэтай дарогі няма паднятай раздзяляльнай паласы, якая магла б скончыцца выспай
+The road is too short before the junction for the turning lane	Дарога перад скрыжаваннем занадта кароткая для паласы павароту
+Right-turn lanes	Палосы для правага павароту
+Left-turn lanes	Палосы для левага павароту
+How long the road takes to widen for the lane	На якой даўжыні дарога пашыраецца пад паласу
+Storage	Назапашвальнік
+How long the lane runs at its full width, for the cars waiting to turn	Колькі паласа ідзе ў поўную шырыню, для машын, што чакаюць павароту
+Usual lengths	Звычайныя даўжыні
+Median ends as an island	Раздзяляльная паласа канчаецца выспай
+The median stops short of the junction with a rounded, kerbed nose	Раздзяляльная паласа абрываецца перад скрыжаваннем акругленым носам з бардзюрам
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Дарога ўкарочваецца на адгон і назапашвальнік, іх месца займае скрыжаванне: шырэйшае, з разметкай паласы і стрэлкамі па палосах праз скрыжаванне
+Tool: Traffic rules	Інструмент: Правілы руху
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Выберыце знак злева і пстрыкніце дарогу або ўезд скрыжавання, або перацягніце знак на яе; Shift+пстрычка ставіць на ўсю дарогу
+km/h	км/г
+Density	Шчыльнасць
+End of the speed limit	Канец абмежавання хуткасці
+End of the overtaking ban	Канец забароны абгону
+Density as the map's own	Шчыльнасць як у карты
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	ШІ едзе па палосах дарогі для машын не хутчэй; аўтобус гульца паказвае абмежаванне
+The AI does not overtake on the road's lanes for cars	ШІ не абганяе на палосах дарогі для машын
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Колькі трафіку ШІ атрымліваюць паласы, у колькі разоў больш за звычайны для карты: 0 няма, 2 удвая больш
+A click takes the rule off the road	Пстрычка прыбірае правіла з дарогі
+Speed	Хуткасць
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Пстрыкніце дарогу, каб паставіць абмежаванне на яе паласы для машын, або перацягніце знак на яе
+Click a road to set how much AI traffic its lanes get	Пстрыкніце дарогу, каб задаць, колькі трафіку ШІ атрымліваюць яе паласы
+Main	Галоўная
+Auto	Аўта
+Ban	Забарона
+Own speed	Свая хуткасць
+ km/h	 км/г
+Own factor	Свой множнік
+Put on	Ставіць на
+This piece	Гэты кавалак
+Only the road piece clicked (between two of its points)	Толькі пстрыкнуты кавалак дарогі (паміж дзвюма яе кропкамі)
+Every piece of the road of that type, up to its junctions	Усе кавалкі дарогі гэтага тыпу да скрыжаванняў
+Shift+click or a double-click: the whole road	Shift+пстрычка або падвойная пстрычка: уся дарога
+In the view	На выглядзе
+speed	хуткасці
+density	шчыльнасці
+Signs on the lanes: speed limits and bans	Знакі на палосах: абмежаванні хуткасці і забароны
+Beside the cursor: the rules of the road under it	Каля курсора: правілы дарогі пад ім
+Rules by lane	Правілы па палосах
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Вылучыце дарогі інструментам «Вылучэнне» (Shift+пстрычка дадае яшчэ), каб паставіць правіла на адну іх паласу, скапіяваць правілы паласы на іншыя або захаваць іх як прэсэт
+More for traffic	Яшчэ для руху
+Rules of road types…	Правілы тыпаў дарог…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Абмежаванне хуткасці, шчыльнасць і паласы для аўтобусаў у тыпе дарогі, для ўсіх дарог гэтага тыпу
+Traffic lights and their phases…	Святлафоры і іх фазы…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Рэдактар скрыжаванняў: хто калі едзе, канфлікты плана, пешаходныя секцыі
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Злучэнні палос праз скрыжаванне, палосы павароту, знакі і святлафоры скрыжавання па мерцы
+The map's vehicles and how many of them drive, by the hour	Транспарт карты і колькі яго ездзіць па гадзінах
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Сярод іншага: паласы ў нікуды, канфліктныя святлафоры, стаянкі, якімі гульня не зможа карыстацца
+no speed limit	без абмежавання хуткасці
+no overtaking	абгон забаронены
+priority	прыярытэт
+trucks	грузавікі
+buses only	толькі аўтобусы
+no cars	без легкавых
+now	цяпер
+set by hand	зададзены ўручную
+from the main road	па галоўнай дарозе
+No lanes for cars	Няма палос для машын
+Click	Пстрычка
+Quick actions	Хуткія дзеянні
+Ticked: on the top bar	З птушкай: на верхняй панэлі
+Close this crossing	Закрыць гэта перакрыжаванне
+Save and close it	Захаваць і закрыць
+Close it without saving	Закрыць без захавання
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Скончыць рэдагаванне гэтага аб'екта і вярнуцца да спісу перакрыжаванняў карты (калі ёсць змены, спачатку спытае)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Файлы дэпо карты ляжаць не ў яе папцы, а там, дзе гульня таксама іх знаходзіць: у папках аўтобусаў або ў HOFs кантэнту:
+Copy into the map to edit	Скапіяваць у карту для рэдагавання
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Копія трапіць у папку карты (і ў HOFs кантэнту) пры захаванні карты; уласны файл аўтобуса не змяняецца
+Signs of the roads' rules, a row on each piece	Знакі правіл дарог, шэраг на кожным кавалку
+Crossing editor: traffic lights…	Рэдактар перакрыжаванняў: святлафоры…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Фазы святлафораў перакрыжавання рэдагуюцца ў рэдактары перакрыжаванняў, на старонцы «Святлафоры»: які напрамак едзе калі, канфлікты плана, сігналы для пешаходаў. Спачатку выберыце перакрыжаванне або вазьміце яго са спісу там
+no arm of a junction made by openMapper here	тут няма ўезду перакрыжавання, пабудаванага openMapper
+The arm under the cursor:	Уезд пад курсорам:
+automatic, from the main road	аўтаматычна, па галоўнай дарозе
+Point at a junction's arm: the tile of what it has now gets a tick	Навядзіце на ўезд перакрыжавання: плітка таго, што на ім цяпер, атрымае птушку

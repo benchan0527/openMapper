@@ -125,6 +125,7 @@ impl Editor {
     pub fn tick(&mut self, assets: &mut Assets, dt: f64, held: bool) {
         self.learn(assets);
         self.multi_learn(assets);
+        self.lane_links_tick(assets);
         if let Some((k, id, length, radius)) = self.shape_request.take() {
             self.set_spline_shape(assets, k, id, length, radius);
         }

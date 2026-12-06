@@ -3782,6 +3782,37 @@ fn a_new_roads_pieces_link_only_each_other() {
     assert_eq!(doc.spline((0, 0), 3).unwrap().prev_id, 0);
 }
 
+/// A road drawn with the Roads tool gets its road type's traffic rules on every piece, on the
+/// lanes they are set for; a road of a type without rules gets none.
+#[test]
+fn a_road_drawn_gets_its_types_traffic_rules() {
+    use crate::road_rules::{LaneRules, TypeRules, Vehicles};
+    let mut ed = editor();
+    ed.follow_ground = false;
+    let paths = vec![(1, 2), (0, 1), (0, 0), (1, 2)];
+    let mut r = TypeRules { all: LaneRules { speed: Some(40.0), ..Default::default() }, ..Default::default() };
+    r.lanes.insert(2, LaneRules { vehicles: Some(Vehicles::BusesOnly), ..Default::default() });
+    ed.road_styles.set_rules("Splines\\openMapper\\Street.sli", r);
+    ed.rules_to_built(&mut |_| Some(paths.clone()));
+    let mut assets = Assets::new(std::env::temp_dir().join("openmapper-no-omsi"), std::env::temp_dir().join("openmapper-no-content"));
+    let seg = roads::straight(DVec2::new(10.0, 10.0), DVec2::new(10.0, 120.0)).unwrap();
+    let start = Anchor { pos: DVec3::new(10.0, 10.0, 0.0), heading: 0.0, ..Default::default() };
+    let made = ed.build_road(&mut assets, "Splines\\openMapper\\Street.sli", &[seg], 0.0, 0.0, start, None, 4.0).unwrap();
+    ed.history.commit();
+    let seg = roads::straight(DVec2::new(150.0, 10.0), DVec2::new(150.0, 60.0)).unwrap();
+    let start = Anchor { pos: DVec3::new(150.0, 10.0, 0.0), heading: 0.0, ..Default::default() };
+    let other = ed.build_road(&mut assets, "Splines\\road.sli", &[seg], 0.0, 0.0, start, None, 4.0).unwrap();
+    ed.history.commit();
+    assert_eq!(ed.rules_to_built(&mut |_| Some(paths.clone())), made.len());
+    let doc = ed.doc.as_ref().unwrap();
+    for (k, id) in &made {
+        let mut got: Vec<(i32, String)> = doc.spline(*k, *id).unwrap().rules.iter().map(|q| (q.path_index, q.kind.clone())).collect();
+        got.sort();
+        assert_eq!(got, vec![(1, "speedlimit".to_string()), (2, "bus".into()), (2, "no_cars".into()), (2, "speedlimit".into())]);
+    }
+    assert!(other.iter().all(|(k, id)| doc.spline(*k, *id).unwrap().rules.is_empty()));
+}
+
 /// The junction options shown in the properties are those of the map open: another
 /// map's junction of the same IDCode does not show (and get made again with) them.
 #[test]

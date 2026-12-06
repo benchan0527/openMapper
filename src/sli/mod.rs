@@ -140,14 +140,24 @@ struct Src<T> {
 pub struct El<T> {
     pub v: T,
     src: Option<Src<T>>,
+    /// A comment a new block is written with, the line before it ("Bike lane:"): what the
+    /// part is, for people and for openMapper reading the file again.
+    note: Option<String>,
 }
 
 impl<T> El<T> {
     pub fn new(v: T) -> El<T> {
-        El { v, src: None }
+        El { v, src: None, note: None }
+    }
+    /// A new block written with a comment naming it (see [`El::label`]).
+    pub fn noted(v: T, note: &str) -> El<T> {
+        El { v, src: None, note: Some(note.to_string()) }
     }
     /// The comment written just before the block, if it says something ("Left kerb:").
     pub fn label(&self) -> Option<&str> {
+        if let Some(n) = &self.note {
+            return Some(n);
+        }
         let lead = &self.src.as_ref()?.lead;
         let l = lead.iter().rev().map(|l| l.trim()).find(|l| !l.is_empty())?;
         let l = l.trim_matches(|c: char| c == '-' || c == '=' || c == '/' || c == '#' || c == ':' || c.is_whitespace());
@@ -158,7 +168,7 @@ impl<T> El<T> {
     where
         T: Clone,
     {
-        El::new(self.v.clone())
+        El { v: self.v.clone(), src: None, note: self.note.clone() }
     }
 }
 
@@ -296,7 +306,7 @@ impl Sli {
                 ($vec:expr, $kind:expr, $count:expr, $val:expr) => {{
                     let body = take(&mut i, $count);
                     let v = $val(&body);
-                    $vec.push(El { v: v.clone(), src: Some(Src { pos, lead: std::mem::take(&mut text), body, inner: Vec::new(), was: v, scattered: false }) });
+                    $vec.push(El { v: v.clone(), src: Some(Src { pos, lead: std::mem::take(&mut text), body, inner: Vec::new(), was: v, scattered: false }), note: None });
                     pos += 1;
                     cur = Some($kind);
                 }};
@@ -447,7 +457,8 @@ impl Sli {
                         l
                     }
                     None => {
-                        let mut l = write(&e.v);
+                        let mut l: Vec<String> = e.note.iter().map(|n| format!("{n}:")).collect();
+                        l.extend(write(&e.v));
                         l.push(String::new());
                         l
                     }

@@ -332,6 +332,9 @@ impl Editor {
     pub fn toggle_ruler(&mut self) {
         self.ruler = if self.ruler.is_some() { None } else { Some((None, None)) };
         self.ruler_area.clear();
+        if self.tool == Tool::Traffic {
+            self.set_tool(Tool::Select);
+        }
     }
 
     /// What the ruler measures: from its first point to its second (or the cursor).

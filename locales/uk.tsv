@@ -5225,3 +5225,263 @@ Own:	Своє:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Крок кута: до чого прив'язується напрямок і на скільки повертає R (виберіть або впишіть свій унизу списку)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Крок сітки: на якій відстані одне від одного місця, до яких прив'язуються об'єкти й точки (виберіть або впишіть свій унизу списку)
 Type any value (or drag)	Впишіть будь-яке значення (або тягніть)
+Priority road	Головна дорога
+Give way	Дати дорогу
+No sign	Без знака
+Overtaking ban	Обгін заборонено
+This road has no lanes for cars	У цієї дороги немає смуг для машин
+The road has that already	У дороги це вже є
+Road pieces changed:	Змінено шматків дороги:
+The arm has that sign already	У цього в'їзду вже цей знак
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Клацніть дорогу там, де вона входить у перехрестя, побудоване openMapper, або перетягніть на неї знак
+Traffic rules	Правила руху
+No overtaking	Обгін заборонено
+Right of way	Право проїзду
+Overtaking	Обгін
+Its traffic straight on and round the kerb goes first	Його рух прямо й у бік бордюру їде першим
+Its traffic waits for the others	Його рух чекає на інших
+No rule: who comes first goes first	Без правила: хто першим під'їхав, той і їде
+As the junction's main road gives it: the road through goes first, the others give way	Як задає головна дорога перехрестя: наскрізна дорога їде першою, інші дають дорогу
+Junctions made before have no right of way written until they are made again	У перехресть, побудованих раніше, право проїзду не записане, поки їх не перебудують
+A click bans overtaking on the road's lanes for cars	Клацання забороняє обгін на смугах дороги для машин
+Eraser: a click takes the rule away	Гумка: клацання прибирає правило
+The whole road (or Shift + click, double-click)	Уся дорога (або Shift + клацання, подвійне клацання)
+Lanes coloured by	Колір смуг за
+Traffic density	Щільність руху
+whole road	уся дорога
+No trucks	Без вантажівок
+Traffic rules of a road type	Правила руху типу дороги
+Traffic rules for it	Правила руху для неї
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Правила руху задаються типам доріг із теки контенту (зробленим тут або збереженим туди редактором сплайнів). Дороги типів зі встановлення зберігають правила, задані на кожній дорозі.
+Every lane	Усі смуги
+Not set	Не задано
+As every lane	Як у всіх смуг
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Ставляться на дороги цього типу, побудовані з цього моменту (намальовані, скопійовані, розрізані, імпортовані), на кожну смугу за номером її шляху: у дзеркальної дороги — на ті самі смуги. Правила, які дорога вже має, задані вручну або від дороги, з якої її вирізали, залишаються.
+Apply to all roads of this type	Застосувати до всіх доріг цього типу
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Поставити ці правила на всі дороги цього типу на карті одним кроком: замість їхніх правил тих самих видів
+Traffic rules set on road pieces:	Правила руху поставлено на шматки доріг:
+Lanes through the junction	Смуги через перехрестя
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Клацніть смугу в'їзду (крапка), потім смугу виїзду (кільце), щоб з'єднати їх або прибрати шлях між ними. На смугах в'їзду з'являться відповідні намальовані стрілки.
+Automatic: each lane leads on as the junction matches them	Автоматично: кожна смуга продовжується так, як їх зіставляє перехрестя
+Lanes coming in that lead nowhere:	Смуги в'їзду, що нікуди не ведуть:
+Reset to automatic	Скинути на автоматично
+Junction lanes leading nowhere	Смуги перехресть, що нікуди не ведуть
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Смуги через перехрестя openMapper вибрано вручну, і смуга в'їзду не веде до жодної смуги виїзду: рух нею зупиняється на перехресті. Виділіть перехрестя і з'єднайте смугу зі смугою виїзду в розділі «Смуги через перехрестя» або скиньте їх на автоматично.
+lane from the right	смуга справа
+no lane beside it: the car stays put	поруч немає смуги: машина стоїть на місці
+in the lane	на смузі
+on the wrong side of the lane	не з того боку смуги
+from the lane	від смуги
+facing against the traffic	проти руху
+to the lane	до смуги
+at a lane's end	біля кінця смуги
+beside a lane closed to cars	біля смуги, закритої для машин
+car park	парковка
+row of car parks	ряд парковок
+car parks stay empty	парковок залишаться порожніми
+not installed, in	не встановлено, у
+Car parks openOMSI's cars cannot use	Парковки, якими машини openOMSI не користуються
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Машини openOMSI заїжджають на місце й виїжджають з нього, лише якщо воно лежить за 1,2–4,2 м праворуч від найближчої смуги (ліворуч при лівосторонньому русі), дивиться за ходом смуги (до 12°), не ближче 8 м від початку смуги й 4 м від її кінця, а смуга відкрита для машин. Кожна ділянка дороги — окрема смуга, тож місце біля стику двох ділянок стоїть біля кінця смуги: посуньте його на кілька метрів. Машина на смузі заважає руху. Місце без смуги поруч тримає машину завжди, що нормально для стоянки осторонь вулиці. «Виправити» розверне місце за ходом руху або поставить його до бордюру.
+Parking lists	Списки паркування
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Парковка бере машину зі списку паркування мапи (parklist_p.txt або parklist_p_n.txt для парковки з першим рядком n). Без списку або з порожнім списком парковки лишаються порожніми; машина зі списку, яку не встановлено, пропускається. Змініть список у Мапа > Трафік і ШІ або «Виправити» скопіює список мап OMSI 2 (встановлені машини).
+Parking list from OMSI 2's maps	Список паркування з мап OMSI 2
+Contour lines	Горизонталі
+Show contour lines	Показувати горизонталі
+Spacing by the zoom	Крок за масштабом
+Colour by height	Колір за висотою
+ground	земля
+Contour lines over the terrain (right-click: spacing)	Горизонталі поверх рельєфу (правий клік: крок)
+thick every	товсті кожні
+turning off	на відгалуження
+straight on	прямо
+switch	стрілка
+New signal route	Новий маршрут сигналу
+Pick it in the view	Вибрати у вікні виду
+Ends at	Закінчується
+the next signal	біля наступного сигналу
+the signal	біля сигналу
+the track piece	на ділянці колії
+Overlap	Перекриття
+Track pieces past the target signal the route keeps clear too	Ділянки колії за цільовим сигналом, які маршрут теж тримає вільними
+Ways over the rails (the one chosen in orange):	Шляхи по рейках (вибраний помаранчевим):
+There may be more ways: pick a track piece to end at for another one.	Шляхів може бути більше: виберіть ділянку колії, де закінчити, для іншого.
+No rail runs beside the signal (within 6 m) in the way it faces.	Поруч із сигналом (до 6 м) немає рейок у той бік, куди він дивиться.
+The target has no rail beside it.	Біля цілі немає рейок.
+No way within 5 km.	Немає шляху в межах 5 км.
+No rail leads there from the signal in the way it faces.	Від сигналу в його бік туди не ведуть рейки.
+Pick the signal in the view.	Виберіть сигнал у вікні виду.
+Create route	Створити маршрут
+No track there: click on a rail	Там немає колії: клацніть по рейках
+Not a signal: click on one	Це не сигнал: клацніть по сигналу
+signal	сигнал
+New route from a signal…	Новий маршрут від сигналу…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Виберіть сигнал, і від нього по рейках буде знайдено шляхи до наступного сигналу
+Make the junctions of a road type again	Перебудувати перехрестя типу дороги
+Rows of objects of a road type	Ряди об'єктів типу дороги
+its rows of objects changed: lay them on all roads of this type in the Road types window	його ряди об'єктів змінилися: покладіть їх на всі дороги цього типу у вікні «Типи доріг»
+no car park object in the catalogue for its parking lanes	у каталозі немає об'єкта парковки для його паркувальних смуг
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	перехрестя на мапі, зроблені за його старою формою (Типи доріг: Перебудувати перехрестя цього типу):
+Bike lane	Велосмуга
+Parking lane	Паркувальна смуга
+Tram track	Трамвайна колія
+Asphalt grey	Сірий асфальт
+No line	Без лінії
+Solid line	Суцільна лінія
+Lanes of a kind	Смуги особливого виду
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Свій колір, намальований велосипед кожні 25 м і широка лінія з боку проїзної частини. Без шляху: машини на неї не заїжджають (велосипедів в OMSI немає).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Асфальт проїзної частини і тонка лінія, без шляху. Припарковані машини - ряд парковок, який тип дороги кладе вздовж неї, коли будуються його дороги: збережіть сплайн у теку контенту, вікно «Типи доріг» зберігає цей ряд.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Жолобкові рейки в асфальті і рейковий шлях. На смузі для машин вони ділять її, у кожного свій шлях; на своїй смузі по ній можуть їздити й машини.
+Car lane	Смуга для машин
+A lane of its own	Своя смуга
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Покласти колію на смугу для машин (машини й трамваї ділять її) або вставити окрему смугу
+Goes in at	Вставити біля
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Де впоперек вона вставляється, метрів праворуч від лінії сплайна: все, що далі, відсувається на її ширину
+The lane lies right of that place	Смуга лягає праворуч від цього місця
+The lane lies left of that place	Смуга лягає ліворуч від цього місця
+Roadway's edge	Край проїзної частини
+The edge of the roadway on that side, where its kerb starts	Край проїзної частини з цього боку, де починається бордюр
+Selected corner	Вибрана вершина
+Where the selected corner stands across	Там, де впоперек стоїть вибрана вершина
+Way	Напрямок
+A bike painted on it	Намальований велосипед
+Cars drive on it too	По ній їздять і машини
+A car path along the track as well, the way the trams run	Ще й шлях для машин уздовж колії, в той самий бік, що й трамваї
+Put it in	Вставити
+Put the lane into the cross-section (Ctrl+Z takes it back)	Вставити смугу в переріз (Ctrl+Z скасовує)
+The spline's line	Лінія сплайна
+Left edge	Лівий край
+Right edge	Правий край
+Lane	Смуга
+From there, to the right of the road type's way; negative: left	Звідти, праворуч за напрямком типу дороги; менше нуля: ліворуч
+Free at each end	Відступ на кінцях
+Kept free at the start and the end of each road	Вільно на початку і в кінці кожної дороги
+Objects along its roads	Об'єкти вздовж її доріг
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Ряди об'єктів задаються типам доріг із теки контенту (зробленим тут або збереженим туди редактором сплайнів).
+car parks of a parking lane	парковки паркувальної смуги
+Use the object chosen in the catalogue for this row	Взяти для цього ряду об'єкт, вибраний у каталозі
+Take the row away (laying the rows on all roads again takes it off them)	Прибрати ряд (повторне укладання рядів на всі дороги зніме його з них)
+Across the road type:	Впоперек типу дороги:
+Add a row of	Додати ряд:
+A row of the object chosen in the catalogue, beside the right edge of the road type	Ряд об'єкта, вибраного в каталозі, біля правого краю типу дороги
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Виберіть об'єкт (дерево, ліхтар, стовпчик) у каталозі інструмента «Об'єкти», щоб додати його ряд.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Кладуться вздовж доріг цього типу, побудованих відтепер, з того боку, як у типу: у дзеркальної дороги - з іншого. При укладанні на всі дороги цього типу колишні ряди типу замінюються, а поставлені вручну залишаються.
+Lay on all roads of this type	Покласти на всі дороги цього типу
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Покласти ці ряди вздовж усіх доріг цього типу на мапі одним кроком: замість рядів цього типу на них
+Rebuild junctions of this type	Перебудувати перехрестя цього типу
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Після зміни типу дороги (ширини, смуг чи бордюрів): наново зробити перехрестя openMapper, у які входять його дороги, під нього теперішнього, одним кроком
+No junction of openMapper's has a road of this type	Жодне перехрестя openMapper не має дороги цього типу
+Traffic light conflicts	Конфлікти світлофорів
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Програма світлофора перехрестя пропускає потоки, що перетинаються, одночасно, залишає замало часу між зеленим одного потоку й того, що його перетинає, або ніколи не пропускає потік. Виділіть перехрестя й подивіться його план регулювання або відкрийте його в редакторі перехресть: часова діаграма покаже де.
+The crossing's plate needs a content folder to be written into	Для майданчика переходу потрібна тека контенту
+A crossing goes into a road, not a track or a path	Перехід ставиться на дорогу, а не на колію чи стежку
+Insert crossing	Вставити перехід
+Crossing put in: cars give way to people on it	Перехід вставлено: машини поступаються людям на ньому
+There is no room for a crossing here: too near the road's end or a junction	Тут немає місця для переходу: надто близько до кінця дороги або перехрестя
+{a} and {b} go at the same time, {s} s a cycle	{a} і {b} їдуть одночасно, {s} с за цикл
+{a} and {b} cross on one light	{a} і {b} перетинаються на одному світлофорі
+Only {s} s from {a} to {b} (at least {n} s)	Лише {s} с від {a} до {b} (потрібно щонайменше {n} с)
+{a} is never green	{a} ніколи не горить зеленим
+Two phases	Дві фази
+Two phases and a turning phase	Дві фази й фаза повороту
+Three phases (T junction)	Три фази (Т-подібне перехрестя)
+Crossing on request	Перехід за викликом
+Walk across road {}	Пішоходи через дорогу {}
+Main road, turning	Головна дорога, поворот
+Side roads	Другорядні дороги
+Pedestrians	Пішоходи
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Увімкніть і натисніть на дорогу: у неї вставляється короткий шматок тієї ж дороги із зеброю, опущеними бордюрами й стежкою впоперек, з'єднаною з тротуарами з обох боків. Машини поступаються людям на ньому. Одне скасування прибирає його; у його властивостях можна додати світлофор або прибрати перехід
+With lights on request	Зі світлофором за викликом
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Світлофор, що горить зеленим для транспорту, доки той, хто чекає біля переходу, не викличе, з головками для машин і для людей на обох бордюрах
+Signal plan	План регулювання
+proposed	запропоновано
+Green, stage	Зелений, фаза
+All red	Усім червоний
+Remove the plan	Прибрати план
+Take the crossing out	Прибрати перехід
+The piece goes and the road is joined across the gap again	Шматок прибирається, і дорога знову з'єднується через розрив
+They cross	Перетинаються
+They merge	Зливаються
+The turn gives way	Поворот поступається
+No conflicts: no two crossing streams are green at once	Конфліктів немає: жодні два потоки, що перетинаються, не мають зеленого одночасно
+Conflicts	Конфлікти
+A road with tracks gets no turning lane or island here	Дорозі з рейками тут не робиться смуга повороту чи острівець
+Only a road with traffic both ways gets a turning lane	Смуга повороту робиться лише на дорозі з рухом в обидва боки
+The road's lanes each way do not lie side by side	Смуги дороги в різні боки не лежать поруч
+This road has no raised median to end as an island	У цієї дороги немає піднятої розділової смуги, яка могла б закінчитися острівцем
+The road is too short before the junction for the turning lane	Дорога перед перехрестям закоротка для смуги повороту
+Right-turn lanes	Смуги для правого повороту
+Left-turn lanes	Смуги для лівого повороту
+How long the road takes to widen for the lane	На якій довжині дорога розширюється під смугу
+Storage	Накопичувач
+How long the lane runs at its full width, for the cars waiting to turn	Скільки смуга йде на повну ширину, для машин, що чекають повороту
+Usual lengths	Звичайні довжини
+Median ends as an island	Розділова смуга закінчується острівцем
+The median stops short of the junction with a rounded, kerbed nose	Розділова смуга обривається перед перехрестям заокругленим носом з бордюром
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Дорога вкорочується на відгін і накопичувач, їхнє місце займає перехрестя: ширше, з розміткою смуги і стрілками за смугами через перехрестя
+Tool: Traffic rules	Інструмент: Правила руху
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Виберіть знак ліворуч і клацніть дорогу або в’їзд перехрестя, або перетягніть знак на неї; Shift+клац ставить на всю дорогу
+km/h	км/год
+Density	Щільність
+End of the speed limit	Кінець обмеження швидкості
+End of the overtaking ban	Кінець заборони обгону
+Density as the map's own	Щільність як у карти
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	ШІ їде смугами дороги для машин не швидше; автобус гравця показує обмеження
+The AI does not overtake on the road's lanes for cars	ШІ не обганяє на смугах дороги для машин
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Скільки трафіку ШІ отримують смуги, у скільки разів більше за звичайний для карти: 0 немає, 2 удвічі більше
+A click takes the rule off the road	Клац прибирає правило з дороги
+Speed	Швидкість
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Клацніть дорогу, щоб поставити обмеження на її смуги для машин, або перетягніть знак на неї
+Click a road to set how much AI traffic its lanes get	Клацніть дорогу, щоб задати, скільки трафіку ШІ отримують її смуги
+Main	Головна
+Auto	Авто
+Ban	Заборона
+Own speed	Своя швидкість
+ km/h	 км/год
+Own factor	Свій множник
+Put on	Ставити на
+This piece	Цей шматок
+Only the road piece clicked (between two of its points)	Лише клацнутий шматок дороги (між двома її точками)
+Every piece of the road of that type, up to its junctions	Усі шматки дороги цього типу до перехресть
+Shift+click or a double-click: the whole road	Shift+клац або подвійний клік: уся дорога
+In the view	На виді
+speed	швидкістю
+density	щільністю
+Signs on the lanes: speed limits and bans	Знаки на смугах: обмеження швидкості й заборони
+Beside the cursor: the rules of the road under it	Біля курсора: правила дороги під ним
+Rules by lane	Правила за смугами
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Виділіть дороги інструментом «Вибір» (Shift+клац додає ще), щоб поставити правило на одну їхню смугу, скопіювати правила смуги на інші або зберегти їх як пресет
+More for traffic	Ще для руху
+Rules of road types…	Правила типів доріг…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Обмеження швидкості, щільність і смуги для автобусів у типі дороги, для всіх доріг цього типу
+Traffic lights and their phases…	Світлофори та їхні фази…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Редактор перехресть: хто коли їде, конфлікти плану, пішохідні секції
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	З’єднання смуг через перехрестя, смуги повороту, знаки й світлофори перехрестя на замовлення
+The map's vehicles and how many of them drive, by the hour	Транспорт карти і скільки його їздить за годинами
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Серед іншого: смуги в нікуди, конфліктні світлофори, стоянки, якими гра не зможе користуватися
+no speed limit	без обмеження швидкості
+no overtaking	обгін заборонено
+priority	пріоритет
+trucks	вантажівки
+buses only	лише автобуси
+no cars	без легкових
+now	зараз
+set by hand	задано вручну
+from the main road	за головною дорогою
+No lanes for cars	Немає смуг для машин
+Click	Клац
+Quick actions	Швидкі дії
+Ticked: on the top bar	З позначкою: на верхній панелі
+Close this crossing	Закрити це перехрестя
+Save and close it	Зберегти й закрити
+Close it without saving	Закрити без збереження
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Завершити редагування цього об'єкта й повернутися до списку перехресть карти (якщо є зміни, спершу спитає)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Файли депо карти лежать не в її теці, а там, де гра теж їх знаходить: у теках автобусів або в HOFs контенту:
+Copy into the map to edit	Скопіювати в карту для редагування
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Копія потрапить у теку карти (і в HOFs контенту) під час збереження карти; власний файл автобуса не змінюється
+Signs of the roads' rules, a row on each piece	Знаки правил доріг, ряд на кожному шматку
+Crossing editor: traffic lights…	Редактор перехресть: світлофори…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Фази світлофорів перехрестя редагуються в редакторі перехресть, на сторінці «Світлофори»: який напрямок їде коли, конфлікти плану, сигнали для пішоходів. Спершу виберіть перехрестя або візьміть його зі списку там
+no arm of a junction made by openMapper here	тут немає в'їзду перехрестя, побудованого openMapper
+The arm under the cursor:	В'їзд під курсором:
+automatic, from the main road	автоматично, за головною дорогою
+Point at a junction's arm: the tile of what it has now gets a tick	Наведіть на в'їзд перехрестя: плитка того, що на ньому зараз, отримає позначку

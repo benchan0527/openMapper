@@ -5227,3 +5227,263 @@ Own:	Personale:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Il passo dell'angolo: a cosa si aggancia la direzione e di quanto ruota R (scegline uno o scrivi il tuo sotto l'elenco)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Il passo della griglia: quanto distano tra loro i punti a cui si agganciano oggetti e punti (scegline uno o scrivi il tuo sotto l'elenco)
 Type any value (or drag)	Scrivi qualsiasi valore (o trascina)
+Priority road	Strada con diritto di precedenza
+Give way	Dare precedenza
+No sign	Nessun cartello
+Overtaking ban	Divieto di sorpasso
+This road has no lanes for cars	Questa strada non ha corsie per le auto
+The road has that already	La strada ce l'ha già
+Road pieces changed:	Tratti di strada cambiati:
+The arm has that sign already	Questo ingresso ha già quel cartello
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Fai clic su una strada dove entra in un incrocio fatto da openMapper, o trascinaci sopra un cartello
+Traffic rules	Regole del traffico
+No overtaking	Sorpasso vietato
+Right of way	Precedenza
+Overtaking	Sorpasso
+Its traffic straight on and round the kerb goes first	Il suo traffico dritto e verso il marciapiede passa per primo
+Its traffic waits for the others	Il suo traffico aspetta gli altri
+No rule: who comes first goes first	Nessuna regola: chi arriva prima passa prima
+As the junction's main road gives it: the road through goes first, the others give way	Come la dà la strada principale dell'incrocio: la strada che lo attraversa passa per prima, le altre danno precedenza
+Junctions made before have no right of way written until they are made again	Gli incroci fatti prima non hanno la precedenza scritta finché non vengono rifatti
+A click bans overtaking on the road's lanes for cars	Un clic vieta il sorpasso sulle corsie per le auto della strada
+Eraser: a click takes the rule away	Gomma: un clic toglie la regola
+The whole road (or Shift + click, double-click)	Tutta la strada (o Maiusc + clic, doppio clic)
+Lanes coloured by	Corsie colorate per
+Traffic density	Densità del traffico
+whole road	tutta la strada
+No trucks	Niente camion
+Traffic rules of a road type	Regole del traffico di un tipo di strada
+Traffic rules for it	Regole del traffico per esso
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Le regole del traffico si danno ai tipi di strada della cartella dei contenuti (fatti qui o salvati lì dall'editor di spline). Le strade dei tipi dell'installazione mantengono le regole impostate su ogni strada.
+Every lane	Ogni corsia
+Not set	Non impostato
+As every lane	Come ogni corsia
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Messe sulle strade di questo tipo costruite da ora in poi (disegnate, copiate, tagliate, importate), su ogni corsia secondo il numero del suo percorso: una strada specchiata le ha sulle stesse corsie. Le regole che una strada ha già, messe a mano o mantenute dalla strada da cui è stata tagliata, restano.
+Apply to all roads of this type	Applica a tutte le strade di questo tipo
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Metti queste regole su ogni strada di questo tipo sulla mappa, in un solo passo: al posto delle loro regole degli stessi tipi
+Traffic rules set on road pieces:	Regole del traffico messe su tratti di strada:
+Lanes through the junction	Corsie attraverso l'incrocio
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Fai clic su una corsia in entrata (un punto), poi su una in uscita (un anello) per collegarle o per togliere il percorso tra loro. Le corsie in entrata ricevono frecce dipinte corrispondenti.
+Automatic: each lane leads on as the junction matches them	Automatico: ogni corsia prosegue come l'incrocio le abbina
+Lanes coming in that lead nowhere:	Corsie in entrata che non portano da nessuna parte:
+Reset to automatic	Ripristina automatico
+Junction lanes leading nowhere	Corsie di incroci che non portano da nessuna parte
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Le corsie attraverso un incrocio di openMapper sono scelte a mano e una corsia in entrata non porta a nessuna corsia in uscita: il traffico su di essa si ferma all'incrocio. Seleziona l'incrocio e collega la corsia a una in uscita in «Corsie attraverso l'incrocio», o ripristina l'automatico.
+lane from the right	corsia da destra
+no lane beside it: the car stays put	nessuna corsia accanto: l'auto resta ferma
+in the lane	nella corsia
+on the wrong side of the lane	sul lato sbagliato della corsia
+from the lane	dalla corsia
+facing against the traffic	contromano
+to the lane	rispetto alla corsia
+at a lane's end	alla fine di una corsia
+beside a lane closed to cars	accanto a una corsia chiusa alle auto
+car park	parcheggio
+row of car parks	fila di parcheggi
+car parks stay empty	parcheggi restano vuoti
+not installed, in	non installata, in
+Car parks openOMSI's cars cannot use	Parcheggi che le auto di openOMSI non usano
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Le auto di openOMSI entrano in un posto e ne escono di nuovo solo se si trova da 1,2 a 4,2 m a destra della corsia più vicina (a sinistra con la guida a sinistra), è rivolto nel senso della corsia (entro 12°), si trova almeno 8 m dopo l'inizio della corsia e 4 m prima della fine, e la corsia è aperta alle auto. Ogni tratto di strada è una corsia a sé, quindi un posto alla giunzione di due tratti è alla fine di una corsia: spostalo di qualche metro. Un'auto nella corsia intralcia il traffico. Un posto senza corsia accanto tiene la sua auto per sempre, il che va bene in un parcheggio fuori dalla strada. «Correggi» gira un posto nel senso del traffico o lo porta al cordolo.
+Parking lists	Liste di parcheggio
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Un parcheggio prende un'auto dalla lista di parcheggio della mappa (parklist_p.txt, oppure parklist_p_n.txt per un parcheggio il cui primo testo è n). Senza la lista, o con una vuota, i parcheggi restano vuoti; un'auto della lista non installata viene saltata. Modifica la lista in Mappa > Traffico e IA, oppure «Correggi» copia la lista delle mappe di OMSI 2 (le auto installate).
+Parking list from OMSI 2's maps	Lista di parcheggio dalle mappe di OMSI 2
+Contour lines	Curve di livello
+Show contour lines	Mostra le curve di livello
+Spacing by the zoom	Distanza secondo lo zoom
+Colour by height	Colore per altezza
+ground	terreno
+Contour lines over the terrain (right-click: spacing)	Curve di livello sul terreno (clic destro: distanza)
+thick every	spesse ogni
+turning off	in deviata
+straight on	dritto
+switch	scambio
+New signal route	Nuovo itinerario di segnale
+Pick it in the view	Sceglilo nella vista
+Ends at	Termina
+the next signal	al segnale successivo
+the signal	al segnale
+the track piece	al tratto di binario
+Overlap	Sovrapposizione
+Track pieces past the target signal the route keeps clear too	Tratti di binario oltre il segnale di arrivo che l'itinerario tiene liberi anch'essi
+Ways over the rails (the one chosen in orange):	Percorsi sui binari (quello scelto in arancione):
+There may be more ways: pick a track piece to end at for another one.	Potrebbero esserci altri percorsi: scegli un tratto di binario dove finire per un altro.
+No rail runs beside the signal (within 6 m) in the way it faces.	Nessun binario passa accanto al segnale (entro 6 m) nel suo senso.
+The target has no rail beside it.	La destinazione non ha binari accanto.
+No way within 5 km.	Nessun percorso entro 5 km.
+No rail leads there from the signal in the way it faces.	Nessun binario porta lì dal segnale nel suo senso.
+Pick the signal in the view.	Scegli il segnale nella vista.
+Create route	Crea itinerario
+No track there: click on a rail	Lì non c'è binario: fai clic sulle rotaie
+Not a signal: click on one	Non è un segnale: fai clic su uno
+signal	segnale
+New route from a signal…	Nuovo itinerario da un segnale…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Scegli il segnale e da esso si cercano i percorsi sui binari fino al segnale successivo
+Make the junctions of a road type again	Rifare gli incroci di un tipo di strada
+Rows of objects of a road type	File di oggetti di un tipo di strada
+its rows of objects changed: lay them on all roads of this type in the Road types window	le sue file di oggetti sono cambiate: posale su tutte le strade di questo tipo nella finestra Tipi di strada
+no car park object in the catalogue for its parking lanes	nessun oggetto parcheggio nel catalogo per le sue corsie di sosta
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	incroci della mappa fatti con la sua vecchia forma (Tipi di strada: Rifai gli incroci di questo tipo):
+Bike lane	Corsia ciclabile
+Parking lane	Corsia di sosta
+Tram track	Binario del tram
+Asphalt grey	Grigio asfalto
+No line	Nessuna linea
+Solid line	Linea continua
+Lanes of a kind	Corsie di un tipo
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Un colore proprio, una bici dipinta ogni 25 m e una linea larga sul lato verso la carreggiata. Nessun percorso: le auto non ci vanno (OMSI non ha bici).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	L'asfalto della carreggiata e una linea sottile, nessun percorso. Le sue auto in sosta sono una fila di parcheggi che il tipo di strada posa lungo di essa quando si costruiscono le sue strade: salva la spline nella cartella dei contenuti, la finestra Tipi di strada tiene la fila.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Rotaie a gola nell'asfalto e un percorso ferroviario. Su una corsia per auto la condividono, ognuno con il proprio percorso; su una corsia propria possono passarci anche le auto.
+Car lane	Corsia per auto
+A lane of its own	Una corsia propria
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Posa il binario su una corsia per auto (auto e tram la condividono) o inserisci una corsia propria
+Goes in at	Inserita a
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Dove si inserisce di traverso, metri a destra della linea della spline: ciò che sta oltre si sposta della sua larghezza
+The lane lies right of that place	La corsia sta a destra di quel punto
+The lane lies left of that place	La corsia sta a sinistra di quel punto
+Roadway's edge	Bordo della carreggiata
+The edge of the roadway on that side, where its kerb starts	Il bordo della carreggiata da quel lato, dove inizia il cordolo
+Selected corner	Vertice selezionato
+Where the selected corner stands across	Dove si trova di traverso il vertice selezionato
+Way	Senso
+A bike painted on it	Una bici dipinta
+Cars drive on it too	Ci passano anche le auto
+A car path along the track as well, the way the trams run	Anche un percorso per auto lungo il binario, nel senso dei tram
+Put it in	Inserisci
+Put the lane into the cross-section (Ctrl+Z takes it back)	Inserisci la corsia nella sezione (Ctrl+Z la annulla)
+The spline's line	La linea della spline
+Left edge	Bordo sinistro
+Right edge	Bordo destro
+Lane	Corsia
+From there, to the right of the road type's way; negative: left	Da lì, a destra nel senso del tipo di strada; negativo: a sinistra
+Free at each end	Libero a ogni estremità
+Kept free at the start and the end of each road	Lasciato libero all'inizio e alla fine di ogni strada
+Objects along its roads	Oggetti lungo le sue strade
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Le file di oggetti si danno ai tipi di strada della cartella dei contenuti (fatti qui o salvati lì dall'editor di spline).
+car parks of a parking lane	parcheggi di una corsia di sosta
+Use the object chosen in the catalogue for this row	Usa per questa fila l'oggetto scelto nel catalogo
+Take the row away (laying the rows on all roads again takes it off them)	Togli la fila (riposare le file su tutte le strade la toglie da esse)
+Across the road type:	Di traverso al tipo di strada:
+Add a row of	Aggiungi una fila di
+A row of the object chosen in the catalogue, beside the right edge of the road type	Una fila dell'oggetto scelto nel catalogo, accanto al bordo destro del tipo di strada
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Scegli un oggetto (albero, lampione, paletto) nel catalogo dello strumento Oggetti per aggiungerne una fila.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Posate lungo le strade di questo tipo costruite da ora, su ogni lato come le ha il tipo: una strada specchiata le ha sull'altro lato. Posate su tutte le strade di questo tipo, le file posate prima dal tipo vengono sostituite e quelle messe a mano restano.
+Lay on all roads of this type	Posa su tutte le strade di questo tipo
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Posa queste file lungo tutte le strade di questo tipo sulla mappa, in un passo: al posto delle file di questo tipo presenti
+Rebuild junctions of this type	Rifai gli incroci di questo tipo
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Dopo aver cambiato il tipo di strada (larghezze, corsie o cordoli): rifai per il tipo attuale gli incroci di openMapper in cui entrano le sue strade, in un passo
+No junction of openMapper's has a road of this type	Nessun incrocio di openMapper ha una strada di questo tipo
+Traffic light conflicts	Conflitti semaforici
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Il programma semaforico di un incrocio lascia passare insieme flussi che si incrociano, lascia troppo poco tempo tra il verde di un flusso e quello di uno che lo incrocia, o non lascia mai passare un flusso. Seleziona l'incrocio e guarda il suo piano semaforico, o aprilo nell'editor degli incroci: la sua linea del tempo segna dove.
+The crossing's plate needs a content folder to be written into	La piastra dell'attraversamento ha bisogno di una cartella dei contenuti in cui essere scritta
+A crossing goes into a road, not a track or a path	Un attraversamento va su una strada, non su un binario o un sentiero
+Insert crossing	Inserisci attraversamento
+Crossing put in: cars give way to people on it	Attraversamento inserito: le auto danno la precedenza ai pedoni
+There is no room for a crossing here: too near the road's end or a junction	Qui non c'è spazio per un attraversamento: troppo vicino alla fine della strada o a un incrocio
+{a} and {b} go at the same time, {s} s a cycle	{a} e {b} passano insieme, {s} s per ciclo
+{a} and {b} cross on one light	{a} e {b} si incrociano con un solo semaforo
+Only {s} s from {a} to {b} (at least {n} s)	Solo {s} s da {a} a {b} (almeno {n} s)
+{a} is never green	{a} non è mai verde
+Two phases	Due fasi
+Two phases and a turning phase	Due fasi e una fase di svolta
+Three phases (T junction)	Tre fasi (incrocio a T)
+Crossing on request	Attraversamento a chiamata
+Walk across road {}	Pedoni attraverso la strada {}
+Main road, turning	Strada principale, svolta
+Side roads	Strade secondarie
+Pedestrians	Pedoni
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Spunta, poi premi su una strada: vi viene inserito un breve pezzo della stessa strada con strisce pedonali, cordoli ribassati e un sentiero di traverso collegato ai marciapiedi su entrambi i lati. Le auto danno la precedenza ai pedoni. Un annulla lo toglie; nelle sue proprietà può avere un semaforo o essere tolto di nuovo
+With lights on request	Con semaforo a chiamata
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Un semaforo che resta verde per i veicoli finché qualcuno in attesa all'attraversamento non chiama, con lanterne per le auto e per i pedoni su entrambi i cordoli
+Signal plan	Piano semaforico
+proposed	proposto
+Green, stage	Verde, fase
+All red	Tutto rosso
+Remove the plan	Togli il piano
+Take the crossing out	Togli l'attraversamento
+The piece goes and the road is joined across the gap again	Il pezzo sparisce e la strada viene ricollegata sopra il varco
+They cross	Si incrociano
+They merge	Confluiscono
+The turn gives way	La svolta dà la precedenza
+No conflicts: no two crossing streams are green at once	Nessun conflitto: nessuna coppia di flussi che si incrociano ha il verde insieme
+Conflicts	Conflitti
+A road with tracks gets no turning lane or island here	Una strada con binari non riceve qui corsia di svolta né isola
+Only a road with traffic both ways gets a turning lane	Solo una strada a doppio senso riceve una corsia di svolta
+The road's lanes each way do not lie side by side	Le corsie della strada nei due sensi non sono affiancate
+This road has no raised median to end as an island	Questa strada non ha uno spartitraffico rialzato che possa finire come isola
+The road is too short before the junction for the turning lane	La strada prima dell'incrocio è troppo corta per la corsia di svolta
+Right-turn lanes	Corsie di svolta a destra
+Left-turn lanes	Corsie di svolta a sinistra
+How long the road takes to widen for the lane	Su quale lunghezza la strada si allarga per la corsia
+Storage	Accumulo
+How long the lane runs at its full width, for the cars waiting to turn	Per quanto la corsia corre a piena larghezza, per le auto in attesa di svoltare
+Usual lengths	Lunghezze usuali
+Median ends as an island	Lo spartitraffico finisce come isola
+The median stops short of the junction with a rounded, kerbed nose	Lo spartitraffico si ferma prima dell'incrocio con una testata arrotondata e cordolata
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	La strada si accorcia dell'allargamento e dell'accumulo, e l'incrocio ne prende il posto: più largo, la corsia segnata, le frecce secondo le corsie attraverso l'incrocio
+Tool: Traffic rules	Strumento: Regole del traffico
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Scegli un cartello a sinistra, poi clicca una strada o un accesso di un incrocio, o trascinaci sopra il cartello; Maiusc+clic lo mette su tutta la strada
+km/h	km/h
+Density	Densità
+End of the speed limit	Fine del limite di velocità
+End of the overtaking ban	Fine del divieto di sorpasso
+Density as the map's own	Densità come quella della mappa
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	L'IA non va più veloce sulle corsie per auto della strada; il bus del giocatore mostra il limite
+The AI does not overtake on the road's lanes for cars	L'IA non sorpassa sulle corsie per auto della strada
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Quanto traffico IA ricevono le corsie, in multipli di quello della mappa: 0 nessuno, 2 il doppio
+A click takes the rule off the road	Un clic toglie la regola dalla strada
+Speed	Velocità
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Clicca una strada per mettere il limite sulle sue corsie per auto, o trascinaci sopra il cartello
+Click a road to set how much AI traffic its lanes get	Clicca una strada per impostare quanto traffico IA ricevono le sue corsie
+Main	Principale
+Auto	Auto
+Ban	Divieto
+Own speed	Velocità propria
+ km/h	 km/h
+Own factor	Fattore proprio
+Put on	Applica a
+This piece	Questo tratto
+Only the road piece clicked (between two of its points)	Solo il tratto di strada cliccato (tra due dei suoi punti)
+Every piece of the road of that type, up to its junctions	Ogni tratto della strada di quel tipo, fino ai suoi incroci
+Shift+click or a double-click: the whole road	Maiusc+clic o doppio clic: tutta la strada
+In the view	Nella vista
+speed	velocità
+density	densità
+Signs on the lanes: speed limits and bans	Cartelli sulle corsie: limiti di velocità e divieti
+Beside the cursor: the rules of the road under it	Accanto al cursore: le regole della strada sotto di esso
+Rules by lane	Regole per corsia
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Seleziona strade con lo strumento Selezione (Maiusc+clic ne aggiunge altre) per mettere una regola su una loro corsia, copiare le regole di una corsia sulle altre o tenerle come preimpostazione
+More for traffic	Altro per il traffico
+Rules of road types…	Regole dei tipi di strada…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Un limite di velocità, una densità e corsie per bus salvati in un tipo di strada, per ogni sua strada
+Traffic lights and their phases…	Semafori e loro fasi…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	L'editor degli incroci: chi passa quando, i conflitti di un piano, le lanterne pedonali
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Corsie collegate attraverso un incrocio, corsie di svolta, cartelli e semafori di un incrocio su misura
+The map's vehicles and how many of them drive, by the hour	I veicoli della mappa e quanti di essi circolano, per ora
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Tra l'altro: corsie che non portano da nessuna parte, semafori in conflitto, parcheggi che il gioco non può usare
+no speed limit	nessun limite di velocità
+no overtaking	divieto di sorpasso
+priority	priorità
+trucks	camion
+buses only	solo bus
+no cars	niente auto
+now	ora
+set by hand	impostato a mano
+from the main road	dalla strada principale
+No lanes for cars	Nessuna corsia per auto
+Click	Clic
+Quick actions	Azioni rapide
+Ticked: on the top bar	Spuntate: nella barra in alto
+Close this crossing	Chiudi questo incrocio
+Save and close it	Salva e chiudilo
+Close it without saving	Chiudilo senza salvare
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Smetti di modificare questo oggetto e torna all'elenco degli incroci della mappa (chiede prima se ci sono modifiche)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	I file di deposito della mappa non sono nella sua cartella ma dove il gioco li trova comunque, nelle cartelle degli autobus o negli HOFs del contenuto:
+Copy into the map to edit	Copia nella mappa per modificarlo
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Quando la mappa viene salvata ne va una copia nella sua cartella (e negli HOFs del contenuto); il file proprio dell'autobus non viene toccato
+Signs of the roads' rules, a row on each piece	Cartelli delle regole delle strade, una fila su ogni tratto
+Crossing editor: traffic lights…	Crossing editor: semafori…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Le fasi dei semafori di un incrocio si modificano nel Crossing editor, nella pagina Semafori: quale direzione passa e quando, i conflitti di un piano, le luci per i pedoni. Seleziona prima l'incrocio, o sceglilo dall'elenco lì
+no arm of a junction made by openMapper here	qui non c'è un ingresso di un incrocio fatto da openMapper
+The arm under the cursor:	L'ingresso sotto il cursore:
+automatic, from the main road	automatico, dalla strada principale
+Point at a junction's arm: the tile of what it has now gets a tick	Punta un ingresso di un incrocio: la casella di ciò che ha ora riceve una spunta

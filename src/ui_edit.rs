@@ -659,8 +659,9 @@ pub fn apply_ends(ed: &mut Editor, ctx: &egui::Context, k: TileKey, id: i64, e: 
     }
 }
 
-/// The rule kinds OMSI 2's editor offers for a path, with whether they take a value.
-pub(crate) const RULES: [(&str, bool); 6] = [("speedlimit", true), ("trafficdensity", true), ("priority", true), ("trucks", true), ("no_cars", false), ("bus", false)];
+/// The rule kinds of a path OMSI 2 reads, with whether they take a value (`overtaking_prohib`
+/// is a switch: Omsi.exe and openOMSI read no value from it).
+pub(crate) const RULES: [(&str, bool); 7] = [("speedlimit", true), ("trafficdensity", true), ("priority", true), ("trucks", true), ("no_cars", false), ("bus", false), ("overtaking_prohib", false)];
 
 pub(crate) fn rule_name(kind: &str) -> &'static str {
     match kind {
@@ -670,6 +671,7 @@ pub(crate) fn rule_name(kind: &str) -> &'static str {
         "trucks" => tr("Trucks (0: none)", "Грузовики (0: нет)"),
         "no_cars" => tr("No cars", "Без легковых"),
         "bus" => tr("Buses only", "Только автобусы"),
+        "overtaking_prohib" => tr("No overtaking", "Обгон запрещён"),
         _ => tr("Other", "Другое"),
     }
 }
@@ -1213,7 +1215,8 @@ pub fn road_entry(ctx: &egui::Context, ed: &mut Editor, view: egui::Rect, action
     });
 }
 
-/// The lights and crossings of one of openMapper's junctions (it is made again with them).
+/// The lights, crossings and lanes through of one of openMapper's junctions (it is made again
+/// with them).
 pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
     let Some(doc) = ed.doc.as_ref() else { return };
     let Some(o) = doc.object(k, id) else { return };
@@ -1237,7 +1240,8 @@ pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64)
         if check(ui, &mut new.lights, tr("Traffic lights", "Светофоры")).changed() {
             apply = true;
         }
-        if new.lights {
+        // (a plan of its own has its own times: see the assistant below)
+        if new.lights && new.plan.is_none() {
             if arms.len() < 3 {
                 ui.label(RichText::new(tr("Lights need three roads or more", "Светофорам нужно не меньше трёх дорог")).small().color(pal().text_dim));
             }
@@ -1274,6 +1278,9 @@ pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64)
                 apply = true;
             }
         }
+        crate::ui_turn_lane::section(ui, ed, id, &arms, &mut new, &mut apply);
+        crate::ui_lane_conn::section(ui, ed, k, id, &mut new, &mut apply);
+        crate::ui_signal_wizard::section(ui, ed, id, &arms, &mut new, &mut apply);
     });
     let rebuild = ui.button(icons::labelled(Icon::Junction, tr("Build it again", "Построить заново"))).on_hover_text(tr("Makes the plate, its kerbs and lanes again for the roads as they are now", "Заново строит площадку, бордюры и полосы под дороги, как они сейчас")).clicked();
     if (apply && new != opts) || rebuild {

@@ -836,29 +836,13 @@ impl Editor {
 
     pub fn select_chain(&mut self, k: TileKey, id: i64) {
         let Some(doc) = self.doc.as_ref() else { return };
-        // (every spline's tile and links read once: each link looked up across the whole map
-        // made a double click on a long road of a city take seconds)
-        let mut links: std::collections::HashMap<i64, (TileKey, i64, i64)> = std::collections::HashMap::new();
-        for (tk, t) in &doc.tiles {
-            for s in t.tile.splines.iter().filter(|s| !s.deleted) {
-                links.entry(s.id).or_insert((*tk, s.prev_id, s.next_id));
-            }
-        }
-        let mut v = vec![Sel::Spline(k, id)];
-        let mut seen = std::collections::HashSet::from([id]);
-        let mut todo = vec![id];
-        while let Some(cur) = todo.pop() {
-            let Some(&(_, prev, next)) = links.get(&cur) else { continue };
-            for n in [prev, next] {
-                if n != 0 && seen.len() < 5000 && seen.insert(n) {
-                    if let Some(&(nk, _, _)) = links.get(&n) {
-                        v.push(Sel::Spline(nk, n));
-                        todo.push(n);
-                    }
-                }
-            }
-        }
+        let v = road_chain(doc, k, id);
         self.set_selection(v);
+    }
+
+    /// The pieces of the whole road `id` is part of (see [`road_chain`]).
+    pub fn whole_road(&self, k: TileKey, id: i64) -> Vec<Sel> {
+        self.doc.as_ref().map(|d| road_chain(d, k, id)).unwrap_or_default()
     }
 
     /// A point put into an AI path where it is nearest to `p`: the spline is cut there, so
@@ -1136,4 +1120,32 @@ impl Editor {
         self.set_selection(v);
     }
 
+}
+
+/// The whole road a piece is part of: every piece linked on from it, both ways (the double
+/// click's selection, the traffic rules' whole road).
+fn road_chain(doc: &Document, k: TileKey, id: i64) -> Vec<Sel> {
+    // (every spline's tile and links read once: each link looked up across the whole map
+    // made a double click on a long road of a city take seconds)
+    let mut links: std::collections::HashMap<i64, (TileKey, i64, i64)> = std::collections::HashMap::new();
+    for (tk, t) in &doc.tiles {
+        for s in t.tile.splines.iter().filter(|s| !s.deleted) {
+            links.entry(s.id).or_insert((*tk, s.prev_id, s.next_id));
+        }
+    }
+    let mut v = vec![Sel::Spline(k, id)];
+    let mut seen = std::collections::HashSet::from([id]);
+    let mut todo = vec![id];
+    while let Some(cur) = todo.pop() {
+        let Some(&(_, prev, next)) = links.get(&cur) else { continue };
+        for n in [prev, next] {
+            if n != 0 && seen.len() < 5000 && seen.insert(n) {
+                if let Some(&(nk, _, _)) = links.get(&n) {
+                    v.push(Sel::Spline(nk, n));
+                    todo.push(n);
+                }
+            }
+        }
+    }
+    v
 }

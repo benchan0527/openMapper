@@ -5227,3 +5227,263 @@ Own:	Өзіңіздікі:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Бұрыш қадамы: бағыт неге байланады және R қаншаға бұрады (біреуін таңдаңыз немесе тізім астына өзіңіздікін жазыңыз)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Тор қадамы: нысандар мен нүктелер байланатын орындардың бір-бірінен қашықтығы (біреуін таңдаңыз немесе тізім астына өзіңіздікін жазыңыз)
 Type any value (or drag)	Кез келген мәнді жазыңыз (немесе сүйреңіз)
+Priority road	Басты жол
+Give way	Жол беріңіз
+No sign	Белгісіз
+Overtaking ban	Басып озуға тыйым
+This road has no lanes for cars	Бұл жолда көліктерге арналған жолақ жоқ
+The road has that already	Жолда бұл бар
+Road pieces changed:	Өзгерген жол бөліктері:
+The arm has that sign already	Бұл кіреберісте бұл белгі бар
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Жолды openMapper салған қиылысқа кіретін жерінен басыңыз немесе оған белгіні сүйреп апарыңыз
+Traffic rules	Жол қозғалысы ережелері
+No overtaking	Басып озуға болмайды
+Right of way	Жүру басымдығы
+Overtaking	Басып озу
+Its traffic straight on and round the kerb goes first	Оның тура және жиек жаққа жүретін қозғалысы бірінші өтеді
+Its traffic waits for the others	Оның қозғалысы басқаларды күтеді
+No rule: who comes first goes first	Ереже жоқ: кім бірінші келсе, сол өтеді
+As the junction's main road gives it: the road through goes first, the others give way	Қиылыстың басты жолы бергендей: өтпелі жол бірінші өтеді, қалғандары жол береді
+Junctions made before have no right of way written until they are made again	Бұрын салынған қиылыстарда қайта салынғанша жүру басымдығы жазылмаған
+A click bans overtaking on the road's lanes for cars	Басу жолдың көліктерге арналған жолақтарында басып озуға тыйым салады
+Eraser: a click takes the rule away	Өшіргіш: басу ережені алып тастайды
+The whole road (or Shift + click, double-click)	Бүкіл жол (немесе Shift + басу, қос басу)
+Lanes coloured by	Жолақтардың түсі бойынша
+Traffic density	Қозғалыс тығыздығы
+whole road	бүкіл жол
+No trucks	Жүк көліктерісіз
+Traffic rules of a road type	Жол түрінің жол қозғалысы ережелері
+Traffic rules for it	Ол үшін жол қозғалысы ережелері
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Жол қозғалысы ережелері мазмұн қалтасындағы жол түрлеріне беріледі (осында жасалған немесе сплайн редакторымен сонда сақталған). Орнату түрлерінің жолдары әр жолда қойылған ережелерін сақтайды.
+Every lane	Барлық жолақ
+Not set	Берілмеген
+As every lane	Барлық жолақтағыдай
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Осы сәттен бастап салынған осы түрдегі жолдарға қойылады (сызылған, көшірілген, кесілген, импортталған), әр жолаққа оның жолының нөмірі бойынша: айналы жолда — сол жолақтарға. Жолда бұрыннан бар ережелер, қолмен қойылған немесе ол кесіп алынған жолдан қалған, сақталады.
+Apply to all roads of this type	Осы түрдегі барлық жолдарға қолдану
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Осы ережелерді картадағы осы түрдегі әр жолға бір қадаммен қою: олардың сол түрдегі ережелерінің орнына
+Traffic rules set on road pieces:	Жол қозғалысы ережелері қойылған жол бөліктері:
+Lanes through the junction	Қиылыс арқылы өтетін жолақтар
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Кіретін жолақты (нүкте), содан кейін шығатын жолақты (сақина) басып, оларды жалғаңыз немесе арасындағы жолды алып тастаңыз. Кіретін жолақтарға сәйкес бағыт көрсеткілері салынады.
+Automatic: each lane leads on as the junction matches them	Автоматты: әр жолақ қиылыс сәйкестендіргендей жалғасады
+Lanes coming in that lead nowhere:	Еш жаққа апармайтын кіретін жолақтар:
+Reset to automatic	Автоматтыға қайтару
+Junction lanes leading nowhere	Еш жаққа апармайтын қиылыс жолақтары
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper қиылысы арқылы өтетін жолақтар қолмен таңдалған, және кіретін жолақ ешбір шығатын жолаққа апармайды: ондағы қозғалыс қиылыста тоқтап қалады. Қиылысты таңдап, «Қиылыс арқылы өтетін жолақтар» бөлімінде жолақты шығатын жолақпен жалғаңыз немесе оларды автоматтыға қайтарыңыз.
+lane from the right	оң жақтан жолақ
+no lane beside it: the car stays put	қасында жолақ жоқ: көлік орнында тұрады
+in the lane	жолақта
+on the wrong side of the lane	жолақтың қате жағында
+from the lane	жолақтан
+facing against the traffic	қозғалысқа қарсы
+to the lane	жолаққа қарай
+at a lane's end	жолақтың соңында
+beside a lane closed to cars	көліктерге жабық жолақтың қасында
+car park	тұрақ
+row of car parks	тұрақтар қатары
+car parks stay empty	тұрақ бос қалады
+not installed, in	орнатылмаған, мұнда:
+Car parks openOMSI's cars cannot use	openOMSI көліктері пайдаланбайтын тұрақтар
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	openOMSI көліктері орынға кіріп, қайта шығады, тек ол ең жақын жолақтың оң жағынан 1,2–4,2 м жерде болса (сол жақты қозғалыста сол жағынан), жолақ бағытына қараса (12° дейін), жолақтың басынан кемінде 8 м кейін және соңынан 4 м бұрын тұрса, ал жолақ көліктерге ашық болса. Жолдың әр бөлігі — жеке жолақ, сондықтан екі бөліктің түйіскен жеріндегі орын жолақтың соңында тұрады: оны бірнеше метрге жылжытыңыз. Жолақтағы көлік қозғалысқа кедергі. Қасында жолақ жоқ орын көлігін мәңгі ұстайды, бұл көшеден шеттегі тұрақ үшін қалыпты. «Түзету» орынды қозғалыс бағытына бұрады немесе жиекке қояды.
+Parking lists	Тұрақ тізімдері
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Тұрақ көлікті картаның тұрақ тізімінен алады (parklist_p.txt немесе бірінші жолы n болатын тұрақ үшін parklist_p_n.txt). Тізім болмаса немесе бос болса, тұрақтар бос қалады; тізімдегі орнатылмаған көлік өткізіледі. Тізімді Карта > Трафик және ЖИ ішінде өзгертіңіз немесе «Түзету» OMSI 2 карталарының тізімін көшіреді (орнатылған көліктер).
+Parking list from OMSI 2's maps	OMSI 2 карталарынан тұрақ тізімі
+Contour lines	Горизонтальдар
+Show contour lines	Горизонтальдарды көрсету
+Spacing by the zoom	Масштабқа қарай қадам
+Colour by height	Биіктікке қарай түс
+ground	жер
+Contour lines over the terrain (right-click: spacing)	Бедер үстіндегі горизонтальдар (оң шерту: қадам)
+thick every	жуандары әр
+turning off	тармаққа
+straight on	тура
+switch	бұрмалағыш
+New signal route	Жаңа сигнал маршруты
+Pick it in the view	Көріністе таңдау
+Ends at	Аяқталады
+the next signal	келесі сигналда
+the signal	сигналда
+the track piece	жол бөлігінде
+Overlap	Қабаттасу
+Track pieces past the target signal the route keeps clear too	Мақсатты сигналдан кейінгі, маршрут та бос ұстайтын жол бөліктері
+Ways over the rails (the one chosen in orange):	Рельстер бойынша жолдар (таңдалғаны қызғылт сары):
+There may be more ways: pick a track piece to end at for another one.	Жолдар көбірек болуы мүмкін: басқасы үшін аяқталатын жол бөлігін таңдаңыз.
+No rail runs beside the signal (within 6 m) in the way it faces.	Сигналдың қасында (6 м дейін) оның бағытында рельс жоқ.
+The target has no rail beside it.	Мақсаттың қасында рельс жоқ.
+No way within 5 km.	5 км ішінде жол жоқ.
+No rail leads there from the signal in the way it faces.	Сигналдан оның бағытында ол жерге рельс апармайды.
+Pick the signal in the view.	Сигналды көріністе таңдаңыз.
+Create route	Маршрут жасау
+No track there: click on a rail	Онда жол жоқ: рельстерді шертіңіз
+Not a signal: click on one	Бұл сигнал емес: сигналды шертіңіз
+signal	сигнал
+New route from a signal…	Сигналдан жаңа маршрут…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Сигналды таңдаңыз, одан рельстер бойынша келесі сигналға дейінгі жолдар ізделеді
+Make the junctions of a road type again	Жол түрінің қиылыстарын қайта салу
+Rows of objects of a road type	Жол түрінің нысан қатарлары
+its rows of objects changed: lay them on all roads of this type in the Road types window	оның нысан қатарлары өзгерді: оларды «Жол түрлері» терезесінде осы түрдің барлық жолдарына төсеңіз
+no car park object in the catalogue for its parking lanes	оның тұрақ жолақтары үшін каталогта тұрақ нысаны жоқ
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	картадағы оның ескі пішіні бойынша жасалған қиылыстар (Жол түрлері: Осы түрдің қиылыстарын қайта салу):
+Bike lane	Велосипед жолағы
+Parking lane	Тұрақ жолағы
+Tram track	Трамвай жолы
+Asphalt grey	Асфальт сұры
+No line	Сызықсыз
+Solid line	Тұтас сызық
+Lanes of a kind	Ерекше жолақтар
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Өз түсі, әр 25 м сайын салынған велосипед және жүру бөлігі жағында кең сызық. Жол жоқ: көліктер оған кірмейді (OMSI-де велосипед жоқ).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Жүру бөлігінің асфальты және жіңішке сызық, жол жоқ. Тұрған көліктері - жол түрі өз жолдары салынғанда оның бойына төсейтін тұрақтар қатары: сплайнды контент қалтасына сақтаңыз, «Жол түрлері» терезесі осы қатарды сақтайды.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Асфальтқа салынған ойықты рельстер және рельс жолы. Көлік жолағында екеуі оны бөліседі, әрқайсысының өз жолы бар; өз жолағында оның үстімен көліктер де жүре алады.
+Car lane	Көлік жолағы
+A lane of its own	Өз жолағы
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Жолды көлік жолағына төсеу (көліктер мен трамвайлар бөліседі) немесе өз жолағын қою
+Goes in at	Қою орны
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Көлденеңінен қай жерге қойылады, сплайн сызығынан оңға қарай метр: одан әрідегінің бәрі оның енімен сыртқа жылжиды
+The lane lies right of that place	Жолақ сол жерден оңға жатады
+The lane lies left of that place	Жолақ сол жерден солға жатады
+Roadway's edge	Жүру бөлігінің жиегі
+The edge of the roadway on that side, where its kerb starts	Сол жақтағы жүру бөлігінің жиегі, жиектас басталатын жер
+Selected corner	Таңдалған төбе
+Where the selected corner stands across	Таңдалған төбе көлденеңінен тұрған жер
+Way	Бағыт
+A bike painted on it	Салынған велосипед
+Cars drive on it too	Оның үстімен көліктер де жүреді
+A car path along the track as well, the way the trams run	Жол бойымен трамвайлар жүретін бағытта көлік жолы да
+Put it in	Қою
+Put the lane into the cross-section (Ctrl+Z takes it back)	Жолақты көлденең қимаға қою (Ctrl+Z болдырмайды)
+The spline's line	Сплайн сызығы
+Left edge	Сол жиек
+Right edge	Оң жиек
+Lane	Жолақ
+From there, to the right of the road type's way; negative: left	Сол жерден, жол түрінің бағыты бойынша оңға; теріс: солға
+Free at each end	Әр шетте бос
+Kept free at the start and the end of each road	Әр жолдың басы мен соңында бос қалдырылады
+Objects along its roads	Оның жолдарының бойындағы нысандар
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Нысан қатарлары контент қалтасының жол түрлеріне беріледі (осында жасалған немесе сплайн редакторы сонда сақтаған).
+car parks of a parking lane	тұрақ жолағының тұрақтары
+Use the object chosen in the catalogue for this row	Осы қатар үшін каталогта таңдалған нысанды алу
+Take the row away (laying the rows on all roads again takes it off them)	Қатарды алып тастау (қатарларды барлық жолдарға қайта төсеу оны олардан алады)
+Across the road type:	Жол түрінің көлденеңінен:
+Add a row of	Қатар қосу:
+A row of the object chosen in the catalogue, beside the right edge of the road type	Каталогта таңдалған нысанның қатары, жол түрінің оң жиегінің жанында
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Қатарын қосу үшін «Нысандар» құралының каталогында нысанды (ағаш, шам, бағаншық) таңдаңыз.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Бұдан былай салынатын осы түрдегі жолдардың бойына, түрдегідей әр жағына төселеді: айналы жолда басқа жағында болады. Осы түрдің барлық жолдарына төселгенде, түрдің бұрын төсеген қатарлары ауыстырылады, қолмен қойылғандары қалады.
+Lay on all roads of this type	Осы түрдің барлық жолдарына төсеу
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Осы қатарларды картадағы осы түрдің барлық жолдарының бойына бір қадаммен төсеу: ондағы осы түрдің қатарларының орнына
+Rebuild junctions of this type	Осы түрдің қиылыстарын қайта салу
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Жол түрі өзгергеннен кейін (ендері, жолақтары не жиектастары): оның жолдары кіретін openMapper қиылыстарын түрдің қазіргі күйіне бір қадаммен қайта жасау
+No junction of openMapper's has a road of this type	openMapper-дің бірде-бір қиылысында осы түрдің жолы жоқ
+Traffic light conflicts	Бағдаршам қақтығыстары
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Қиылыстың бағдаршам бағдарламасы қиылысатын ағындарды бір мезгілде өткізеді, бір ағынның жасылы мен оны қиятын ағынның жасылы арасында тым аз уақыт қалдырады немесе ағынды ешқашан өткізбейді. Қиылысты таңдап, оның реттеу жоспарын қараңыз немесе оны қиылыс редакторында ашыңыз: уақыт диаграммасы қай жерде екенін белгілейді.
+The crossing's plate needs a content folder to be written into	Өткел алаңына мазмұн қалтасы керек
+A crossing goes into a road, not a track or a path	Өткел жолға қойылады, рельс жолына немесе соқпаққа емес
+Insert crossing	Өткел қою
+Crossing put in: cars give way to people on it	Өткел қойылды: көліктер ондағы адамдарға жол береді
+There is no room for a crossing here: too near the road's end or a junction	Мұнда өткелге орын жоқ: жолдың соңына немесе қиылысқа тым жақын
+{a} and {b} go at the same time, {s} s a cycle	{a} мен {b} бір мезгілде жүреді, циклде {s} с
+{a} and {b} cross on one light	{a} мен {b} бір бағдаршамда қиылысады
+Only {s} s from {a} to {b} (at least {n} s)	{a} мен {b} арасында тек {s} с (кемінде {n} с керек)
+{a} is never green	{a} ешқашан жасыл болмайды
+Two phases	Екі фаза
+Two phases and a turning phase	Екі фаза және бұрылыс фазасы
+Three phases (T junction)	Үш фаза (Т-тәрізді қиылыс)
+Crossing on request	Шақыру бойынша өткел
+Walk across road {}	{} жолы арқылы жаяулар
+Main road, turning	Негізгі жол, бұрылыс
+Side roads	Қосалқы жолдар
+Pedestrians	Жаяу жүргіншілер
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Белгілеп, жолды басыңыз: оған сол жолдың зебрасы, түсірілген жиектастары және екі жақтағы жаяу жүргінші жолдарына қосылған көлденең соқпағы бар қысқа бөлігі қойылады. Көліктер ондағы адамдарға жол береді. Бір болдырмау оны алып тастайды; оның қасиеттерінде бағдаршам қосуға немесе өткелді алып тастауға болады
+With lights on request	Шақыру бойынша бағдаршаммен
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Өткел жанында күтетін адам шақырғанша көлікке жасыл жанатын бағдаршам, екі жиектаста да көліктер мен адамдарға арналған басы бар
+Signal plan	Реттеу жоспары
+proposed	ұсынылған
+Green, stage	Жасыл, фаза
+All red	Бәріне қызыл
+Remove the plan	Жоспарды алып тастау
+Take the crossing out	Өткелді алып тастау
+The piece goes and the road is joined across the gap again	Бөлік алынып, жол үзіліс арқылы қайта қосылады
+They cross	Қиылысады
+They merge	Қосылады
+The turn gives way	Бұрылыс жол береді
+No conflicts: no two crossing streams are green at once	Қақтығыс жоқ: қиылысатын екі ағын бір мезгілде жасыл болмайды
+Conflicts	Қақтығыстар
+A road with tracks gets no turning lane or island here	Рельсі бар жолға мұнда бұрылу жолағы не аралшық жасалмайды
+Only a road with traffic both ways gets a turning lane	Бұрылу жолағы тек екі бағытта қозғалысы бар жолға жасалады
+The road's lanes each way do not lie side by side	Жолдың екі бағыттағы жолақтары қатар жатпайды
+This road has no raised median to end as an island	Бұл жолда аралшықпен аяқталатын биік бөлгіш жолақ жоқ
+The road is too short before the junction for the turning lane	Қиылыс алдындағы жол бұрылу жолағы үшін тым қысқа
+Right-turn lanes	Оңға бұрылу жолақтары
+Left-turn lanes	Солға бұрылу жолақтары
+How long the road takes to widen for the lane	Жол жолақ үшін қандай ұзындықта кеңейеді
+Storage	Жинақтағыш
+How long the lane runs at its full width, for the cars waiting to turn	Бұрылуды күткен көліктер үшін жолақ толық енімен қанша жүреді
+Usual lengths	Әдеттегі ұзындықтар
+Median ends as an island	Бөлгіш жолақ аралшықпен аяқталады
+The median stops short of the junction with a rounded, kerbed nose	Бөлгіш жолақ қиылыс алдында жиегі бар дөңгеленген тұмсықпен бітеді
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Жол кеңею мен жинақтағыштың ұзындығына қысқарады, олардың орнын қиылыс алады: кеңірек, жолағы белгіленген, бағыттамалары қиылыс арқылы өтетін жолақтарға сай
+Tool: Traffic rules	Құрал: Жол қозғалысы ережелері
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Сол жақтан белгіні таңдап, жолды немесе қиылыстың кіреберісін басыңыз, не белгіні оған сүйреңіз; Shift+басу бүкіл жолға қояды
+km/h	км/сағ
+Density	Тығыздық
+End of the speed limit	Жылдамдық шектеуінің соңы
+End of the overtaking ban	Басып озуға тыйымның соңы
+Density as the map's own	Тығыздық картадағыдай
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	ЖИ жолдың көлік жолақтарымен одан жылдам жүрмейді; ойыншының автобусы шектеуді көрсетеді
+The AI does not overtake on the road's lanes for cars	ЖИ жолдың көлік жолақтарында басып озбайды
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Жолақтар ЖИ трафигін қанша алады, картаның өзіндікінен неше есе: 0 жоқ, 2 екі есе көп
+A click takes the rule off the road	Басу ережені жолдан алып тастайды
+Speed	Жылдамдық
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Шектеуді көлік жолақтарына қою үшін жолды басыңыз немесе белгіні оған сүйреңіз
+Click a road to set how much AI traffic its lanes get	Жолақтары ЖИ трафигін қанша алатынын беру үшін жолды басыңыз
+Main	Басты
+Auto	Авто
+Ban	Тыйым
+Own speed	Өз жылдамдығы
+ km/h	 км/сағ
+Own factor	Өз көбейткіші
+Put on	Қайда қою
+This piece	Осы бөлік
+Only the road piece clicked (between two of its points)	Тек басылған жол бөлігі (оның екі нүктесі арасында)
+Every piece of the road of that type, up to its junctions	Осы түрдегі жолдың барлық бөліктері, қиылыстарына дейін
+Shift+click or a double-click: the whole road	Shift+басу немесе екі рет басу: бүкіл жол
+In the view	Көріністе
+speed	жылдамдық
+density	тығыздық
+Signs on the lanes: speed limits and bans	Жолақтардағы белгілер: жылдамдық шектеулері мен тыйымдар
+Beside the cursor: the rules of the road under it	Курсор жанында: астындағы жолдың ережелері
+Rules by lane	Жолақтар бойынша ережелер
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Жолдарды «Таңдау» құралымен белгілеңіз (Shift+басу тағы қосады): олардың бір жолағына ереже қою, жолақ ережелерін басқаларына көшіру немесе оларды пресет ретінде сақтау үшін
+More for traffic	Қозғалыс үшін тағы
+Rules of road types…	Жол түрлерінің ережелері…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Жол түрінде сақталатын жылдамдық шектеуі, тығыздық және автобус жолақтары, оның барлық жолдары үшін
+Traffic lights and their phases…	Бағдаршамдар және олардың фазалары…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Қиылыс редакторы: кім қашан жүреді, жоспардың қақтығыстары, жаяу жүргіншілер секциялары
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Қиылыс арқылы жалғанған жолақтар, бұрылыс жолақтары, қиылыстың өлшеміне сай белгілері мен бағдаршамдары
+The map's vehicles and how many of them drive, by the hour	Картаның көліктері және сағат бойынша олардың қаншасы жүретіні
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Басқалармен қатар: еш жаққа апармайтын жолақтар, қақтығысатын бағдаршамдар, ойын пайдалана алмайтын тұрақтар
+no speed limit	жылдамдық шектеусіз
+no overtaking	басып озуға тыйым
+priority	басымдық
+trucks	жүк көліктері
+buses only	тек автобустар
+no cars	жеңіл көліксіз
+now	қазір
+set by hand	қолмен қойылған
+from the main road	басты жол бойынша
+No lanes for cars	Көлік жолақтары жоқ
+Click	Басу
+Quick actions	Жылдам әрекеттер
+Ticked: on the top bar	Белгіленгені: жоғарғы панельде
+Close this crossing	Бұл қиылысты жабу
+Save and close it	Сақтап, жабу
+Close it without saving	Сақтамай жабу
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Бұл нысанды өңдеуді аяқтап, картаның қиылыстар тізіміне оралу (өзгерістер болса, алдымен сұрайды)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Картаның депо файлдары оның қалтасында емес, ойын оларды да табатын жерде: автобустардың қалталарында немесе контенттің HOFs ішінде:
+Copy into the map to edit	Өңдеу үшін картаға көшіру
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Карта сақталғанда оның көшірмесі карта қалтасына (және контенттің HOFs-ына) түседі; автобустың өз файлы өзгермейді
+Signs of the roads' rules, a row on each piece	Жол ережелерінің белгілері, әр бөлікте бір қатар
+Crossing editor: traffic lights…	Қиылыс редакторы: бағдаршамдар…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Қиылыс бағдаршамдарының фазалары қиылыс редакторында, «Бағдаршамдар» бетінде өңделеді: қай бағыт қашан жүреді, жоспардың қақтығыстары, жаяу жүргіншілер шамдары. Алдымен қиылысты таңдаңыз немесе оны сондағы тізімнен алыңыз
+no arm of a junction made by openMapper here	мұнда openMapper салған қиылыстың кіреберісі жоқ
+The arm under the cursor:	Курсор астындағы кіреберіс:
+automatic, from the main road	автоматты түрде, басты жол бойынша
+Point at a junction's arm: the tile of what it has now gets a tick	Қиылыс кіреберісіне апарыңыз: ондағы қазіргі белгінің тақтасы белгіленеді

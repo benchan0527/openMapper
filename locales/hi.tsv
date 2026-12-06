@@ -5227,3 +5227,263 @@ Own:	अपना:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	कोण का कदम: दिशा किस पर चिपकती है और R कितना घुमाता है (एक चुनें, या सूची के नीचे अपना लिखें)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	ग्रिड का कदम: जिन जगहों पर वस्तुएँ और बिंदु चिपकते हैं वे एक-दूसरे से कितनी दूर हैं (एक चुनें, या सूची के नीचे अपना लिखें)
 Type any value (or drag)	कोई भी मान लिखें (या खींचें)
+Priority road	प्राथमिकता वाली सड़क
+Give way	रास्ता दें
+No sign	कोई चिह्न नहीं
+Overtaking ban	ओवरटेक पर रोक
+This road has no lanes for cars	इस सड़क में कारों के लिए कोई लेन नहीं है
+The road has that already	सड़क पर यह पहले से है
+Road pieces changed:	बदले गए सड़क टुकड़े:
+The arm has that sign already	इस प्रवेश पर यह चिह्न पहले से है
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	सड़क पर वहाँ क्लिक करें जहाँ वह openMapper के बनाए जंक्शन में आती है, या उस पर कोई चिह्न खींचें
+Traffic rules	यातायात नियम
+No overtaking	ओवरटेक मना है
+Right of way	रास्ते का अधिकार
+Overtaking	ओवरटेक
+Its traffic straight on and round the kerb goes first	इसका सीधा और फ़ुटपाथ की ओर मुड़ने वाला ट्रैफ़िक पहले जाता है
+Its traffic waits for the others	इसका ट्रैफ़िक दूसरों का इंतज़ार करता है
+No rule: who comes first goes first	कोई नियम नहीं: जो पहले आए, वह पहले जाए
+As the junction's main road gives it: the road through goes first, the others give way	जैसा जंक्शन की मुख्य सड़क देती है: आर-पार जाने वाली सड़क पहले जाती है, बाकी रास्ता देती हैं
+Junctions made before have no right of way written until they are made again	पहले बने जंक्शनों में दोबारा बनाए जाने तक रास्ते का अधिकार लिखा नहीं होता
+A click bans overtaking on the road's lanes for cars	एक क्लिक सड़क की कार लेनों पर ओवरटेक रोक देता है
+Eraser: a click takes the rule away	इरेज़र: एक क्लिक नियम हटा देता है
+The whole road (or Shift + click, double-click)	पूरी सड़क (या Shift + क्लिक, डबल-क्लिक)
+Lanes coloured by	लेनों का रंग इसके अनुसार
+Traffic density	ट्रैफ़िक घनत्व
+whole road	पूरी सड़क
+No trucks	ट्रक नहीं
+Traffic rules of a road type	सड़क प्रकार के यातायात नियम
+Traffic rules for it	इसके लिए यातायात नियम
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	यातायात नियम सामग्री फ़ोल्डर के सड़क प्रकारों को दिए जाते हैं (यहाँ बनाए गए, या स्प्लाइन संपादक द्वारा वहाँ सहेजे गए)। इंस्टॉलेशन के प्रकारों की सड़कें हर सड़क पर लगाए गए नियम रखती हैं।
+Every lane	हर लेन
+Not set	तय नहीं
+As every lane	हर लेन की तरह
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	अब से बनी इस प्रकार की सड़कों पर लगाए जाते हैं (खींची, कॉपी की, काटी, आयात की गई), हर लेन पर उसके पथ की संख्या के अनुसार: दर्पण सड़क पर वे उन्हीं लेनों पर होते हैं। किसी सड़क के पहले से मौजूद नियम, हाथ से लगाए गए या उस सड़क से रखे गए जिससे वह काटी गई, बने रहते हैं।
+Apply to all roads of this type	इस प्रकार की सभी सड़कों पर लागू करें
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	ये नियम मानचित्र पर इस प्रकार की हर सड़क पर एक चरण में लगाएँ: उनके उन्हीं प्रकारों के नियमों के स्थान पर
+Traffic rules set on road pieces:	सड़क के टुकड़ों पर लगाए गए यातायात नियम:
+Lanes through the junction	जंक्शन से होकर लेन
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	आने वाली लेन (बिंदु) पर क्लिक करें, फिर जाने वाली लेन (छल्ला) पर, ताकि उन्हें जोड़ें या उनके बीच का रास्ता हटा दें। आने वाली लेनों पर उसी के अनुसार तीर रंगे जाते हैं।
+Automatic: each lane leads on as the junction matches them	स्वचालित: हर लेन वैसे ही आगे जाती है जैसे जंक्शन उन्हें मिलाता है
+Lanes coming in that lead nowhere:	आने वाली लेनें जो कहीं नहीं जातीं:
+Reset to automatic	स्वचालित पर लौटाएँ
+Junction lanes leading nowhere	जंक्शनों की लेनें जो कहीं नहीं जातीं
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper के एक जंक्शन से होकर लेनें हाथ से चुनी गई हैं, और एक आने वाली लेन किसी जाने वाली लेन तक नहीं जाती: उस पर ट्रैफ़िक जंक्शन पर रुक जाता है। जंक्शन चुनें और «जंक्शन से होकर लेन» में लेन को किसी जाने वाली लेन से जोड़ें, या उन्हें स्वचालित पर लौटाएँ।
+lane from the right	दाईं ओर से लेन
+no lane beside it: the car stays put	बगल में कोई लेन नहीं: कार अपनी जगह खड़ी रहती है
+in the lane	लेन में
+on the wrong side of the lane	लेन की गलत तरफ़
+from the lane	लेन से
+facing against the traffic	ट्रैफ़िक की उल्टी दिशा में
+to the lane	लेन के हिसाब से
+at a lane's end	लेन के सिरे पर
+beside a lane closed to cars	कारों के लिए बंद लेन के बगल में
+car park	पार्किंग
+row of car parks	पार्किंग की पंक्ति
+car parks stay empty	पार्किंग खाली रहती हैं
+not installed, in	इंस्टॉल नहीं, यहाँ:
+Car parks openOMSI's cars cannot use	पार्किंग जिन्हें openOMSI की कारें इस्तेमाल नहीं करतीं
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	openOMSI की कारें किसी जगह में तभी पार्क होती हैं और फिर निकलती हैं जब वह सबसे नज़दीकी लेन के दाईं ओर 1.2 से 4.2 m पर हो (बाएँ चलने वाले ट्रैफ़िक में बाईं ओर), लेन की दिशा में मुँह किए हो (12° तक), लेन के शुरू से कम से कम 8 m बाद और अंत से 4 m पहले हो, और लेन कारों के लिए खुली हो। सड़क का हर टुकड़ा अपनी अलग लेन है, इसलिए दो टुकड़ों के जोड़ के पास की जगह लेन के सिरे पर होती है: उसे कुछ मीटर खिसकाएँ। लेन में खड़ी कार ट्रैफ़िक का रास्ता रोकती है। जिस जगह के बगल में लेन नहीं, वह अपनी कार हमेशा रखती है, जो सड़क से हटकर बनी पार्किंग में ठीक है। "ठीक करें" जगह को ट्रैफ़िक की दिशा में घुमाता है या कर्ब पर ले जाता है।
+Parking lists	पार्किंग सूचियाँ
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	पार्किंग नक्शे की पार्किंग सूची से कार लेती है (parklist_p.txt, या उस पार्किंग के लिए parklist_p_n.txt जिसकी पहली स्ट्रिंग n है)। सूची न हो या खाली हो तो पार्किंग खाली रहती हैं; सूची की जो कार इंस्टॉल नहीं है, वह छोड़ दी जाती है। सूची नक्शा > ट्रैफ़िक और AI में बदलें, या "ठीक करें" OMSI 2 के अपने नक्शों की सूची (इंस्टॉल की गई कारें) कॉपी करता है।
+Parking list from OMSI 2's maps	OMSI 2 के नक्शों से पार्किंग सूची
+Contour lines	समोच्च रेखाएँ
+Show contour lines	समोच्च रेखाएँ दिखाएँ
+Spacing by the zoom	ज़ूम के हिसाब से अंतर
+Colour by height	ऊँचाई के हिसाब से रंग
+ground	ज़मीन
+Contour lines over the terrain (right-click: spacing)	भूभाग पर समोच्च रेखाएँ (राइट-क्लिक: अंतर)
+thick every	मोटी हर
+turning off	मुड़ते हुए
+straight on	सीधे
+switch	स्विच
+New signal route	नया सिग्नल रूट
+Pick it in the view	व्यू में चुनें
+Ends at	खत्म होता है
+the next signal	अगले सिग्नल पर
+the signal	सिग्नल पर
+the track piece	ट्रैक के टुकड़े पर
+Overlap	ओवरलैप
+Track pieces past the target signal the route keeps clear too	लक्ष्य सिग्नल के आगे के ट्रैक के टुकड़े जिन्हें रूट भी खाली रखता है
+Ways over the rails (the one chosen in orange):	रेल पर रास्ते (चुना हुआ नारंगी में):
+There may be more ways: pick a track piece to end at for another one.	और रास्ते हो सकते हैं: दूसरे के लिए खत्म होने का ट्रैक का टुकड़ा चुनें।
+No rail runs beside the signal (within 6 m) in the way it faces.	सिग्नल के बगल में (6 m तक) उसकी दिशा में कोई रेल नहीं चलती।
+The target has no rail beside it.	लक्ष्य के बगल में कोई रेल नहीं है।
+No way within 5 km.	5 km के भीतर कोई रास्ता नहीं।
+No rail leads there from the signal in the way it faces.	सिग्नल से उसकी दिशा में वहाँ कोई रेल नहीं जाती।
+Pick the signal in the view.	व्यू में सिग्नल चुनें।
+Create route	रूट बनाएँ
+No track there: click on a rail	वहाँ ट्रैक नहीं है: किसी रेल पर क्लिक करें
+Not a signal: click on one	सिग्नल नहीं है: किसी सिग्नल पर क्लिक करें
+signal	सिग्नल
+New route from a signal…	किसी सिग्नल से नया रूट…
+Pick the signal, and the rails are searched from it for the ways to the next signal	सिग्नल चुनें, और उससे रेल पर अगले सिग्नल तक के रास्ते खोजे जाते हैं
+Make the junctions of a road type again	सड़क प्रकार के चौराहे फिर से बनाएँ
+Rows of objects of a road type	सड़क प्रकार की वस्तुओं की पंक्तियाँ
+its rows of objects changed: lay them on all roads of this type in the Road types window	इसकी वस्तुओं की पंक्तियाँ बदल गईं: सड़क प्रकार विंडो में इन्हें इस प्रकार की सभी सड़कों पर बिछाएँ
+no car park object in the catalogue for its parking lanes	इसकी पार्किंग लेनों के लिए कैटलॉग में कोई पार्किंग वस्तु नहीं
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	नक्शे पर इसके पुराने आकार से बने चौराहे (सड़क प्रकार: इस प्रकार के चौराहे फिर से बनाएँ):
+Bike lane	साइकिल लेन
+Parking lane	पार्किंग लेन
+Tram track	ट्राम पटरी
+Asphalt grey	डामर धूसर
+No line	कोई रेखा नहीं
+Solid line	ठोस रेखा
+Lanes of a kind	विशेष लेनें
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	अपना रंग, हर 25 मी पर बनी साइकिल और सड़क की ओर एक चौड़ी रेखा। कोई पथ नहीं: कारें इस पर नहीं आतीं (OMSI में साइकिलें नहीं हैं)।
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	सड़क का डामर और एक पतली रेखा, कोई पथ नहीं। इसकी खड़ी कारें पार्किंग स्थानों की एक पंक्ति हैं जिसे सड़क प्रकार अपनी सड़कें बनते समय इसके साथ बिछाता है: स्प्लाइन को कंटेंट फ़ोल्डर में सहेजें, सड़क प्रकार विंडो उस पंक्ति को रखती है।
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	डामर में धँसी खाँचेदार रेलें और एक रेल पथ। कार लेन पर दोनों इसे साझा करते हैं, हर एक का अपना पथ; अपनी लेन पर कारें भी इस पर चल सकती हैं।
+Car lane	कार लेन
+A lane of its own	अपनी लेन
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	पटरी को कार लेन पर बिछाएँ (कारें और ट्राम साझा करती हैं) या अपनी लेन डालें
+Goes in at	यहाँ डालें
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	आड़े में कहाँ डाली जाए, स्प्लाइन की रेखा से दाईं ओर मीटर: उससे आगे का सब इसकी चौड़ाई जितना बाहर खिसकता है
+The lane lies right of that place	लेन उस जगह के दाईं ओर है
+The lane lies left of that place	लेन उस जगह के बाईं ओर है
+Roadway's edge	सड़क का किनारा
+The edge of the roadway on that side, where its kerb starts	उस ओर सड़क का किनारा, जहाँ कर्ब शुरू होता है
+Selected corner	चुना गया कोना
+Where the selected corner stands across	जहाँ चुना गया कोना आड़े में खड़ा है
+Way	दिशा
+A bike painted on it	बनी हुई साइकिल
+Cars drive on it too	इस पर कारें भी चलती हैं
+A car path along the track as well, the way the trams run	पटरी के साथ एक कार पथ भी, ट्रामों की दिशा में
+Put it in	डालें
+Put the lane into the cross-section (Ctrl+Z takes it back)	लेन को अनुप्रस्थ काट में डालें (Ctrl+Z वापस लेता है)
+The spline's line	स्प्लाइन की रेखा
+Left edge	बायाँ किनारा
+Right edge	दायाँ किनारा
+Lane	लेन
+From there, to the right of the road type's way; negative: left	वहाँ से, सड़क प्रकार की दिशा में दाईं ओर; ऋणात्मक: बाईं ओर
+Free at each end	हर सिरे पर खाली
+Kept free at the start and the end of each road	हर सड़क के आरंभ और अंत में खाली छोड़ा गया
+Objects along its roads	इसकी सड़कों के साथ वस्तुएँ
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	वस्तुओं की पंक्तियाँ कंटेंट फ़ोल्डर के सड़क प्रकारों को दी जाती हैं (यहाँ बने, या स्प्लाइन संपादक द्वारा वहाँ सहेजे गए)।
+car parks of a parking lane	पार्किंग लेन के पार्किंग स्थान
+Use the object chosen in the catalogue for this row	इस पंक्ति के लिए कैटलॉग में चुनी गई वस्तु लें
+Take the row away (laying the rows on all roads again takes it off them)	पंक्ति हटाएँ (सभी सड़कों पर पंक्तियाँ फिर से बिछाने से यह उनसे हट जाएगी)
+Across the road type:	सड़क प्रकार के आड़े में:
+Add a row of	पंक्ति जोड़ें:
+A row of the object chosen in the catalogue, beside the right edge of the road type	कैटलॉग में चुनी गई वस्तु की पंक्ति, सड़क प्रकार के दाएँ किनारे के पास
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	पंक्ति जोड़ने के लिए वस्तुएँ उपकरण के कैटलॉग में कोई वस्तु (पेड़, लैंप, खंभा) चुनें।
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	अब से बनने वाली इस प्रकार की सड़कों के साथ, प्रकार के अनुसार हर ओर बिछाई जाती हैं: दर्पण की गई सड़क पर ये दूसरी ओर होती हैं। इस प्रकार की सभी सड़कों पर बिछाने पर प्रकार द्वारा पहले बिछाई गई पंक्तियाँ बदल दी जाती हैं और हाथ से रखी गई बनी रहती हैं।
+Lay on all roads of this type	इस प्रकार की सभी सड़कों पर बिछाएँ
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	नक्शे पर इस प्रकार की हर सड़क के साथ ये पंक्तियाँ एक चरण में बिछाएँ: वहाँ इस प्रकार की पंक्तियों की जगह
+Rebuild junctions of this type	इस प्रकार के चौराहे फिर से बनाएँ
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	सड़क प्रकार बदलने के बाद (चौड़ाई, लेन या कर्ब): जिन openMapper चौराहों में इसकी सड़कें आती हैं, उन्हें अभी के प्रकार के लिए एक चरण में फिर से बनाएँ
+No junction of openMapper's has a road of this type	openMapper के किसी चौराहे में इस प्रकार की सड़क नहीं है
+Traffic light conflicts	ट्रैफ़िक लाइट टकराव
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	किसी जंक्शन का लाइट प्रोग्राम एक-दूसरे को काटने वाली धाराओं को एक साथ जाने देता है, एक धारा की हरी और उसे काटने वाली धारा की हरी के बीच बहुत कम समय छोड़ता है, या किसी धारा को कभी जाने नहीं देता। जंक्शन चुनें और उसकी सिग्नल योजना देखें, या क्रॉसिंग को क्रॉसिंग संपादक में खोलें: उसकी समय-रेखा जगह दिखाती है।
+The crossing's plate needs a content folder to be written into	क्रॉसिंग की प्लेट को लिखने के लिए एक कंटेंट फ़ोल्डर चाहिए
+A crossing goes into a road, not a track or a path	क्रॉसिंग सड़क पर लगती है, पटरी या पगडंडी पर नहीं
+Insert crossing	क्रॉसिंग डालें
+Crossing put in: cars give way to people on it	क्रॉसिंग डाल दी: कारें उस पर लोगों को रास्ता देती हैं
+There is no room for a crossing here: too near the road's end or a junction	यहाँ क्रॉसिंग की जगह नहीं है: सड़क के सिरे या जंक्शन के बहुत पास
+{a} and {b} go at the same time, {s} s a cycle	{a} और {b} एक साथ जाते हैं, हर चक्र में {s} से.
+{a} and {b} cross on one light	{a} और {b} एक ही लाइट पर एक-दूसरे को काटते हैं
+Only {s} s from {a} to {b} (at least {n} s)	{a} से {b} तक केवल {s} से. (कम से कम {n} से.)
+{a} is never green	{a} कभी हरा नहीं होता
+Two phases	दो चरण
+Two phases and a turning phase	दो चरण और एक मोड़ चरण
+Three phases (T junction)	तीन चरण (T जंक्शन)
+Crossing on request	माँगने पर क्रॉसिंग
+Walk across road {}	सड़क {} के पार पैदल यात्री
+Main road, turning	मुख्य सड़क, मोड़
+Side roads	सहायक सड़कें
+Pedestrians	पैदल यात्री
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	चिह्नित करें, फिर किसी सड़क पर दबाएँ: वहाँ उसी सड़क का एक छोटा टुकड़ा डाला जाता है, ज़ेब्रा पट्टियों, नीचे किए गए किनारों और आर-पार पगडंडी के साथ जो दोनों ओर के पैदल पथ से जुड़ी है। कारें उस पर लोगों को रास्ता देती हैं। एक पूर्ववत उसे हटा देता है; उसके गुणों में उसे लाइटें दी जा सकती हैं या फिर हटाया जा सकता है
+With lights on request	माँगने पर चलने वाली लाइट के साथ
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	लाइटें जो वाहनों के लिए तब तक हरी रहती हैं जब तक क्रॉसिंग पर प्रतीक्षा कर रहा कोई माँग न करे, कारों के लिए और दोनों किनारों पर लोगों के लिए हेड के साथ
+Signal plan	सिग्नल योजना
+proposed	सुझाई गई
+Green, stage	हरा, चरण
+All red	सब लाल
+Remove the plan	योजना हटाएँ
+Take the crossing out	क्रॉसिंग हटाएँ
+The piece goes and the road is joined across the gap again	टुकड़ा हट जाता है और सड़क खाली जगह के पार फिर से जुड़ जाती है
+They cross	वे एक-दूसरे को काटते हैं
+They merge	वे मिल जाते हैं
+The turn gives way	मोड़ रास्ता देता है
+No conflicts: no two crossing streams are green at once	कोई टकराव नहीं: एक-दूसरे को काटने वाली कोई दो धाराएँ एक साथ हरी नहीं होतीं
+Conflicts	टकराव
+A road with tracks gets no turning lane or island here	पटरियों वाली सड़क को यहाँ मोड़ लेन या आइलैंड नहीं मिलता
+Only a road with traffic both ways gets a turning lane	मोड़ लेन केवल दोनों दिशाओं के यातायात वाली सड़क को मिलती है
+The road's lanes each way do not lie side by side	सड़क की दोनों दिशाओं की लेनें अगल-बगल नहीं हैं
+This road has no raised median to end as an island	इस सड़क पर कोई उठा हुआ डिवाइडर नहीं है जो आइलैंड बनकर खत्म हो
+The road is too short before the junction for the turning lane	जंक्शन से पहले सड़क मोड़ लेन के लिए बहुत छोटी है
+Right-turn lanes	दाएँ मोड़ की लेनें
+Left-turn lanes	बाएँ मोड़ की लेनें
+How long the road takes to widen for the lane	लेन के लिए सड़क कितनी लंबाई में चौड़ी होती है
+Storage	प्रतीक्षा खंड
+How long the lane runs at its full width, for the cars waiting to turn	लेन पूरी चौड़ाई में कितनी लंबी चलती है, मुड़ने की प्रतीक्षा करती गाड़ियों के लिए
+Usual lengths	सामान्य लंबाइयाँ
+Median ends as an island	डिवाइडर आइलैंड बनकर खत्म होता है
+The median stops short of the junction with a rounded, kerbed nose	डिवाइडर जंक्शन से पहले गोल, कर्ब वाले सिरे के साथ रुक जाता है
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	सड़क टेपर और प्रतीक्षा खंड जितनी छोटी हो जाती है और उसकी जगह जंक्शन ले लेता है: चौड़ा, लेन चिह्नित, तीर जंक्शन से होकर लेनों के अनुसार
+Tool: Traffic rules	टूल: यातायात नियम
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	बाईं ओर से एक संकेत चुनें, फिर किसी सड़क या जंक्शन के आर्म पर क्लिक करें, या संकेत को उस पर खींचें; Shift+क्लिक इसे पूरी सड़क पर लगाता है
+km/h	km/h
+Density	घनत्व
+End of the speed limit	गति सीमा का अंत
+End of the overtaking ban	ओवरटेक निषेध का अंत
+Density as the map's own	घनत्व नक्शे जैसा
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI सड़क की कार लेनों पर इससे तेज़ नहीं चलता; खिलाड़ी की बस सीमा दिखाती है
+The AI does not overtake on the road's lanes for cars	AI सड़क की कार लेनों पर ओवरटेक नहीं करता
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	लेनों को कितना AI ट्रैफ़िक मिलता है, नक्शे के अपने ट्रैफ़िक के गुणज में: 0 कोई नहीं, 2 दोगुना
+A click takes the rule off the road	एक क्लिक नियम को सड़क से हटा देता है
+Speed	गति
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	सड़क की कार लेनों पर सीमा लगाने के लिए उस पर क्लिक करें, या संकेत को उस पर खींचें
+Click a road to set how much AI traffic its lanes get	सड़क की लेनों को कितना AI ट्रैफ़िक मिले, यह तय करने के लिए उस पर क्लिक करें
+Main	मुख्य
+Auto	ऑटो
+Ban	निषेध
+Own speed	अपनी गति
+ km/h	 km/h
+Own factor	अपना गुणक
+Put on	कहाँ लगाएँ
+This piece	यह टुकड़ा
+Only the road piece clicked (between two of its points)	केवल क्लिक किया गया सड़क का टुकड़ा (उसके दो बिंदुओं के बीच)
+Every piece of the road of that type, up to its junctions	उस प्रकार की सड़क का हर टुकड़ा, उसके जंक्शनों तक
+Shift+click or a double-click: the whole road	Shift+क्लिक या डबल-क्लिक: पूरी सड़क
+In the view	दृश्य में
+speed	गति
+density	घनत्व
+Signs on the lanes: speed limits and bans	लेनों पर संकेत: गति सीमाएँ और निषेध
+Beside the cursor: the rules of the road under it	कर्सर के पास: उसके नीचे की सड़क के नियम
+Rules by lane	लेन के अनुसार नियम
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	चयन टूल से सड़कें चुनें (Shift+क्लिक और जोड़ता है) ताकि उनकी किसी एक लेन पर नियम लगा सकें, किसी लेन के नियम दूसरी लेनों पर कॉपी कर सकें या उन्हें प्रीसेट के रूप में रख सकें
+More for traffic	ट्रैफ़िक के लिए और
+Rules of road types…	सड़क प्रकारों के नियम…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	सड़क प्रकार में रखी गति सीमा, घनत्व और बसों के लिए लेनें, उस प्रकार की हर सड़क के लिए
+Traffic lights and their phases…	ट्रैफ़िक लाइटें और उनके फ़ेज़…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	क्रॉसिंग संपादक: कौन कब चलता है, किसी योजना के टकराव, पैदल यात्रियों की बत्तियाँ
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	जंक्शन के पार जुड़ी लेनें, मोड़ लेनें, जंक्शन के संकेत और लाइटें नाप से बनाई हुई
+The map's vehicles and how many of them drive, by the hour	नक्शे के वाहन और घंटे के हिसाब से उनमें से कितने चलते हैं
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	अन्य बातों के साथ: कहीं न जाने वाली लेनें, टकराती लाइटें, पार्किंग जिन्हें गेम इस्तेमाल नहीं कर सकता
+no speed limit	कोई गति सीमा नहीं
+no overtaking	ओवरटेक निषिद्ध
+priority	प्राथमिकता
+trucks	ट्रक
+buses only	केवल बसें
+no cars	कारें नहीं
+now	अभी
+set by hand	हाथ से तय
+from the main road	मुख्य सड़क से
+No lanes for cars	कारों के लिए कोई लेन नहीं
+Click	क्लिक
+Quick actions	त्वरित क्रियाएँ
+Ticked: on the top bar	चिह्नित: ऊपरी बार पर
+Close this crossing	यह चौराहा बंद करें
+Save and close it	सहेजें और बंद करें
+Close it without saving	बिना सहेजे बंद करें
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	इस वस्तु का संपादन बंद करें और मानचित्र के चौराहों की सूची पर लौटें (बदलाव हों तो पहले पूछा जाता है)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	मानचित्र की डिपो फ़ाइलें उसके फ़ोल्डर में नहीं हैं बल्कि वहाँ हैं जहाँ गेम भी उन्हें ढूँढ लेता है, बसों के फ़ोल्डरों में या सामग्री के HOFs में:
+Copy into the map to edit	संपादन के लिए मानचित्र में कॉपी करें
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	मानचित्र सहेजने पर इसकी एक प्रति मानचित्र के फ़ोल्डर (और सामग्री के HOFs) में जाती है; बस की अपनी फ़ाइल को छुआ नहीं जाता
+Signs of the roads' rules, a row on each piece	सड़कों के नियमों के चिह्न, हर टुकड़े पर एक पंक्ति
+Crossing editor: traffic lights…	Crossing editor: ट्रैफ़िक लाइटें…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	किसी चौराहे की बत्तियों के चरण Crossing editor में, उसके ट्रैफ़िक लाइटें पृष्ठ पर संपादित होते हैं: कौन-सी दिशा कब चलती है, योजना के टकराव, पैदल यात्रियों की बत्तियाँ। पहले चौराहा चुनें, या वहाँ की सूची से उसे लें
+no arm of a junction made by openMapper here	यहाँ openMapper से बने किसी जंक्शन की भुजा नहीं है
+The arm under the cursor:	कर्सर के नीचे की भुजा:
+automatic, from the main road	स्वचालित, मुख्य सड़क के अनुसार
+Point at a junction's arm: the tile of what it has now gets a tick	किसी चौराहे की भुजा पर ले जाएँ: उस पर अभी जो है उसकी टाइल पर सही का निशान लगेगा

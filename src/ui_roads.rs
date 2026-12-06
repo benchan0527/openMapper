@@ -2,7 +2,8 @@
 //! shown large (in 3D with its textures, across, its width, lanes and textures), opened in
 //! the spline editor to be changed or a new one started there, and how its junctions are
 //! made (per road type: the piece offered first, corners, lights, zebra crossings; kept in
-//! `openMapper\road_styles.json` of the content folder).
+//! `openMapper\road_styles.json` of the content folder), and the traffic rules and rows of
+//! objects its roads are built with.
 //!
 //! Road types made with the road maker of earlier versions are ordinary `.sli` files in
 //! `Splines\openMapper`: they are listed, built with and edited as any other spline.
@@ -96,6 +97,12 @@ impl RoadTypes {
                     self.picker.look.show(ui, &rel, 320.0);
                     ui.add_space(8.0);
                     self.junctions(ui, ed, shelf.lib, roots, &rel, actions);
+                    if let Some(e) = crate::ui_road_rules::section(ui, ed, shelf.lib, &roots.content, &rel) {
+                        self.error = Some(e);
+                    }
+                    if let Some(e) = crate::ui_road_type_rows::section(ui, ed, shelf.lib, roots, &rel) {
+                        self.error = Some(e);
+                    }
                     if let Some(e) = &self.error {
                         ui.colored_label(pal().error, e);
                     }

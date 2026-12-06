@@ -221,6 +221,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 check(ui, &mut ed.show_technical, icons::labelled(icon, tr("What the game does not show", "То, чего не видно в игре")));
                 check(ui, &mut ed.show_lanes, icons::labelled(Icon::Route, tr("AI lanes", "Полосы ИИ")));
                 check(ui, &mut ed.show_names, icons::labelled(Icon::Label, tr("Names of stops and start points", "Названия остановок и точек старта")));
+                crate::ui_contours::view_menu(ui, &mut ed.contours);
                 ui.menu_button(icons::labelled(Icon::Layers, tr("Show", "Показывать")), |ui| {
                     // (what is hidden cannot be clicked either: handy in a dense town)
                     for (i, name, icon) in [(0, tr("Trees", "Деревья"), Icon::Tree), (1, tr("Objects", "Объекты"), Icon::Building), (2, tr("Roads and splines", "Дороги и сплайны"), Icon::Road)] {
@@ -389,6 +390,26 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Texture, tr("PBR maps for a picture…", "PBR-карты для картинки…"), "", true) {
                     actions.push(Action::PbrMaker);
                 }
+                ui.separator();
+                // (this menu's commands put on the top bar or taken off it, a tick for each)
+                ui.menu_button(icons::labelled(Icon::Tune, tr("Quick actions", "Быстрые действия")), |ui| {
+                    ui.label(RichText::new(tr("Ticked: on the top bar", "С галочкой: на верхней панели")).small().color(pal().text_dim));
+                    for c in crate::ui_palette::catalogue().iter().filter(|c| c.cat == crate::ui_palette::Cat::Tools) {
+                        let mut on = st.quick.contains(c.id);
+                        if check(ui, &mut on, icons::labelled(c.icon, &super::quick_bar::short_name(c))).changed() {
+                            if on {
+                                st.quick.add(c.id, None);
+                            } else {
+                                st.quick.remove_command(c.id);
+                            }
+                        }
+                    }
+                    ui.separator();
+                    if menu_item(ui, Icon::Tune, tr("Customize the bar…", "Настроить панель…"), "", true) {
+                        st.quick_edit.open = true;
+                        ui.close();
+                    }
+                });
             });
             ui.menu_button(tr("Map", "Карта"), |ui| {
                 if menu_item(ui, Icon::Tune, tr("Map settings…", "Настройки карты…"), "", true) {
@@ -509,6 +530,7 @@ pub(super) fn tool_cmd(t: Tool) -> crate::controls::Cmd {
         Tool::Logic => Cmd::ToolLogic,
         Tool::Terrain => Cmd::ToolTerrain,
         Tool::Paint => Cmd::ToolPaint,
+        Tool::Traffic => Cmd::ToolTraffic,
         Tool::Tiles => Cmd::ToolTiles,
     }
 }
@@ -611,6 +633,7 @@ pub(super) fn status_bar(root: &mut egui::Ui, help_line: Option<String>, st: &mu
                     let_time_run(st, !st.time_flows);
                 }
                 ui.separator();
+                crate::ui_contours::status(ui, ed, status.cursor);
                 if show_gpu {
                     ui.label(RichText::new(&status.gpu).small().color(pal().text_dim));
                     ui.separator();

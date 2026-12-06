@@ -5227,3 +5227,263 @@ Own:	Propi:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	El pas d'angle: a què s'ajusta la direcció i quant gira R (trieu-ne un o escriviu el vostre sota la llista)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	El pas de la quadrícula: a quina distància entre si són els llocs on s'ajusten objectes i punts (trieu-ne un o escriviu el vostre sota la llista)
 Type any value (or drag)	Escriviu qualsevol valor (o arrossegueu)
+Priority road	Via preferent
+Give way	Cediu el pas
+No sign	Sense senyal
+Overtaking ban	Prohibit avançar
+This road has no lanes for cars	Aquesta carretera no té carrils per a cotxes
+The road has that already	La carretera ja ho té
+Road pieces changed:	Trams de carretera canviats:
+The arm has that sign already	Aquest accés ja té aquest senyal
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Feu clic en una carretera on entra en un creuament fet per openMapper, o arrossegueu-hi un senyal
+Traffic rules	Normes de trànsit
+No overtaking	Avançament prohibit
+Right of way	Preferència de pas
+Overtaking	Avançament
+Its traffic straight on and round the kerb goes first	El seu trànsit recte i cap a la vorera passa primer
+Its traffic waits for the others	El seu trànsit espera els altres
+No rule: who comes first goes first	Sense norma: qui arriba primer passa primer
+As the junction's main road gives it: the road through goes first, the others give way	Com ho dona la via principal del creuament: la carretera que el travessa passa primer, les altres cedeixen el pas
+Junctions made before have no right of way written until they are made again	Els creuaments fets abans no tenen la preferència escrita fins que es tornin a fer
+A click bans overtaking on the road's lanes for cars	Un clic prohibeix avançar als carrils per a cotxes de la carretera
+Eraser: a click takes the rule away	Goma d'esborrar: un clic treu la norma
+The whole road (or Shift + click, double-click)	Tota la carretera (o Maj + clic, doble clic)
+Lanes coloured by	Carrils acolorits per
+Traffic density	Densitat del trànsit
+whole road	tota la carretera
+No trucks	Sense camions
+Traffic rules of a road type	Normes de trànsit d'un tipus de carretera
+Traffic rules for it	Normes de trànsit per a ell
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Les normes de trànsit es donen als tipus de carretera de la carpeta de contingut (fets aquí o desats allà amb l'editor de splines). Les carreteres dels tipus de la instal·lació mantenen les normes posades a cada carretera.
+Every lane	Tots els carrils
+Not set	No definit
+As every lane	Com tots els carrils
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Es posen a les carreteres d'aquest tipus construïdes a partir d'ara (dibuixades, copiades, tallades, importades), a cada carril pel número del seu camí: una carretera emmirallada les té als mateixos carrils. Les normes que una carretera ja té, posades a mà o conservades de la carretera de la qual es va tallar, es mantenen.
+Apply to all roads of this type	Aplica a totes les carreteres d'aquest tipus
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Posa aquestes normes a totes les carreteres d'aquest tipus del mapa, en un sol pas: en lloc de les seves normes dels mateixos tipus
+Traffic rules set on road pieces:	Normes de trànsit posades en trams de carretera:
+Lanes through the junction	Carrils a través del creuament
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Feu clic en un carril d'entrada (un punt) i després en un de sortida (un anell) per unir-los o per treure el camí entre ells. Els carrils d'entrada reben fletxes pintades a joc.
+Automatic: each lane leads on as the junction matches them	Automàtic: cada carril continua tal com el creuament els aparella
+Lanes coming in that lead nowhere:	Carrils d'entrada que no porten enlloc:
+Reset to automatic	Torna a automàtic
+Junction lanes leading nowhere	Carrils de creuaments que no porten enlloc
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Els carrils a través d'un creuament d'openMapper s'han triat a mà, i un carril d'entrada no continua cap a cap carril de sortida: el trànsit s'hi atura en sec al creuament. Seleccioneu el creuament i uniu el carril a un carril de sortida a «Carrils a través del creuament», o torneu-los a automàtic.
+lane from the right	carril des de la dreta
+no lane beside it: the car stays put	no hi ha carril al costat: el cotxe es queda quiet
+in the lane	al carril
+on the wrong side of the lane	al costat equivocat del carril
+from the lane	del carril
+facing against the traffic	en sentit contrari al trànsit
+to the lane	respecte al carril
+at a lane's end	al final d'un carril
+beside a lane closed to cars	al costat d'un carril tancat als cotxes
+car park	aparcament
+row of car parks	filera d'aparcaments
+car parks stay empty	aparcaments queden buits
+not installed, in	no instal·lat, a
+Car parks openOMSI's cars cannot use	Aparcaments que els cotxes d'openOMSI no fan servir
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Els cotxes d'openOMSI entren en una plaça i en tornen a sortir només si és d'1,2 a 4,2 m a la dreta del carril més proper (a l'esquerra amb circulació per l'esquerra), mira en el sentit del carril (fins a 12°), és com a mínim 8 m després de l'inici del carril i 4 m abans del final, i el carril és obert als cotxes. Cada tram de carretera és un carril propi, així que una plaça a la junta de dos trams és al final d'un carril: mou-la uns quants metres. Un cotxe al carril destorba el trànsit. Una plaça sense carril al costat conserva el cotxe per sempre, cosa que està bé en un aparcament fora del carrer. «Arregla» gira la plaça en el sentit del trànsit o la porta a la vorada.
+Parking lists	Llistes d'aparcament
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Un aparcament pren un cotxe de la llista d'aparcament del mapa (parklist_p.txt, o parklist_p_n.txt per a un aparcament el primer text del qual és n). Sense la llista, o amb una de buida, els aparcaments queden buits; un cotxe de la llista que no està instal·lat s'omet. Edita la llista a Mapa > Trànsit i IA, o «Arregla» copia la llista dels mapes d'OMSI 2 (els cotxes instal·lats).
+Parking list from OMSI 2's maps	Llista d'aparcament dels mapes d'OMSI 2
+Contour lines	Corbes de nivell
+Show contour lines	Mostra les corbes de nivell
+Spacing by the zoom	Separació segons el zoom
+Colour by height	Color segons l'alçada
+ground	terra
+Contour lines over the terrain (right-click: spacing)	Corbes de nivell sobre el terreny (clic dret: separació)
+thick every	gruixudes cada
+turning off	desviant-se
+straight on	recte
+switch	agulla
+New signal route	Nova ruta de senyal
+Pick it in the view	Tria-ho a la vista
+Ends at	Acaba
+the next signal	al senyal següent
+the signal	al senyal
+the track piece	al tram de via
+Overlap	Solapament
+Track pieces past the target signal the route keeps clear too	Trams de via després del senyal de destinació que la ruta també manté lliures
+Ways over the rails (the one chosen in orange):	Camins per les vies (l'escollit en taronja):
+There may be more ways: pick a track piece to end at for another one.	Hi pot haver més camins: tria un tram de via on acabar per a un altre.
+No rail runs beside the signal (within 6 m) in the way it faces.	Cap via passa al costat del senyal (a menys de 6 m) en el seu sentit.
+The target has no rail beside it.	La destinació no té cap via al costat.
+No way within 5 km.	Cap camí en 5 km.
+No rail leads there from the signal in the way it faces.	Cap via hi porta des del senyal en el seu sentit.
+Pick the signal in the view.	Tria el senyal a la vista.
+Create route	Crea la ruta
+No track there: click on a rail	Aquí no hi ha via: fes clic en uns rails
+Not a signal: click on one	No és un senyal: fes clic en un
+signal	senyal
+New route from a signal…	Nova ruta des d'un senyal…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Tria el senyal i des d'ell se cerquen els camins per les vies fins al senyal següent
+Make the junctions of a road type again	Refer les cruïlles d'un tipus de carretera
+Rows of objects of a road type	Fileres d'objectes d'un tipus de carretera
+its rows of objects changed: lay them on all roads of this type in the Road types window	les seves fileres d'objectes han canviat: poseu-les a totes les carreteres d'aquest tipus a la finestra Tipus de carretera
+no car park object in the catalogue for its parking lanes	cap objecte d'aparcament al catàleg per als seus carrils d'aparcament
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	cruïlles del mapa fetes amb la seva forma antiga (Tipus de carretera: Refer les cruïlles d'aquest tipus):
+Bike lane	Carril bici
+Parking lane	Carril d'aparcament
+Tram track	Via de tramvia
+Asphalt grey	Gris asfalt
+No line	Sense línia
+Solid line	Línia contínua
+Lanes of a kind	Carrils d'un tipus
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Color propi, una bici pintada cada 25 m i una línia ampla al costat de la calçada. Sense camí: els cotxes no hi entren (OMSI no té bicis).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	L'asfalt de la calçada i una línia fina, sense camí. Els cotxes aparcats són una filera d'aparcaments que el tipus de carretera hi posa al llarg quan es construeixen les seves carreteres: deseu l'spline a la carpeta de contingut, la finestra Tipus de carretera guarda la filera.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Carrils de gola a l'asfalt i un camí de rail. En un carril de cotxes el comparteixen, cadascun amb el seu camí; en un carril propi, també hi poden circular cotxes.
+Car lane	Carril de cotxes
+A lane of its own	Un carril propi
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Posar la via en un carril de cotxes (cotxes i tramvies el comparteixen) o inserir un carril propi
+Goes in at	S'insereix a
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	On s'insereix de través, metres a la dreta de la línia de l'spline: el que hi ha més enllà s'aparta la seva amplada
+The lane lies right of that place	El carril queda a la dreta d'aquest punt
+The lane lies left of that place	El carril queda a l'esquerra d'aquest punt
+Roadway's edge	Vora de la calçada
+The edge of the roadway on that side, where its kerb starts	La vora de la calçada d'aquest costat, on comença la vorada
+Selected corner	Vèrtex seleccionat
+Where the selected corner stands across	On és de través el vèrtex seleccionat
+Way	Sentit
+A bike painted on it	Una bici pintada
+Cars drive on it too	També hi circulen cotxes
+A car path along the track as well, the way the trams run	També un camí de cotxes al llarg de la via, en el sentit dels tramvies
+Put it in	Inserir
+Put the lane into the cross-section (Ctrl+Z takes it back)	Inserir el carril a la secció (Ctrl+Z ho desfà)
+The spline's line	La línia de l'spline
+Left edge	Vora esquerra
+Right edge	Vora dreta
+Lane	Carril
+From there, to the right of the road type's way; negative: left	Des d'allà, a la dreta en el sentit del tipus de carretera; negatiu: a l'esquerra
+Free at each end	Lliure a cada extrem
+Kept free at the start and the end of each road	Deixat lliure a l'inici i al final de cada carretera
+Objects along its roads	Objectes al llarg de les seves carreteres
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Les fileres d'objectes es donen als tipus de carretera de la carpeta de contingut (fets aquí o desats allà per l'editor d'splines).
+car parks of a parking lane	aparcaments d'un carril d'aparcament
+Use the object chosen in the catalogue for this row	Fer servir per a aquesta filera l'objecte triat al catàleg
+Take the row away (laying the rows on all roads again takes it off them)	Treure la filera (tornar a posar les fileres a totes les carreteres la'n treu)
+Across the road type:	De través del tipus de carretera:
+Add a row of	Afegir una filera de
+A row of the object chosen in the catalogue, beside the right edge of the road type	Una filera de l'objecte triat al catàleg, al costat de la vora dreta del tipus de carretera
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Trieu un objecte (arbre, fanal, pilona) al catàleg de l'eina Objectes per afegir-ne una filera.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Es posen al llarg de les carreteres d'aquest tipus construïdes d'ara endavant, a cada costat com les té el tipus: una carretera emmirallada les té a l'altre costat. Posades a totes les carreteres d'aquest tipus, les fileres que el tipus hi havia posat se substitueixen i les posades a mà es queden.
+Lay on all roads of this type	Posar a totes les carreteres d'aquest tipus
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Posar aquestes fileres al llarg de totes les carreteres d'aquest tipus del mapa, en un pas: en lloc de les fileres d'aquest tipus que hi ha
+Rebuild junctions of this type	Refer les cruïlles d'aquest tipus
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Després de canviar el tipus de carretera (amplades, carrils o vorades): refer per al tipus actual les cruïlles d'openMapper on entren les seves carreteres, en un pas
+No junction of openMapper's has a road of this type	Cap cruïlla d'openMapper té una carretera d'aquest tipus
+Traffic light conflicts	Conflictes de semàfors
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	El programa de semàfors d'un creuament deixa passar alhora fluxos que es creuen, deixa massa poc temps entre el verd d'un flux i el d'un altre que el creua, o no deixa passar mai un flux. Selecciona el creuament i mira el seu pla de semàfors, o obre'l a l'editor de creuaments: la seva línia de temps marca on.
+The crossing's plate needs a content folder to be written into	La placa del pas necessita una carpeta de contingut on escriure's
+A crossing goes into a road, not a track or a path	Un pas es posa en una carretera, no en una via ni en un camí
+Insert crossing	Inserir pas de vianants
+Crossing put in: cars give way to people on it	Pas inserit: els cotxes cedeixen el pas a la gent que hi ha
+There is no room for a crossing here: too near the road's end or a junction	Aquí no hi ha lloc per a un pas: massa a prop del final de la carretera o d'un creuament
+{a} and {b} go at the same time, {s} s a cycle	{a} i {b} passen alhora, {s} s per cicle
+{a} and {b} cross on one light	{a} i {b} es creuen amb un mateix semàfor
+Only {s} s from {a} to {b} (at least {n} s)	Només {s} s de {a} a {b} (com a mínim {n} s)
+{a} is never green	{a} no es posa mai en verd
+Two phases	Dues fases
+Two phases and a turning phase	Dues fases i una fase de gir
+Three phases (T junction)	Tres fases (creuament en T)
+Crossing on request	Pas a petició
+Walk across road {}	Vianants per la carretera {}
+Main road, turning	Carretera principal, gir
+Side roads	Carreteres secundàries
+Pedestrians	Vianants
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Marca-ho i prem sobre una carretera: s'hi insereix un tros curt de la mateixa carretera amb franges de pas de vianants, voreres rebaixades i un camí de banda a banda unit a les voreres dels dos costats. Els cotxes cedeixen el pas a la gent que hi ha. Un desfer el treu; a les seves propietats pot rebre semàfors o treure's de nou
+With lights on request	Amb semàfor a petició
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Un semàfor que es manté en verd per als vehicles fins que algú que espera al pas el demana, amb capçals per als cotxes i per als vianants a les dues voreres
+Signal plan	Pla de semàfors
+proposed	proposat
+Green, stage	Verd, fase
+All red	Tot vermell
+Remove the plan	Treure el pla
+Take the crossing out	Treure el pas
+The piece goes and the road is joined across the gap again	El tros desapareix i la carretera es torna a unir per sobre del buit
+They cross	Es creuen
+They merge	Conflueixen
+The turn gives way	El gir cedeix el pas
+No conflicts: no two crossing streams are green at once	Cap conflicte: cap parell de fluxos que es creuen té verd alhora
+Conflicts	Conflictes
+A road with tracks gets no turning lane or island here	Una via amb rails no rep aquí cap carril de gir ni illa
+Only a road with traffic both ways gets a turning lane	Només una via amb trànsit en tots dos sentits rep un carril de gir
+The road's lanes each way do not lie side by side	Els carrils de cada sentit de la via no són l'un al costat de l'altre
+This road has no raised median to end as an island	Aquesta via no té cap mitjana elevada que acabi en illa
+The road is too short before the junction for the turning lane	La via és massa curta abans del creuament per al carril de gir
+Right-turn lanes	Carrils de gir a la dreta
+Left-turn lanes	Carrils de gir a l'esquerra
+How long the road takes to widen for the lane	En quina longitud s'eixampla la via per al carril
+Storage	Emmagatzematge
+How long the lane runs at its full width, for the cars waiting to turn	Quant de llarg fa el carril a l'amplada completa, per als cotxes que esperen per girar
+Usual lengths	Longituds habituals
+Median ends as an island	La mitjana acaba en illa
+The median stops short of the junction with a rounded, kerbed nose	La mitjana s'atura abans del creuament amb un morro arrodonit i vorada
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	La via s'escurça per l'eixamplament i l'emmagatzematge, i el creuament n'ocupa el lloc: més ample, amb el carril marcat i les fletxes segons els carrils a través del creuament
+Tool: Traffic rules	Eina: Normes de trànsit
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Tria un senyal a l'esquerra i fes clic en una carretera o en un braç d'un encreuament, o arrossega-hi el senyal; Maj+clic el posa a tota la carretera
+km/h	km/h
+Density	Densitat
+End of the speed limit	Fi del límit de velocitat
+End of the overtaking ban	Fi de la prohibició d'avançar
+Density as the map's own	Densitat com la del mapa
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	La IA no va més de pressa pels carrils per a cotxes de la carretera; l'autobús del jugador mostra el límit
+The AI does not overtake on the road's lanes for cars	La IA no avança als carrils per a cotxes de la carretera
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Quant trànsit d'IA reben els carrils, en vegades el del mapa: 0 gens, 2 el doble
+A click takes the rule off the road	Un clic treu la norma de la carretera
+Speed	Velocitat
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Fes clic en una carretera per posar el límit als seus carrils per a cotxes, o arrossega-hi el senyal
+Click a road to set how much AI traffic its lanes get	Fes clic en una carretera per ajustar quant trànsit d'IA reben els seus carrils
+Main	Preferent
+Auto	Auto
+Ban	Prohibit
+Own speed	Velocitat pròpia
+ km/h	 km/h
+Own factor	Factor propi
+Put on	Aplica a
+This piece	Aquest tram
+Only the road piece clicked (between two of its points)	Només el tram de carretera clicat (entre dos dels seus punts)
+Every piece of the road of that type, up to its junctions	Cada tram de la carretera d'aquest tipus, fins als seus encreuaments
+Shift+click or a double-click: the whole road	Maj+clic o doble clic: tota la carretera
+In the view	A la vista
+speed	velocitat
+density	densitat
+Signs on the lanes: speed limits and bans	Senyals als carrils: límits de velocitat i prohibicions
+Beside the cursor: the rules of the road under it	Al costat del cursor: les normes de la carretera de sota
+Rules by lane	Normes per carril
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Selecciona carreteres amb l'eina Selecció (Maj+clic n'afegeix més) per posar una norma en un dels seus carrils, copiar les normes d'un carril als altres o desar-les com a predefinit
+More for traffic	Més per al trànsit
+Rules of road types…	Normes dels tipus de carretera…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Un límit de velocitat, una densitat i carrils per a autobusos desats en un tipus de carretera, per a cada carretera d'aquest tipus
+Traffic lights and their phases…	Semàfors i les seves fases…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	L'editor d'encreuaments: qui passa quan, els conflictes d'un pla, els semàfors per a vianants
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Carrils units a través d'un encreuament, carrils de gir, senyals i semàfors d'un encreuament a mida
+The map's vehicles and how many of them drive, by the hour	Els vehicles del mapa i quants en circulen, segons l'hora
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Entre altres coses: carrils que no porten enlloc, semàfors en conflicte, aparcaments que el joc no pot fer servir
+no speed limit	sense límit de velocitat
+no overtaking	prohibit avançar
+priority	prioritat
+trucks	camions
+buses only	només autobusos
+no cars	sense cotxes
+now	ara
+set by hand	posat a mà
+from the main road	per la via preferent
+No lanes for cars	Cap carril per a cotxes
+Click	Clic
+Quick actions	Accions ràpides
+Ticked: on the top bar	Marcades: a la barra superior
+Close this crossing	Tanca aquesta cruïlla
+Save and close it	Desa i tanca-la
+Close it without saving	Tanca-la sense desar
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Deixa d'editar aquest objecte i torna a la llista de cruïlles del mapa (pregunta abans si hi ha canvis)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Els fitxers de dipòsit del mapa no són a la seva carpeta sinó on el joc també els troba, a les carpetes dels autobusos o als HOFs del contingut:
+Copy into the map to edit	Copia al mapa per editar-lo
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Se'n desa una còpia a la carpeta del mapa (i als HOFs del contingut) quan es desa el mapa; el fitxer propi de l'autobús no es toca
+Signs of the roads' rules, a row on each piece	Senyals de les regles de les carreteres, una fila a cada tram
+Crossing editor: traffic lights…	Crossing editor: semàfors…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Les fases dels semàfors d'una cruïlla s'editen al Crossing editor, a la pàgina Semàfors: quina direcció passa i quan, els conflictes d'un pla, els llums per als vianants. Seleccioneu primer la cruïlla, o trieu-la de la llista d'allà
+no arm of a junction made by openMapper here	aquí no hi ha cap entrada d'una cruïlla feta per openMapper
+The arm under the cursor:	L'entrada sota el cursor:
+automatic, from the main road	automàtic, segons la via principal
+Point at a junction's arm: the tile of what it has now gets a tick	Apunteu una entrada d'una cruïlla: la peça del que té ara rep una marca

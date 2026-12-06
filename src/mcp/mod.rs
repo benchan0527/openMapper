@@ -372,6 +372,7 @@ impl Server {
         self.settle();
         let changes = self.changes(&before);
         self.ed.history.commit();
+        self.rules_to_built();
         self.ed.history.merge_since(mark, &label);
         Ok(json!({ "done": results.len() - failed, "failed": failed, "of": calls.len(), "results": results, "changes": changes }).into())
     }
@@ -616,6 +617,13 @@ impl Server {
     }
 
     /// An edit: what it returns, with what it changed on the map and what the editor said.
+    /// The roads the edits built get their road type's traffic rules, as the window's frame
+    /// gives them (`road_rules`).
+    fn rules_to_built(&mut self) {
+        let (lib, assets) = (&self.lib, &mut self.assets);
+        self.ed.rules_to_built(&mut |rel| crate::road_rules::paths_of(lib, assets, rel));
+    }
+
     pub fn edit(&mut self, f: impl FnOnce(&mut Self) -> Result<Value, String>) -> Reply {
         self.doc()?;
         self.wait_lib();
@@ -626,6 +634,7 @@ impl Server {
         // batch tells what it changed once, at its end)
         if self.in_batch {
             let r = f(self);
+            self.rules_to_built();
             omsi_cfg::content_changed();
             self.assets.forget_failed();
             if self.assets.pending > 0 {
@@ -650,6 +659,7 @@ impl Server {
         if !self.in_batch {
             self.ed.history.commit();
         }
+        self.rules_to_built();
         changes["unsaved"] = json!(self.ed.doc.as_ref().map(|d| d.is_dirty()).unwrap_or(false));
         Ok(changes.into())
     }

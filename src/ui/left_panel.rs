@@ -16,12 +16,12 @@ pub(super) fn tool_panel(
 ) {
     if ed.shape_editing() {
         section(ui, Icon::Shapes, tr("Edit custom shape", "Редактирование формы"));
-        Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| crate::ui_shape::edit_panel(ui, ed, actions));
+        Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| scrolled(ui, "shape scroll", |ui| crate::ui_shape::edit_panel(ui, ed, actions)));
         return;
     }
     if ed.mesh.as_ref().map(|m| m.editing).unwrap_or(false) {
         section(ui, Icon::Model3d, tr("Edit mesh", "Редактирование меша"));
-        Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| crate::ui_mesh::edit_panel(ui, ed, &mut st.uv_open, &mut st.mesh_pics, actions));
+        Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| scrolled(ui, "mesh scroll", |ui| crate::ui_mesh::edit_panel(ui, ed, &mut st.uv_open, &mut st.mesh_pics, actions)));
         return;
     }
     section(ui, ed.tool.icon(), ed.tool.label());
@@ -33,6 +33,30 @@ pub(super) fn tool_panel(
         }
         tool_body(ui, st, ed, lib, thumbs, wanted, swatches, wanted_swatches, actions)
     });
+}
+
+/// A tool's settings that may be taller than the window: they scroll, and never get wider
+/// than the panel (a scroll area grows to its widest row, and the panel with it, #167).
+fn scrolled<R>(ui: &mut egui::Ui, id: &str, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    let w = ui.available_width();
+    egui::ScrollArea::vertical().id_salt(id).max_width(w).auto_shrink([false, true]).show(ui, |ui| {
+        let inner = ui.available_width();
+        ui.set_max_width(inner);
+        ui.spacing_mut().slider_width = (inner - 150.0).clamp(50.0, 200.0);
+        add(ui)
+    }).inner
+}
+
+/// The settings above a catalogue: they scroll in at most half the panel's height, so the
+/// list below them always keeps the other half (they pushed it out of a short window).
+fn above_list<R>(ui: &mut egui::Ui, id: &str, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    let w = ui.available_width();
+    let h = (ui.available_height() * 0.5).max(120.0);
+    egui::ScrollArea::vertical().id_salt(id).max_width(w).max_height(h).auto_shrink([false, true]).show(ui, |ui| {
+        let inner = ui.available_width();
+        ui.set_max_width(inner);
+        add(ui)
+    }).inner
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -50,24 +74,33 @@ fn tool_body(
     match ed.tool {
         Tool::Roads => catalogue(ui, st, ed, lib, thumbs, wanted, Kind::Spline, actions),
         Tool::Objects => {
-            if ed.selection().iter().any(|s| matches!(s, Sel::Object(..))) {
-                snap_buttons_for(ui, ed);
-                ui.add_space(4.0);
-            }
-            egui::CollapsingHeader::new(icons::heading(Icon::Shapes, tr("Shapes and lamps", "Фигуры и светильники"))).id_salt("shapes").default_open(false).show(ui, |ui| {
-                crate::ui_mesh::primitives_grid(ui, actions);
-                crate::ui_mesh::lamp_makers(ui, &mut st.signal_lamps, actions);
-                crate::ui_mesh::extra_makers(ui, &mut st.makers, actions);
-                crate::ui_shape::makers(ui, actions);
-                if ed.poly_settings != st.makers {
-                    ed.poly_settings = st.makers.clone();
+            above_list(ui, "objects above list", |ui| {
+                if ed.selection().iter().any(|s| matches!(s, Sel::Object(..))) {
+                    snap_buttons_for(ui, ed);
+                    ui.add_space(4.0);
                 }
+                egui::CollapsingHeader::new(icons::heading(Icon::Shapes, tr("Shapes and lamps", "Фигуры и светильники"))).id_salt("shapes").default_open(false).show(ui, |ui| {
+                    crate::ui_mesh::primitives_grid(ui, actions);
+                    crate::ui_mesh::lamp_makers(ui, &mut st.signal_lamps, actions);
+                    crate::ui_mesh::extra_makers(ui, &mut st.makers, actions);
+                    crate::ui_shape::makers(ui, actions);
+                    if ed.poly_settings != st.makers {
+                        ed.poly_settings = st.makers.clone();
+                    }
+                });
+                ui.add_space(4.0);
             });
-            ui.add_space(4.0);
             catalogue(ui, st, ed, lib, thumbs, wanted, Kind::Object, actions)
         }
         Tool::Logic => logic_panel(ui, st, ed, lib, thumbs, wanted, actions),
-        Tool::Terrain => terrain_panel(ui, st, ed, actions),
+        Tool::Traffic => {
+            let presets = st.rule_presets.clone();
+            if scrolled(ui, "traffic scroll", |ui| crate::ui_traffic_rules::panel(ui, ed, lib, &presets, actions)) {
+                st.check.open = true;
+                st.check.issues = None;
+            }
+        }
+        Tool::Terrain => scrolled(ui, "terrain scroll", |ui| terrain_panel(ui, st, ed, actions)),
         // (with many layers and the auto-paint below them it is taller than a short window)
         Tool::Paint => {
             // (as wide as the panel is set and no wider: the brush's sliders and number boxes
@@ -82,7 +115,7 @@ fn tool_body(
                 paint_panel(ui, st, ed, swatches, wanted_swatches, actions)
             });
         }
-        Tool::Tiles => {
+        Tool::Tiles => scrolled(ui, "tiles scroll", |ui| {
             let n = ed.doc.as_ref().map(|d| d.tiles.len()).unwrap_or(0);
             ui.label(tr("Click beside the map to add a 300 × 300 m tile. Right-click a tile to remove it.", "Клик рядом с картой: добавить тайл 300 × 300 м. Правый клик по тайлу: удалить."));
             ui.add_space(6.0);
@@ -108,7 +141,7 @@ fn tool_body(
             }
             water_panel(ui, ed);
             crate::ui_geo::tiles_panel(ui, &mut st.geo);
-        }
+        }),
         Tool::Select => {
             // (two tabs: the tools, and everything on the map by folder)
             ui.horizontal(|ui| {
@@ -124,17 +157,19 @@ fn tool_body(
                 st.outliner.panel(ui, ed, lib, actions);
                 return;
             }
-            ui.label(RichText::new(tr("Click an object or a road in the view to see and change it on the right.", "Кликните объект или дорогу в окне вида: свойства появятся справа.")).color(pal().text_dim));
-            ui.add_space(8.0);
-            if ed.selection().iter().any(|s| matches!(s, Sel::Object(..))) {
-                snap_buttons_for(ui, ed);
+            scrolled(ui, "select scroll", |ui| {
+                ui.label(RichText::new(tr("Click an object or a road in the view to see and change it on the right.", "Кликните объект или дорогу в окне вида: свойства появятся справа.")).color(pal().text_dim));
                 ui.add_space(8.0);
-            }
-            for t in Tool::ALL.iter().skip(1) {
-                if ui.add(egui::Button::new(icons::labelled(t.icon(), t.label())).shortcut_text(crate::controls::key_text(tool_cmd(*t))).min_size(Vec2::new(ui.available_width(), 24.0))).clicked() {
-                    ed.set_tool(*t);
+                if ed.selection().iter().any(|s| matches!(s, Sel::Object(..))) {
+                    snap_buttons_for(ui, ed);
+                    ui.add_space(8.0);
                 }
-            }
+                for t in Tool::ALL.iter().skip(1) {
+                    if ui.add(egui::Button::new(icons::labelled(t.icon(), t.label())).shortcut_text(crate::controls::key_text(tool_cmd(*t))).min_size(Vec2::new(ui.available_width(), 24.0))).clicked() {
+                        ed.set_tool(*t);
+                    }
+                }
+            });
         }
     }
 }
@@ -145,6 +180,13 @@ pub(super) fn catalogue(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, li
 
 /// The Logic tool: what the game uses but does not show, a tab for each kind.
 pub(super) fn logic_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, thumbs: &HashMap<String, Option<Thumb>>, wanted: &mut Vec<(String, bool)>, actions: &mut Vec<Action>) {
+    above_list(ui, "logic above list", |ui| logic_controls(ui, ed, lib, actions));
+    let kind = if ed.logic == LogicMode::Paths { Kind::Spline } else { Kind::Object };
+    catalogue_of(ui, st, ed, lib, thumbs, wanted, kind, Some(ed.logic), actions);
+}
+
+/// The Logic tool's modes and the settings of the one chosen.
+fn logic_controls(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, actions: &mut Vec<Action>) {
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = Vec2::new(4.0, 4.0);
         for m in LogicMode::ALL {
@@ -226,8 +268,6 @@ pub(super) fn logic_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, 
     check(ui, &mut ed.show_technical, tr("Show these in the other tools too", "Показывать это и в других инструментах"));
     check(ui, &mut ed.show_lanes, tr("Show the AI's lanes in the other tools too", "Показывать полосы ИИ и в других инструментах"));
     ui.add_space(4.0);
-    let kind = if ed.logic == LogicMode::Paths { Kind::Spline } else { Kind::Object };
-    catalogue_of(ui, st, ed, lib, thumbs, wanted, kind, Some(ed.logic), actions);
 }
 
 /// The asset list (with a Logic tab: only what belongs to it, and no category choice).
@@ -298,6 +338,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
         crate::ui_edit::road_options(ui, ed);
         crate::ui_edit::pocket_options(ui, ed);
         crate::ui_edit::fork_options(ui, ed);
+        crate::ui_crossing_insert::options(ui, ed);
         crate::ui_multispline::tool_options(ui, ed, lib);
         check(ui, &mut ed.keep_drawing, tr("Go on drawing from the end of the road just built", "Продолжать рисовать с конца построенной дороги"));
         check(ui, &mut ed.snap_roads, tr("Join road ends, roads and junction pieces near the cursor", "Пристыковывать к концам дорог, дорогам и деталям перекрёстков у курсора"));

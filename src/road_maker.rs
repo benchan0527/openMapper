@@ -10,7 +10,9 @@
 //!
 //! Junction styles (`openMapper\road_styles.json` of the content folder) say, per road
 //! type, how large its junctions' corners are and whether they get lights and zebra
-//! crossings by themselves.
+//! crossings by themselves; the same file keeps each road type's traffic rules (see
+//! [`crate::road_rules`]) and the rows of objects its roads are built with (see
+//! [`crate::road_type_rows`]).
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -469,6 +471,13 @@ pub struct Styles {
     pub styles: HashMap<String, JunctionStyle>,
     #[serde(default)]
     pub pieces: HashMap<String, String>,
+    /// The traffic rules its roads are built with, for the road types that have them.
+    #[serde(default)]
+    pub rules: HashMap<String, crate::road_rules::TypeRules>,
+    /// The rows of objects its roads are built with (trees, lamps, the car parks of its
+    /// parking lanes), for the road types that have them.
+    #[serde(default, skip_serializing_if = "HashMap::is_empty")]
+    pub rows: HashMap<String, crate::road_type_rows::TypeRows>,
 }
 
 impl Styles {
@@ -481,11 +490,11 @@ impl Styles {
         if let Ok(s) = serde_json::from_str::<Styles>(&text) {
             // (the first versions kept just the styles, as a plain map: a style of a road type
             // is an object with "corner" in it, which the named fields do not hold)
-            if !s.styles.is_empty() || !s.pieces.is_empty() || text.contains("\"styles\"") {
+            if !s.styles.is_empty() || !s.pieces.is_empty() || !s.rules.is_empty() || !s.rows.is_empty() || text.contains("\"styles\"") {
                 return s;
             }
         }
-        serde_json::from_str::<HashMap<String, JunctionStyle>>(&text).map(|styles| Styles { styles, pieces: HashMap::new() }).unwrap_or_default()
+        serde_json::from_str::<HashMap<String, JunctionStyle>>(&text).map(|styles| Styles { styles, ..Default::default() }).unwrap_or_default()
     }
 
     pub fn save(&self, content: &Path) -> std::io::Result<()> {
@@ -518,6 +527,39 @@ impl Styles {
             Some(p) => self.pieces.insert(rel.to_lowercase(), p),
             None => self.pieces.remove(&rel.to_lowercase()),
         };
+    }
+
+    /// The traffic rules a road type's roads are built with (None: it has none).
+    pub fn rules(&self, rel: &str) -> Option<&crate::road_rules::TypeRules> {
+        self.rules.get(&rel.to_lowercase())
+    }
+
+    pub fn set_rules(&mut self, rel: &str, r: crate::road_rules::TypeRules) {
+        if r.is_empty() {
+            self.rules.remove(&rel.to_lowercase());
+        } else {
+            self.rules.insert(rel.to_lowercase(), r);
+        }
+    }
+
+    /// The rows of objects a road type's roads are built with (None: it has none, and never
+    /// had).
+    pub fn rows(&self, rel: &str) -> Option<&crate::road_type_rows::TypeRows> {
+        self.rows.get(&rel.to_lowercase())
+    }
+
+    pub fn set_rows(&mut self, rel: &str, r: crate::road_type_rows::TypeRows) {
+        if r.is_empty() {
+            self.rows.remove(&rel.to_lowercase());
+        } else {
+            self.rows.insert(rel.to_lowercase(), r);
+        }
+    }
+
+    /// Whether some road type gives the roads built of it something (rules, rows): the
+    /// history then keeps what each edit built.
+    pub fn wants_built(&self) -> bool {
+        !self.rules.is_empty() || self.rows.values().any(|r| !r.rows.is_empty())
     }
 }
 

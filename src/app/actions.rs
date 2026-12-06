@@ -1446,7 +1446,10 @@ impl App {
             Action::SplineSaved(path) => {
                 self.reload_content();
                 let name = path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
-                self.ed.toast(format!("{}: {name}", tr("Spline saved and reloaded", "Сплайн сохранён и перезагружен")));
+                // (a road type of the content folder: its rows of objects follow it, and what
+                // was made from its old shape is said)
+                let more = self.roots.clone().and_then(|roots| crate::road_type_rows::after_save(&mut self.ed, &self.lib, &roots, &path)).map(|m| format!(". {m}")).unwrap_or_default();
+                self.ed.toast(format!("{}: {name}{more}", tr("Spline saved and reloaded", "Сплайн сохранён и перезагружен")));
             }
             Action::SplineUseOnMap(path) => {
                 self.reload_content();
@@ -1467,12 +1470,16 @@ impl App {
                 }
             }
             Action::ComplexJunctions => self.cj.toggle(),
-            Action::CrossingPaths => {
+            Action::CrossingPaths | Action::CrossingLights => {
+                let lights = matches!(a, Action::CrossingLights);
                 // (its copy of the object would be on this disk only, and the map's others would get a path they lack)
                 if self.collab.is_guest() {
                     self.ed.error(tr("In multiplayer the host saves the map. Leave the session to save this as a copy of your own.", "В совместной правке карту сохраняет хост. Выйдите из сессии, чтобы сохранить копию для себя."));
                 } else if let Some(roots) = self.roots.clone() {
                     self.crossing.request(&mut self.ed, &roots, &self.lib);
+                    if lights {
+                        self.crossing.show_lights();
+                    }
                     // (the crossing editor holds the map while it is open: the object is let
                     // go of, so no gizmo of the map's own can move or turn it)
                     if self.crossing.open {

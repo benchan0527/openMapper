@@ -5227,3 +5227,263 @@ Own:	Sendiri:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Langkah sudut: ke mana arah melekat dan berapa banyak R memusing (pilih satu, atau taip nilai sendiri di bawah senarai)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Langkah grid: berapa jauh tempat-tempat yang menjadi lekatan objek dan titik antara satu sama lain (pilih satu, atau taip nilai sendiri di bawah senarai)
 Type any value (or drag)	Taip sebarang nilai (atau seret)
+Priority road	Jalan utama
+Give way	Beri laluan
+No sign	Tiada papan tanda
+Overtaking ban	Larangan memotong
+This road has no lanes for cars	Jalan ini tiada lorong untuk kereta
+The road has that already	Jalan sudah ada itu
+Road pieces changed:	Kepingan jalan diubah:
+The arm has that sign already	Laluan masuk ini sudah ada papan tanda itu
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klik jalan di tempat ia masuk ke simpang yang dibuat oleh openMapper, atau seret papan tanda ke atasnya
+Traffic rules	Peraturan lalu lintas
+No overtaking	Dilarang memotong
+Right of way	Hak laluan
+Overtaking	Memotong
+Its traffic straight on and round the kerb goes first	Lalu lintasnya yang terus dan membelok ke arah bahu jalan pergi dahulu
+Its traffic waits for the others	Lalu lintasnya menunggu yang lain
+No rule: who comes first goes first	Tiada peraturan: siapa sampai dahulu pergi dahulu
+As the junction's main road gives it: the road through goes first, the others give way	Seperti yang diberi jalan utama simpang: jalan yang melintas pergi dahulu, yang lain beri laluan
+Junctions made before have no right of way written until they are made again	Simpang yang dibuat sebelum ini tiada hak laluan ditulis sehingga dibuat semula
+A click bans overtaking on the road's lanes for cars	Satu klik melarang memotong di lorong kereta jalan itu
+Eraser: a click takes the rule away	Pemadam: satu klik membuang peraturan
+The whole road (or Shift + click, double-click)	Seluruh jalan (atau Shift + klik, dwiklik)
+Lanes coloured by	Warna lorong mengikut
+Traffic density	Kepadatan lalu lintas
+whole road	seluruh jalan
+No trucks	Tanpa lori
+Traffic rules of a road type	Peraturan lalu lintas jenis jalan
+Traffic rules for it	Peraturan lalu lintas untuknya
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Peraturan lalu lintas diberi kepada jenis jalan dalam folder kandungan (dibuat di sini, atau disimpan di sana oleh editor spline). Jalan daripada jenis pemasangan mengekalkan peraturan yang ditetapkan pada setiap jalan.
+Every lane	Setiap lorong
+Not set	Tidak ditetapkan
+As every lane	Seperti setiap lorong
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Diletakkan pada jalan jenis ini yang dibina mulai sekarang (dilukis, disalin, dipotong, diimport), pada setiap lorong mengikut nombor laluannya: jalan bercermin mempunyainya pada lorong yang sama. Peraturan yang sudah ada pada jalan, ditetapkan secara manual atau dikekalkan daripada jalan asal potongannya, kekal.
+Apply to all roads of this type	Guna pada semua jalan jenis ini
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Letakkan peraturan ini pada setiap jalan jenis ini di peta, dalam satu langkah: menggantikan peraturan mereka yang sejenis
+Traffic rules set on road pieces:	Peraturan lalu lintas ditetapkan pada kepingan jalan:
+Lanes through the junction	Lorong melalui simpang
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Klik lorong masuk (titik), kemudian lorong keluar (gelang) untuk menyambungkannya, atau untuk membuang laluan di antaranya. Lorong masuk diberi anak panah bercat yang sepadan.
+Automatic: each lane leads on as the junction matches them	Automatik: setiap lorong diteruskan seperti simpang memadankannya
+Lanes coming in that lead nowhere:	Lorong masuk yang tidak menuju ke mana-mana:
+Reset to automatic	Set semula kepada automatik
+Junction lanes leading nowhere	Lorong simpang yang tidak menuju ke mana-mana
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Lorong melalui simpang openMapper dipilih secara manual, dan satu lorong masuk tidak menuju ke mana-mana lorong keluar: trafik di atasnya terhenti di simpang. Pilih simpang dan sambungkan lorong itu ke lorong keluar di «Lorong melalui simpang», atau set semula kepada automatik.
+lane from the right	lorong dari kanan
+no lane beside it: the car stays put	tiada lorong di sebelah: kereta kekal di tempatnya
+in the lane	di lorong
+on the wrong side of the lane	di sisi lorong yang salah
+from the lane	dari lorong
+facing against the traffic	melawan arus trafik
+to the lane	berbanding lorong
+at a lane's end	di hujung lorong
+beside a lane closed to cars	di sebelah lorong yang ditutup kepada kereta
+car park	petak letak kereta
+row of car parks	barisan petak letak kereta
+car parks stay empty	petak letak kereta kekal kosong
+not installed, in	tidak dipasang, dalam
+Car parks openOMSI's cars cannot use	Petak letak kereta yang tidak dapat digunakan kereta openOMSI
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Kereta openOMSI meletak kereta di petak dan keluar semula hanya apabila petak itu terletak 1.2 hingga 4.2 m di kanan lorong terdekat (di kiri bagi trafik ikut kiri), menghadap arah lorong (dalam 12°), sekurang-kurangnya 8 m selepas permulaan lorong dan 4 m sebelum hujungnya, dan lorong itu dibuka kepada kereta. Setiap keping jalan ialah lorong tersendiri, jadi petak di sambungan dua keping berada di hujung lorong: alihkan beberapa meter. Kereta di lorong menghalang trafik. Petak tanpa lorong di sebelah menyimpan keretanya selama-lamanya, yang tidak mengapa di tempat letak kereta jauh dari jalan. "Baiki" memusingkan petak mengikut arah trafik atau mengalihkannya ke kerb.
+Parking lists	Senarai letak kereta
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Petak letak kereta mengambil kereta daripada senarai letak kereta peta (parklist_p.txt, atau parklist_p_n.txt bagi petak yang teks pertamanya n). Tanpa senarai, atau dengan senarai kosong, petak letak kereta kekal kosong; kereta dalam senarai yang tidak dipasang ditinggalkan. Sunting senarai dalam Peta > Trafik dan AI, atau "Baiki" menyalin senarai peta asal OMSI 2 (kereta yang dipasang).
+Parking list from OMSI 2's maps	Senarai letak kereta daripada peta OMSI 2
+Contour lines	Garis kontur
+Show contour lines	Tunjukkan garis kontur
+Spacing by the zoom	Jarak mengikut zum
+Colour by height	Warna mengikut ketinggian
+ground	tanah
+Contour lines over the terrain (right-click: spacing)	Garis kontur di atas rupa bumi (klik kanan: jarak)
+thick every	tebal setiap
+turning off	membelok
+straight on	terus
+switch	suis
+New signal route	Laluan isyarat baharu
+Pick it in the view	Pilih dalam paparan
+Ends at	Berakhir di
+the next signal	isyarat seterusnya
+the signal	isyarat itu
+the track piece	keping trek
+Overlap	Lebihan
+Track pieces past the target signal the route keeps clear too	Keping trek selepas isyarat sasaran yang turut dikosongkan oleh laluan
+Ways over the rails (the one chosen in orange):	Jalan di atas rel (yang dipilih berwarna jingga):
+There may be more ways: pick a track piece to end at for another one.	Mungkin ada jalan lain: pilih keping trek untuk berakhir bagi yang lain.
+No rail runs beside the signal (within 6 m) in the way it faces.	Tiada rel di sebelah isyarat (dalam 6 m) ke arah hadapannya.
+The target has no rail beside it.	Sasaran tiada rel di sebelahnya.
+No way within 5 km.	Tiada jalan dalam 5 km.
+No rail leads there from the signal in the way it faces.	Tiada rel menuju ke sana dari isyarat ke arah hadapannya.
+Pick the signal in the view.	Pilih isyarat dalam paparan.
+Create route	Cipta laluan
+No track there: click on a rail	Tiada trek di situ: klik pada rel
+Not a signal: click on one	Bukan isyarat: klik pada satu
+signal	isyarat
+New route from a signal…	Laluan baharu daripada isyarat…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Pilih isyarat, dan jalan di atas rel darinya ke isyarat seterusnya akan dicari
+Make the junctions of a road type again	Buat semula persimpangan sesuatu jenis jalan
+Rows of objects of a road type	Deretan objek sesuatu jenis jalan
+its rows of objects changed: lay them on all roads of this type in the Road types window	deretan objeknya berubah: letakkan pada semua jalan jenis ini dalam tetingkap Jenis jalan
+no car park object in the catalogue for its parking lanes	tiada objek tempat letak kereta dalam katalog untuk lorong parkirnya
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	persimpangan pada peta yang dibuat daripada bentuk lamanya (Jenis jalan: Buat semula persimpangan jenis ini):
+Bike lane	Lorong basikal
+Parking lane	Lorong parkir
+Tram track	Landasan trem
+Asphalt grey	Kelabu asfalt
+No line	Tiada garisan
+Solid line	Garisan penuh
+Lanes of a kind	Lorong khas
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Warnanya sendiri, basikal dicat setiap 25 m dan garisan lebar di sisi yang menghadap jalan kenderaan. Tiada laluan: kereta tidak memasukinya (OMSI tiada basikal).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Asfalt jalan kenderaan dan garisan nipis, tiada laluan. Kereta yang diletakkan ialah deretan tempat letak kereta yang diletakkan jenis jalan di sepanjangnya apabila jalannya dibina: simpan spline ke dalam folder kandungan, tetingkap Jenis jalan menyimpan deretan itu.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Rel beralur yang terbenam dalam asfalt dan laluan rel. Pada lorong kereta kedua-duanya berkongsi, masing-masing dengan laluannya sendiri; pada lorong sendiri, kereta juga boleh melaluinya.
+Car lane	Lorong kereta
+A lane of its own	Lorong sendiri
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Letak landasan pada lorong kereta (kereta dan trem berkongsi) atau masukkan lorong sendiri
+Goes in at	Dimasukkan di
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Di mana secara melintang ia dimasukkan, meter di kanan garisan spline: apa yang di luarnya beralih sejauh lebarnya
+The lane lies right of that place	Lorong terletak di kanan tempat itu
+The lane lies left of that place	Lorong terletak di kiri tempat itu
+Roadway's edge	Tepi jalan kenderaan
+The edge of the roadway on that side, where its kerb starts	Tepi jalan kenderaan di sisi itu, tempat bebendul bermula
+Selected corner	Bucu terpilih
+Where the selected corner stands across	Tempat bucu terpilih berdiri secara melintang
+Way	Arah
+A bike painted on it	Basikal dicat
+Cars drive on it too	Kereta juga melaluinya
+A car path along the track as well, the way the trams run	Juga laluan kereta di sepanjang landasan, searah dengan trem
+Put it in	Masukkan
+Put the lane into the cross-section (Ctrl+Z takes it back)	Masukkan lorong ke dalam keratan rentas (Ctrl+Z membatalkan)
+The spline's line	Garisan spline
+Left edge	Tepi kiri
+Right edge	Tepi kanan
+Lane	Lorong
+From there, to the right of the road type's way; negative: left	Dari situ, ke kanan mengikut arah jenis jalan; negatif: kiri
+Free at each end	Bebas di setiap hujung
+Kept free at the start and the end of each road	Dibiarkan bebas di awal dan akhir setiap jalan
+Objects along its roads	Objek di sepanjang jalannya
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Deretan objek diberikan kepada jenis jalan dalam folder kandungan (dibuat di sini, atau disimpan di sana oleh penyunting spline).
+car parks of a parking lane	tempat letak kereta sesuatu lorong parkir
+Use the object chosen in the catalogue for this row	Guna objek yang dipilih dalam katalog untuk deretan ini
+Take the row away (laying the rows on all roads again takes it off them)	Buang deretan (meletakkan deretan semula pada semua jalan akan mengangkatnya dari sana)
+Across the road type:	Melintang jenis jalan:
+Add a row of	Tambah deretan:
+A row of the object chosen in the catalogue, beside the right edge of the road type	Deretan objek yang dipilih dalam katalog, di sebelah tepi kanan jenis jalan
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Pilih objek (pokok, lampu, tiang penghadang) dalam katalog alat Objek untuk menambah deretannya.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Diletakkan di sepanjang jalan jenis ini yang dibina mulai sekarang, pada setiap sisi seperti pada jenisnya: jalan yang dicerminkan memilikinya di sisi lain. Apabila diletakkan pada semua jalan jenis ini, deretan yang diletakkan jenis itu sebelum ini diganti dan yang diletakkan dengan tangan kekal.
+Lay on all roads of this type	Letak pada semua jalan jenis ini
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Letak deretan ini di sepanjang semua jalan jenis ini pada peta dalam satu langkah: menggantikan deretan jenis ini di sana
+Rebuild junctions of this type	Buat semula persimpangan jenis ini
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Selepas jenis jalan diubah (lebar, lorong atau bebendulnya): buat semula persimpangan openMapper yang dimasuki jalannya untuk jenis itu seperti sekarang, dalam satu langkah
+No junction of openMapper's has a road of this type	Tiada persimpangan openMapper yang mempunyai jalan jenis ini
+Traffic light conflicts	Konflik lampu isyarat
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Program lampu sesuatu simpang membiarkan aliran yang bersilang bergerak serentak, meninggalkan masa terlalu sedikit antara hijau satu aliran dan hijau aliran yang memotongnya, atau tidak pernah membiarkan sesuatu aliran bergerak. Pilih simpang dan lihat pelan isyaratnya, atau buka objek itu dalam editor lintasan: garis masanya menandakan tempatnya.
+The crossing's plate needs a content folder to be written into	Plat lintasan memerlukan folder kandungan untuk ditulis
+A crossing goes into a road, not a track or a path	Lintasan diletakkan pada jalan, bukan pada landasan atau denai
+Insert crossing	Sisipkan lintasan
+Crossing put in: cars give way to people on it	Lintasan disisipkan: kereta memberi laluan kepada orang di atasnya
+There is no room for a crossing here: too near the road's end or a junction	Tiada ruang untuk lintasan di sini: terlalu dekat hujung jalan atau simpang
+{a} and {b} go at the same time, {s} s a cycle	{a} dan {b} bergerak serentak, {s} s setiap kitaran
+{a} and {b} cross on one light	{a} dan {b} bersilang pada satu lampu
+Only {s} s from {a} to {b} (at least {n} s)	Hanya {s} s dari {a} ke {b} (sekurang-kurangnya {n} s)
+{a} is never green	{a} tidak pernah hijau
+Two phases	Dua fasa
+Two phases and a turning phase	Dua fasa dan satu fasa membelok
+Three phases (T junction)	Tiga fasa (simpang T)
+Crossing on request	Lintasan atas permintaan
+Walk across road {}	Pejalan kaki merentasi jalan {}
+Main road, turning	Jalan utama, membelok
+Side roads	Jalan sampingan
+Pedestrians	Pejalan kaki
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Tandakan, kemudian tekan pada jalan: sepotong pendek jalan yang sama disisipkan di situ dengan jalur zebra, bebendul yang direndahkan dan denai melintang yang bersambung ke laluan pejalan kaki di kedua-dua sisi. Kereta memberi laluan kepada orang di atasnya. Satu buat asal membuangnya; dalam sifatnya ia boleh diberi lampu atau dibuang semula
+With lights on request	Dengan lampu atas permintaan
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Lampu yang kekal hijau untuk kenderaan sehingga seseorang yang menunggu di lintasan meminta, dengan kepala lampu untuk kereta dan untuk orang di kedua-dua bebendul
+Signal plan	Pelan isyarat
+proposed	dicadangkan
+Green, stage	Hijau, fasa
+All red	Semua merah
+Remove the plan	Buang pelan
+Take the crossing out	Buang lintasan
+The piece goes and the road is joined across the gap again	Potongan itu hilang dan jalan bersambung semula merentasi ruang
+They cross	Bersilang
+They merge	Bercantum
+The turn gives way	Yang membelok memberi laluan
+No conflicts: no two crossing streams are green at once	Tiada konflik: tiada dua aliran bersilang yang hijau serentak
+Conflicts	Konflik
+A road with tracks gets no turning lane or island here	Jalan dengan landasan tidak mendapat lorong membelok atau pulau di sini
+Only a road with traffic both ways gets a turning lane	Hanya jalan dengan lalu lintas dua hala mendapat lorong membelok
+The road's lanes each way do not lie side by side	Lorong jalan bagi setiap arah tidak terletak bersebelahan
+This road has no raised median to end as an island	Jalan ini tiada pembahagi jalan yang ditinggikan untuk berakhir sebagai pulau
+The road is too short before the junction for the turning lane	Jalan sebelum simpang terlalu pendek untuk lorong membelok
+Right-turn lanes	Lorong membelok ke kanan
+Left-turn lanes	Lorong membelok ke kiri
+How long the road takes to widen for the lane	Sepanjang mana jalan melebar untuk lorong itu
+Storage	Ruang menunggu
+How long the lane runs at its full width, for the cars waiting to turn	Sepanjang mana lorong berjalan pada lebar penuh, untuk kereta yang menunggu untuk membelok
+Usual lengths	Panjang biasa
+Median ends as an island	Pembahagi jalan berakhir sebagai pulau
+The median stops short of the junction with a rounded, kerbed nose	Pembahagi jalan berhenti sebelum simpang dengan hujung bulat berbendul
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Jalan dipendekkan sepanjang pelebaran dan ruang menunggu, dan simpang mengambil tempatnya: lebih lebar, lorong bertanda, anak panahnya mengikut lorong melalui simpang
+Tool: Traffic rules	Alat: Peraturan lalu lintas
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Pilih papan tanda di kiri, kemudian klik jalan atau lengan persimpangan, atau seret papan tanda ke atasnya; Shift+klik meletakkannya pada seluruh jalan
+km/h	km/j
+Density	Kepadatan
+End of the speed limit	Tamat had laju
+End of the overtaking ban	Tamat larangan memotong
+Density as the map's own	Kepadatan seperti peta
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI tidak memandu lebih laju di lorong kereta jalan itu; bas pemain menunjukkan hadnya
+The AI does not overtake on the road's lanes for cars	AI tidak memotong di lorong kereta jalan itu
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Berapa banyak trafik AI yang diterima lorong, gandaan trafik peta: 0 tiada, 2 dua kali ganda
+A click takes the rule off the road	Satu klik membuang peraturan daripada jalan
+Speed	Laju
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Klik jalan untuk meletakkan had pada lorong keretanya, atau seret papan tanda ke atasnya
+Click a road to set how much AI traffic its lanes get	Klik jalan untuk menetapkan berapa banyak trafik AI yang diterima lorongnya
+Main	Utama
+Auto	Auto
+Ban	Larangan
+Own speed	Laju sendiri
+ km/h	 km/j
+Own factor	Faktor sendiri
+Put on	Letak pada
+This piece	Kepingan ini
+Only the road piece clicked (between two of its points)	Hanya kepingan jalan yang diklik (antara dua titiknya)
+Every piece of the road of that type, up to its junctions	Setiap kepingan jalan jenis itu, hingga ke persimpangannya
+Shift+click or a double-click: the whole road	Shift+klik atau klik dua kali: seluruh jalan
+In the view	Dalam paparan
+speed	laju
+density	kepadatan
+Signs on the lanes: speed limits and bans	Papan tanda pada lorong: had laju dan larangan
+Beside the cursor: the rules of the road under it	Di sebelah kursor: peraturan jalan di bawahnya
+Rules by lane	Peraturan mengikut lorong
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Pilih jalan dengan alat Pilih (Shift+klik menambah lagi) untuk meletakkan peraturan pada satu lorongnya, menyalin peraturan satu lorong ke lorong lain atau menyimpannya sebagai pratetap
+More for traffic	Lagi untuk lalu lintas
+Rules of road types…	Peraturan jenis jalan…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Had laju, kepadatan dan lorong bas yang disimpan pada jenis jalan, untuk setiap jalan jenis itu
+Traffic lights and their phases…	Lampu isyarat dan fasanya…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Editor persimpangan: siapa jalan bila, konflik sesuatu pelan, lampu untuk pejalan kaki
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Lorong yang disambung merentasi persimpangan, lorong membelok, papan tanda dan lampu persimpangan yang dibuat khas
+The map's vehicles and how many of them drive, by the hour	Kenderaan peta dan berapa banyak yang bergerak, mengikut jam
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Antara lain: lorong yang tidak menuju ke mana-mana, lampu yang bercanggah, tempat letak kereta yang tidak dapat digunakan permainan
+no speed limit	tiada had laju
+no overtaking	dilarang memotong
+priority	keutamaan
+trucks	lori
+buses only	bas sahaja
+no cars	tiada kereta
+now	kini
+set by hand	ditetapkan sendiri
+from the main road	daripada jalan utama
+No lanes for cars	Tiada lorong untuk kereta
+Click	Klik
+Quick actions	Tindakan pantas
+Ticked: on the top bar	Ditanda: di bar atas
+Close this crossing	Tutup persimpangan ini
+Save and close it	Simpan dan tutup
+Close it without saving	Tutup tanpa menyimpan
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Berhenti menyunting objek ini dan kembali ke senarai persimpangan peta (bertanya dahulu jika ada perubahan)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Fail depoh peta tiada dalam foldernya, tetapi di tempat permainan juga menemuinya, dalam folder bas atau HOFs kandungan:
+Copy into the map to edit	Salin ke dalam peta untuk disunting
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Salinannya masuk ke folder peta (dan HOFs kandungan) apabila peta disimpan; fail bas itu sendiri tidak diusik
+Signs of the roads' rules, a row on each piece	Papan tanda peraturan jalan, satu baris pada setiap bahagian
+Crossing editor: traffic lights…	Crossing editor: lampu isyarat…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Fasa lampu isyarat sesuatu persimpangan disunting dalam Crossing editor, pada halaman Lampu isyarat: arah mana bergerak bila, konflik sesuatu pelan, lampu untuk pejalan kaki. Pilih persimpangan dahulu, atau ambil daripada senarai di sana
+no arm of a junction made by openMapper here	tiada lengan persimpangan buatan openMapper di sini
+The arm under the cursor:	Lengan di bawah kursor:
+automatic, from the main road	automatik, mengikut jalan utama
+Point at a junction's arm: the tile of what it has now gets a tick	Tuding pada lengan persimpangan: jubin yang ada padanya sekarang ditanda

@@ -105,6 +105,8 @@ pub enum Action {
     ComplexJunctions,
     /// The crossing path editor window on the picked object (or a crossing picked there).
     CrossingPaths,
+    /// The same window on its traffic lights page (their phases and their conflicts).
+    CrossingLights,
     /// Put the crossing being edited in the middle of the map's view, close enough that its
     /// paths fill it.
     CrossingFrame,

@@ -180,6 +180,8 @@ pub struct CrossingPaths {
     /// The window's close button was pressed with changes in it: the question is on screen
     /// (Save and close, Close without saving, Cancel).
     ask_close: bool,
+    /// The question is about leaving the crossing for the list, not closing the window.
+    ask_leave: bool,
     /// The undo and redo of the crossing's own edits, and the state the last record was taken
     /// of (the file is not in the map's history: it is not the map that changes).
     undo: Vec<Crossing>,
@@ -274,6 +276,7 @@ impl Default for CrossingPaths {
             copied: false,
             save_mode: SaveMode::InPlace,
             ask_close: false,
+            ask_leave: false,
             undo: Vec::new(),
             redo: Vec::new(),
             mark: Crossing::default(),
@@ -1288,6 +1291,11 @@ impl CrossingPaths {
         true
     }
 
+    /// The traffic lights page in front (where the phases are).
+    pub fn show_lights(&mut self) {
+        self.tab = Tab::Lights;
+    }
+
     /// Open on the selected object, or on a crossing picked from the map's list.
     pub fn request(&mut self, ed: &mut Editor, roots: &Roots, lib: &Library) {
         // (what is being edited is not dropped for another object, nor read again from the
@@ -1306,6 +1314,16 @@ impl CrossingPaths {
                 return;
             }
         }
+        self.list_candidates(ed, lib);
+        self.open = true;
+        log::info!("crossing editor: {} crossings on the map to pick from", self.candidates.len());
+        if self.message.is_none() {
+            self.message = Some((tr("Select a crossing object, or pick one of these", "Выберите объект перекрёстка или возьмите один из этих").into(), false));
+        }
+    }
+
+    /// The crossings of the map to pick one from.
+    fn list_candidates(&mut self, ed: &Editor, lib: &Library) {
         self.candidates.clear();
         if let Some(doc) = ed.doc.as_ref() {
             for (k, t) in &doc.tiles {
@@ -1322,11 +1340,17 @@ impl CrossingPaths {
                 }
             }
         }
+    }
+
+    /// The crossing being edited left (its changes dropped) and the window back on the list of
+    /// the map's crossings, still open.
+    fn leave(&mut self, ed: &mut Editor, lib: &Library) {
+        self.discard();
         self.open = true;
-        log::info!("crossing editor: {} crossings on the map to pick from", self.candidates.len());
-        if self.message.is_none() {
-            self.message = Some((tr("Select a crossing object, or pick one of these", "Выберите объект перекрёстка или возьмите один из этих").into(), false));
-        }
+        self.target = None;
+        ed.crossing_draft = None;
+        ed.crossing_selected.clear();
+        self.list_candidates(ed, lib);
     }
 
     /// Which page the window shows when it opens (checks of the light program's page).

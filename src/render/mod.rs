@@ -56,6 +56,7 @@ struct Globals {
     shadow: [f32; 4],
     light_b: [f32; 4],
     light_c: [f32; 4],
+    contour: [f32; 4],
 }
 
 #[repr(C)]
@@ -209,6 +210,9 @@ pub struct FrameExtras {
     pub solid: Vec<OverlayPoint>,
     /// Like `overlay`, but hidden by what is in front: its edges and vertices.
     pub overlay_depth: Vec<OverlayPoint>,
+    /// Contour lines over the terrain: spacing (0: none), colour band on, lowest and highest
+    /// height (`contours::Contours::uniform`).
+    pub contours: [f32; 4],
 }
 
 struct GpuMesh {

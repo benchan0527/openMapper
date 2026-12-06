@@ -330,7 +330,15 @@ impl Editor {
                 arms.push(a);
             }
         }
-        let opts = self.pending_options.remove(&id).unwrap_or_else(|| crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)));
+        let mut opts = self.pending_options.remove(&id).unwrap_or_else(|| crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)));
+        // (a turning lane asked for or given up: its road cut back for the plate's approach, or
+        // carried on again)
+        let had = crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)).turns;
+        let mut problem = None;
+        if had != opts.turns {
+            let history = &mut self.history;
+            problem = crate::junction::fit_roads(doc, assets, &mut arms, &had, &mut opts.turns, &mut |d, k| history.touch_tile(d, k)).first().copied();
+        }
         let centre = doc.object_world(jk, &o, abs);
         self.history.touch_tile(doc, jk);
         for a in &arms {
@@ -376,7 +384,8 @@ impl Editor {
             }
         }
         match arms.len() {
-            n if n >= 3 => match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
+            // (a crossing piece stays a plate of its two arms)
+            n if n >= 3 || (n == 2 && opts.mid_crossing) => match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                 Ok(new) => {
                     if was_selected {
                         let k = doc.tiles.iter().find(|(_, t)| t.tile.objects.iter().any(|o| o.id == new)).map(|(k, _)| *k).unwrap_or(jk);
@@ -404,6 +413,9 @@ impl Editor {
                     self.select(None);
                 }
             }
+        }
+        if let Some(p) = problem {
+            self.error(p);
         }
     }
 

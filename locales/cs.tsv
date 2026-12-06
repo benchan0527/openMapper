@@ -5227,3 +5227,263 @@ Own:	Vlastní:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Krok úhlu: k čemu se směr přichytává a o kolik otáčí R (vyberte jeden nebo zapište vlastní pod seznamem)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Krok mřížky: jak daleko od sebe leží místa, ke kterým se přichytávají objekty a body (vyberte jeden nebo zapište vlastní pod seznamem)
 Type any value (or drag)	Zapište libovolnou hodnotu (nebo táhněte)
+Priority road	Hlavní pozemní komunikace
+Give way	Dej přednost v jízdě
+No sign	Bez značky
+Overtaking ban	Zákaz předjíždění
+This road has no lanes for cars	Tato silnice nemá jízdní pruhy pro auta
+The road has that already	Silnice to už má
+Road pieces changed:	Změněné úseky silnice:
+The arm has that sign already	Tento vjezd už tu značku má
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klikněte na silnici tam, kde vjíždí do křižovatky postavené openMapperem, nebo na ni přetáhněte značku
+Traffic rules	Dopravní pravidla
+No overtaking	Předjíždění zakázáno
+Right of way	Přednost v jízdě
+Overtaking	Předjíždění
+Its traffic straight on and round the kerb goes first	Jeho provoz rovně a ke krajnici jede první
+Its traffic waits for the others	Jeho provoz čeká na ostatní
+No rule: who comes first goes first	Bez pravidla: kdo dřív přijede, ten dřív jede
+As the junction's main road gives it: the road through goes first, the others give way	Jak ji dává hlavní silnice křižovatky: průběžná silnice jede první, ostatní dávají přednost
+Junctions made before have no right of way written until they are made again	Křižovatky postavené dříve nemají přednost zapsanou, dokud se nepostaví znovu
+A click bans overtaking on the road's lanes for cars	Kliknutí zakáže předjíždění v pruzích silnice pro auta
+Eraser: a click takes the rule away	Guma: kliknutí pravidlo odebere
+The whole road (or Shift + click, double-click)	Celá silnice (nebo Shift + klik, dvojklik)
+Lanes coloured by	Pruhy obarvené podle
+Traffic density	Hustota provozu
+whole road	celá silnice
+No trucks	Bez nákladních aut
+Traffic rules of a road type	Dopravní pravidla typu silnice
+Traffic rules for it	Dopravní pravidla pro ni
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Dopravní pravidla se dávají typům silnic ze složky obsahu (vytvořeným zde nebo tam uloženým editorem splinů). Silnice typů z instalace si ponechají pravidla nastavená na každé silnici.
+Every lane	Každý pruh
+Not set	Nenastaveno
+As every lane	Jako každý pruh
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Dávají se silnicím tohoto typu postaveným od teď (nakresleným, zkopírovaným, rozříznutým, importovaným), na každý pruh podle čísla jeho cesty: zrcadlená silnice je má na stejných pruzích. Pravidla, která silnice už má, nastavená ručně nebo zachovaná ze silnice, ze které byla vyříznuta, zůstávají.
+Apply to all roads of this type	Použít na všechny silnice tohoto typu
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Dát tato pravidla na každou silnici tohoto typu na mapě v jednom kroku: místo jejích pravidel stejných druhů
+Traffic rules set on road pieces:	Dopravní pravidla nastavena na úsecích silnic:
+Lanes through the junction	Pruhy křižovatkou
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Klikněte na vjíždějící pruh (tečka) a pak na vyjíždějící pruh (kroužek), abyste je spojili, nebo abyste cestu mezi nimi odebrali. Vjíždějící pruhy dostanou odpovídající namalované šipky.
+Automatic: each lane leads on as the junction matches them	Automaticky: každý pruh pokračuje tak, jak je křižovatka přiřadí
+Lanes coming in that lead nowhere:	Vjíždějící pruhy, které nikam nevedou:
+Reset to automatic	Vrátit na automaticky
+Junction lanes leading nowhere	Pruhy křižovatek, které nikam nevedou
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Pruhy křižovatkou openMapperu jsou zvoleny ručně a vjíždějící pruh nevede na žádný vyjíždějící pruh: provoz na něm v křižovatce uvázne. Vyberte křižovatku a spojte pruh s vyjíždějícím pruhem v části „Pruhy křižovatkou“, nebo je vraťte na automaticky.
+lane from the right	pruh zprava
+no lane beside it: the car stays put	vedle není žádný pruh: auto stojí na místě
+in the lane	v pruhu
+on the wrong side of the lane	na špatné straně pruhu
+from the lane	od pruhu
+facing against the traffic	proti směru provozu
+to the lane	vůči pruhu
+at a lane's end	na konci pruhu
+beside a lane closed to cars	vedle pruhu zavřeného pro auta
+car park	parkoviště
+row of car parks	řada parkovišť
+car parks stay empty	parkovišť zůstane prázdných
+not installed, in	nenainstalováno, v
+Car parks openOMSI's cars cannot use	Parkoviště, která auta openOMSI nepoužijí
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Auta openOMSI zaparkují na místo a znovu z něj vyjedou, jen když leží 1,2 až 4,2 m vpravo od nejbližšího pruhu (vlevo při levostranném provozu), míří ve směru pruhu (do 12°), leží aspoň 8 m za začátkem pruhu a 4 m před jeho koncem a pruh je otevřen pro auta. Každý úsek silnice je samostatný pruh, takže místo u spoje dvou úseků leží na konci pruhu: posuňte ho o pár metrů. Auto v pruhu překáží provozu. Místo bez pruhu vedle si své auto nechá navždy, což je v pořádku na parkovišti mimo ulici. „Opravit“ otočí místo po směru provozu nebo ho posune k obrubníku.
+Parking lists	Seznamy parkování
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Parkoviště bere auto ze seznamu parkování mapy (parklist_p.txt, nebo parklist_p_n.txt pro parkoviště, jehož první text je n). Bez seznamu nebo s prázdným zůstanou parkoviště prázdná; auto ze seznamu, které není nainstalováno, se vynechá. Upravte seznam v Mapa > Provoz a AI, nebo „Opravit“ zkopíruje seznam z map OMSI 2 (nainstalovaná auta).
+Parking list from OMSI 2's maps	Seznam parkování z map OMSI 2
+Contour lines	Vrstevnice
+Show contour lines	Zobrazit vrstevnice
+Spacing by the zoom	Rozestup podle přiblížení
+Colour by height	Barva podle výšky
+ground	terén
+Contour lines over the terrain (right-click: spacing)	Vrstevnice nad terénem (pravé tlačítko: rozestup)
+thick every	silné každých
+turning off	do odbočky
+straight on	rovně
+switch	výhybka
+New signal route	Nová cesta návěstidla
+Pick it in the view	Vybrat v pohledu
+Ends at	Končí
+the next signal	u dalšího návěstidla
+the signal	u návěstidla
+the track piece	na úseku tratě
+Overlap	Prokluz
+Track pieces past the target signal the route keeps clear too	Úseky tratě za cílovým návěstidlem, které cesta také drží volné
+Ways over the rails (the one chosen in orange):	Cesty po kolejích (vybraná oranžově):
+There may be more ways: pick a track piece to end at for another one.	Cest může být víc: vyberte úsek tratě, kde skončit, pro jinou.
+No rail runs beside the signal (within 6 m) in the way it faces.	Vedle návěstidla (do 6 m) nevede žádná kolej v jeho směru.
+The target has no rail beside it.	Cíl nemá vedle sebe kolej.
+No way within 5 km.	Žádná cesta do 5 km.
+No rail leads there from the signal in the way it faces.	Od návěstidla tam v jeho směru nevede žádná kolej.
+Pick the signal in the view.	Vyberte návěstidlo v pohledu.
+Create route	Vytvořit cestu
+No track there: click on a rail	Tam není kolej: klikněte na koleje
+Not a signal: click on one	Není to návěstidlo: klikněte na nějaké
+signal	návěstidlo
+New route from a signal…	Nová cesta od návěstidla…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Vyberte návěstidlo a od něj se po kolejích hledají cesty k dalšímu návěstidlu
+Make the junctions of a road type again	Znovu postavit křižovatky typu silnice
+Rows of objects of a road type	Řady objektů typu silnice
+its rows of objects changed: lay them on all roads of this type in the Road types window	jeho řady objektů se změnily: položte je na všechny silnice tohoto typu v okně Typy silnic
+no car park object in the catalogue for its parking lanes	v katalogu není objekt parkovacího místa pro jeho parkovací pruhy
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	křižovatky na mapě udělané podle jeho starého tvaru (Typy silnic: Znovu postavit křižovatky tohoto typu):
+Bike lane	Cyklopruh
+Parking lane	Parkovací pruh
+Tram track	Tramvajová kolej
+Asphalt grey	Asfaltově šedá
+No line	Bez čáry
+Solid line	Plná čára
+Lanes of a kind	Zvláštní pruhy
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Vlastní barva, každých 25 m namalované kolo a široká čára na straně k vozovce. Bez cesty: auta na něj nejezdí (OMSI nemá kola).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Asfalt vozovky a tenká čára, bez cesty. Zaparkovaná auta jsou řada parkovacích míst, kterou typ silnice pokládá podél něj, když se stavějí jeho silnice: uložte spline do složky obsahu, okno Typy silnic tu řadu drží.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Žlábkové kolejnice v asfaltu a kolejová cesta. Na pruhu pro auta se o něj dělí, každý s vlastní cestou; na vlastním pruhu mohou jezdit i auta.
+Car lane	Pruh pro auta
+A lane of its own	Vlastní pruh
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Položit kolej na pruh pro auta (auta a tramvaje se o něj dělí) nebo vložit vlastní pruh
+Goes in at	Vložit u
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Kde se napříč vkládá, metrů vpravo od čáry spline: co leží dál, se odsune o jeho šířku
+The lane lies right of that place	Pruh leží vpravo od toho místa
+The lane lies left of that place	Pruh leží vlevo od toho místa
+Roadway's edge	Okraj vozovky
+The edge of the roadway on that side, where its kerb starts	Okraj vozovky na té straně, kde začíná obrubník
+Selected corner	Vybraný vrchol
+Where the selected corner stands across	Kde napříč stojí vybraný vrchol
+Way	Směr
+A bike painted on it	Namalované kolo
+Cars drive on it too	Jezdí po něm i auta
+A car path along the track as well, the way the trams run	Také cesta pro auta podél koleje, ve směru tramvají
+Put it in	Vložit
+Put the lane into the cross-section (Ctrl+Z takes it back)	Vložit pruh do příčného řezu (Ctrl+Z vrátí)
+The spline's line	Čára spline
+Left edge	Levý okraj
+Right edge	Pravý okraj
+Lane	Pruh
+From there, to the right of the road type's way; negative: left	Odtud, vpravo ve směru typu silnice; záporné: vlevo
+Free at each end	Volno na každém konci
+Kept free at the start and the end of each road	Ponecháno volné na začátku a konci každé silnice
+Objects along its roads	Objekty podél jeho silnic
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Řady objektů se dávají typům silnic ze složky obsahu (udělaným zde nebo tam uloženým editorem spline).
+car parks of a parking lane	parkovací místa parkovacího pruhu
+Use the object chosen in the catalogue for this row	Použít pro tuto řadu objekt vybraný v katalogu
+Take the row away (laying the rows on all roads again takes it off them)	Odebrat řadu (nové položení řad na všechny silnice ji z nich sejme)
+Across the road type:	Napříč typem silnice:
+Add a row of	Přidat řadu:
+A row of the object chosen in the catalogue, beside the right edge of the road type	Řada objektu vybraného v katalogu, u pravého okraje typu silnice
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Vyberte objekt (strom, lampu, sloupek) v katalogu nástroje Objekty, abyste přidali jeho řadu.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Pokládají se podél silnic tohoto typu postavených od teď, na každé straně tak, jak je má typ: zrcadlená silnice je má na druhé straně. Při položení na všechny silnice tohoto typu se řady, které typ položil dřív, nahradí a ručně postavené zůstanou.
+Lay on all roads of this type	Položit na všechny silnice tohoto typu
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Položit tyto řady podél všech silnic tohoto typu na mapě jedním krokem: místo řad tohoto typu, které tam jsou
+Rebuild junctions of this type	Znovu postavit křižovatky tohoto typu
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Po změně typu silnice (šířek, pruhů nebo obrubníků): jedním krokem znovu postavit křižovatky openMapperu, do kterých vedou jeho silnice, pro typ, jaký je teď
+No junction of openMapper's has a road of this type	Žádná křižovatka openMapperu nemá silnici tohoto typu
+Traffic light conflicts	Konflikty světelné signalizace
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Program semaforu křižovatky pouští současně proudy, které se kříží, nechává příliš málo času mezi zelenou jednoho proudu a zelenou proudu, který ho kříží, nebo proud nikdy nepustí. Vyberte křižovatku a podívejte se na její signální plán, nebo ji otevřete v editoru křižovatek: časová osa ukáže kde.
+The crossing's plate needs a content folder to be written into	Deska přechodu potřebuje složku obsahu, do které se zapíše
+A crossing goes into a road, not a track or a path	Přechod se vkládá do silnice, ne do koleje ani na pěšinu
+Insert crossing	Vložit přechod
+Crossing put in: cars give way to people on it	Přechod vložen: auta na něm dávají přednost lidem
+There is no room for a crossing here: too near the road's end or a junction	Tady není místo pro přechod: příliš blízko konce silnice nebo křižovatky
+{a} and {b} go at the same time, {s} s a cycle	{a} a {b} jedou současně, {s} s za cyklus
+{a} and {b} cross on one light	{a} a {b} se kříží na jednom semaforu
+Only {s} s from {a} to {b} (at least {n} s)	Jen {s} s od {a} do {b} (nejméně {n} s)
+{a} is never green	{a} nikdy nemá zelenou
+Two phases	Dvě fáze
+Two phases and a turning phase	Dvě fáze a fáze odbočení
+Three phases (T junction)	Tři fáze (křižovatka tvaru T)
+Crossing on request	Přechod na výzvu
+Walk across road {}	Chodci přes silnici {}
+Main road, turning	Hlavní silnice, odbočení
+Side roads	Vedlejší silnice
+Pedestrians	Chodci
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Zaškrtněte a pak stiskněte na silnici: vloží se tam krátký kus téže silnice se zebrou, sníženými obrubníky a pěšinou napříč napojenou na chodníky po obou stranách. Auta na něm dávají přednost lidem. Jedno zpět ho odstraní; v jeho vlastnostech může dostat semafor nebo být zase odstraněn
+With lights on request	Se semaforem na výzvu
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Semafor, který svítí zeleně pro vozidla, dokud někdo čekající u přechodu nezavolá, s návěstidly pro auta a pro lidi na obou obrubnících
+Signal plan	Signální plán
+proposed	navržený
+Green, stage	Zelená, fáze
+All red	Všude červená
+Remove the plan	Odebrat plán
+Take the crossing out	Odstranit přechod
+The piece goes and the road is joined across the gap again	Kus zmizí a silnice se přes mezeru znovu spojí
+They cross	Kříží se
+They merge	Slévají se
+The turn gives way	Odbočující dává přednost
+No conflicts: no two crossing streams are green at once	Žádné konflikty: žádné dva křížící se proudy nemají zelenou současně
+Conflicts	Konflikty
+A road with tracks gets no turning lane or island here	Silnice s kolejemi zde nedostane odbočovací pruh ani ostrůvek
+Only a road with traffic both ways gets a turning lane	Odbočovací pruh dostane jen silnice s provozem v obou směrech
+The road's lanes each way do not lie side by side	Pruhy silnice v obou směrech neleží vedle sebe
+This road has no raised median to end as an island	Tato silnice nemá zvýšený dělicí pás, který by mohl končit ostrůvkem
+The road is too short before the junction for the turning lane	Silnice před křižovatkou je na odbočovací pruh příliš krátká
+Right-turn lanes	Pruhy pro odbočení vpravo
+Left-turn lanes	Pruhy pro odbočení vlevo
+How long the road takes to widen for the lane	Na jaké délce se silnice pro pruh rozšiřuje
+Storage	Řadicí úsek
+How long the lane runs at its full width, for the cars waiting to turn	Jak dlouho pruh vede v plné šířce, pro auta čekající na odbočení
+Usual lengths	Obvyklé délky
+Median ends as an island	Dělicí pás končí ostrůvkem
+The median stops short of the junction with a rounded, kerbed nose	Dělicí pás končí před křižovatkou zaobleným čelem s obrubníkem
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Silnice se zkrátí o rozšíření a řadicí úsek a jejich místo zaujme křižovatka: širší, s vyznačeným pruhem a šipkami podle pruhů křižovatkou
+Tool: Traffic rules	Nástroj: Dopravní pravidla
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Vyberte značku vlevo a klikněte na silnici nebo rameno křižovatky, nebo na ni značku přetáhněte; Shift+klik nastaví celou silnici
+km/h	km/h
+Density	Hustota
+End of the speed limit	Konec omezení rychlosti
+End of the overtaking ban	Konec zákazu předjíždění
+Density as the map's own	Hustota jako na mapě
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI nejede v pruzích silnice pro auta rychleji; autobus hráče ukazuje omezení
+The AI does not overtake on the road's lanes for cars	AI nepředjíždí v pruzích silnice pro auta
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Kolik provozu AI pruhy dostanou, jako násobek hustoty mapy: 0 žádný, 2 dvakrát víc
+A click takes the rule off the road	Kliknutí odebere pravidlo ze silnice
+Speed	Rychlost
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Klikněte na silnici, abyste omezení nastavili na její pruhy pro auta, nebo na ni značku přetáhněte
+Click a road to set how much AI traffic its lanes get	Klikněte na silnici a nastavte, kolik provozu AI její pruhy dostanou
+Main	Hlavní
+Auto	Auto
+Ban	Zákaz
+Own speed	Vlastní rychlost
+ km/h	 km/h
+Own factor	Vlastní násobek
+Put on	Nastavit na
+This piece	Tento úsek
+Only the road piece clicked (between two of its points)	Jen kliknutý úsek silnice (mezi dvěma jejími body)
+Every piece of the road of that type, up to its junctions	Každý úsek silnice tohoto typu až po její křižovatky
+Shift+click or a double-click: the whole road	Shift+klik nebo dvojklik: celá silnice
+In the view	V pohledu
+speed	rychlosti
+density	hustoty
+Signs on the lanes: speed limits and bans	Značky v pruzích: omezení rychlosti a zákazy
+Beside the cursor: the rules of the road under it	U kurzoru: pravidla silnice pod ním
+Rules by lane	Pravidla podle pruhů
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Vyberte silnice nástrojem Výběr (Shift+klik přidá další), abyste nastavili pravidlo na jeden jejich pruh, zkopírovali pravidla pruhu na ostatní nebo je uložili jako předvolbu
+More for traffic	Další pro provoz
+Rules of road types…	Pravidla typů silnic…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Omezení rychlosti, hustota a pruhy pro autobusy uložené v typu silnice, pro každou silnici toho typu
+Traffic lights and their phases…	Semafory a jejich fáze…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Editor křižovatek: kdo kdy jede, konflikty plánu, signály pro chodce
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Pruhy propojené přes křižovatku, odbočovací pruhy, značky a semafory křižovatky na míru
+The map's vehicles and how many of them drive, by the hour	Vozidla mapy a kolik jich jezdí podle hodin
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Mimo jiné: pruhy vedoucí nikam, kolidující semafory, parkoviště, která hra nemůže použít
+no speed limit	bez omezení rychlosti
+no overtaking	zákaz předjíždění
+priority	přednost
+trucks	nákladní auta
+buses only	jen autobusy
+no cars	bez osobních aut
+now	nyní
+set by hand	nastaveno ručně
+from the main road	podle hlavní silnice
+No lanes for cars	Žádné pruhy pro auta
+Click	Kliknutí
+Quick actions	Rychlé akce
+Ticked: on the top bar	Zaškrtnuté: na horní liště
+Close this crossing	Zavřít tuto křižovatku
+Save and close it	Uložit a zavřít
+Close it without saving	Zavřít bez uložení
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Ukončit úpravy tohoto objektu a vrátit se na seznam křižovatek mapy (při změnách se nejdřív zeptá)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Soubory depa mapy nejsou v její složce, ale tam, kde je hra také najde: ve složkách autobusů nebo v HOFs obsahu:
+Copy into the map to edit	Zkopírovat do mapy k úpravám
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Při uložení mapy se jeho kopie uloží do složky mapy (a do HOFs obsahu); vlastní soubor autobusu zůstane netknutý
+Signs of the roads' rules, a row on each piece	Značky pravidel silnic, řada na každém úseku
+Crossing editor: traffic lights…	Crossing editor: semafory…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Fáze semaforů křižovatky se upravují v Crossing editoru, na stránce Semafory: který směr jede kdy, konflikty plánu, světla pro chodce. Nejdřív vyberte křižovatku, nebo ji tam zvolte ze seznamu
+no arm of a junction made by openMapper here	tady není vjezd křižovatky postavené openMapperem
+The arm under the cursor:	Vjezd pod kurzorem:
+automatic, from the main road	automaticky, podle hlavní silnice
+Point at a junction's arm: the tile of what it has now gets a tick	Najeďte na vjezd křižovatky: dlaždice toho, co na něm teď je, dostane zaškrtnutí

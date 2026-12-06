@@ -5227,3 +5227,263 @@ Own:	任意:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	角度の刻み: 向きが吸着する角度と R で回る角度 (一覧から選ぶか、一覧の下に任意の値を入力)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	グリッドの刻み: オブジェクトや点が吸着する位置の間隔 (一覧から選ぶか、一覧の下に任意の値を入力)
 Type any value (or drag)	任意の値を入力 (またはドラッグ)
+Priority road	優先道路
+Give way	徐行・一時停止して譲る
+No sign	標識なし
+Overtaking ban	追い越し禁止
+This road has no lanes for cars	この道路には車用の車線がありません
+The road has that already	道路にはすでにあります
+Road pieces changed:	変更した道路区間:
+The arm has that sign already	この流入路にはすでにその標識があります
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	openMapperが作った交差点に入る所で道路をクリックするか、標識をドラッグしてください
+Traffic rules	交通ルール
+No overtaking	追い越し禁止
+Right of way	優先権
+Overtaking	追い越し
+Its traffic straight on and round the kerb goes first	直進と縁石側への曲がりが先に進みます
+Its traffic waits for the others	ほかの車を待ちます
+No rule: who comes first goes first	ルールなし: 先に来た車が先に進みます
+As the junction's main road gives it: the road through goes first, the others give way	交差点の主道路に従います: 通り抜ける道路が先、ほかは譲ります
+Junctions made before have no right of way written until they are made again	以前に作った交差点は作り直すまで優先権が書き込まれていません
+A click bans overtaking on the road's lanes for cars	クリックで道路の車用車線を追い越し禁止にします
+Eraser: a click takes the rule away	消しゴム: クリックでルールを外します
+The whole road (or Shift + click, double-click)	道路全体 (Shift + クリック、ダブルクリックでも)
+Lanes coloured by	車線の色分け
+Traffic density	交通密度
+whole road	道路全体
+No trucks	トラック禁止
+Traffic rules of a road type	道路タイプの交通ルール
+Traffic rules for it	この道路の交通ルール
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	交通ルールはコンテンツフォルダーの道路タイプ(ここで作成、またはスプラインエディターでそこに保存)に設定できます。インストールのタイプの道路は、各道路に設定されたルールのままです。
+Every lane	すべての車線
+Not set	未設定
+As every lane	すべての車線と同じ
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	今後建設するこのタイプの道路(描画、コピー、切断、インポート)に、各車線のパス番号ごとに付けられます。反転した道路でも同じ車線に付きます。道路にすでにあるルール(手動で設定したもの、切り出し元の道路から引き継いだもの)はそのまま残ります。
+Apply to all roads of this type	このタイプのすべての道路に適用
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	マップ上のこのタイプのすべての道路に、これらのルールを1ステップで付けます(同じ種類の既存ルールを置き換え)
+Traffic rules set on road pieces:	交通ルールを設定した道路片:
+Lanes through the junction	交差点を通る車線
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	流入車線(点)をクリックし、次に流出車線(輪)をクリックすると、両者をつなぐか、間の経路を取り除きます。流入車線にはそれに合わせた矢印が描かれます。
+Automatic: each lane leads on as the junction matches them	自動: 各車線は交差点の対応付けどおりに続きます
+Lanes coming in that lead nowhere:	どこにも続かない流入車線:
+Reset to automatic	自動に戻す
+Junction lanes leading nowhere	どこにも続かない交差点の車線
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper の交差点を通る車線が手動で選ばれていて、ある流入車線がどの流出車線にも続いていません。その車線の交通は交差点で止まってしまいます。交差点を選択し、「交差点を通る車線」でその車線を流出車線につなぐか、自動に戻してください。
+lane from the right	右からの車線
+no lane beside it: the car stays put	隣に車線がありません：車はそのまま動きません
+in the lane	車線上
+on the wrong side of the lane	車線の反対側
+from the lane	車線から
+facing against the traffic	交通の流れに逆向き
+to the lane	車線に対して
+at a lane's end	車線の端
+beside a lane closed to cars	車が通行止めの車線の隣
+car park	駐車スペース
+row of car parks	駐車スペースの列
+car parks stay empty	駐車スペースが空のまま
+not installed, in	未インストール、場所：
+Car parks openOMSI's cars cannot use	openOMSIの車が使えない駐車スペース
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	openOMSIの車がスペースに駐車し、再び出庫するのは、そのスペースが最も近い車線の右1.2～4.2 m（左側通行では左）にあり、車線の進む向きを向き（12°以内）、車線の始点から8 m以上後ろ、終点から4 m以上手前にあり、車線が車に開放されているときだけです。道路の各ピースはそれぞれ別の車線なので、2つのピースの継ぎ目のそばのスペースは車線の端にあります：数メートルずらしてください。車線上の車は交通の邪魔になります。隣に車線がないスペースは車をずっと置いたままにしますが、通りから離れた駐車場ならそれで問題ありません。「修正」はスペースを交通の向きに回すか、縁石に寄せます。
+Parking lists	駐車リスト
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	駐車スペースはマップの駐車リスト（parklist_p.txt、または最初の文字列がnの駐車スペースではparklist_p_n.txt）から車を取ります。リストがないか空なら駐車スペースは空のままです。リストにあってもインストールされていない車は除かれます。リストはマップ > 交通とAIで編集するか、「修正」でOMSI 2付属マップのリスト（インストール済みの車）をコピーします。
+Parking list from OMSI 2's maps	OMSI 2のマップの駐車リスト
+Contour lines	等高線
+Show contour lines	等高線を表示
+Spacing by the zoom	ズームに合わせた間隔
+Colour by height	高さで色分け
+ground	地面
+Contour lines over the terrain (right-click: spacing)	地形の上の等高線（右クリック：間隔）
+thick every	太線は
+turning off	分岐側
+straight on	直進
+switch	ポイント
+New signal route	新しい信号ルート
+Pick it in the view	ビューで選択
+Ends at	終点
+the next signal	次の信号
+the signal	信号
+the track piece	線路部分
+Overlap	過走余裕
+Track pieces past the target signal the route keeps clear too	目標の信号を越えてルートが同じく空けておく線路部分
+Ways over the rails (the one chosen in orange):	レール上の経路（選んだものはオレンジ）：
+There may be more ways: pick a track piece to end at for another one.	ほかにも経路があるかもしれません：別の経路には終点の線路部分を選んでください。
+No rail runs beside the signal (within 6 m) in the way it faces.	信号の隣（6 m以内）に、信号の向く方向へ走るレールがありません。
+The target has no rail beside it.	目標の隣にレールがありません。
+No way within 5 km.	5 km以内に経路がありません。
+No rail leads there from the signal in the way it faces.	信号の向く方向から、そこへ通じるレールがありません。
+Pick the signal in the view.	ビューで信号を選んでください。
+Create route	ルートを作成
+No track there: click on a rail	そこに線路はありません：レールをクリックしてください
+Not a signal: click on one	信号ではありません：信号をクリックしてください
+signal	信号
+New route from a signal…	信号から新しいルート…
+Pick the signal, and the rails are searched from it for the ways to the next signal	信号を選ぶと、そこからレールをたどって次の信号までの経路を探します
+Make the junctions of a road type again	道路タイプの交差点を作り直す
+Rows of objects of a road type	道路タイプのオブジェクトの列
+its rows of objects changed: lay them on all roads of this type in the Road types window	オブジェクトの列が変わりました：道路タイプウィンドウでこのタイプのすべての道路に並べてください
+no car park object in the catalogue for its parking lanes	駐車車線用の駐車場オブジェクトがカタログにありません
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	古い形から作られたマップ上の交差点（道路タイプ：このタイプの交差点を作り直す）：
+Bike lane	自転車レーン
+Parking lane	駐車車線
+Tram track	路面電車の軌道
+Asphalt grey	アスファルトグレー
+No line	線なし
+Solid line	実線
+Lanes of a kind	特別な車線
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	独自の色、25 mごとに描かれた自転車、車道側の太い線。パスなし：車は入りません（OMSIに自転車はありません）。
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	車道のアスファルトと細い線、パスなし。駐車中の車は、道路タイプがその道路を作るときに沿って並べる駐車場の列です：スプラインをコンテンツフォルダーに保存すると、道路タイプウィンドウがその列を保持します。
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	アスファルトに埋め込まれた溝付きレールとレールパス。車の車線上では両者が共用し、それぞれ独自のパスを持ちます。専用の車線では車も走れます。
+Car lane	車の車線
+A lane of its own	専用の車線
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	軌道を車の車線に敷く（車と路面電車が共用）か、専用の車線を挿入する
+Goes in at	挿入位置
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	横方向のどこに挿入するか、スプラインの線から右へのメートル：その先にあるものは幅の分だけ外へずれます
+The lane lies right of that place	車線はその位置の右側
+The lane lies left of that place	車線はその位置の左側
+Roadway's edge	車道の端
+The edge of the roadway on that side, where its kerb starts	その側の車道の端、縁石が始まる所
+Selected corner	選択した頂点
+Where the selected corner stands across	選択した頂点が横方向に立つ位置
+Way	向き
+A bike painted on it	描かれた自転車
+Cars drive on it too	車も走る
+A car path along the track as well, the way the trams run	軌道に沿って車のパスも、路面電車と同じ向きに
+Put it in	挿入
+Put the lane into the cross-section (Ctrl+Z takes it back)	車線を横断面に挿入（Ctrl+Zで元に戻す）
+The spline's line	スプラインの線
+Left edge	左端
+Right edge	右端
+Lane	車線
+From there, to the right of the road type's way; negative: left	そこから、道路タイプの向きに対して右へ。負の値：左
+Free at each end	両端の空き
+Kept free at the start and the end of each road	各道路の始まりと終わりに空けておく
+Objects along its roads	道路に沿ったオブジェクト
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	オブジェクトの列はコンテンツフォルダーの道路タイプに設定できます（ここで作成したもの、またはスプラインエディターでそこに保存したもの）。
+car parks of a parking lane	駐車車線の駐車場
+Use the object chosen in the catalogue for this row	この列にカタログで選んだオブジェクトを使う
+Take the row away (laying the rows on all roads again takes it off them)	列を削除（すべての道路に列を並べ直すと、そこから取り除かれます）
+Across the road type:	道路タイプの横方向：
+Add a row of	列を追加：
+A row of the object chosen in the catalogue, beside the right edge of the road type	カタログで選んだオブジェクトの列、道路タイプの右端のそば
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	列を追加するには、オブジェクトツールのカタログでオブジェクト（木、街灯、ボラード）を選んでください。
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	今後作るこのタイプの道路に沿って、タイプにあるとおり各側に並べられます：反転した道路では反対側になります。このタイプのすべての道路に並べると、タイプが以前に並べた列は置き換えられ、手で置いた列は残ります。
+Lay on all roads of this type	このタイプのすべての道路に並べる
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	これらの列をマップ上のこのタイプのすべての道路に沿って一度に並べる：そこにあるこのタイプの列の代わりに
+Rebuild junctions of this type	このタイプの交差点を作り直す
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	道路タイプを変更した後（幅、車線、縁石）：その道路が入るopenMapperの交差点を、今のタイプに合わせて一度に作り直す
+No junction of openMapper's has a road of this type	このタイプの道路が入るopenMapperの交差点はありません
+Traffic light conflicts	信号の競合
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	交差点の信号プログラムが、交わる流れを同時に通している、ある流れの青と交わる流れの青の間の時間が短すぎる、またはある流れを一度も通さない状態です。交差点を選んで信号計画を見るか、交差点エディタで開いてください。タイムラインに場所が示されます。
+The crossing's plate needs a content folder to be written into	横断歩道のプレートを書き込むコンテンツフォルダが必要です
+A crossing goes into a road, not a track or a path	横断歩道は道路に置きます。線路や小道には置けません
+Insert crossing	横断歩道を挿入
+Crossing put in: cars give way to people on it	横断歩道を挿入しました: 車はそこを渡る人に道を譲ります
+There is no room for a crossing here: too near the road's end or a junction	ここには横断歩道を置く余地がありません: 道路の端か交差点に近すぎます
+{a} and {b} go at the same time, {s} s a cycle	{a} と {b} が同時に進みます (1 周期に {s} 秒)
+{a} and {b} cross on one light	{a} と {b} が同じ信号で交わります
+Only {s} s from {a} to {b} (at least {n} s)	{a} から {b} まで {s} 秒しかありません (最低 {n} 秒)
+{a} is never green	{a} は一度も青になりません
+Two phases	2 現示
+Two phases and a turning phase	2 現示と右左折現示
+Three phases (T junction)	3 現示 (T 字路)
+Crossing on request	押しボタン式横断歩道
+Walk across road {}	道路 {} を渡る歩行者
+Main road, turning	幹線道路、右左折
+Side roads	従道路
+Pedestrians	歩行者
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	チェックを入れて道路を押すと、同じ道路の短い区間がそこに挿入されます。ゼブラ模様、切り下げた縁石、両側の歩道につながる横断路付きです。車はそこを渡る人に道を譲ります。元に戻す 1 回で消え、プロパティで信号を付けたり取り外したりできます
+With lights on request	押しボタン式信号付き
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	横断歩道で待つ人が押すまで車両には青のままの信号。車用と、両側の縁石の歩行者用の灯器付き
+Signal plan	信号計画
+proposed	提案
+Green, stage	青、現示
+All red	全赤
+Remove the plan	計画を削除
+Take the crossing out	横断歩道を取り除く
+The piece goes and the road is joined across the gap again	区間が消え、道路はすき間をまたいで再びつながります
+They cross	交差する
+They merge	合流する
+The turn gives way	右左折車が譲る
+No conflicts: no two crossing streams are green at once	競合なし: 交わる流れが同時に青になることはありません
+Conflicts	競合
+A road with tracks gets no turning lane or island here	軌道のある道路にはここで右左折車線も交通島も付けられません
+Only a road with traffic both ways gets a turning lane	右左折車線が付くのは対面通行の道路だけです
+The road's lanes each way do not lie side by side	道路の上下線の車線が隣り合っていません
+This road has no raised median to end as an island	この道路には交通島として終わらせる一段高い中央分離帯がありません
+The road is too short before the junction for the turning lane	交差点手前の道路が右左折車線には短すぎます
+Right-turn lanes	右折車線
+Left-turn lanes	左折車線
+How long the road takes to widen for the lane	車線のために道路が広がっていく区間の長さ
+Storage	滞留長
+How long the lane runs at its full width, for the cars waiting to turn	曲がるのを待つ車のために、車線が全幅で続く長さ
+Usual lengths	標準の長さ
+Median ends as an island	中央分離帯を交通島で終える
+The median stops short of the junction with a rounded, kerbed nose	中央分離帯が交差点の手前で、縁石付きの丸い先端で終わります
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	道路はテーパーと滞留長の分だけ短くなり、その場所を交差点が占めます。幅が広がり、車線の区画線が引かれ、矢印は交差点を通る車線に合わせて描かれます
+Tool: Traffic rules	ツール：交通ルール
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	左で標識を選び、道路または交差点のアームをクリックするか、標識をその上にドラッグします。Shift+クリックで道路全体に設定します
+km/h	km/h
+Density	密度
+End of the speed limit	速度制限の終わり
+End of the overtaking ban	追い越し禁止の終わり
+Density as the map's own	密度はマップのまま
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AIはこの道路の車用車線でこれより速く走りません。プレイヤーのバスに制限が表示されます
+The AI does not overtake on the road's lanes for cars	AIはこの道路の車用車線で追い越しをしません
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	車線が受けるAI交通の量（マップの何倍か）：0 なし、2 2倍
+A click takes the rule off the road	クリックで道路からルールを外します
+Speed	速度
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	道路をクリックして車用車線に制限を設定するか、標識をその上にドラッグします
+Click a road to set how much AI traffic its lanes get	道路をクリックして、その車線が受けるAI交通の量を設定します
+Main	優先
+Auto	自動
+Ban	禁止
+Own speed	任意の速度
+ km/h	 km/h
+Own factor	任意の係数
+Put on	適用先
+This piece	この区間
+Only the road piece clicked (between two of its points)	クリックした道路区間のみ（2つの点の間）
+Every piece of the road of that type, up to its junctions	その種類の道路のすべての区間（交差点まで）
+Shift+click or a double-click: the whole road	Shift+クリックまたはダブルクリック：道路全体
+In the view	ビュー
+speed	速度
+density	密度
+Signs on the lanes: speed limits and bans	車線上の標識：速度制限と禁止
+Beside the cursor: the rules of the road under it	カーソルの横：その下の道路のルール
+Rules by lane	車線ごとのルール
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	選択ツールで道路を選択すると（Shift+クリックで追加）、その1本の車線にルールを設定したり、車線のルールをほかの車線にコピーしたり、プリセットとして保存したりできます
+More for traffic	交通のその他
+Rules of road types…	道路タイプのルール…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	道路タイプに保存される速度制限、密度、バス用車線（その種類のすべての道路に適用）
+Traffic lights and their phases…	信号機とそのフェーズ…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	交差点エディター：どの方向がいつ進むか、プランの競合、歩行者用灯器
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	交差点をまたぐ車線の接続、右左折車線、交差点の標識と信号をオーダーメイドで
+The map's vehicles and how many of them drive, by the hour	マップの車両と、時間帯ごとに走る台数
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	その他：行き止まりの車線、競合する信号、ゲームが使えない駐車場
+no speed limit	速度制限なし
+no overtaking	追い越し禁止
+priority	優先度
+trucks	トラック
+buses only	バス専用
+no cars	乗用車なし
+now	現在
+set by hand	手動で設定
+from the main road	優先道路から
+No lanes for cars	車用の車線なし
+Click	クリック
+Quick actions	クイック操作
+Ticked: on the top bar	チェック付き：上部バーに表示
+Close this crossing	この交差点を閉じる
+Save and close it	保存して閉じる
+Close it without saving	保存せずに閉じる
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	このオブジェクトの編集を終えて、マップの交差点一覧に戻る（変更があれば先に確認）
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	このマップの車庫ファイルはマップのフォルダーではなく、ゲームが同じく見つける場所、バスのフォルダーまたはコンテンツの HOFs にあります：
+Copy into the map to edit	編集するためにマップへコピー
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	マップの保存時にそのコピーがマップのフォルダー（とコンテンツの HOFs）に入ります。バス自体のファイルには触れません
+Signs of the roads' rules, a row on each piece	道路のルールの標識、各区間に一列
+Crossing editor: traffic lights…	交差点エディター：信号機…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	交差点の信号の現示は交差点エディターの「信号機」ページで編集します：どの方向がいつ進むか、プランの競合、歩行者用の灯火。先に交差点を選択するか、そこの一覧から選んでください
+no arm of a junction made by openMapper here	ここには openMapper が作った交差点の流入路がありません
+The arm under the cursor:	カーソル下の流入路：
+automatic, from the main road	自動（主道路から）
+Point at a junction's arm: the tile of what it has now gets a tick	交差点の流入路を指すと、今の設定のタイルにチェックが付きます

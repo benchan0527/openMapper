@@ -286,6 +286,7 @@ impl App {
             Cmd::ToolTerrain => self.ed.set_tool(Tool::Terrain),
             Cmd::ToolPaint => self.ed.set_tool(Tool::Paint),
             Cmd::ToolTiles => self.ed.set_tool(Tool::Tiles),
+            Cmd::ToolTraffic => self.ed.set_tool(Tool::Traffic),
             Cmd::Rotate => {
                 // (Blender's R: the selection is taken hold of and turns with the pointer, as G
                 // moves it. The OMSI key set keeps R as one turn of the angle step, and Shift

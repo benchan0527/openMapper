@@ -5227,3 +5227,263 @@ Own:	Sarili:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Ang hakbang ng anggulo: saan kumakapit ang direksyon at gaano kalaki ang ikot ng R (pumili ng isa, o i-type ang sarili mo sa ilalim ng listahan)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Ang hakbang ng grid: gaano kalayo sa isa't isa ang mga lugar na kinakapitan ng mga bagay at punto (pumili ng isa, o i-type ang sarili mo sa ilalim ng listahan)
 Type any value (or drag)	Mag-type ng anumang halaga (o i-drag)
+Priority road	Kalsadang may priyoridad
+Give way	Magbigay-daan
+No sign	Walang karatula
+Overtaking ban	Bawal mag-overtake
+This road has no lanes for cars	Walang lane para sa mga kotse ang kalsadang ito
+The road has that already	Mayroon na nito ang kalsada
+Road pieces changed:	Mga piraso ng kalsadang binago:
+The arm has that sign already	Mayroon na ng karatulang iyon ang pasukang ito
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	I-click ang kalsada kung saan ito pumapasok sa junction na gawa ng openMapper, o i-drag dito ang isang karatula
+Traffic rules	Mga patakaran sa trapiko
+No overtaking	Bawal ang pag-overtake
+Right of way	Karapatan sa daan
+Overtaking	Pag-overtake
+Its traffic straight on and round the kerb goes first	Nauuna ang trapiko nito na diretso at papunta sa gilid ng bangketa
+Its traffic waits for the others	Naghihintay ang trapiko nito sa iba
+No rule: who comes first goes first	Walang patakaran: kung sino ang mauna, siya ang mauuna
+As the junction's main road gives it: the road through goes first, the others give way	Gaya ng ibinibigay ng pangunahing kalsada ng junction: nauuna ang kalsadang tumatawid, nagbibigay-daan ang iba
+Junctions made before have no right of way written until they are made again	Walang nakasulat na karapatan sa daan ang mga junction na ginawa dati hangga't hindi ginagawa muli
+A click bans overtaking on the road's lanes for cars	Ipinagbabawal ng isang click ang pag-overtake sa mga lane para sa kotse ng kalsada
+Eraser: a click takes the rule away	Pambura: inaalis ng isang click ang patakaran
+The whole road (or Shift + click, double-click)	Ang buong kalsada (o Shift + click, double-click)
+Lanes coloured by	Kulay ng lane ayon sa
+Traffic density	Densidad ng trapiko
+whole road	buong kalsada
+No trucks	Walang trak
+Traffic rules of a road type	Mga patakaran sa trapiko ng isang uri ng daan
+Traffic rules for it	Mga patakaran sa trapiko para dito
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Ang mga patakaran sa trapiko ay ibinibigay sa mga uri ng daan ng content folder (ginawa rito, o na-save doon ng spline editor). Ang mga daan ng mga uri ng installation ay nananatili sa mga patakarang nakatakda sa bawat daan.
+Every lane	Bawat lane
+Not set	Hindi nakatakda
+As every lane	Gaya ng bawat lane
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Inilalagay sa mga daan ng uring ito na gagawin mula ngayon (iginuhit, kinopya, pinutol, in-import), sa bawat lane ayon sa numero ng path nito: ang naka-mirror na daan ay may mga ito sa parehong mga lane. Ang mga patakarang mayroon na ang daan, itinakda nang mano-mano o dala mula sa daang pinagputulan nito, ay mananatili.
+Apply to all roads of this type	Ilapat sa lahat ng daan ng uring ito
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Ilagay ang mga patakarang ito sa bawat daan ng uring ito sa mapa, sa isang hakbang: kapalit ng kanilang mga patakaran ng parehong uri
+Traffic rules set on road pieces:	Mga patakaran sa trapiko na itinakda sa mga piraso ng daan:
+Lanes through the junction	Mga lane sa junction
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	I-click ang papasok na lane (tuldok), pagkatapos ang palabas na lane (singsing) para pagdugtungin ang mga ito, o para alisin ang daan sa pagitan nila. Lalagyan ng katugmang pinturang palaso ang mga papasok na lane.
+Automatic: each lane leads on as the junction matches them	Awtomatiko: bawat lane ay tumutuloy ayon sa pagtutugma ng junction
+Lanes coming in that lead nowhere:	Mga papasok na lane na walang patutunguhan:
+Reset to automatic	Ibalik sa awtomatiko
+Junction lanes leading nowhere	Mga lane ng junction na walang patutunguhan
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Ang mga lane sa isang junction ng openMapper ay pinili nang mano-mano, at may papasok na lane na hindi tumutuloy sa anumang palabas na lane: humihinto ang trapiko rito sa junction. Piliin ang junction at idugtong ang lane sa isang palabas na lane sa «Mga lane sa junction», o ibalik sa awtomatiko.
+lane from the right	lane mula sa kanan
+no lane beside it: the car stays put	walang lane sa tabi: hindi gumagalaw ang kotse
+in the lane	nasa lane
+on the wrong side of the lane	nasa maling panig ng lane
+from the lane	mula sa lane
+facing against the traffic	salungat sa trapiko
+to the lane	kumpara sa lane
+at a lane's end	nasa dulo ng lane
+beside a lane closed to cars	katabi ng lane na sarado sa mga kotse
+car park	paradahan
+row of car parks	hanay ng paradahan
+car parks stay empty	paradahan ang mananatiling walang laman
+not installed, in	hindi naka-install, sa
+Car parks openOMSI's cars cannot use	Mga paradahang hindi magagamit ng mga kotse ng openOMSI
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Pumaparada lang ang mga kotse ng openOMSI sa isang puwesto at lumalabas muli kapag ito ay 1.2 hanggang 4.2 m sa kanan ng pinakamalapit na lane (sa kaliwa kung pakaliwa ang trapiko), nakaharap sa direksyon ng lane (hanggang 12°), hindi bababa sa 8 m pagkatapos ng simula ng lane at 4 m bago ang dulo nito, at bukas ang lane sa mga kotse. Bawat piraso ng kalsada ay sariling lane, kaya ang puwesto sa dugtungan ng dalawang piraso ay nasa dulo ng lane: ilipat ito nang ilang metro. Ang kotse sa lane ay humaharang sa trapiko. Ang puwestong walang lane sa tabi ay nananatili ang kotse habang-panahon, na ayos lang sa paradahang malayo sa kalye. Pinapaharap ng "Ayusin" ang puwesto sa direksyon ng trapiko, o inililipat ito sa kerb.
+Parking lists	Mga listahan ng paradahan
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Kumukuha ang paradahan ng kotse mula sa listahan ng paradahan ng mapa (parklist_p.txt, o parklist_p_n.txt para sa paradahang n ang unang string). Kung walang listahan, o walang laman ito, mananatiling walang laman ang mga paradahan; nilalaktawan ang kotse sa listahan na hindi naka-install. I-edit ang listahan sa Mapa > Trapiko at AI, o kinokopya ng "Ayusin" ang listahan ng sariling mga mapa ng OMSI 2 (ang mga naka-install na kotse).
+Parking list from OMSI 2's maps	Listahan ng paradahan mula sa mga mapa ng OMSI 2
+Contour lines	Mga contour line
+Show contour lines	Ipakita ang mga contour line
+Spacing by the zoom	Pagitan ayon sa zoom
+Colour by height	Kulay ayon sa taas
+ground	lupa
+Contour lines over the terrain (right-click: spacing)	Mga contour line sa ibabaw ng terrain (right-click: pagitan)
+thick every	makapal bawat
+turning off	lumilihis
+straight on	diretso
+switch	switch
+New signal route	Bagong ruta ng signal
+Pick it in the view	Pumili sa view
+Ends at	Nagtatapos sa
+the next signal	susunod na signal
+the signal	ang signal
+the track piece	piraso ng track
+Overlap	Overlap
+Track pieces past the target signal the route keeps clear too	Mga piraso ng track lampas sa target na signal na pinananatiling bakante rin ng ruta
+Ways over the rails (the one chosen in orange):	Mga daan sa riles (ang pinili ay kulay kahel):
+There may be more ways: pick a track piece to end at for another one.	Maaaring may iba pang daan: pumili ng piraso ng track na pagtatapusan para sa iba.
+No rail runs beside the signal (within 6 m) in the way it faces.	Walang riles sa tabi ng signal (sa loob ng 6 m) sa direksyong hinaharap nito.
+The target has no rail beside it.	Walang riles sa tabi ng target.
+No way within 5 km.	Walang daan sa loob ng 5 km.
+No rail leads there from the signal in the way it faces.	Walang riles na papunta roon mula sa signal sa direksyong hinaharap nito.
+Pick the signal in the view.	Piliin ang signal sa view.
+Create route	Gumawa ng ruta
+No track there: click on a rail	Walang track doon: mag-click sa riles
+Not a signal: click on one	Hindi signal: mag-click sa isa
+signal	signal
+New route from a signal…	Bagong ruta mula sa signal…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Piliin ang signal, at hahanapin mula rito ang mga daan sa riles papunta sa susunod na signal
+Make the junctions of a road type again	Gawing muli ang mga sangandaan ng isang uri ng kalsada
+Rows of objects of a road type	Mga hanay ng bagay ng isang uri ng kalsada
+its rows of objects changed: lay them on all roads of this type in the Road types window	nagbago ang mga hanay ng bagay nito: ilatag ang mga ito sa lahat ng kalsada ng uring ito sa window na Mga uri ng kalsada
+no car park object in the catalogue for its parking lanes	walang bagay na paradahan sa katalogo para sa mga linya ng paradahan nito
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	mga sangandaan sa mapa na ginawa mula sa dati nitong hugis (Mga uri ng kalsada: Gawing muli ang mga sangandaan ng uring ito):
+Bike lane	Linya ng bisikleta
+Parking lane	Linya ng paradahan
+Tram track	Riles ng tram
+Asphalt grey	Abong aspalto
+No line	Walang guhit
+Solid line	Tuloy-tuloy na guhit
+Lanes of a kind	Mga linyang may uri
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Sariling kulay, isang bisikletang pininta bawat 25 m at malapad na guhit sa gilid nitong nakaharap sa daanan. Walang path: hindi pumapasok ang mga kotse (walang bisikleta sa OMSI).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Aspalto ng daanan at manipis na guhit, walang path. Ang mga nakaparadang kotse nito ay hanay ng mga paradahan na inilalatag ng uri ng kalsada sa tabi nito kapag ginagawa ang mga kalsada nito: i-save ang spline sa content folder, itinatago ng window na Mga uri ng kalsada ang hanay.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Mga riles na may uka na nakabaon sa aspalto at isang rail path. Sa linya ng kotse, pinaghahatian nila ito, bawat isa may sariling path; sa sarili nitong linya, maaari ring dumaan ang mga kotse.
+Car lane	Linya ng kotse
+A lane of its own	Sariling linya
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Ilatag ang riles sa linya ng kotse (pinaghahatian ng kotse at tram) o maglagay ng sariling linya
+Goes in at	Ilagay sa
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Kung saan pahalang ito ilalagay, metro sa kanan ng linya ng spline: ang nasa kabila ay lilipat palabas nang kasinlapad nito
+The lane lies right of that place	Nasa kanan ng lugar na iyon ang linya
+The lane lies left of that place	Nasa kaliwa ng lugar na iyon ang linya
+Roadway's edge	Gilid ng daanan
+The edge of the roadway on that side, where its kerb starts	Ang gilid ng daanan sa panig na iyon, kung saan nagsisimula ang gilid-bangketa
+Selected corner	Napiling sulok
+Where the selected corner stands across	Kung saan pahalang nakatayo ang napiling sulok
+Way	Direksyon
+A bike painted on it	Isang pininta na bisikleta
+Cars drive on it too	Dumadaan din dito ang mga kotse
+A car path along the track as well, the way the trams run	Isa ring path ng kotse sa tabi ng riles, sa direksyon ng mga tram
+Put it in	Ilagay
+Put the lane into the cross-section (Ctrl+Z takes it back)	Ilagay ang linya sa cross-section (binabawi ng Ctrl+Z)
+The spline's line	Linya ng spline
+Left edge	Kaliwang gilid
+Right edge	Kanang gilid
+Lane	Linya
+From there, to the right of the road type's way; negative: left	Mula roon, pakanan ayon sa direksyon ng uri ng kalsada; negatibo: pakaliwa
+Free at each end	Bakante sa bawat dulo
+Kept free at the start and the end of each road	Iniiwang bakante sa simula at dulo ng bawat kalsada
+Objects along its roads	Mga bagay sa tabi ng mga kalsada nito
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Ibinibigay ang mga hanay ng bagay sa mga uri ng kalsada ng content folder (ginawa rito, o na-save doon ng spline editor).
+car parks of a parking lane	mga paradahan ng isang linya ng paradahan
+Use the object chosen in the catalogue for this row	Gamitin ang bagay na pinili sa katalogo para sa hanay na ito
+Take the row away (laying the rows on all roads again takes it off them)	Alisin ang hanay (aalisin ito sa mga kalsada kapag inilatag muli ang mga hanay sa lahat)
+Across the road type:	Pahalang sa uri ng kalsada:
+Add a row of	Magdagdag ng hanay ng
+A row of the object chosen in the catalogue, beside the right edge of the road type	Hanay ng bagay na pinili sa katalogo, sa tabi ng kanang gilid ng uri ng kalsada
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Pumili ng bagay (puno, ilaw, poste) sa katalogo ng tool na Mga Bagay para magdagdag ng hanay nito.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Inilalatag sa tabi ng mga kalsada ng uring ito na gagawin mula ngayon, sa bawat panig ayon sa uri: nasa kabilang panig ito sa naka-mirror na kalsada. Kapag inilatag sa lahat ng kalsada ng uring ito, pinapalitan ang mga hanay na inilatag ng uri dati at nananatili ang mga inilagay nang mano-mano.
+Lay on all roads of this type	Ilatag sa lahat ng kalsada ng uring ito
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Ilatag ang mga hanay na ito sa tabi ng bawat kalsada ng uring ito sa mapa, sa isang hakbang: kapalit ng mga hanay ng uring ito roon
+Rebuild junctions of this type	Gawing muli ang mga sangandaan ng uring ito
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Matapos baguhin ang uri ng kalsada (lapad, linya o gilid-bangketa): gawing muli sa isang hakbang ang mga sangandaan ng openMapper na pinapasukan ng mga kalsada nito, ayon sa uri ngayon
+No junction of openMapper's has a road of this type	Walang sangandaan ng openMapper na may kalsada ng uring ito
+Traffic light conflicts	Mga salungatan ng traffic light
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Ang light program ng isang junction ay nagpapadaan nang sabay sa mga daloy na nagtatagpo, nag-iiwan ng masyadong kaunting oras sa pagitan ng berde ng isang daloy at ng berde ng daloy na tumatawid dito, o hindi kailanman nagpapadaan sa isang daloy. Piliin ang junction at tingnan ang signal plan nito, o buksan ang crossing sa editor ng crossing: minamarkahan ng timeline nito kung saan.
+The crossing's plate needs a content folder to be written into	Kailangan ng plate ng tawiran ang isang content folder na pagsusulatan
+A crossing goes into a road, not a track or a path	Ang tawiran ay inilalagay sa kalsada, hindi sa riles o sa daanan
+Insert crossing	Magsingit ng tawiran
+Crossing put in: cars give way to people on it	Naisingit ang tawiran: nagbibigay-daan ang mga kotse sa mga tao rito
+There is no room for a crossing here: too near the road's end or a junction	Walang puwang para sa tawiran dito: masyadong malapit sa dulo ng kalsada o sa isang junction
+{a} and {b} go at the same time, {s} s a cycle	Sabay na dumadaan ang {a} at {b}, {s} s bawat siklo
+{a} and {b} cross on one light	Nagtatagpo ang {a} at {b} sa iisang ilaw
+Only {s} s from {a} to {b} (at least {n} s)	{s} s lang mula {a} hanggang {b} (hindi bababa sa {n} s)
+{a} is never green	Hindi kailanman nagiging berde ang {a}
+Two phases	Dalawang yugto
+Two phases and a turning phase	Dalawang yugto at isang yugto ng pagliko
+Three phases (T junction)	Tatlong yugto (T junction)
+Crossing on request	Tawiran kapag hiniling
+Walk across road {}	Mga naglalakad tawid sa kalsada {}
+Main road, turning	Pangunahing kalsada, pagliko
+Side roads	Mga gilid na kalsada
+Pedestrians	Mga naglalakad
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Lagyan ng tsek, saka pindutin ang isang kalsada: isinisingit doon ang maikling piraso ng parehong kalsada na may zebra, ibinabang gilid ng bangketa, at daanang patawid na nakakabit sa lakaran ng tao sa magkabilang panig. Nagbibigay-daan ang mga kotse sa mga tao rito. Isang undo ang nag-aalis nito; sa mga katangian nito maaari itong lagyan ng ilaw o alisin muli
+With lights on request	May ilaw kapag hiniling
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Ilaw na nananatiling berde para sa mga sasakyan hanggang may humiling na naghihintay sa tawiran, may mga ulo para sa mga kotse at para sa mga tao sa magkabilang gilid ng bangketa
+Signal plan	Signal plan
+proposed	iminungkahi
+Green, stage	Berde, yugto
+All red	Lahat pula
+Remove the plan	Alisin ang plan
+Take the crossing out	Alisin ang tawiran
+The piece goes and the road is joined across the gap again	Nawawala ang piraso at muling nadudugtong ang kalsada sa ibabaw ng puwang
+They cross	Nagtatagpo
+They merge	Nagsasanib
+The turn gives way	Nagbibigay-daan ang pagliko
+No conflicts: no two crossing streams are green at once	Walang salungatan: walang dalawang nagtatagpong daloy na sabay na berde
+Conflicts	Mga salungatan
+A road with tracks gets no turning lane or island here	Walang turning lane o island dito ang kalsadang may riles
+Only a road with traffic both ways gets a turning lane	Ang kalsada lang na may trapiko sa dalawang direksyon ang nagkakaroon ng turning lane
+The road's lanes each way do not lie side by side	Hindi magkatabi ang mga lane ng kalsada sa bawat direksyon
+This road has no raised median to end as an island	Walang nakaangat na median ang kalsadang ito na matatapos bilang island
+The road is too short before the junction for the turning lane	Masyadong maikli ang kalsada bago ang junction para sa turning lane
+Right-turn lanes	Mga lane pakanan
+Left-turn lanes	Mga lane pakaliwa
+How long the road takes to widen for the lane	Gaano kahaba lumalapad ang kalsada para sa lane
+Storage	Pila
+How long the lane runs at its full width, for the cars waiting to turn	Gaano kahaba ang lane sa buong lapad nito, para sa mga sasakyang naghihintay lumiko
+Usual lengths	Karaniwang haba
+Median ends as an island	Nagtatapos ang median bilang island
+The median stops short of the junction with a rounded, kerbed nose	Humihinto ang median bago ang junction na may bilugang dulo na may gilid
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Pinaiikli ang kalsada ng taper at pila, at ang junction ang papalit dito: mas malapad, may marka ang lane, ang mga arrow ayon sa mga lane sa junction
+Tool: Traffic rules	Tool: Traffic rules
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Pumili ng karatula sa kaliwa, saka i-click ang isang kalsada o arm ng junction, o i-drag ang karatula papunta rito; inilalagay ito ng Shift+click sa buong kalsada
+km/h	km/h
+Density	Densidad
+End of the speed limit	Katapusan ng limitasyon ng bilis
+End of the overtaking ban	Katapusan ng bawal mag-overtake
+Density as the map's own	Densidad gaya ng sa mapa
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	Hindi bumibilis ang AI sa mga lane ng kalsada para sa kotse; ipinapakita ng bus ng player ang limitasyon
+The AI does not overtake on the road's lanes for cars	Hindi nag-o-overtake ang AI sa mga lane ng kalsada para sa kotse
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Gaano karaming trapiko ng AI ang nakukuha ng mga lane, ilang ulit ng sa mapa: 0 wala, 2 doble
+A click takes the rule off the road	Inaalis ng isang click ang patakaran sa kalsada
+Speed	Bilis
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	I-click ang isang kalsada para ilagay ang limitasyon sa mga lane nito para sa kotse, o i-drag ang karatula papunta rito
+Click a road to set how much AI traffic its lanes get	I-click ang isang kalsada para itakda kung gaano karaming trapiko ng AI ang nakukuha ng mga lane nito
+Main	Pangunahin
+Auto	Auto
+Ban	Bawal
+Own speed	Sariling bilis
+ km/h	 km/h
+Own factor	Sariling factor
+Put on	Ilagay sa
+This piece	Pirasong ito
+Only the road piece clicked (between two of its points)	Ang na-click na piraso lang ng kalsada (sa pagitan ng dalawang punto nito)
+Every piece of the road of that type, up to its junctions	Bawat piraso ng kalsada na ganoong uri, hanggang sa mga junction nito
+Shift+click or a double-click: the whole road	Shift+click o double-click: ang buong kalsada
+In the view	Sa view
+speed	bilis
+density	densidad
+Signs on the lanes: speed limits and bans	Mga karatula sa mga lane: mga limitasyon ng bilis at mga pagbabawal
+Beside the cursor: the rules of the road under it	Sa tabi ng cursor: ang mga patakaran ng kalsada sa ilalim nito
+Rules by lane	Mga patakaran ayon sa lane
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Pumili ng mga kalsada gamit ang Select tool (nagdadagdag pa ang Shift+click) para maglagay ng patakaran sa isang lane nila, kopyahin ang mga patakaran ng isang lane sa iba, o itabi ang mga ito bilang preset
+More for traffic	Higit pa para sa trapiko
+Rules of road types…	Mga patakaran ng mga uri ng kalsada…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Isang limitasyon ng bilis, densidad at mga lane para sa bus na nakatabi sa isang uri ng kalsada, para sa bawat kalsada nito
+Traffic lights and their phases…	Mga traffic light at ang mga phase nila…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Ang crossing editor: sino ang dadaan kailan, ang mga conflict ng isang plano, ang mga ilaw para sa pedestrian
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Mga lane na pinagdugtong sa isang junction, mga turn lane, mga karatula at ilaw ng junction na ginawa ayon sa sukat
+The map's vehicles and how many of them drive, by the hour	Ang mga sasakyan ng mapa at ilan sa kanila ang bumibiyahe, ayon sa oras
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Kabilang sa iba pa: mga lane na walang patutunguhan, mga ilaw na nagbabanggaan, mga paradahang hindi magagamit ng laro
+no speed limit	walang limitasyon ng bilis
+no overtaking	bawal mag-overtake
+priority	priyoridad
+trucks	mga trak
+buses only	bus lang
+no cars	walang kotse
+now	ngayon
+set by hand	itinakda nang mano-mano
+from the main road	mula sa pangunahing kalsada
+No lanes for cars	Walang lane para sa kotse
+Click	Click
+Quick actions	Mabibilis na aksyon
+Ticked: on the top bar	May tsek: nasa itaas na bar
+Close this crossing	Isara ang interseksyong ito
+Save and close it	I-save at isara
+Close it without saving	Isara nang hindi sine-save
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Itigil ang pag-edit sa object na ito at bumalik sa listahan ng mga interseksyon ng mapa (magtatanong muna kapag may pagbabago)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Ang mga depot file ng mapa ay wala sa folder nito kundi kung saan din ito nahahanap ng laro, sa mga folder ng bus o sa HOFs ng content:
+Copy into the map to edit	Kopyahin sa mapa para i-edit
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Isang kopya nito ang mapupunta sa folder ng mapa (at sa HOFs ng content) kapag sine-save ang mapa; hindi gagalawin ang sariling file ng bus
+Signs of the roads' rules, a row on each piece	Mga karatula ng patakaran ng mga kalsada, isang hanay sa bawat piraso
+Crossing editor: traffic lights…	Crossing editor: mga traffic light…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Ang mga phase ng mga ilaw ng isang interseksyon ay ine-edit sa Crossing editor, sa pahinang Mga traffic light: aling direksyon ang aandar at kailan, ang mga conflict ng isang plano, ang mga ilaw para sa tumatawid. Piliin muna ang interseksyon, o kunin ito sa listahan doon
+no arm of a junction made by openMapper here	walang braso ng junction na gawa ng openMapper dito
+The arm under the cursor:	Ang braso sa ilalim ng cursor:
+automatic, from the main road	awtomatiko, ayon sa pangunahing kalsada
+Point at a junction's arm: the tile of what it has now gets a tick	Ituro ang braso ng isang junction: matsetsekan ang tile ng nasa kanya ngayon

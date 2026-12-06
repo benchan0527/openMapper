@@ -178,6 +178,11 @@ impl App {
             self.ed.detach_lanes(assets, roots);
             self.ed.pick_ai_path_near(assets, at);
         }
+        // (the roads just built get their road type's traffic rules)
+        if let Some(assets) = self.assets.as_mut() {
+            let lib = &self.lib;
+            self.ed.rules_to_built(&mut |rel| crate::road_rules::paths_of(lib, assets, rel));
+        }
         // (an edit that kept every tile lets go of the copies it did not need at once, not with
         // the next edit: on a city that is a copy of the whole map held meanwhile)
         if let Some(doc) = self.ed.doc.as_ref() {
@@ -332,10 +337,15 @@ impl App {
                     crate::ui_edit::paint_path_numbers(&ctx, &crate::lanes::of_one(doc, a, sel), &self.cam, self.view);
                 }
             }
+            crate::ui_contours::paint(&ctx, &self.ed, &self.cam, self.view);
+            self.signals.paint(&ctx, &self.cam, self.view);
             crate::ui_edit::paint_box(&ctx, &self.ed);
             crate::ui_edit::paint_ruler(&ctx, &self.ed, &self.cam, self.view);
             crate::ruler_area::paint(&ctx, &self.ed, &self.cam, self.view);
             crate::ui_edit::paint_cut(&ctx, &self.ed, &self.cam, self.view);
+            if let Some(a) = self.assets.as_mut() {
+                crate::ui_traffic_rules::paint(&ctx, &mut self.ed, a, &self.cam, self.view);
+            }
             crate::ui_vcs::paint(&ctx, &self.ui.vcs, &self.ed, &self.cam, self.view);
             crate::collab::presence::paint(&ctx, &self.collab, &self.ed, &self.cam, self.view);
             crate::ui_menu::show(&ctx, &mut self.ui.view_menu, &mut crate::ctx_menu::Run { ed: &mut self.ed, lib: &self.lib, assets: self.assets.as_mut(), cam: Some(&mut self.cam), actions: &mut actions, clipboard: None }, &self.ui.recent_assets);
@@ -348,6 +358,7 @@ impl App {
                 }
                 self.tt.window(&ctx, &mut self.ed, self.roots.as_ref(), &mut actions);
                 self.traffic.window(&ctx, &mut self.ed, self.roots.as_ref());
+                crate::ui_traffic_rules::drag_drop(&ctx, &mut self.ed, self.assets.as_mut(), &self.lib, self.view);
                 self.pbr.window(&ctx, self.roots.as_ref(), &mut actions);
                 let mut shelf = crate::ui_spline::pick::Shelf { lib: &self.lib, thumbs: &g.renderer.thumbs, wanted: &mut wanted_thumbs, favourites: &self.ui.favourites, recent: &self.ui.recent_assets, roots: self.roots.as_ref() };
                 self.road_types.window(&ctx, &mut self.ed, &mut shelf, &mut actions);
@@ -415,7 +426,7 @@ impl App {
             Some((rect, hovered)) => {
                 self.view = rect;
                 // (a preset dragged out of the toolbox: the view follows the pointer under it)
-                self.mouse.over_ui = !hovered || (g.egui_ctx.egui_is_using_pointer() && !self.ui.groups.dragging());
+                self.mouse.over_ui = !hovered || (g.egui_ctx.egui_is_using_pointer() && !self.ui.groups.dragging() && self.ed.traffic_rules.dragging.is_none());
             }
             None => {
                 self.view = egui::Rect::NOTHING;

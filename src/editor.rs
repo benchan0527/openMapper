@@ -26,11 +26,14 @@ pub enum Tool {
     /// What the game uses but does not show: start points, stops, car parks, AI paths,
     /// sound sources and other helpers.
     Logic,
+    /// Who goes first, speed limits, overtaking bans and the traffic density, put on roads and
+    /// junction arms with a click and shown on the lanes.
+    Traffic,
     Tiles,
 }
 
 impl Tool {
-    pub const ALL: [Tool; 7] = [Tool::Select, Tool::Roads, Tool::Objects, Tool::Logic, Tool::Terrain, Tool::Paint, Tool::Tiles];
+    pub const ALL: [Tool; 8] = [Tool::Select, Tool::Roads, Tool::Objects, Tool::Logic, Tool::Traffic, Tool::Terrain, Tool::Paint, Tool::Tiles];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -40,6 +43,7 @@ impl Tool {
             Tool::Roads => tr("Roads", "Дороги"),
             Tool::Objects => tr("Objects", "Объекты"),
             Tool::Logic => tr("Game logic", "Служебное"),
+            Tool::Traffic => tr("Traffic rules", "Правила движения"),
             Tool::Tiles => tr("Tiles", "Тайлы"),
         }
     }
@@ -54,6 +58,7 @@ impl Tool {
             Tool::Terrain => tr("Drag on the ground to shape it; the brush and its size are in the panel on the left", "Ведите по земле, чтобы менять рельеф; кисть и её размер на панели слева"),
             Tool::Paint => tr("Pick a ground texture on the left and drag on the ground to paint it", "Выберите текстуру земли слева и ведите по земле, чтобы красить"),
             Tool::Tiles => tr("Click beside the map to add a tile; click a tile for its water and imagery", "Кликните рядом с картой, чтобы добавить тайл; клик по тайлу: его вода и снимки"),
+            Tool::Traffic => tr("Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road", "Выберите знак слева и кликните дорогу или въезд перекрёстка, или перетащите знак на неё; Shift+клик ставит на всю дорогу"),
         }
     }
 
@@ -66,6 +71,7 @@ impl Tool {
             Tool::Roads => Icon::Road,
             Tool::Objects => Icon::Objects,
             Tool::Logic => Icon::Sensors,
+            Tool::Traffic => Icon::Traffic,
             Tool::Tiles => Icon::Tiles,
         }
     }
@@ -573,6 +579,8 @@ pub struct Editor {
     reshape_plate: Option<(i64, DVec3, f64)>,
     /// The options of junctions shown in the properties (read from their files).
     pub junction_options: std::collections::HashMap<i64, crate::junction::Options>,
+    /// The lanes of the junction whose lane connector the properties show.
+    pub lane_links: crate::ui_lane_conn::Lanes,
     /// The first IDCode of this session: junction files numbered from it on were made now,
     /// and undo may still need them.
     session_first_id: i64,
@@ -604,6 +612,9 @@ pub struct Editor {
     /// (`crate::fork`), until it is switched off; and how.
     pub fork_tool: bool,
     pub fork: crate::fork::Params,
+    /// The Roads tool's crossing tool: a click on a road cuts a pedestrian crossing into it
+    /// (`crate::crossing_insert`), until it is switched off; and how.
+    pub insert_crossing: crate::crossing_insert::Params,
     /// The Roads tool's Multi-Spline tool: a set of spline types drawn side by side at once,
     /// and the selected splines made parallel to one of them.
     pub multi: multi_tool::Multi,
@@ -636,6 +647,8 @@ pub struct Editor {
     pub ruler_area: Vec<DVec3>,
     /// The knife (K): a click on a road cuts it there, until right-click or Esc.
     pub cutting: bool,
+    /// The Traffic rules tool (see `traffic_rules`): its clicks set right of way and speeds.
+    pub traffic_rules: crate::traffic_rules::TrafficTool,
     // snapping
     pub snap_grid: bool,
     pub grid_step: f64,
@@ -831,6 +844,8 @@ pub struct Editor {
     pub show_lanes: bool,
     /// The names of bus stops and start points float over them in the view.
     pub show_names: bool,
+    /// Contour lines over the terrain (View > Contour lines).
+    pub contours: crate::contours::Contours,
     /// A window picks things on the map (the Lines window its stops): a click only notes
     /// what is under the cursor and where, nothing is selected or moved.
     pub pick_mode: bool,
@@ -916,11 +931,13 @@ impl Default for Editor {
             switch_catalogue: Vec::new(),
             reshape_plate: None,
             junction_options: Default::default(),
+            lane_links: Default::default(),
             session_first_id: i64::MAX,
             row_params: Default::default(),
             ruler: None,
             ruler_area: Vec::new(),
             cutting: false,
+            traffic_rules: Default::default(),
             typed_text: Default::default(),
             straight_lock: false,
             path_edit: false,
@@ -932,6 +949,7 @@ impl Default for Editor {
             bus_pocket: false,
             fork_tool: false,
             fork: Default::default(),
+            insert_crossing: Default::default(),
             multi: Default::default(),
             pocket_len: 20.0,
             pocket_alike: true,
@@ -1047,6 +1065,7 @@ impl Default for Editor {
             view_marks: Default::default(),
             show_lanes: false,
             show_names: true,
+            contours: Default::default(),
             pick_mode: false,
             picked: None,
             link_pick: None,
@@ -1515,6 +1534,12 @@ impl Editor {
     pub fn set_tool(&mut self, t: Tool) {
         if self.tool != t {
             self.cancel();
+            self.traffic_rules.dragging = None;
+            self.traffic_rules.arm_seen = None;
+            if t == Tool::Traffic {
+                self.ruler = None;
+                self.cutting = false;
+            }
             self.tool = t;
             self.sync_path_type();
             self.leave_selection_for_paths();
@@ -1934,6 +1959,8 @@ mod drawing;
 mod frame;
 mod grab;
 mod junctions;
+mod lane_links;
+mod road_type_junctions;
 mod objects;
 mod picking;
 pub mod preset_tool;

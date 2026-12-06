@@ -5227,3 +5227,263 @@ Own:	Tự nhập:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Bước góc: hướng bắt vào đâu và R xoay bao nhiêu (chọn một, hoặc nhập giá trị riêng dưới danh sách)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Bước lưới: các vị trí mà vật thể và điểm bắt vào cách nhau bao xa (chọn một, hoặc nhập giá trị riêng dưới danh sách)
 Type any value (or drag)	Nhập giá trị bất kỳ (hoặc kéo)
+Priority road	Đường ưu tiên
+Give way	Nhường đường
+No sign	Không biển
+Overtaking ban	Cấm vượt
+This road has no lanes for cars	Đường này không có làn cho ô tô
+The road has that already	Đường đã có điều đó
+Road pieces changed:	Đoạn đường đã đổi:
+The arm has that sign already	Lối vào này đã có biển đó
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Nhấp vào một con đường ở chỗ nó đi vào nút giao do openMapper tạo, hoặc kéo một biển báo lên đó
+Traffic rules	Luật giao thông
+No overtaking	Cấm vượt xe
+Right of way	Quyền ưu tiên
+Overtaking	Vượt xe
+Its traffic straight on and round the kerb goes first	Xe đi thẳng và rẽ về phía lề của nó đi trước
+Its traffic waits for the others	Xe của nó chờ các hướng khác
+No rule: who comes first goes first	Không có luật: ai đến trước đi trước
+As the junction's main road gives it: the road through goes first, the others give way	Như đường chính của nút giao quy định: đường đi xuyên qua đi trước, các đường khác nhường đường
+Junctions made before have no right of way written until they are made again	Các nút giao tạo trước đây chưa ghi quyền ưu tiên cho đến khi được tạo lại
+A click bans overtaking on the road's lanes for cars	Một cú nhấp cấm vượt trên các làn ô tô của con đường
+Eraser: a click takes the rule away	Tẩy: một cú nhấp bỏ luật đi
+The whole road (or Shift + click, double-click)	Cả con đường (hoặc Shift + nhấp, nhấp đúp)
+Lanes coloured by	Tô màu làn theo
+Traffic density	Mật độ giao thông
+whole road	cả con đường
+No trucks	Cấm xe tải
+Traffic rules of a road type	Luật giao thông của một loại đường
+Traffic rules for it	Luật giao thông cho nó
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Luật giao thông được đặt cho các loại đường trong thư mục nội dung (làm ở đây, hoặc được trình sửa spline lưu vào đó). Đường thuộc các loại của bản cài đặt giữ luật đã đặt trên từng con đường.
+Every lane	Mọi làn
+Not set	Chưa đặt
+As every lane	Như mọi làn
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Được đặt cho các đường loại này xây từ bây giờ (vẽ, sao chép, cắt, nhập), trên từng làn theo số đường đi của nó: đường bị lật có chúng trên cùng các làn. Luật mà một đường đã có, đặt bằng tay hoặc giữ lại từ đường mà nó được cắt ra, vẫn giữ nguyên.
+Apply to all roads of this type	Áp dụng cho mọi đường loại này
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Đặt các luật này cho mọi đường loại này trên bản đồ trong một bước: thay cho các luật cùng loại của chúng
+Traffic rules set on road pieces:	Đã đặt luật giao thông trên các đoạn đường:
+Lanes through the junction	Làn qua nút giao
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Nhấp vào một làn đi vào (chấm), rồi vào một làn đi ra (vòng) để nối chúng, hoặc để bỏ đường giữa chúng. Các làn đi vào được vẽ mũi tên tương ứng.
+Automatic: each lane leads on as the junction matches them	Tự động: mỗi làn đi tiếp như nút giao ghép chúng
+Lanes coming in that lead nowhere:	Làn đi vào không dẫn đến đâu:
+Reset to automatic	Đặt lại tự động
+Junction lanes leading nowhere	Làn nút giao không dẫn đến đâu
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Các làn qua một nút giao của openMapper được chọn thủ công, và một làn đi vào không dẫn tới làn đi ra nào: xe trên đó dừng hẳn tại nút giao. Chọn nút giao và nối làn đó với một làn đi ra trong «Làn qua nút giao», hoặc đặt lại tự động.
+lane from the right	làn tính từ phải
+no lane beside it: the car stays put	không có làn bên cạnh: xe đứng yên
+in the lane	trong làn
+on the wrong side of the lane	ở sai phía của làn
+from the lane	cách làn
+facing against the traffic	ngược chiều giao thông
+to the lane	so với làn
+at a lane's end	ở cuối làn
+beside a lane closed to cars	cạnh làn cấm xe
+car park	chỗ đỗ xe
+row of car parks	dãy chỗ đỗ xe
+car parks stay empty	chỗ đỗ xe vẫn trống
+not installed, in	chưa cài đặt, trong
+Car parks openOMSI's cars cannot use	Chỗ đỗ xe mà xe của openOMSI không dùng được
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Xe của openOMSI chỉ đỗ vào một chỗ và lái ra lại khi chỗ đó nằm cách bên phải làn gần nhất 1,2 đến 4,2 m (bên trái nếu giao thông đi bên trái), hướng theo chiều làn (trong 12°), cách đầu làn ít nhất 8 m và cách cuối làn 4 m, và làn mở cho xe. Mỗi đoạn đường là một làn riêng, nên chỗ đỗ ở mối nối hai đoạn nằm ở cuối làn: dời nó đi vài mét. Xe trong làn cản đường giao thông. Chỗ không có làn bên cạnh giữ xe mãi mãi, điều này ổn với bãi đỗ xa đường. "Sửa" xoay chỗ đỗ theo chiều giao thông hoặc dời nó sát lề đường.
+Parking lists	Danh sách đỗ xe
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Chỗ đỗ xe lấy xe từ danh sách đỗ xe của bản đồ (parklist_p.txt, hoặc parklist_p_n.txt cho chỗ đỗ có chuỗi đầu tiên là n). Không có danh sách, hoặc danh sách trống, thì chỗ đỗ xe vẫn trống; xe trong danh sách chưa cài đặt sẽ bị bỏ qua. Sửa danh sách trong Bản đồ > Giao thông và AI, hoặc "Sửa" sao chép danh sách của các bản đồ gốc OMSI 2 (các xe đã cài đặt).
+Parking list from OMSI 2's maps	Danh sách đỗ xe từ bản đồ OMSI 2
+Contour lines	Đường đồng mức
+Show contour lines	Hiện đường đồng mức
+Spacing by the zoom	Khoảng cách theo mức thu phóng
+Colour by height	Màu theo độ cao
+ground	mặt đất
+Contour lines over the terrain (right-click: spacing)	Đường đồng mức trên địa hình (nhấp phải: khoảng cách)
+thick every	đậm mỗi
+turning off	rẽ nhánh
+straight on	đi thẳng
+switch	ghi
+New signal route	Lộ trình tín hiệu mới
+Pick it in the view	Chọn trong khung xem
+Ends at	Kết thúc ở
+the next signal	tín hiệu kế tiếp
+the signal	tín hiệu đó
+the track piece	đoạn ray
+Overlap	Đoạn bảo vệ
+Track pieces past the target signal the route keeps clear too	Các đoạn ray sau tín hiệu đích mà lộ trình cũng giữ trống
+Ways over the rails (the one chosen in orange):	Đường trên ray (đường đã chọn màu cam):
+There may be more ways: pick a track piece to end at for another one.	Có thể còn đường khác: chọn một đoạn ray để kết thúc cho đường khác.
+No rail runs beside the signal (within 6 m) in the way it faces.	Không có ray chạy cạnh tín hiệu (trong 6 m) theo hướng nó quay.
+The target has no rail beside it.	Đích không có ray bên cạnh.
+No way within 5 km.	Không có đường trong 5 km.
+No rail leads there from the signal in the way it faces.	Không có ray dẫn tới đó từ tín hiệu theo hướng nó quay.
+Pick the signal in the view.	Chọn tín hiệu trong khung xem.
+Create route	Tạo lộ trình
+No track there: click on a rail	Không có ray ở đó: nhấp vào ray
+Not a signal: click on one	Không phải tín hiệu: nhấp vào một tín hiệu
+signal	tín hiệu
+New route from a signal…	Lộ trình mới từ tín hiệu…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Chọn tín hiệu, rồi các đường trên ray từ nó đến tín hiệu kế tiếp sẽ được tìm
+Make the junctions of a road type again	Làm lại các nút giao của một loại đường
+Rows of objects of a road type	Các hàng vật thể của một loại đường
+its rows of objects changed: lay them on all roads of this type in the Road types window	các hàng vật thể của nó đã đổi: hãy đặt chúng lên mọi con đường loại này trong cửa sổ Loại đường
+no car park object in the catalogue for its parking lanes	không có vật thể chỗ đỗ xe trong danh mục cho các làn đỗ xe của nó
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	các nút giao trên bản đồ được làm theo hình dạng cũ của nó (Loại đường: Làm lại các nút giao của loại này):
+Bike lane	Làn xe đạp
+Parking lane	Làn đỗ xe
+Tram track	Đường ray tàu điện
+Asphalt grey	Xám nhựa đường
+No line	Không vạch
+Solid line	Vạch liền
+Lanes of a kind	Làn đặc biệt
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Màu riêng, một chiếc xe đạp vẽ mỗi 25 m và một vạch rộng ở phía lòng đường. Không có lối: ô tô không đi vào (OMSI không có xe đạp).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Nhựa đường của lòng đường và một vạch mảnh, không có lối. Xe đỗ trên đó là một hàng chỗ đỗ xe mà loại đường đặt dọc theo nó khi các con đường của nó được dựng: hãy lưu spline vào thư mục nội dung, cửa sổ Loại đường giữ hàng đó.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Ray có rãnh chìm trong nhựa đường và một lối ray. Trên làn ô tô cả hai dùng chung, mỗi bên có lối riêng; trên làn riêng, ô tô cũng có thể chạy.
+Car lane	Làn ô tô
+A lane of its own	Làn riêng
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Đặt đường ray lên một làn ô tô (ô tô và tàu điện dùng chung) hoặc chèn một làn riêng
+Goes in at	Chèn tại
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Chỗ chèn theo chiều ngang, số mét bên phải đường spline: phần nằm xa hơn dời ra bằng bề rộng của nó
+The lane lies right of that place	Làn nằm bên phải chỗ đó
+The lane lies left of that place	Làn nằm bên trái chỗ đó
+Roadway's edge	Mép lòng đường
+The edge of the roadway on that side, where its kerb starts	Mép lòng đường ở phía đó, nơi bó vỉa bắt đầu
+Selected corner	Đỉnh đã chọn
+Where the selected corner stands across	Nơi đỉnh đã chọn đứng theo chiều ngang
+Way	Hướng
+A bike painted on it	Một chiếc xe đạp vẽ trên đó
+Cars drive on it too	Ô tô cũng chạy trên đó
+A car path along the track as well, the way the trams run	Thêm một lối ô tô dọc đường ray, theo hướng tàu điện chạy
+Put it in	Chèn
+Put the lane into the cross-section (Ctrl+Z takes it back)	Chèn làn vào mặt cắt ngang (Ctrl+Z hoàn tác)
+The spline's line	Đường spline
+Left edge	Mép trái
+Right edge	Mép phải
+Lane	Làn
+From there, to the right of the road type's way; negative: left	Từ đó, sang phải theo hướng của loại đường; âm: sang trái
+Free at each end	Để trống ở mỗi đầu
+Kept free at the start and the end of each road	Để trống ở đầu và cuối mỗi con đường
+Objects along its roads	Vật thể dọc các con đường của nó
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Hàng vật thể được gán cho các loại đường của thư mục nội dung (làm ở đây, hoặc được trình sửa spline lưu vào đó).
+car parks of a parking lane	chỗ đỗ xe của một làn đỗ xe
+Use the object chosen in the catalogue for this row	Dùng vật thể đã chọn trong danh mục cho hàng này
+Take the row away (laying the rows on all roads again takes it off them)	Bỏ hàng (đặt lại các hàng lên mọi con đường sẽ gỡ nó khỏi chúng)
+Across the road type:	Ngang qua loại đường:
+Add a row of	Thêm một hàng:
+A row of the object chosen in the catalogue, beside the right edge of the road type	Một hàng vật thể đã chọn trong danh mục, bên mép phải của loại đường
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Chọn một vật thể (cây, đèn, cọc) trong danh mục của công cụ Vật thể để thêm một hàng của nó.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Được đặt dọc các con đường loại này dựng từ nay, ở mỗi phía như loại đường có: đường lật gương có chúng ở phía kia. Khi đặt lên mọi con đường loại này, các hàng loại này đặt trước đó được thay và các hàng đặt bằng tay vẫn giữ.
+Lay on all roads of this type	Đặt lên mọi con đường loại này
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Đặt các hàng này dọc mọi con đường loại này trên bản đồ trong một bước: thay cho các hàng của loại này ở đó
+Rebuild junctions of this type	Làm lại các nút giao của loại này
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Sau khi loại đường đã đổi (bề rộng, làn hoặc bó vỉa): làm lại trong một bước các nút giao của openMapper mà các con đường của nó đi vào, theo loại đường như hiện giờ
+No junction of openMapper's has a road of this type	Không nút giao nào của openMapper có con đường loại này
+Traffic light conflicts	Xung đột đèn giao thông
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Chương trình đèn của một nút giao cho các luồng cắt nhau đi cùng lúc, để quá ít thời gian giữa đèn xanh của một luồng và của luồng cắt nó, hoặc không bao giờ cho một luồng đi. Chọn nút giao và xem kế hoạch tín hiệu của nó, hoặc mở đối tượng đó trong trình sửa giao cắt: dòng thời gian sẽ đánh dấu chỗ đó.
+The crossing's plate needs a content folder to be written into	Tấm mặt của lối qua đường cần một thư mục nội dung để ghi vào
+A crossing goes into a road, not a track or a path	Lối qua đường đặt trên đường bộ, không đặt trên đường ray hay lối mòn
+Insert crossing	Chèn lối qua đường
+Crossing put in: cars give way to people on it	Đã chèn lối qua đường: xe nhường người đi trên đó
+There is no room for a crossing here: too near the road's end or a junction	Không có chỗ cho lối qua đường ở đây: quá gần cuối đường hoặc nút giao
+{a} and {b} go at the same time, {s} s a cycle	{a} và {b} đi cùng lúc, {s} giây mỗi chu kỳ
+{a} and {b} cross on one light	{a} và {b} cắt nhau trên cùng một đèn
+Only {s} s from {a} to {b} (at least {n} s)	Chỉ {s} giây từ {a} đến {b} (ít nhất {n} giây)
+{a} is never green	{a} không bao giờ xanh
+Two phases	Hai pha
+Two phases and a turning phase	Hai pha và một pha rẽ
+Three phases (T junction)	Ba pha (ngã ba chữ T)
+Crossing on request	Lối qua đường theo yêu cầu
+Walk across road {}	Người đi bộ qua đường {}
+Main road, turning	Đường chính, rẽ
+Side roads	Đường phụ
+Pedestrians	Người đi bộ
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Đánh dấu, rồi nhấn vào một con đường: một đoạn ngắn của chính con đường đó được chèn vào, có vạch ngựa vằn, bó vỉa hạ thấp và lối đi ngang nối với vỉa hè hai bên. Xe nhường người đi trên đó. Một lần hoàn tác sẽ gỡ nó; trong thuộc tính có thể thêm đèn hoặc gỡ lại
+With lights on request	Có đèn theo yêu cầu
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Đèn giữ xanh cho xe cho đến khi có người đứng chờ ở lối qua đường yêu cầu, có đầu đèn cho xe và cho người đi bộ ở cả hai bó vỉa
+Signal plan	Kế hoạch tín hiệu
+proposed	đề xuất
+Green, stage	Xanh, pha
+All red	Đỏ tất cả
+Remove the plan	Bỏ kế hoạch
+Take the crossing out	Gỡ lối qua đường
+The piece goes and the road is joined across the gap again	Đoạn đó được gỡ và con đường được nối lại qua chỗ trống
+They cross	Cắt nhau
+They merge	Nhập vào nhau
+The turn gives way	Xe rẽ nhường đường
+No conflicts: no two crossing streams are green at once	Không có xung đột: không có hai luồng cắt nhau nào xanh cùng lúc
+Conflicts	Xung đột
+A road with tracks gets no turning lane or island here	Đường có ray không được làm làn rẽ hay đảo ở đây
+Only a road with traffic both ways gets a turning lane	Chỉ đường hai chiều mới được làm làn rẽ
+The road's lanes each way do not lie side by side	Các làn của đường ở hai chiều không nằm cạnh nhau
+This road has no raised median to end as an island	Đường này không có dải phân cách nâng cao để kết thúc thành đảo
+The road is too short before the junction for the turning lane	Đường trước nút giao quá ngắn cho làn rẽ
+Right-turn lanes	Làn rẽ phải
+Left-turn lanes	Làn rẽ trái
+How long the road takes to widen for the lane	Đường mở rộng cho làn trên đoạn dài bao nhiêu
+Storage	Đoạn chờ
+How long the lane runs at its full width, for the cars waiting to turn	Làn chạy đủ bề rộng dài bao nhiêu, cho xe chờ rẽ
+Usual lengths	Độ dài thông thường
+Median ends as an island	Dải phân cách kết thúc thành đảo
+The median stops short of the junction with a rounded, kerbed nose	Dải phân cách dừng trước nút giao bằng đầu bo tròn có bó vỉa
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Đường được cắt ngắn bằng đoạn mở rộng và đoạn chờ, nút giao chiếm chỗ đó: rộng hơn, làn được kẻ vạch, mũi tên theo các làn qua nút giao
+Tool: Traffic rules	Công cụ: Luật giao thông
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Chọn một biển ở bên trái, rồi nhấp vào một con đường hoặc một nhánh của nút giao, hoặc kéo biển thả lên đó; Shift+nhấp đặt cho cả con đường
+km/h	km/h
+Density	Mật độ
+End of the speed limit	Hết giới hạn tốc độ
+End of the overtaking ban	Hết cấm vượt
+Density as the map's own	Mật độ như của bản đồ
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI không chạy nhanh hơn trên các làn xe con của đường; xe buýt của người chơi hiển thị giới hạn
+The AI does not overtake on the road's lanes for cars	AI không vượt trên các làn xe con của đường
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Các làn nhận bao nhiêu xe AI, theo bội số của bản đồ: 0 không có, 2 gấp đôi
+A click takes the rule off the road	Một cú nhấp gỡ quy tắc khỏi đường
+Speed	Tốc độ
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Nhấp vào một con đường để đặt giới hạn cho các làn xe con của nó, hoặc kéo biển thả lên đó
+Click a road to set how much AI traffic its lanes get	Nhấp vào một con đường để đặt các làn của nó nhận bao nhiêu xe AI
+Main	Ưu tiên
+Auto	Tự động
+Ban	Cấm
+Own speed	Tốc độ riêng
+ km/h	 km/h
+Own factor	Hệ số riêng
+Put on	Đặt cho
+This piece	Đoạn này
+Only the road piece clicked (between two of its points)	Chỉ đoạn đường được nhấp (giữa hai điểm của nó)
+Every piece of the road of that type, up to its junctions	Mọi đoạn của con đường thuộc loại đó, đến tận các nút giao của nó
+Shift+click or a double-click: the whole road	Shift+nhấp hoặc nhấp đúp: cả con đường
+In the view	Trong khung nhìn
+speed	tốc độ
+density	mật độ
+Signs on the lanes: speed limits and bans	Biển trên các làn: giới hạn tốc độ và lệnh cấm
+Beside the cursor: the rules of the road under it	Cạnh con trỏ: quy tắc của con đường bên dưới
+Rules by lane	Quy tắc theo làn
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Chọn đường bằng công cụ Chọn (Shift+nhấp để thêm) để đặt quy tắc cho một làn của chúng, sao chép quy tắc của một làn sang các làn khác hoặc lưu lại làm mẫu đặt sẵn
+More for traffic	Thêm cho giao thông
+Rules of road types…	Quy tắc của các loại đường…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Giới hạn tốc độ, mật độ và làn cho xe buýt lưu trong một loại đường, cho mọi con đường thuộc loại đó
+Traffic lights and their phases…	Đèn giao thông và các pha của chúng…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Trình sửa nút giao: hướng nào đi khi nào, xung đột của một phương án, đèn cho người đi bộ
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Làn nối qua nút giao, làn rẽ, biển và đèn của nút giao làm theo yêu cầu
+The map's vehicles and how many of them drive, by the hour	Xe của bản đồ và số lượng chạy theo giờ
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Cùng nhiều thứ khác: làn không dẫn đến đâu, đèn xung đột, bãi đỗ xe mà trò chơi không dùng được
+no speed limit	không giới hạn tốc độ
+no overtaking	cấm vượt
+priority	ưu tiên
+trucks	xe tải
+buses only	chỉ xe buýt
+no cars	cấm xe con
+now	hiện tại
+set by hand	đặt thủ công
+from the main road	theo đường chính
+No lanes for cars	Không có làn cho xe con
+Click	Nhấp
+Quick actions	Thao tác nhanh
+Ticked: on the top bar	Đã đánh dấu: trên thanh trên cùng
+Close this crossing	Đóng nút giao này
+Save and close it	Lưu và đóng
+Close it without saving	Đóng không lưu
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Dừng sửa đối tượng này và quay lại danh sách nút giao của bản đồ (sẽ hỏi trước nếu có thay đổi)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Các tệp depot của bản đồ không nằm trong thư mục của nó mà ở nơi trò chơi cũng tìm thấy, trong thư mục của xe buýt hoặc HOFs của nội dung:
+Copy into the map to edit	Sao chép vào bản đồ để sửa
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Một bản sao được lưu vào thư mục bản đồ (và HOFs của nội dung) khi lưu bản đồ; tệp riêng của xe buýt không bị động đến
+Signs of the roads' rules, a row on each piece	Biển báo quy tắc của đường, một hàng trên mỗi đoạn
+Crossing editor: traffic lights…	Crossing editor: đèn giao thông…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Các pha đèn của một nút giao được sửa trong Crossing editor, ở trang Đèn giao thông: hướng nào đi khi nào, các xung đột của một kế hoạch, đèn cho người đi bộ. Hãy chọn nút giao trước, hoặc chọn nó từ danh sách ở đó
+no arm of a junction made by openMapper here	ở đây không có nhánh của nút giao do openMapper làm
+The arm under the cursor:	Nhánh dưới con trỏ:
+automatic, from the main road	tự động, theo đường chính
+Point at a junction's arm: the tile of what it has now gets a tick	Trỏ vào một nhánh của nút giao: ô của thứ nó đang có sẽ được đánh dấu

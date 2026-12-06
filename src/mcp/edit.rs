@@ -22,7 +22,8 @@ fn tool_of(s: &str) -> Result<Tool, String> {
         "terrain" => Tool::Terrain,
         "paint" => Tool::Paint,
         "tiles" => Tool::Tiles,
-        _ => return Err(format!("no tool {s}: select, roads, objects, logic, terrain, paint, tiles")),
+        "traffic" | "traffic_rules" => Tool::Traffic,
+        _ => return Err(format!("no tool {s}: select, roads, objects, logic, traffic, terrain, paint, tiles")),
     })
 }
 

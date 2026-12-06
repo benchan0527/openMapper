@@ -182,6 +182,7 @@ pub enum Cmd {
     ToolTerrain,
     ToolPaint,
     ToolTiles,
+    ToolTraffic,
     NewObject,
     Rotate,
     XformMove,
@@ -222,7 +223,7 @@ use Cmd::*;
 
 pub const ALL: &[Cmd] = &[
     Forward, Back, Left, Right, TurnLeft, TurnRight, LookDown, View2d, Focus, TileGrid, Overview, Assets, Lines, Traffic, Imagery, ToolSelect, ToolRoads, ToolObjects, ToolLogic,
-    ToolTerrain, ToolPaint, ToolTiles, NewObject, XformMove, XformRotate, XformScale, SnapVertex, SnapEdge, EditMesh, JoinObjects, Rotate, Ruler, Knife, CompleteTo, BuildRoad, Confirm, BrushSmaller, BrushLarger, Delete, Group, Ungroup, Copy, Cut, Paste, Duplicate, SelectAll, Undo,
+    ToolTerrain, ToolPaint, ToolTiles, ToolTraffic, NewObject, XformMove, XformRotate, XformScale, SnapVertex, SnapEdge, EditMesh, JoinObjects, Rotate, Ruler, Knife, CompleteTo, BuildRoad, Confirm, BrushSmaller, BrushLarger, Delete, Group, Ungroup, Copy, Cut, Paste, Duplicate, SelectAll, Undo,
     Redo, Save, Find, Commands, Settings, TestDrive, Picture, Polygon, PolygonClick, NextPiece, PrevPiece,
 ];
 
@@ -254,6 +255,7 @@ impl Cmd {
             ToolTerrain => "tool_terrain",
             ToolPaint => "tool_paint",
             ToolTiles => "tool_tiles",
+            ToolTraffic => "tool_traffic",
             NewObject => "new_object",
             Rotate => "rotate",
             XformMove => "gizmo_move",
@@ -317,6 +319,7 @@ impl Cmd {
             ToolTerrain => tr("Tool: Terrain", "Инструмент: Рельеф"),
             ToolPaint => tr("Tool: Paint", "Инструмент: Покраска"),
             ToolTiles => tr("Tool: Tiles", "Инструмент: Тайлы"),
+            ToolTraffic => tr("Tool: Traffic rules", "Инструмент: Правила движения"),
             NewObject => tr("Place a new object at the cursor", "Поставить новый объект у курсора"),
             Rotate => tr("Turn the object (Shift: the other way)", "Повернуть объект (Shift: в другую сторону)"),
             Ruler => tr("Ruler", "Линейка"),
@@ -380,6 +383,7 @@ impl Cmd {
             ToolTerrain => Chord::key(KeyCode::Digit5),
             ToolPaint => Chord::key(KeyCode::Digit6),
             ToolTiles => Chord::key(KeyCode::Digit7),
+            ToolTraffic => Chord::key(KeyCode::Digit8),
             NewObject => Chord::key(KeyCode::KeyN),
             Rotate => Chord::key(KeyCode::KeyR),
             XformMove => Chord::key(KeyCode::KeyV),

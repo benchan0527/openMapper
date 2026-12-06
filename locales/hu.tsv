@@ -5227,3 +5227,263 @@ Own:	Saját:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	A szöglépés: mihez igazodik az irány, és mennyit fordít az R (válasszon egyet, vagy írja be a sajátját a lista alá)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	A rácslépés: milyen messze vannak egymástól a helyek, amelyekhez az objektumok és pontok igazodnak (válasszon egyet, vagy írja be a sajátját a lista alá)
 Type any value (or drag)	Írjon be bármilyen értéket (vagy húzza)
+Priority road	Főútvonal
+Give way	Elsőbbségadás kötelező
+No sign	Nincs tábla
+Overtaking ban	Előzési tilalom
+This road has no lanes for cars	Ennek az útnak nincs sávja autóknak
+The road has that already	Az útnak már megvan
+Road pieces changed:	Megváltozott útszakaszok:
+The arm has that sign already	Ennek a becsatlakozásnak már ez a táblája
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Kattintson egy útra ott, ahol az openMapper által épített csomópontba ér, vagy húzzon rá egy táblát
+Traffic rules	Közlekedési szabályok
+No overtaking	Előzni tilos
+Right of way	Elsőbbség
+Overtaking	Előzés
+Its traffic straight on and round the kerb goes first	Az egyenesen és a padka felé haladó forgalma megy elsőként
+Its traffic waits for the others	A forgalma vár a többiekre
+No rule: who comes first goes first	Nincs szabály: aki előbb jön, előbb megy
+As the junction's main road gives it: the road through goes first, the others give way	Ahogy a csomópont főútja adja: az átmenő út megy elsőként, a többi elsőbbséget ad
+Junctions made before have no right of way written until they are made again	A korábban épített csomópontokban nincs beírva elsőbbség, amíg újra nem építik őket
+A click bans overtaking on the road's lanes for cars	Egy kattintás megtiltja az előzést az út autós sávjain
+Eraser: a click takes the rule away	Radír: egy kattintás eltávolítja a szabályt
+The whole road (or Shift + click, double-click)	Az egész út (vagy Shift + kattintás, dupla kattintás)
+Lanes coloured by	Sávok színezése
+Traffic density	Forgalomsűrűség
+whole road	egész út
+No trucks	Teherautók nélkül
+Traffic rules of a road type	Egy úttípus közlekedési szabályai
+Traffic rules for it	Közlekedési szabályok hozzá
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Közlekedési szabályokat a tartalommappa úttípusai kapnak (itt készültek, vagy a spline-szerkesztő mentette oda őket). A telepítés típusainak útjai megtartják az egyes utakon beállított szabályokat.
+Every lane	Minden sáv
+Not set	Nincs megadva
+As every lane	Mint minden sáv
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Az ilyen típusú, mostantól épített utakra kerülnek (rajzolt, másolt, vágott, importált), minden sávra az útvonala száma szerint: egy tükrözött út ugyanazokon a sávokon kapja őket. Az út meglévő szabályai, akár kézzel állították be, akár abból az útból maradtak, amelyből kivágták, megmaradnak.
+Apply to all roads of this type	Alkalmazás az ilyen típusú összes útra
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Ezek a szabályok egy lépésben a térkép minden ilyen típusú útjára: az azonos fajtájú szabályaik helyére
+Traffic rules set on road pieces:	Közlekedési szabályok beállítva útdarabokon:
+Lanes through the junction	Sávok a csomóponton át
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Kattints egy bejövő sávra (pont), majd egy kimenőre (gyűrű), hogy összekösd őket, vagy hogy elvedd a köztük lévő utat. A bejövő sávok ennek megfelelő felfestett nyilakat kapnak.
+Automatic: each lane leads on as the junction matches them	Automatikus: minden sáv úgy halad tovább, ahogy a csomópont párosítja őket
+Lanes coming in that lead nowhere:	Sehová sem vezető bejövő sávok:
+Reset to automatic	Vissza automatikusra
+Junction lanes leading nowhere	Sehová sem vezető csomóponti sávok
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Egy openMapper-csomóponton átvezető sávok kézzel vannak megválasztva, és egy bejövő sáv egyetlen kimenő sávhoz sem vezet: a forgalom rajta megáll a csomópontban. Jelöld ki a csomópontot, és a „Sávok a csomóponton át” részben kösd a sávot egy kimenő sávhoz, vagy állítsd vissza őket automatikusra.
+lane from the right	sáv jobbról
+no lane beside it: the car stays put	nincs mellette sáv: az autó a helyén marad
+in the lane	a sávban
+on the wrong side of the lane	a sáv rossz oldalán
+from the lane	a sávtól
+facing against the traffic	a forgalommal szemben
+to the lane	a sávhoz képest
+at a lane's end	egy sáv végén
+beside a lane closed to cars	autók elől elzárt sáv mellett
+car park	parkolóhely
+row of car parks	parkolóhelyek sora
+car parks stay empty	parkolóhely üres marad
+not installed, in	nincs telepítve, itt:
+Car parks openOMSI's cars cannot use	Parkolók, amelyeket az openOMSI autói nem használnak
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	Az openOMSI autói csak akkor állnak be egy helyre és hajtanak ki onnan újra, ha az a legközelebbi sávtól 1,2–4,2 m-re jobbra van (balra bal oldali közlekedésnél), a sáv irányába néz (12°-on belül), legalább 8 m-rel a sáv eleje után és 4 m-rel a vége előtt van, és a sáv nyitva áll az autók előtt. Minden útszakasz külön sáv, így egy hely két szakasz illesztésénél egy sáv végén van: told odébb néhány méterrel. A sávban álló autó útban van a forgalomnak. Egy hely sáv nélkül mellette örökre megtartja az autóját, ami rendben van egy utcától távoli parkolóban. A „Javítás” a forgalom irányába fordítja a helyet, vagy a szegélyhez teszi.
+Parking lists	Parkolási listák
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Egy parkoló a térkép parkolási listájából kap autót (parklist_p.txt, vagy parklist_p_n.txt olyan parkolónál, amelynek első szövege n). Lista nélkül vagy üres listával a parkolók üresek maradnak; a listán szereplő, de nem telepített autó kimarad. A listát a Térkép > Forgalom és MI alatt szerkesztheted, vagy a „Javítás” átmásolja az OMSI 2 saját térképeinek listáját (a telepített autókat).
+Parking list from OMSI 2's maps	Parkolási lista az OMSI 2 térképeiről
+Contour lines	Szintvonalak
+Show contour lines	Szintvonalak mutatása
+Spacing by the zoom	Távköz a nagyítás szerint
+Colour by height	Szín magasság szerint
+ground	talaj
+Contour lines over the terrain (right-click: spacing)	Szintvonalak a terep fölött (jobb kattintás: távköz)
+thick every	vastag minden
+turning off	kitérőirányban
+straight on	egyenesen
+switch	váltó
+New signal route	Új jelzővágányút
+Pick it in the view	Válaszd ki a nézetben
+Ends at	Vége
+the next signal	a következő jelzőnél
+the signal	a jelzőnél
+the track piece	a pályadarabon
+Overlap	Védőszakasz
+Track pieces past the target signal the route keeps clear too	Pályadarabok a céljelző után, amelyeket a vágányút szintén szabadon tart
+Ways over the rails (the one chosen in orange):	Utak a síneken (a választott narancssárga):
+There may be more ways: pick a track piece to end at for another one.	Több út is lehet: válassz egy pályadarabot végpontnak egy másikhoz.
+No rail runs beside the signal (within 6 m) in the way it faces.	A jelző mellett (6 m-en belül) nem fut sín az irányában.
+The target has no rail beside it.	A cél mellett nincs sín.
+No way within 5 km.	Nincs út 5 km-en belül.
+No rail leads there from the signal in the way it faces.	A jelzőtől az irányában nem vezet oda sín.
+Pick the signal in the view.	Válaszd ki a jelzőt a nézetben.
+Create route	Vágányút létrehozása
+No track there: click on a rail	Ott nincs pálya: kattints sínekre
+Not a signal: click on one	Ez nem jelző: kattints egyre
+signal	jelző
+New route from a signal…	Új vágányút egy jelzőtől…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Válaszd ki a jelzőt, és tőle indulva a síneken megkeresi az utakat a következő jelzőig
+Make the junctions of a road type again	Egy úttípus kereszteződéseinek újraépítése
+Rows of objects of a road type	Egy úttípus objektumsorai
+its rows of objects changed: lay them on all roads of this type in the Road types window	objektumsorai megváltoztak: rakja le őket az Úttípusok ablakban minden ilyen típusú útra
+no car park object in the catalogue for its parking lanes	nincs parkolóhely-objektum a katalógusban a parkolósávjaihoz
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	a térkép régi alakja szerint készült kereszteződései (Úttípusok: E típus kereszteződéseinek újraépítése):
+Bike lane	Kerékpársáv
+Parking lane	Parkolósáv
+Tram track	Villamosvágány
+Asphalt grey	Aszfaltszürke
+No line	Nincs vonal
+Solid line	Folytonos vonal
+Lanes of a kind	Különleges sávok
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Saját szín, 25 méterenként festett kerékpár és széles vonal az úttest felőli oldalán. Nincs útvonal: az autók nem hajtanak rá (az OMSI-ban nincsenek kerékpárok).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Az úttest aszfaltja és egy vékony vonal, útvonal nélkül. A parkoló autók parkolóhelyek sora, amelyet az úttípus lerak mellé, amikor az útjai épülnek: mentse a spline-t a tartalommappába, az Úttípusok ablak őrzi a sort.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Vájatos sínek az aszfaltba süllyesztve és egy sínes útvonal. Autósávon megosztoznak rajta, mindegyik saját útvonallal; saját sávon autók is járhatnak rajta.
+Car lane	Autósáv
+A lane of its own	Saját sáv
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	A vágányt autósávra fektetni (autók és villamosok osztoznak rajta) vagy saját sávot beilleszteni
+Goes in at	Beillesztés itt
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Hol illeszkedik be keresztben, méterben a spline vonalától jobbra: ami azon túl van, a szélességével kijjebb kerül
+The lane lies right of that place	A sáv ettől a helytől jobbra fekszik
+The lane lies left of that place	A sáv ettől a helytől balra fekszik
+Roadway's edge	Az úttest széle
+The edge of the roadway on that side, where its kerb starts	Az úttest széle azon az oldalon, ahol a szegély kezdődik
+Selected corner	Kijelölt csúcs
+Where the selected corner stands across	Ahol keresztben a kijelölt csúcs áll
+Way	Irány
+A bike painted on it	Festett kerékpár
+Cars drive on it too	Autók is járnak rajta
+A car path along the track as well, the way the trams run	Egy autós útvonal is a vágány mentén, a villamosok irányában
+Put it in	Beillesztés
+Put the lane into the cross-section (Ctrl+Z takes it back)	A sáv beillesztése a keresztmetszetbe (Ctrl+Z visszavonja)
+The spline's line	A spline vonala
+Left edge	Bal szél
+Right edge	Jobb szél
+Lane	Sáv
+From there, to the right of the road type's way; negative: left	Onnan jobbra az úttípus irányában; negatív: balra
+Free at each end	Szabadon mindkét végén
+Kept free at the start and the end of each road	Minden út elején és végén szabadon hagyva
+Objects along its roads	Objektumok az útjai mentén
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Objektumsorokat a tartalommappa úttípusai kapnak (itt készültek, vagy a spline-szerkesztő mentette oda őket).
+car parks of a parking lane	egy parkolósáv parkolóhelyei
+Use the object chosen in the catalogue for this row	A katalógusban kiválasztott objektum használata ehhez a sorhoz
+Take the row away (laying the rows on all roads again takes it off them)	A sor eltávolítása (a sorok újbóli lerakása minden útra leveszi róluk)
+Across the road type:	Az úttípuson keresztben:
+Add a row of	Sor hozzáadása:
+A row of the object chosen in the catalogue, beside the right edge of the road type	A katalógusban kiválasztott objektum sora az úttípus jobb széle mellett
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Válasszon egy objektumot (fa, lámpa, oszlop) az Objektumok eszköz katalógusában, hogy sort adjon hozzá belőle.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Az e típusú, mostantól épülő utak mentén rakódnak le, mindkét oldalon úgy, ahogy a típusnak van: egy tükrözött útnál a másik oldalon. Minden ilyen típusú útra lerakva a típus korábbi sorai lecserélődnek, a kézzel lerakottak maradnak.
+Lay on all roads of this type	Lerakás minden ilyen típusú útra
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	E sorok lerakása egy lépésben a térkép minden ilyen típusú útja mentén: az ott lévő, e típushoz tartozó sorok helyett
+Rebuild junctions of this type	E típus kereszteződéseinek újraépítése
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Az úttípus módosítása után (szélességek, sávok vagy szegélyek): az openMapper kereszteződéseinek újraépítése, amelyekbe az útjai futnak, a mostani típushoz, egy lépésben
+No junction of openMapper's has a road of this type	Az openMapper egyetlen kereszteződésében sincs ilyen típusú út
+Traffic light conflicts	Jelzőlámpa-ütközések
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Egy csomópont lámpaprogramja egyszerre engedi a keresztező áramlatokat, túl kevés időt hagy egy áramlat zöldje és egy keresztezőé között, vagy egy áramlatot sosem enged. Jelöld ki a csomópontot és nézd meg a jelzéstervét, vagy nyisd meg a csomópontszerkesztőben: az idővonala megjelöli, hol.
+The crossing's plate needs a content folder to be written into	Az átkelő lapjának kell egy tartalommappa, ahová írható
+A crossing goes into a road, not a track or a path	Átkelő útba kerül, nem sínbe vagy ösvénybe
+Insert crossing	Átkelő beszúrása
+Crossing put in: cars give way to people on it	Átkelő beszúrva: az autók elsőbbséget adnak a rajta lévőknek
+There is no room for a crossing here: too near the road's end or a junction	Itt nincs hely átkelőnek: túl közel az út végéhez vagy egy csomóponthoz
+{a} and {b} go at the same time, {s} s a cycle	{a} és {b} egyszerre halad, ciklusonként {s} mp
+{a} and {b} cross on one light	{a} és {b} egy lámpán keresztezi egymást
+Only {s} s from {a} to {b} (at least {n} s)	Csak {s} mp {a} és {b} között (legalább {n} mp)
+{a} is never green	{a} sosem kap zöldet
+Two phases	Két fázis
+Two phases and a turning phase	Két fázis és egy kanyarodó fázis
+Three phases (T junction)	Három fázis (T-csomópont)
+Crossing on request	Átkelő kérésre
+Walk across road {}	Gyalogosok a(z) {}. úton át
+Main road, turning	Főút, kanyarodók
+Side roads	Mellékutak
+Pedestrians	Gyalogosok
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Jelöld be, majd nyomj egy útra: oda ugyanannak az útnak egy rövid darabja kerül zebracsíkokkal, lesüllyesztett szegéllyel és keresztben futó ösvénnyel, amely mindkét oldalon a járdához kapcsolódik. Az autók elsőbbséget adnak a rajta lévőknek. Egy visszavonás eltávolítja; a tulajdonságaiban lámpát kaphat vagy újra eltávolítható
+With lights on request	Kérésre működő lámpával
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Lámpa, amely zöld marad a járműveknek, amíg az átkelőnél várakozó valaki nem kér, fejekkel az autóknak és a gyalogosoknak mindkét szegélyen
+Signal plan	Jelzésterv
+proposed	javasolt
+Green, stage	Zöld, fázis
+All red	Mind piros
+Remove the plan	Terv eltávolítása
+Take the crossing out	Átkelő eltávolítása
+The piece goes and the road is joined across the gap again	A darab eltűnik, és az út újra összekapcsolódik a résen át
+They cross	Keresztezik egymást
+They merge	Összefutnak
+The turn gives way	A kanyarodó elsőbbséget ad
+No conflicts: no two crossing streams are green at once	Nincs ütközés: nincs két keresztező áramlat egyszerre zölden
+Conflicts	Ütközések
+A road with tracks gets no turning lane or island here	Sínes útra itt nem kerül kanyarodósáv vagy sziget
+Only a road with traffic both ways gets a turning lane	Kanyarodósávot csak kétirányú forgalmú út kaphat
+The road's lanes each way do not lie side by side	Az út két irányának sávjai nem egymás mellett futnak
+This road has no raised median to end as an island	Ennek az útnak nincs kiemelt elválasztósávja, amely szigetként érhetne véget
+The road is too short before the junction for the turning lane	Az út a csomópont előtt túl rövid a kanyarodósávhoz
+Right-turn lanes	Jobbra kanyarodó sávok
+Left-turn lanes	Balra kanyarodó sávok
+How long the road takes to widen for the lane	Milyen hosszon szélesedik ki az út a sávhoz
+Storage	Tárolótér
+How long the lane runs at its full width, for the cars waiting to turn	Milyen hosszan fut a sáv teljes szélességben a kanyarodásra váró autóknak
+Usual lengths	Szokásos hosszak
+Median ends as an island	Az elválasztósáv szigetként ér véget
+The median stops short of the junction with a rounded, kerbed nose	Az elválasztósáv a csomópont előtt lekerekített, szegélyes orral ér véget
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Az út rövidebb lesz a kiszélesedéssel és a tárolótérrel, helyét a csomópont veszi át: szélesebben, a sáv felfestve, nyilai a csomóponton át vezető sávok szerint
+Tool: Traffic rules	Eszköz: Közlekedési szabályok
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Válassz balra egy táblát, majd kattints egy útra vagy egy csomópont ágára, vagy húzd rá a táblát; a Shift+kattintás az egész útra teszi
+km/h	km/h
+Density	Sűrűség
+End of the speed limit	Sebességkorlátozás vége
+End of the overtaking ban	Előzési tilalom vége
+Density as the map's own	Sűrűség a térkép szerint
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	Az MI nem halad gyorsabban az út autós sávjain; a játékos busza mutatja a korlátot
+The AI does not overtake on the road's lanes for cars	Az MI nem előz az út autós sávjain
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Mennyi MI-forgalmat kapnak a sávok, a térképé szorzataként: 0 semennyit, 2 kétszer annyit
+A click takes the rule off the road	Egy kattintás leveszi a szabályt az útról
+Speed	Sebesség
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Kattints egy útra, hogy a korlátot az autós sávjaira tedd, vagy húzd rá a táblát
+Click a road to set how much AI traffic its lanes get	Kattints egy útra, hogy beállítsd, mennyi MI-forgalmat kapnak a sávjai
+Main	Főút
+Auto	Auto
+Ban	Tilalom
+Own speed	Saját sebesség
+ km/h	 km/h
+Own factor	Saját szorzó
+Put on	Hová
+This piece	Ez a darab
+Only the road piece clicked (between two of its points)	Csak a kattintott útdarab (két pontja között)
+Every piece of the road of that type, up to its junctions	Az ilyen típusú út minden darabja, a csomópontjaiig
+Shift+click or a double-click: the whole road	Shift+kattintás vagy dupla kattintás: az egész út
+In the view	A nézetben
+speed	sebesség
+density	sűrűség
+Signs on the lanes: speed limits and bans	Táblák a sávokon: sebességkorlátok és tilalmak
+Beside the cursor: the rules of the road under it	A kurzor mellett: az alatta lévő út szabályai
+Rules by lane	Szabályok sávonként
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Jelölj ki utakat a Kijelölés eszközzel (a Shift+kattintás továbbiakat ad hozzá), hogy egy sávjukra szabályt tegyél, egy sáv szabályait a többire másold, vagy készletként megtartsd őket
+More for traffic	Továbbiak a forgalomhoz
+Rules of road types…	Úttípusok szabályai…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Az úttípusban tárolt sebességkorlát, sűrűség és buszsávok, a típus minden útjára
+Traffic lights and their phases…	Jelzőlámpák és fázisaik…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	A kereszteződés-szerkesztő: ki mikor halad, egy terv ütközései, a gyalogoslámpák
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Csomóponton át összekötött sávok, kanyarodósávok, egy csomópont táblái és lámpái mértékre szabva
+The map's vehicles and how many of them drive, by the hour	A térkép járművei, és hogy óránként hány közlekedik belőlük
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Többek között: sehová sem vezető sávok, ütköző lámpák, parkolók, amelyeket a játék nem tud használni
+no speed limit	nincs sebességkorlát
+no overtaking	előzni tilos
+priority	elsőbbség
+trucks	tehergépkocsik
+buses only	csak buszok
+no cars	személyautók nélkül
+now	most
+set by hand	kézzel megadva
+from the main road	a főút szerint
+No lanes for cars	Nincs sáv autóknak
+Click	Kattintás
+Quick actions	Gyorsműveletek
+Ticked: on the top bar	Bejelölve: a felső sávon
+Close this crossing	Kereszteződés bezárása
+Save and close it	Mentés és bezárás
+Close it without saving	Bezárás mentés nélkül
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Az objektum szerkesztésének befejezése és vissza a térkép kereszteződéseinek listájához (változás esetén előbb rákérdez)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	A térkép garázsfájljai nem a mappájában vannak, hanem ott, ahol a játék is megtalálja őket: a buszok mappáiban vagy a tartalom HOFs mappájában:
+Copy into the map to edit	Másolás a térképbe szerkesztéshez
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	A térkép mentésekor egy másolata a térkép mappájába (és a tartalom HOFs mappájába) kerül; a busz saját fájlja érintetlen marad
+Signs of the roads' rules, a row on each piece	Az utak szabályainak táblái, minden szakaszon egy sor
+Crossing editor: traffic lights…	Crossing editor: jelzőlámpák…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Egy kereszteződés lámpáinak fázisai a Crossing editorban, a Jelzőlámpák oldalon szerkeszthetők: melyik irány mikor halad, a terv ütközései, a gyalogoslámpák. Előbb jelölje ki a kereszteződést, vagy válassza ki ott a listából
+no arm of a junction made by openMapper here	itt nincs openMapper által épített kereszteződés-ág
+The arm under the cursor:	A kurzor alatti ág:
+automatic, from the main road	automatikus, a főút szerint
+Point at a junction's arm: the tile of what it has now gets a tick	Mutasson egy kereszteződés ágára: annak a csempéje, ami most rajta van, pipát kap

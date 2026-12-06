@@ -170,6 +170,11 @@ impl Editor {
             self.wire.click = self.cursor;
             return;
         }
+        // the Traffic rules tool takes the clicks while it is on
+        if self.tool == Tool::Traffic {
+            self.traffic_rules_click(assets, lib, shift);
+            return;
+        }
         // the ruler takes the clicks while it is on: from one point to the next
         if let (true, Some(c)) = (self.ruler.is_some(), self.cursor) {
             if self.ruler_area_click(c, shift) {
@@ -237,6 +242,7 @@ impl Editor {
                 });
                 self.drag = Drag::Brush;
             }
+            Tool::Roads if self.insert_crossing.on && !self.drawing_paths() => self.insert_crossing_click(assets),
             Tool::Roads if self.multi.on && !self.drawing_paths() => self.multi_click(assets),
             Tool::Roads if self.bus_pocket && !self.drawing_paths() => self.bay_click(assets, lib),
             Tool::Roads if self.fork_tool && !self.drawing_paths() => self.fork_click(assets),
@@ -273,6 +279,8 @@ impl Editor {
                 self.place_object(lib, shift);
             }
             Tool::Tiles => self.tile_click(shift),
+            // (its clicks are taken further up)
+            Tool::Traffic => {}
             Tool::Logic => {}
         }
     }
@@ -429,6 +437,10 @@ impl Editor {
         }
         if self.cutting {
             self.cutting = false;
+            return false;
+        }
+        if self.tool == Tool::Traffic {
+            self.set_tool(Tool::Select);
             return false;
         }
         if self.ruler.is_some() {

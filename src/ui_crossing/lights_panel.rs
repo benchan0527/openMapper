@@ -211,6 +211,8 @@ impl CrossingPaths {
         }
         ui.label(RichText::new(tr("Click a block to edit that phase; drag its right edge to change how long it lasts", "Нажмите на блок, чтобы править эту фазу; потяните его правый край, чтобы изменить её длительность")).small().color(pal().text_dim));
 
+        // (what the check of the program finds: the timeline marks where)
+        crate::ui_signal_wizard::findings_list(ui, &sheet.crossing);
         let rows = sheet.crossing.lights.len();
         let size = Vec2::new((GUTTER + cycle * self.sec_px + 18.0).max(ui.available_width()), HEAD + rows.max(1) as f32 * ROW_H + 2.0);
         egui::ScrollArea::both().id_salt("crossing timeline").auto_shrink([false, false]).show(ui, |ui| {
@@ -274,6 +276,8 @@ impl CrossingPaths {
                     }
                 }
             }
+            // (where the program lets conflicting streams go: see the list under it)
+            crate::ui_signal_wizard::timeline_marks(ui, &p, &sheet.crossing, &x, top, ROW_H);
             p.rect_stroke(rect, egui::CornerRadius::ZERO, Stroke::new(1.0, Color32::from_white_alpha(30)), egui::StrokeKind::Inside);
 
             // ---- the mouse

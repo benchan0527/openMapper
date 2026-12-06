@@ -422,6 +422,13 @@ impl App {
         if let Some(p) = self.open_at_start.take() {
             self.open_map(&p);
         }
+        // OPENMAPPER_TOOL=traffic: that tool on at the start, once the map is open (checks of
+        // its panel and its view without a person at the screen)
+        if let Ok(t) = std::env::var("OPENMAPPER_TOOL") {
+            if let Some(t) = Tool::ALL.into_iter().find(|x| format!("{x:?}").eq_ignore_ascii_case(t.trim())) {
+                self.ed.set_tool(t);
+            }
+        }
         Ok(())
     }
 

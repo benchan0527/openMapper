@@ -1,13 +1,15 @@
 #[test]
 fn options_are_read_back_from_the_line_written() {
-    let o = Options { lights: true, main_green: 42.0, side_green: 17.0, crossings: vec![90.0, 270.5], fork: true };
+    let o = Options { lights: true, main_green: 42.0, side_green: 17.0, crossings: vec![90.0, 270.5], fork: true, signs: vec![(90.0, crate::traffic_rules::ArmSign::GiveWay)], ..Options::default() };
     let text = format!("{}\r\n\r\n[friendlyname]\r\nJunction 1\r\n", o.line());
     let back = Options::parse(&text);
     assert_eq!(back.lights, true);
     assert_eq!((back.main_green, back.side_green), (42.0, 17.0));
     assert!(back.crossing_at(91.0) && back.crossing_at(270.0) && !back.crossing_at(0.0));
     assert!(back.fork);
+    assert_eq!(back.signs, o.signs);
     assert!(!Options::default().line().contains("fork"), "a junction says nothing of forks");
+    assert!(!Options::default().line().contains("signs"), "nor of signs it has none of");
     assert_eq!(Options::parse("[friendlyname]\nx"), Options::default());
 }
 
@@ -16,7 +18,7 @@ fn options_are_read_back_from_the_line_written() {
 /// blinking not. As a Y, each branch blinks its own way (the left one 2).
 #[test]
 fn a_fork_sends_each_lane_into_the_branch_on_its_side() {
-    let lane = |arm: usize, x: f64, y: f64, flow: f64, side: f64, incoming: bool| LaneEnd { arm, pos: DVec3::new(x, y, 0.0), flow, kind: 0, width: 3.5, side, incoming };
+    let lane = |arm: usize, x: f64, y: f64, flow: f64, side: f64, incoming: bool| LaneEnd { arm, pos: DVec3::new(x, y, 0.0), flow, kind: 0, width: 3.5, side, incoming, turn: None };
     let exit = |slip_out: f64, main_out: f64| {
         vec![
             // (the road, coming in from the south)
@@ -85,7 +87,7 @@ fn a_corner_grows_each_part_of_the_footway_into_its_own() {
 #[test]
 fn the_main_road_is_the_pair_most_in_line_and_its_light_comes_first() {
     assert_eq!(main_road(&[0.5, 90.0, 270.0]), (1, 2));
-    let p = light_program(&Options { lights: true, main_green: 30.0, side_green: 20.0, crossings: vec![], fork: false });
+    let p = light_program(&Options { lights: true, main_green: 30.0, side_green: 20.0, crossings: vec![], ..Options::default() });
     // a cycle of both greens, their yellows, red-yellows and all-red times
     assert!(p.starts_with("[traffic_lights_group]\n64\n"), "{p}");
     assert_eq!(p.matches("[traffic_light]").count(), 2);

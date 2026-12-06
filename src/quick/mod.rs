@@ -193,6 +193,17 @@ impl QuickBar {
         at
     }
 
+    /// Takes a command off the bar, by itself and out of every group.
+    pub fn remove_command(&mut self, id: &str) {
+        let items = self.edit();
+        items.retain(|i| !matches!(i, Item::Command { id: c, .. } if c == id));
+        for i in items.iter_mut() {
+            if let Item::Group { items: g, .. } = i {
+                g.retain(|c| c != id);
+            }
+        }
+    }
+
     pub fn remove(&mut self, at: usize) {
         let items = self.edit();
         if at < items.len() {

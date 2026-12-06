@@ -11,6 +11,11 @@ The complete list. A short overview is in the [README](../README.md).
 | Roundabouts | - | Roads tool option: click the centre, then the ring (or drag out to it). A one-way ring of the chosen road type, anticlockwise where traffic keeps right and clockwise where it keeps left; the roads that ran into the circle are cut back and joined to the ring with junctions |
 | Drawing by numbers | - | each road is two clicks (going on from the end just built is an option); while a road is drawn: type its length, radius or heading in the fields at the view's corner (empty ones follow the cursor), `Shift` draws a straight, `Enter` builds it. "Keep the height" draws bridges and embankments: an even gradient, a rise typed for the end, the ground left alone (pillars: objects along the road) |
 | Junction lights and crossings | - | select one of openMapper's junctions: "Traffic lights" writes OMSI's light program into it (main road and side roads, greens editable) with the installation's own signal heads on poles bound to it, the AI stopping at red; zebra crossings per road, with a footway across. A road drawn into a plate, or a road end dropped on one, becomes another arm of it |
+| Traffic rules | `8` | A tab of its own in the toolbar (Tools menu, the command search): a catalogue of signs in four tabs (Right of way, Speed, Overtaking, Density), each clicked to arm it or dragged onto the map, and an overlay. **Right of way**: click a road where it comes into one of openMapper's junctions, or drag a sign onto it: priority road, give way, no sign, or automatic (the junction's main road goes first, the others give way). The junction is made again with it: `[rule] priority` on its paths as the stock maps' crossings have it (192 on the priority road's ways straight on and round the kerb, 64 on every way in from a give way arm) and no stop line across a priority road; a sign set by hand is kept with the junction (by the arm's heading) and is there again when the junction is made again for roads that moved. Junctions made by an earlier version get their right of way when they are made again (a button in the tab). **Speed limit** (20 to 120 km/h or one's own), **overtaking ban** and **traffic density** (×0 to ×3 or one's own): a click puts it on the lanes for cars of the road piece, `Shift`+click, a double-click or the switch on the whole road (its pieces of the same type up to a junction or its end); its end sign takes it away. While the tool is on the lanes for cars are coloured by their speed limit or their traffic density (or not), with a legend, a red edge under the lanes with an overtaking ban; each road piece shows one row of signs at its middle, one for each of its rules (speed, overtaking ban, density, buses only, no cars, trucks), nearest first and none over another, out to several kilometres (a switch hides them); the lanes and signs are gathered tile by tile in the background while the models load; each junction arm shows its sign (a dot under the signs set by hand); the road under the cursor is marked and a card beside it lists each lane's rules (speed, density, overtaking, priority, trucks, cars, buses) and what a click would do. The tab also holds the rules by lane of the selected roads with their presets, and buttons for the road types' rules, the traffic lights (the crossing editor's Traffic lights page), the complex junction editor, Traffic and AI, and the map check. Each click is one undo step |
+| Turning lanes | - | select one of openMapper's junctions: "Lanes through the junction" draws its roads from above with their lanes' ends (coming in a dot, going out a ring) and the ways through as curves with arrows; a click on a lane coming in and then on one going out joins them or takes the way away (one undo step each), "Reset to automatic" goes back to the junction's own ways (each lane on straight ahead, right turns from the right, left turns from the left). The plate's `[path]`s are made from the ways chosen, signalled with the blinker as they turn, and its lanes coming in get painted arrows for them (left, straight on, right and their combinations, as long as the room before the stop line allows, up to 5 m, on roads with markings). The choice is kept in the options line of the junction's `.sco` (the arms by their heading, the lanes counted from the right), so it outlasts the plate being made again when a road moves; a way to a lane no longer there is dropped. The map check lists a lane coming in that leads nowhere |
+| Signal plans | - | select one of openMapper's junctions with "Traffic lights" on: "Signal plan" proposes a plan from its movements (the lanes chosen under "Lanes through the junction" when there are any): **Two phases** (main road, side roads), **Two phases and a turning phase** (a protected turn where the turn across traffic has a lane of its own; an arrow head for it), **Three phases (T junction)** or **Crossing on request** (green for the vehicles until someone waiting at the crossing asks: a `[traffic_light_stop]` with `if_request`); the zebra crossings get a pedestrian phase and pedestrian heads (`Ampel_Mensch_1`) on both kerbs bound to it. Each stage's green and the yellow, all-red and red-and-yellow times are editable before Apply, which makes the junction again in one undo step; the all-red time is raised so people still on the crossing get off it. A conflict matrix (red: they cross or merge, amber: one gives way: a turn across oncoming traffic, a turn across people walking) and a check: conflicting streams green at once, too short a time between one's green ending and a conflicting one's starting (4 s for vehicles, the crossing's length at 1.2 m/s for people), a movement never green. The same check runs on any crossing's light program in the crossing editor (red marks on the timeline, a list under it, the paths followed from their lights) and in the map check (Traffic light conflicts). The plan is kept in the junction's options line (template and times), so it is worked out again for its roads when the junction is made again |
+| Insert crossing | - | Roads tool option: a click on a road cuts in a 6 m piece of the same road, a junction plate of two arms of its own, with zebra bars across its middle, the kerbs lowered there and a footpath across the carriageway joined to the footways on both sides; its lanes meet the road's ends so the AI drives on through. Cars give way to people on it (openOMSI stops the cars where a footpath crosses a lane of the same object). "With lights on request" adds the Crossing on request plan with heads for the cars and the people. One undo step; in the piece's properties it gets lights or a plan like any junction, and "Take the crossing out" makes it again with no crossing: the road is joined across the gap |
+| Left-turn lanes | - | select one of openMapper's junctions and tick a road under "Left-turn lanes" ("Right-turn lanes" on a map where traffic keeps left; greyed out, with the reason, on a one-way road, one with tracks, or one whose lanes each way are apart): the road is cut back by the taper and storage (default 30 + 30 m, taper 10–100 m, storage 5–150 m, applied with the button) and the plate takes that stretch over, laid from the road type's own profiles and texture. The far half (lanes going out, kerb, footway) moves away over the taper along a reverse curve of two equal arcs, the centre line with it; on a road with a raised median the lane is taken out of the median first (down to a 0.5 m island ending in a rounded, kerbed nose), and a median can end as such an island without a lane. The turning lane (as wide as the lane beside it, 2.75–3.75 m) branches off the inner lane halfway along the taper and is its own lane coming in: by default it only turns left and the lanes beside it lose the left turn (the lane connector can change both); the stop line spans it. Markings: hatched wedge, broad broken line, solid line along the storage, arrows. Kept as `turns=` in the options line of the junction's `.sco` (by the arm's heading), so it is laid again when the plate is made again; unticking carries the road on again with a straight piece of its type. One undo step each; a junction without it is made byte for byte as before |
 | Junction moves | - | a junction (or any piece with spline helpers) moved, turned or raised carries the ends of its roads along, tangent, the road before a short arm bending with it; the ground follows its plate; openMapper's own junction plates are made again for their roads, and deleting an arm leaves the others joined (two left: a smooth joint) |
 | Objects along a road | - | select a road or a chain: put the object chosen in the catalogue every so many metres beside it (one or both sides, margins, height, turn, leaning), as OMSI spline attachment rows that follow the road; the road's properties list its rows to change (step, side, height, turn, leaning with the road, the texts its objects show) or remove |
 | Parallel copy | - | select a road, a track or a chain: copy it alongside to the left or right at a distance (a second track, the other carriageway); bends stay exact arcs about the same centre, the copies linked as the originals. A track's overhead wire (trams, electric trains): a wire spline (`Fahrdraht`, `Oberleitung`…) laid on the selected track piece for piece and linked, as the stock maps lay theirs; the masts go in with Objects along a road |
@@ -84,7 +89,9 @@ The complete list. A short overview is in the [README](../README.md).
   added with another click, what is there kept. The sample map and a town from OpenStreetMap
   get theirs with their lines (their depot's buses use it, not Grundorf's). Every text of a destination or stop, a
   route's code, destination and stops in order can be changed. Saved into the map's folder
-  (where OMSI 2 looks) and the content's `HOFs` folder (where openOMSI looks). The map check
+  (where OMSI 2 looks) and the content's `HOFs` folder (where openOMSI looks). A stock map
+  whose depot files lie in its buses' folders (or the content's `HOFs`) shows those, each
+  with a button that copies it into the map to edit; the bus's own file is not touched. The map check
   names a depot file a depot uses that is nowhere, one of another map that knows none of the
   lines' destinations (a new map's depot has Grundorf's), and one lacking what the lines
   need, each put right with one click.
@@ -177,6 +184,14 @@ The complete list. A short overview is in the [README](../README.md).
   the tool and says where to look. Every keyboard command is in it too, by its name (the
   handles, editing the mesh, grouping, looking straight down), run as if its key were pressed.
   The arrows choose, `Enter` runs it.
+* **Contour lines** (View menu, the command search, or the switch in the status bar; a
+  right-click on it sets the spacing): lines of one height over the terrain, in the top view and
+  in 3D, drawn by the terrain's shader from each point's height, so they follow a terrain edit at
+  once and cost nothing while off. The spacing follows the zoom and the map's height range
+  (0.25 to 10 m, never so coarse the map shows fewer than four lines) or is fixed between 0.25 and
+  10 m; every fifth line is thicker and has its height written on it near the camera; the ground
+  can be coloured by height under them. A legend in the view's corner gives the spacing and the
+  map's lowest and highest ground, and the status bar the ground's height under the pointer.
 * **Saved views** (View menu): places of the map to come back to (a busy junction, the
   depot, a stop), named and kept with the map; `Ctrl+1…9` flies to the first nine,
   `Ctrl+Shift+1…9` keeps the view there.
@@ -206,14 +221,49 @@ The complete list. A short overview is in the [README](../README.md).
   display to its stop; a crossing lists the heads that take their lights from it, and a signal head put within 40 m of a crossing with a light program is linked to it at once. The map
   check names objects linked to one that is gone.
 * **Path rules** (a road's or an object's properties), as in OMSI 2's editor: a speed limit,
-  traffic density, priority, trucks, no cars or buses only, each for one path (lane), the
-  paths' numbers shown on the road or object in the view while its rules are open.
+  traffic density, priority, trucks, no cars, buses only or no overtaking
+  (`overtaking_prohib`), each for one path (lane), the paths' numbers shown on the road or
+  object in the view while its rules are open. The Traffic rules tool (key `8`) sets right of
+  way, speed limits, overtaking bans and the traffic density on the map with a click and shows
+  them on the lanes.
+* **Traffic rules of a road type** (Road types window, for road types of the content folder): a
+  speed limit, the traffic density and who may drive (all, no trucks, no cars, buses only) for
+  every lane and for each lane by its path number, kept in `openMapper\road_styles.json`. Every
+  road of the type built from then on gets them as path rules (drawn, parallel copies,
+  roundabouts, OpenStreetMap and GPS imports, knife cuts, the agent's `draw_road`; a mirrored road
+  on the same lanes); rules a road already has stay when it is reshaped or cut. "Apply to all
+  roads of this type" puts them on every road of it on the map in one undo step. A road maker
+  type's bus pocket lane and a bus bay's lane are for buses only.
+* **Lanes of a kind** (spline editor): a bike lane (its own colour, a painted bike, a line
+  towards the roadway, no path), a parking lane (the roadway's asphalt, a thin line, no path)
+  or a tram track (grooved rails in the asphalt and a rail `[path]` of kind 2, over a car lane
+  that keeps its car path, or on a lane of its own that may take cars too) put into the
+  cross-section at a place, the roadway's edge or the selected corner; what lies beyond moves
+  out by its width. Its pictures are made and copied beside the spline on saving.
+* **Rows of objects of a road type** (Road types window, for road types of the content folder):
+  rows of any catalogue object beside the spline's line, an edge or a lane, with offset, step,
+  height, turn, free ends, both sides and lean, kept in `openMapper\road_styles.json` and laid
+  as "Objects along a road" rows on every road of the type built from then on (a mirrored road
+  on its other side, a cut road once). "Lay on all roads of this type" lays them on every road
+  of it in one undo step, in place of the rows the type laid before; rows put on by hand stay.
+  A parking lane gets a row of car parks by itself, filled with parked cars in the game.
+  "Rebuild junctions of this type" makes openMapper's junctions its roads come into again
+  after the type was changed, in one undo step.
 * **Signal routes** (Map menu), as OMSI 2's editor keeps them in `signalroutes.cfg`: for each
   railway signal the track pieces it protects (taken from the tracks and switches selected in
   the view), its distant signal, the next signal, its aspect and a speed limit; each piece's
   place among its tile's paths is counted again on saving, as the game counts it (all 649
   pieces of the stock maps come out the same). The map check names routes whose signal or
-  track is gone.
+  track is gone. **New route from a signal…** plans one over the rails: the signal picked with
+  the pipette in the view (or the one selected), the rail `[path]`s of the tracks and switches
+  searched from the track beside it in the way it faces (as openOMSI links them: ends within
+  1.5 m, headings within 40°) to the next signal on each branch, to a signal or to a track
+  piece picked on the map. The ways are listed shortest first with the switches each passes
+  and which way (straight on or turning off), the chosen one drawn in orange and the others
+  thin; an overlap of up to 8 pieces past the target signal, the next signal filled in from the
+  way and the distant signal from the signal's other routes where they agree, a speed limit
+  and the kind; "Create route" is one undo step. The route chosen in the list is drawn in
+  orange on the map too, and the switches it passes are marked and named.
 * **Trolleybus wire** (Map menu), openOMSI's overhead wire for its trolleybuses (`trolley.txt`
   beside the map; OMSI 2 has none and ignores it): spans laid over the kerb lane of the
   selected roads (each way, or one way) at a height, over the ticked lanes of a selected
@@ -300,7 +350,7 @@ The complete list. A short overview is in the [README](../README.md).
   one another but not joined, links to splines that are gone, bus stops with no lane near,
   start points away from a road, IDCodes used twice, a too low NextIDCode, objects off their
   tile, tiles without a file or ground, street lamps on a tile the game lights no ground from, tiles far fuller than the stock maps' (a wood planted too densely); trips no way is found for, tours without departures or
-  a depot, traffic groups missing from the AI lists (copied from OMSI 2's own maps with one click where they have them), objects linked to one that is gone, stops no trip calls at, trolleybus wire the game cannot use (four spans in one point, a switch with no frog). Every issue is explained, a click flies there, many
+  a depot, traffic groups missing from the AI lists (copied from OMSI 2's own maps with one click where they have them), objects linked to one that is gone, stops no trip calls at, trolleybus wire the game cannot use (four spans in one point, a switch with no frog), car parks openOMSI's cars cannot use (judged as the game does: the nearest street lane, the space 1.2 to 4.2 m right of it, within 12° of its way, 8 m after its start and 4 m before its end, a lane open to cars; on a left-hand map the left), each with why: no lane beside it, in the lane, on the wrong side, too far out, facing against the traffic, askew, at a lane's end (a road piece's joint), beside a bus lane; turned to face the traffic or moved to the kerb with one click; car parks with no parking list (the stock maps' list copied with one click) or a list naming cars not installed. Every issue is explained, a click flies there, many
   are put right with one more click (and can be undone). `openmapper --check path/to/global.cfg`
   prints the same without a window.
 * **Safe saving**: every file is written under a temporary name and put in place only once

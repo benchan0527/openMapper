@@ -432,6 +432,9 @@ fn lay(doc: &mut Document, plan: &BayPlan) -> Result<Vec<(TileKey, i64)>, String
             s.pos[0] -= org.x;
             s.pos[1] -= org.y;
             s.prev_id = prev.map(|p| p.1).unwrap_or(0);
+            if part == Part::Lane {
+                s.rules = crate::road_rules::buses_only(0);
+            }
             if part == Part::Footway
                 && let Some((a, f)) = align
             {

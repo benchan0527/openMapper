@@ -5227,3 +5227,263 @@ Own:	Kendi:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Açı adımı: yönün neye oturduğu ve R'nin ne kadar döndürdüğü (birini seçin ya da listenin altına kendinizinkini yazın)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Izgara adımı: nesnelerin ve noktaların oturduğu yerlerin birbirine uzaklığı (birini seçin ya da listenin altına kendinizinkini yazın)
 Type any value (or drag)	Herhangi bir değer yazın (ya da sürükleyin)
+Priority road	Ana yol
+Give way	Yol ver
+No sign	Levha yok
+Overtaking ban	Geçme yasağı
+This road has no lanes for cars	Bu yolda arabalar için şerit yok
+The road has that already	Yolda bu zaten var
+Road pieces changed:	Değişen yol parçaları:
+The arm has that sign already	Bu girişte bu levha zaten var
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Bir yola openMapper'ın yaptığı bir kavşağa girdiği yerden tıklayın ya da üzerine bir levha sürükleyin
+Traffic rules	Trafik kuralları
+No overtaking	Geçmek yasak
+Right of way	Geçiş üstünlüğü
+Overtaking	Geçme
+Its traffic straight on and round the kerb goes first	Düz giden ve kaldırım tarafına dönen trafiği önce geçer
+Its traffic waits for the others	Trafiği diğerlerini bekler
+No rule: who comes first goes first	Kural yok: ilk gelen ilk geçer
+As the junction's main road gives it: the road through goes first, the others give way	Kavşağın ana yolunun verdiği gibi: geçen yol önce geçer, diğerleri yol verir
+Junctions made before have no right of way written until they are made again	Daha önce yapılmış kavşaklarda yeniden yapılana kadar geçiş üstünlüğü yazılı değildir
+A click bans overtaking on the road's lanes for cars	Bir tıklama yolun arabalar için şeritlerinde geçmeyi yasaklar
+Eraser: a click takes the rule away	Silgi: bir tıklama kuralı kaldırır
+The whole road (or Shift + click, double-click)	Tüm yol (ya da Shift + tıklama, çift tıklama)
+Lanes coloured by	Şeritlerin rengi
+Traffic density	Trafik yoğunluğu
+whole road	tüm yol
+No trucks	Kamyon yok
+Traffic rules of a road type	Bir yol tipinin trafik kuralları
+Traffic rules for it	Bunun için trafik kuralları
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Trafik kuralları içerik klasörünün yol tiplerine verilir (burada yapılmış ya da spline düzenleyicisiyle oraya kaydedilmiş). Kurulumun tiplerindeki yollar her yolda konmuş kuralları korur.
+Every lane	Her şerit
+Not set	Ayarlanmadı
+As every lane	Her şerit gibi
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Bundan sonra yapılan bu tipteki yollara (çizilen, kopyalanan, kesilen, içe aktarılan) her şeride yolunun numarasına göre konur: aynalanmış bir yolda aynı şeritlerdedir. Bir yolun zaten sahip olduğu kurallar, elle konmuş ya da kesildiği yoldan kalmış olsun, kalır.
+Apply to all roads of this type	Bu tipteki tüm yollara uygula
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Bu kuralları haritadaki bu tipteki her yola tek adımda koy: aynı türdeki kurallarının yerine
+Traffic rules set on road pieces:	Trafik kuralları konan yol parçaları:
+Lanes through the junction	Kavşaktan geçen şeritler
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Gelen bir şeride (nokta), sonra giden bir şeride (halka) tıklayarak onları bağlayın ya da aralarındaki yolu kaldırın. Gelen şeritlere buna uygun boyalı oklar çizilir.
+Automatic: each lane leads on as the junction matches them	Otomatik: her şerit kavşağın eşleştirdiği gibi devam eder
+Lanes coming in that lead nowhere:	Hiçbir yere gitmeyen gelen şeritler:
+Reset to automatic	Otomatiğe döndür
+Junction lanes leading nowhere	Hiçbir yere gitmeyen kavşak şeritleri
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Bir openMapper kavşağından geçen şeritler elle seçilmiş ve gelen bir şerit hiçbir giden şeride devam etmiyor: üzerindeki trafik kavşakta durup kalır. Kavşağı seçin ve şeridi «Kavşaktan geçen şeritler» bölümünde giden bir şeride bağlayın ya da otomatiğe döndürün.
+lane from the right	sağdan şerit
+no lane beside it: the car stays put	yanında şerit yok: araç yerinde kalır
+in the lane	şeridin içinde
+on the wrong side of the lane	şeridin yanlış tarafında
+from the lane	şeritten
+facing against the traffic	trafiğe ters yönde
+to the lane	şeride göre
+at a lane's end	bir şeridin sonunda
+beside a lane closed to cars	araçlara kapalı bir şeridin yanında
+car park	park yeri
+row of car parks	park yeri sırası
+car parks stay empty	park yeri boş kalır
+not installed, in	kurulu değil, şurada:
+Car parks openOMSI's cars cannot use	openOMSI araçlarının kullanmadığı park yerleri
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	openOMSI araçları bir yere ancak şu durumda park edip yeniden çıkar: en yakın şeridin 1,2–4,2 m sağında (soldan akan trafikte solunda) olmalı, şeridin yönüne bakmalı (12° içinde), şeridin başından en az 8 m sonra ve sonundan 4 m önce olmalı ve şerit araçlara açık olmalı. Her yol parçası ayrı bir şerittir, bu yüzden iki parçanın birleşim yerindeki bir park yeri bir şeridin sonundadır: birkaç metre kaydırın. Şeritteki bir araç trafiğin yolunu keser. Yanında şerit olmayan bir yer aracını sonsuza dek tutar; bu, caddeden uzak bir otoparkta sorun değildir. "Düzelt" yeri trafik yönüne çevirir ya da kaldırım kenarına taşır.
+Parking lists	Park listeleri
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Bir park yeri, haritanın park listesinden bir araç alır (parklist_p.txt ya da ilk metni n olan bir park yeri için parklist_p_n.txt). Liste yoksa veya boşsa park yerleri boş kalır; listede olup kurulu olmayan bir araç atlanır. Listeyi Harita > Trafik ve YZ bölümünde düzenleyin ya da "Düzelt" OMSI 2'nin kendi haritalarının listesini kopyalar (kurulu araçlar).
+Parking list from OMSI 2's maps	OMSI 2 haritalarından park listesi
+Contour lines	Eş yükselti eğrileri
+Show contour lines	Eş yükselti eğrilerini göster
+Spacing by the zoom	Yakınlaştırmaya göre aralık
+Colour by height	Yüksekliğe göre renk
+ground	zemin
+Contour lines over the terrain (right-click: spacing)	Arazi üzerinde eş yükselti eğrileri (sağ tık: aralık)
+thick every	kalın her
+turning off	sapan yöne
+straight on	düz
+switch	makas
+New signal route	Yeni sinyal güzergâhı
+Pick it in the view	Görünümde seç
+Ends at	Biter
+the next signal	sonraki sinyalde
+the signal	sinyalde
+the track piece	ray parçasında
+Overlap	Emniyet mesafesi
+Track pieces past the target signal the route keeps clear too	Güzergâhın hedef sinyalden sonra da boş tuttuğu ray parçaları
+Ways over the rails (the one chosen in orange):	Raylar üzerindeki yollar (seçilen turuncu):
+There may be more ways: pick a track piece to end at for another one.	Daha fazla yol olabilir: başka biri için bitecek bir ray parçası seçin.
+No rail runs beside the signal (within 6 m) in the way it faces.	Sinyalin yanında (6 m içinde) onun yönünde ray yok.
+The target has no rail beside it.	Hedefin yanında ray yok.
+No way within 5 km.	5 km içinde yol yok.
+No rail leads there from the signal in the way it faces.	Sinyalden onun yönünde oraya ray gitmiyor.
+Pick the signal in the view.	Sinyali görünümde seçin.
+Create route	Güzergâh oluştur
+No track there: click on a rail	Orada ray yok: raylara tıklayın
+Not a signal: click on one	Sinyal değil: bir sinyale tıklayın
+signal	sinyal
+New route from a signal…	Bir sinyalden yeni güzergâh…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Sinyali seçin; ondan başlayarak raylar üzerinde sonraki sinyale giden yollar aranır
+Make the junctions of a road type again	Bir yol türünün kavşaklarını yeniden yap
+Rows of objects of a road type	Bir yol türünün nesne sıraları
+its rows of objects changed: lay them on all roads of this type in the Road types window	nesne sıraları değişti: Yol türleri penceresinde bu türün tüm yollarına döşeyin
+no car park object in the catalogue for its parking lanes	park şeritleri için katalogda otopark nesnesi yok
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	haritada eski biçimine göre yapılmış kavşaklar (Yol türleri: Bu türün kavşaklarını yeniden yap):
+Bike lane	Bisiklet şeridi
+Parking lane	Park şeridi
+Tram track	Tramvay hattı
+Asphalt grey	Asfalt grisi
+No line	Çizgi yok
+Solid line	Düz çizgi
+Lanes of a kind	Özel şeritler
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Kendi rengi, her 25 m'de boyanmış bir bisiklet ve taşıt yolu tarafında geniş bir çizgi. Yol yok: arabalar ona girmez (OMSI'de bisiklet yok).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Taşıt yolunun asfaltı ve ince bir çizgi, yol yok. Park etmiş arabaları, yol türünün yolları yapılırken boyunca döşediği bir otopark sırasıdır: spline'ı içerik klasörüne kaydedin, Yol türleri penceresi sırayı tutar.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Asfalta gömülü oluklu raylar ve bir ray yolu. Bir araba şeridinde ikisi onu paylaşır, her birinin kendi yolu vardır; kendi şeridinde arabalar da üzerinde gidebilir.
+Car lane	Araba şeridi
+A lane of its own	Kendi şeridi
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Hattı bir araba şeridine döşe (arabalar ve tramvaylar paylaşır) ya da kendi şeridini ekle
+Goes in at	Eklenme yeri
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Enine nereye eklendiği, spline çizgisinin sağına metre: ötesindekiler genişliği kadar dışarı kayar
+The lane lies right of that place	Şerit o yerin sağında kalır
+The lane lies left of that place	Şerit o yerin solunda kalır
+Roadway's edge	Taşıt yolunun kenarı
+The edge of the roadway on that side, where its kerb starts	O taraftaki taşıt yolunun kenarı, bordürün başladığı yer
+Selected corner	Seçili köşe
+Where the selected corner stands across	Seçili köşenin enine durduğu yer
+Way	Yön
+A bike painted on it	Boyanmış bir bisiklet
+Cars drive on it too	Üzerinde arabalar da gider
+A car path along the track as well, the way the trams run	Hat boyunca, tramvayların yönünde bir araba yolu da
+Put it in	Ekle
+Put the lane into the cross-section (Ctrl+Z takes it back)	Şeridi kesite ekle (Ctrl+Z geri alır)
+The spline's line	Spline çizgisi
+Left edge	Sol kenar
+Right edge	Sağ kenar
+Lane	Şerit
+From there, to the right of the road type's way; negative: left	Oradan, yol türünün yönüne göre sağa; eksi: sola
+Free at each end	Her uçta boşluk
+Kept free at the start and the end of each road	Her yolun başında ve sonunda boş bırakılır
+Objects along its roads	Yollarının boyunca nesneler
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Nesne sıraları içerik klasöründeki yol türlerine verilir (burada yapılan ya da spline düzenleyicisinin oraya kaydettiği).
+car parks of a parking lane	bir park şeridinin otoparkları
+Use the object chosen in the catalogue for this row	Bu sıra için katalogda seçilen nesneyi kullan
+Take the row away (laying the rows on all roads again takes it off them)	Sırayı kaldır (sıraları tüm yollara yeniden döşemek onu onlardan kaldırır)
+Across the road type:	Yol türü boyunca enine:
+Add a row of	Sıra ekle:
+A row of the object chosen in the catalogue, beside the right edge of the road type	Katalogda seçilen nesnenin bir sırası, yol türünün sağ kenarının yanında
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Bir sıra eklemek için Nesneler aracının kataloğunda bir nesne (ağaç, lamba, baba) seçin.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Bundan sonra yapılan bu türdeki yollar boyunca, türde olduğu gibi her tarafa döşenir: aynalanmış bir yolda diğer taraftadır. Bu türün tüm yollarına döşendiğinde türün önceden döşediği sıralar değiştirilir, elle konanlar kalır.
+Lay on all roads of this type	Bu türün tüm yollarına döşe
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Bu sıraları haritadaki bu türün tüm yolları boyunca tek adımda döşe: oradaki bu türe ait sıraların yerine
+Rebuild junctions of this type	Bu türün kavşaklarını yeniden yap
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Yol türü değiştikten sonra (genişlikleri, şeritleri ya da bordürleri): yollarının girdiği openMapper kavşaklarını türün şimdiki haline göre tek adımda yeniden yap
+No junction of openMapper's has a road of this type	openMapper'ın hiçbir kavşağında bu türden bir yol yok
+Traffic light conflicts	Trafik ışığı çakışmaları
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Bir kavşağın ışık programı kesişen akışları aynı anda geçiriyor, bir akışın yeşili ile onu kesen akışın yeşili arasında çok az süre bırakıyor ya da bir akışı hiç geçirmiyor. Kavşağı seçip sinyal planına bakın ya da kavşak düzenleyicisinde açın: zaman çizelgesi yerini işaretler.
+The crossing's plate needs a content folder to be written into	Geçidin plakası için yazılacak bir içerik klasörü gerekir
+A crossing goes into a road, not a track or a path	Geçit bir yola konur, raya ya da patikaya değil
+Insert crossing	Geçit ekle
+Crossing put in: cars give way to people on it	Geçit eklendi: arabalar üzerindeki insanlara yol verir
+There is no room for a crossing here: too near the road's end or a junction	Burada geçit için yer yok: yolun sonuna ya da bir kavşağa çok yakın
+{a} and {b} go at the same time, {s} s a cycle	{a} ve {b} aynı anda geçiyor, devir başına {s} sn
+{a} and {b} cross on one light	{a} ve {b} tek bir ışıkta kesişiyor
+Only {s} s from {a} to {b} (at least {n} s)	{a} ile {b} arasında yalnızca {s} sn (en az {n} sn)
+{a} is never green	{a} hiç yeşil yanmıyor
+Two phases	İki evre
+Two phases and a turning phase	İki evre ve bir dönüş evresi
+Three phases (T junction)	Üç evre (T kavşak)
+Crossing on request	İstek üzerine geçit
+Walk across road {}	{} yolunun karşısına yayalar
+Main road, turning	Ana yol, dönüş
+Side roads	Tali yollar
+Pedestrians	Yayalar
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	İşaretleyin, sonra bir yola basın: oraya aynı yolun zebra çizgili, alçaltılmış bordürlü ve iki yandaki yaya yollarına bağlanan enine bir patikası olan kısa bir parçası eklenir. Arabalar üzerindeki insanlara yol verir. Bir geri alma onu kaldırır; özelliklerinde ışık eklenebilir ya da yeniden kaldırılabilir
+With lights on request	İstek üzerine ışıkla
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Geçitte bekleyen biri istek yapana kadar araçlara yeşil yanan, arabalar ve iki bordürdeki insanlar için başlıkları olan ışık
+Signal plan	Sinyal planı
+proposed	önerilen
+Green, stage	Yeşil, evre
+All red	Hepsi kırmızı
+Remove the plan	Planı kaldır
+Take the crossing out	Geçidi kaldır
+The piece goes and the road is joined across the gap again	Parça kalkar ve yol boşluğun üzerinden yeniden birleşir
+They cross	Kesişirler
+They merge	Birleşirler
+The turn gives way	Dönüş yol verir
+No conflicts: no two crossing streams are green at once	Çakışma yok: kesişen hiçbir iki akış aynı anda yeşil değil
+Conflicts	Çakışmalar
+A road with tracks gets no turning lane or island here	Raylı bir yola burada dönüş şeridi ya da ada yapılmaz
+Only a road with traffic both ways gets a turning lane	Dönüş şeridi yalnızca çift yönlü trafiği olan yola yapılır
+The road's lanes each way do not lie side by side	Yolun iki yöndeki şeritleri yan yana değil
+This road has no raised median to end as an island	Bu yolun ada olarak bitebilecek yükseltilmiş bir orta refüjü yok
+The road is too short before the junction for the turning lane	Yol kavşaktan önce dönüş şeridi için fazla kısa
+Right-turn lanes	Sağa dönüş şeritleri
+Left-turn lanes	Sola dönüş şeritleri
+How long the road takes to widen for the lane	Yolun şerit için ne kadar boyunca genişlediği
+Storage	Bekleme bölümü
+How long the lane runs at its full width, for the cars waiting to turn	Dönmeyi bekleyen araçlar için şeridin tam genişlikte ne kadar sürdüğü
+Usual lengths	Olağan uzunluklar
+Median ends as an island	Orta refüj ada olarak biter
+The median stops short of the junction with a rounded, kerbed nose	Orta refüj kavşaktan önce bordürlü, yuvarlatılmış bir burunla biter
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Yol, genişleme ve bekleme bölümü kadar kısalır, yerini kavşak alır: daha geniş, şeridi çizili, okları kavşaktan geçen şeritlere göre
+Tool: Traffic rules	Araç: Trafik kuralları
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Soldan bir levha seçin, sonra bir yola ya da bir kavşak koluna tıklayın veya levhayı üzerine sürükleyin; Shift+tıklama tüm yola koyar
+km/h	km/sa
+Density	Yoğunluk
+End of the speed limit	Hız sınırı sonu
+End of the overtaking ban	Geçme yasağı sonu
+Density as the map's own	Yoğunluk haritanınki gibi
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	YZ yolun araç şeritlerinde daha hızlı gitmez; oyuncunun otobüsü sınırı gösterir
+The AI does not overtake on the road's lanes for cars	YZ yolun araç şeritlerinde sollamaz
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Şeritlerin ne kadar YZ trafiği aldığı, haritanınkinin katı olarak: 0 hiç, 2 iki katı
+A click takes the rule off the road	Bir tıklama kuralı yoldan kaldırır
+Speed	Hız
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Sınırı yolun araç şeritlerine koymak için bir yola tıklayın veya levhayı üzerine sürükleyin
+Click a road to set how much AI traffic its lanes get	Şeritlerinin ne kadar YZ trafiği alacağını ayarlamak için bir yola tıklayın
+Main	Ana yol
+Auto	Oto
+Ban	Yasak
+Own speed	Özel hız
+ km/h	 km/sa
+Own factor	Özel çarpan
+Put on	Uygula
+This piece	Bu parça
+Only the road piece clicked (between two of its points)	Yalnızca tıklanan yol parçası (iki noktası arasında)
+Every piece of the road of that type, up to its junctions	Yolun o türdeki her parçası, kavşaklarına kadar
+Shift+click or a double-click: the whole road	Shift+tıklama veya çift tıklama: tüm yol
+In the view	Görünümde
+speed	hız
+density	yoğunluk
+Signs on the lanes: speed limits and bans	Şeritlerdeki levhalar: hız sınırları ve yasaklar
+Beside the cursor: the rules of the road under it	İmlecin yanında: altındaki yolun kuralları
+Rules by lane	Şeride göre kurallar
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Seçim aracıyla yolları seçin (Shift+tıklama daha fazlasını ekler); böylece şeritlerinden birine kural koyabilir, bir şeridin kurallarını diğerlerine kopyalayabilir veya hazır ayar olarak saklayabilirsiniz
+More for traffic	Trafik için daha fazlası
+Rules of road types…	Yol türlerinin kuralları…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Bir yol türünde saklanan hız sınırı, yoğunluk ve otobüs şeritleri, o türdeki her yol için
+Traffic lights and their phases…	Trafik ışıkları ve fazları…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Kavşak düzenleyici: kim ne zaman geçer, bir planın çakışmaları, yaya lambaları
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Kavşak boyunca bağlanan şeritler, dönüş şeritleri, bir kavşağın ölçüye göre levha ve ışıkları
+The map's vehicles and how many of them drive, by the hour	Haritanın araçları ve saate göre kaçının yolda olduğu
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Diğerlerinin yanı sıra: hiçbir yere çıkmayan şeritler, çakışan ışıklar, oyunun kullanamadığı otoparklar
+no speed limit	hız sınırı yok
+no overtaking	geçme yasak
+priority	öncelik
+trucks	kamyonlar
+buses only	yalnızca otobüs
+no cars	otomobil yok
+now	şimdi
+set by hand	elle ayarlandı
+from the main road	ana yoldan
+No lanes for cars	Araç şeridi yok
+Click	Tıklama
+Quick actions	Hızlı işlemler
+Ticked: on the top bar	İşaretliler: üst çubukta
+Close this crossing	Bu kavşağı kapat
+Save and close it	Kaydet ve kapat
+Close it without saving	Kaydetmeden kapat
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Bu nesneyi düzenlemeyi bırak ve haritanın kavşak listesine dön (değişiklik varsa önce sorar)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Haritanın garaj dosyaları kendi klasöründe değil, oyunun onları da bulduğu yerde: otobüslerin klasörlerinde ya da içeriğin HOFs klasöründe:
+Copy into the map to edit	Düzenlemek için haritaya kopyala
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Harita kaydedilince bir kopyası haritanın klasörüne (ve içeriğin HOFs klasörüne) gider; otobüsün kendi dosyasına dokunulmaz
+Signs of the roads' rules, a row on each piece	Yolların kurallarının levhaları, her parçada bir sıra
+Crossing editor: traffic lights…	Crossing editor: trafik ışıkları…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Bir kavşağın ışık fazları Crossing editor'da, Trafik ışıkları sayfasında düzenlenir: hangi yön ne zaman geçer, bir planın çakışmaları, yayalar için lambalar. Önce kavşağı seçin ya da oradaki listeden seçin
+no arm of a junction made by openMapper here	burada openMapper'ın yaptığı bir kavşağın girişi yok
+The arm under the cursor:	İmlecin altındaki kol:
+automatic, from the main road	otomatik, ana yola göre
+Point at a junction's arm: the tile of what it has now gets a tick	Bir kavşak koluna gelin: şu an üzerinde olanın kutusu işaretlenir

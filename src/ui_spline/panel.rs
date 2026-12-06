@@ -32,6 +32,8 @@ pub(crate) fn panel(ed: &mut SplineEditor, ui: &mut egui::Ui, roots: Option<&Roo
     ui.add_space(6.0);
     lanes(ed, ui);
     ui.add_space(6.0);
+    crate::ui_road_kinds::section(ed, ui, roots);
+    ui.add_space(6.0);
     heights(ed, ui);
     ui.add_space(6.0);
     spline(ed, ui);

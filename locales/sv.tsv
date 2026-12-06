@@ -5227,3 +5227,263 @@ Own:	Eget:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Vinkelsteget: vad riktningen fäster mot och hur mycket R vrider (välj ett, eller skriv ett eget under listan)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Rutnätets steg: hur långt isär platserna som objekt och punkter fäster mot ligger (välj ett, eller skriv ett eget under listan)
 Type any value (or drag)	Skriv valfritt värde (eller dra)
+Priority road	Huvudled
+Give way	Väjningsplikt
+No sign	Ingen skylt
+Overtaking ban	Omkörningsförbud
+This road has no lanes for cars	Den här vägen har inga körfält för bilar
+The road has that already	Vägen har redan det
+Road pieces changed:	Ändrade vägbitar:
+The arm has that sign already	Den här infarten har redan den skylten
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klicka på en väg där den går in i en korsning som openMapper har gjort, eller dra en skylt till den
+Traffic rules	Trafikregler
+No overtaking	Omkörning förbjuden
+Right of way	Företräde
+Overtaking	Omkörning
+Its traffic straight on and round the kerb goes first	Dess trafik rakt fram och mot trottoarkanten kör först
+Its traffic waits for the others	Dess trafik väntar på de andra
+No rule: who comes first goes first	Ingen regel: först till kvarn
+As the junction's main road gives it: the road through goes first, the others give way	Som korsningens huvudväg ger den: den genomgående vägen kör först, de andra lämnar företräde
+Junctions made before have no right of way written until they are made again	Korsningar gjorda tidigare har inget företräde skrivet förrän de görs om
+A click bans overtaking on the road's lanes for cars	Ett klick förbjuder omkörning i vägens körfält för bilar
+Eraser: a click takes the rule away	Suddgummi: ett klick tar bort regeln
+The whole road (or Shift + click, double-click)	Hela vägen (eller Skift + klick, dubbelklick)
+Lanes coloured by	Körfält färgade efter
+Traffic density	Trafiktäthet
+whole road	hela vägen
+No trucks	Inga lastbilar
+Traffic rules of a road type	Trafikregler för en vägtyp
+Traffic rules for it	Trafikregler för den
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Trafikregler ges till vägtyper i innehållsmappen (gjorda här, eller sparade där av spline-redigeraren). Vägar av installationens typer behåller reglerna som är satta på varje väg.
+Every lane	Varje körfält
+Not set	Inte satt
+As every lane	Som varje körfält
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Sätts på vägar av den här typen som byggs från och med nu (ritade, kopierade, kapade, importerade), på varje körfält efter dess vägs nummer: en spegelvänd väg har dem på samma körfält. Regler som en väg redan har, satta för hand eller kvar från vägen den kapades ur, står kvar.
+Apply to all roads of this type	Använd på alla vägar av den här typen
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Sätt de här reglerna på varje väg av den här typen på kartan, i ett steg: i stället för deras regler av samma slag
+Traffic rules set on road pieces:	Trafikregler satta på vägbitar:
+Lanes through the junction	Körfält genom korsningen
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Klicka på ett inkommande körfält (en prick) och sedan på ett utgående (en ring) för att koppla ihop dem, eller för att ta bort vägen mellan dem. De inkommande körfälten får målade pilar som passar.
+Automatic: each lane leads on as the junction matches them	Automatiskt: varje körfält fortsätter så som korsningen parar ihop dem
+Lanes coming in that lead nowhere:	Inkommande körfält som inte leder någonstans:
+Reset to automatic	Återställ till automatiskt
+Junction lanes leading nowhere	Korsningskörfält som inte leder någonstans
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Körfälten genom en av openMappers korsningar är valda för hand, och ett inkommande körfält leder inte till något utgående: trafiken på det står still i korsningen. Markera korsningen och koppla körfältet till ett utgående under ”Körfält genom korsningen”, eller återställ dem till automatiskt.
+lane from the right	körfält från höger
+no lane beside it: the car stays put	inget körfält bredvid: bilen står kvar
+in the lane	i körfältet
+on the wrong side of the lane	på fel sida av körfältet
+from the lane	från körfältet
+facing against the traffic	mot trafiken
+to the lane	mot körfältet
+at a lane's end	vid slutet av ett körfält
+beside a lane closed to cars	bredvid ett körfält stängt för bilar
+car park	parkeringsplats
+row of car parks	rad av parkeringsplatser
+car parks stay empty	parkeringsplatser förblir tomma
+not installed, in	inte installerad, i
+Car parks openOMSI's cars cannot use	Parkeringsplatser som openOMSI:s bilar inte använder
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	openOMSI:s bilar parkerar på en plats och kör ut igen bara när den ligger 1,2 till 4,2 m till höger om närmaste körfält (till vänster vid vänstertrafik), är vänd åt körfältets håll (inom 12°), ligger minst 8 m efter körfältets början och 4 m före dess slut, och körfältet är öppet för bilar. Varje vägbit är ett eget körfält, så en plats vid skarven mellan två bitar ligger vid slutet av ett körfält: flytta den några meter. En bil i körfältet står i vägen för trafiken. En plats utan körfält bredvid behåller sin bil för alltid, vilket går bra på en parkering vid sidan av gatan. "Åtgärda" vänder en plats med trafiken eller flyttar den till trottoarkanten.
+Parking lists	Parkeringslistor
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	En parkeringsplats tar en bil ur kartans parkeringslista (parklist_p.txt, eller parklist_p_n.txt för en parkeringsplats vars första text är n). Utan listan, eller med en tom, förblir parkeringsplatserna tomma; en bil i listan som inte är installerad hoppas över. Redigera listan i Karta > Trafik och AI, eller så kopierar "Åtgärda" listan från OMSI 2:s egna kartor (de installerade bilarna).
+Parking list from OMSI 2's maps	Parkeringslista från OMSI 2:s kartor
+Contour lines	Höjdkurvor
+Show contour lines	Visa höjdkurvor
+Spacing by the zoom	Avstånd efter zoom
+Colour by height	Färg efter höjd
+ground	mark
+Contour lines over the terrain (right-click: spacing)	Höjdkurvor över terrängen (högerklick: avstånd)
+thick every	tjocka var
+turning off	avvikande
+straight on	rakt fram
+switch	växel
+New signal route	Ny signalväg
+Pick it in the view	Välj i vyn
+Ends at	Slutar
+the next signal	vid nästa signal
+the signal	vid signalen
+the track piece	vid spårdelen
+Overlap	Skyddssträcka
+Track pieces past the target signal the route keeps clear too	Spårdelar efter målsignalen som vägen också håller fria
+Ways over the rails (the one chosen in orange):	Vägar över spåret (den valda i orange):
+There may be more ways: pick a track piece to end at for another one.	Det kan finnas fler vägar: välj en spårdel att sluta vid för en annan.
+No rail runs beside the signal (within 6 m) in the way it faces.	Inget spår går bredvid signalen (inom 6 m) åt dess håll.
+The target has no rail beside it.	Målet har inget spår bredvid sig.
+No way within 5 km.	Ingen väg inom 5 km.
+No rail leads there from the signal in the way it faces.	Inget spår leder dit från signalen åt dess håll.
+Pick the signal in the view.	Välj signalen i vyn.
+Create route	Skapa väg
+No track there: click on a rail	Inget spår där: klicka på räls
+Not a signal: click on one	Ingen signal: klicka på en
+signal	signal
+New route from a signal…	Ny väg från en signal…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Välj signalen, så söks vägarna över spåret från den till nästa signal
+Make the junctions of a road type again	Gör om korsningarna för en vägtyp
+Rows of objects of a road type	Objektrader för en vägtyp
+its rows of objects changed: lay them on all roads of this type in the Road types window	dess objektrader ändrades: lägg dem på alla vägar av denna typ i fönstret Vägtyper
+no car park object in the catalogue for its parking lanes	inget parkeringsobjekt i katalogen för dess parkeringsfält
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	korsningar på kartan gjorda efter dess gamla form (Vägtyper: Gör om korsningarna av denna typ):
+Bike lane	Cykelfält
+Parking lane	Parkeringsfält
+Tram track	Spårvägsspår
+Asphalt grey	Asfaltsgrå
+No line	Ingen linje
+Solid line	Heldragen linje
+Lanes of a kind	Körfält av ett slag
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Egen färg, en målad cykel var 25:e meter och en bred linje på sidan mot körbanan. Ingen bana: bilar håller sig borta (OMSI har inga cyklar).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Körbanans asfalt och en tunn linje, ingen bana. Dess parkerade bilar är en rad parkeringsplatser som vägtypen lägger längs den när dess vägar byggs: spara splinen i innehållsmappen, fönstret Vägtyper håller raden.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Spårräler nedsänkta i asfalten och en spårbana. På ett bilfält delar de på det, var och en med sin egen bana; på ett eget fält får även bilar köra.
+Car lane	Bilfält
+A lane of its own	Ett eget fält
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Lägg spåret på ett bilfält (bilar och spårvagnar delar det) eller sätt in ett eget fält
+Goes in at	Sätts in vid
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Var det sätts in på tvären, meter till höger om splinens linje: det som ligger bortom flyttas ut med dess bredd
+The lane lies right of that place	Fältet ligger till höger om den platsen
+The lane lies left of that place	Fältet ligger till vänster om den platsen
+Roadway's edge	Körbanans kant
+The edge of the roadway on that side, where its kerb starts	Körbanans kant på den sidan, där kantstenen börjar
+Selected corner	Vald hörnpunkt
+Where the selected corner stands across	Där den valda hörnpunkten står på tvären
+Way	Riktning
+A bike painted on it	En målad cykel
+Cars drive on it too	Även bilar kör på det
+A car path along the track as well, the way the trams run	Även en bilbana längs spåret, i spårvagnarnas riktning
+Put it in	Sätt in
+Put the lane into the cross-section (Ctrl+Z takes it back)	Sätt in fältet i tvärsnittet (Ctrl+Z ångrar)
+The spline's line	Splinens linje
+Left edge	Vänster kant
+Right edge	Höger kant
+Lane	Körfält
+From there, to the right of the road type's way; negative: left	Därifrån, till höger i vägtypens riktning; negativt: vänster
+Free at each end	Fritt i varje ände
+Kept free at the start and the end of each road	Lämnas fritt i början och slutet av varje väg
+Objects along its roads	Objekt längs dess vägar
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Objektrader ges till vägtyper i innehållsmappen (gjorda här, eller sparade där av splineredigeraren).
+car parks of a parking lane	parkeringsplatser för ett parkeringsfält
+Use the object chosen in the catalogue for this row	Använd objektet som valts i katalogen för denna rad
+Take the row away (laying the rows on all roads again takes it off them)	Ta bort raden (att lägga raderna på alla vägar igen tar bort den från dem)
+Across the road type:	Tvärs över vägtypen:
+Add a row of	Lägg till en rad av
+A row of the object chosen in the catalogue, beside the right edge of the road type	En rad av objektet som valts i katalogen, vid vägtypens högra kant
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Välj ett objekt (träd, lyktstolpe, pollare) i katalogen för verktyget Objekt för att lägga till en rad av det.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Läggs längs vägar av denna typ som byggs från och med nu, på varje sida som typen har dem: en speglad väg har dem på andra sidan. Läggs de på alla vägar av denna typ ersätts raderna typen lade förut och rader satta för hand blir kvar.
+Lay on all roads of this type	Lägg på alla vägar av denna typ
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Lägg dessa rader längs alla vägar av denna typ på kartan i ett steg: i stället för radernas av denna typ där
+Rebuild junctions of this type	Gör om korsningarna av denna typ
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Efter att vägtypen ändrats (bredder, körfält eller kantstenar): gör om openMappers korsningar som dess vägar går in i för typen som den är nu, i ett steg
+No junction of openMapper's has a road of this type	Ingen av openMappers korsningar har en väg av denna typ
+Traffic light conflicts	Trafikljuskonflikter
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	En korsnings ljusprogram släpper fram strömmar som korsar varandra samtidigt, lämnar för lite tid mellan en ströms grönt och en korsande ströms, eller släpper aldrig fram en ström. Markera korsningen och titta på dess signalplan, eller öppna den i korsningsredigeraren: dess tidslinje markerar var.
+The crossing's plate needs a content folder to be written into	Övergångens platta behöver en innehållsmapp att skrivas i
+A crossing goes into a road, not a track or a path	Ett övergångsställe läggs i en väg, inte i ett spår eller en stig
+Insert crossing	Infoga övergångsställe
+Crossing put in: cars give way to people on it	Övergångsställe infogat: bilar lämnar företräde åt folk på det
+There is no room for a crossing here: too near the road's end or a junction	Här finns inte plats för ett övergångsställe: för nära vägens slut eller en korsning
+{a} and {b} go at the same time, {s} s a cycle	{a} och {b} kör samtidigt, {s} s per cykel
+{a} and {b} cross on one light	{a} och {b} korsar varandra på ett ljus
+Only {s} s from {a} to {b} (at least {n} s)	Bara {s} s från {a} till {b} (minst {n} s)
+{a} is never green	{a} får aldrig grönt
+Two phases	Två faser
+Two phases and a turning phase	Två faser och en svängfas
+Three phases (T junction)	Tre faser (T-korsning)
+Crossing on request	Övergångsställe på begäran
+Walk across road {}	Gående över väg {}
+Main road, turning	Huvudväg, svängande
+Side roads	Sidovägar
+Pedestrians	Gående
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Kryssa i och tryck sedan på en väg: där läggs ett kort stycke av samma väg in med övergångsställets streck, sänkta kantstenar och en gångväg tvärs över som ansluter till gångbanorna på båda sidor. Bilar lämnar företräde åt folk på det. En ångra tar bort det; i dess egenskaper kan det få trafikljus eller tas bort igen
+With lights on request	Med trafikljus på begäran
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Trafikljus som lyser grönt för fordonen tills någon som väntar vid övergångsstället begär, med lyktor för bilarna och för de gående på båda kantstenarna
+Signal plan	Signalplan
+proposed	föreslagen
+Green, stage	Grönt, fas
+All red	Allt rött
+Remove the plan	Ta bort planen
+Take the crossing out	Ta bort övergångsstället
+The piece goes and the road is joined across the gap again	Stycket försvinner och vägen binds ihop över luckan igen
+They cross	De korsar
+They merge	De går samman
+The turn gives way	Svängen lämnar företräde
+No conflicts: no two crossing streams are green at once	Inga konflikter: inga två korsande strömmar har grönt samtidigt
+Conflicts	Konflikter
+A road with tracks gets no turning lane or island here	En väg med spår får här inget svängfält eller någon refug
+Only a road with traffic both ways gets a turning lane	Bara en väg med trafik i båda riktningarna får ett svängfält
+The road's lanes each way do not lie side by side	Vägens körfält i de båda riktningarna ligger inte bredvid varandra
+This road has no raised median to end as an island	Den här vägen har ingen upphöjd mittremsa som kan sluta som refug
+The road is too short before the junction for the turning lane	Vägen före korsningen är för kort för svängfältet
+Right-turn lanes	Högersvängfält
+Left-turn lanes	Vänstersvängfält
+How long the road takes to widen for the lane	På hur lång sträcka vägen breddas för körfältet
+Storage	Magasin
+How long the lane runs at its full width, for the cars waiting to turn	Hur långt körfältet går i full bredd, för bilarna som väntar på att svänga
+Usual lengths	Vanliga längder
+Median ends as an island	Mittremsan slutar som refug
+The median stops short of the junction with a rounded, kerbed nose	Mittremsan slutar före korsningen med en rundad nos med kantsten
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	Vägen kortas med breddningen och magasinet, och korsningen tar deras plats: bredare, körfältet målat, pilarna efter körfälten genom korsningen
+Tool: Traffic rules	Verktyg: Trafikregler
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Välj ett märke till vänster och klicka sedan på en väg eller en korsningsarm, eller dra märket dit; Skift+klick sätter det på hela vägen
+km/h	km/h
+Density	Täthet
+End of the speed limit	Slut på hastighetsgränsen
+End of the overtaking ban	Slut på omkörningsförbudet
+Density as the map's own	Täthet som kartans egen
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI kör inte fortare på vägens körfält för bilar; spelarens buss visar gränsen
+The AI does not overtake on the road's lanes for cars	AI kör inte om på vägens körfält för bilar
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Hur mycket AI-trafik körfälten får, gånger kartans egen: 0 ingen, 2 dubbelt så mycket
+A click takes the rule off the road	Ett klick tar bort regeln från vägen
+Speed	Hastighet
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Klicka på en väg för att sätta gränsen på dess körfält för bilar, eller dra märket dit
+Click a road to set how much AI traffic its lanes get	Klicka på en väg för att ange hur mycket AI-trafik dess körfält får
+Main	Huvudled
+Auto	Auto
+Ban	Förbud
+Own speed	Egen hastighet
+ km/h	 km/h
+Own factor	Egen faktor
+Put on	Sätt på
+This piece	Den här biten
+Only the road piece clicked (between two of its points)	Bara den klickade vägbiten (mellan två av dess punkter)
+Every piece of the road of that type, up to its junctions	Varje bit av vägen av den typen, fram till dess korsningar
+Shift+click or a double-click: the whole road	Skift+klick eller dubbelklick: hela vägen
+In the view	I vyn
+speed	hastighet
+density	täthet
+Signs on the lanes: speed limits and bans	Märken på körfälten: hastighetsgränser och förbud
+Beside the cursor: the rules of the road under it	Bredvid markören: reglerna för vägen under den
+Rules by lane	Regler per körfält
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Markera vägar med verktyget Markera (Skift+klick lägger till fler) för att sätta en regel på ett av deras körfält, kopiera ett körfälts regler till de andra eller spara dem som förval
+More for traffic	Mer för trafiken
+Rules of road types…	Vägtypernas regler…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	En hastighetsgräns, en täthet och körfält för bussar sparade med en vägtyp, för varje väg av den typen
+Traffic lights and their phases…	Trafikljus och deras faser…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	Korsningsredigeraren: vem som kör när, en plans konflikter, lamporna för fotgängare
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Körfält kopplade genom en korsning, svängfält, märken och ljus för en korsning efter mått
+The map's vehicles and how many of them drive, by the hour	Kartans fordon och hur många av dem som kör, per timme
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Bland annat: körfält som leder ingenstans, ljus i konflikt, parkeringar som spelet inte kan använda
+no speed limit	ingen hastighetsgräns
+no overtaking	omkörningsförbud
+priority	prioritet
+trucks	lastbilar
+buses only	endast bussar
+no cars	inga bilar
+now	nu
+set by hand	satt för hand
+from the main road	från huvudleden
+No lanes for cars	Inga körfält för bilar
+Click	Klick
+Quick actions	Snabbåtgärder
+Ticked: on the top bar	Ikryssade: i det övre fältet
+Close this crossing	Stäng den här korsningen
+Save and close it	Spara och stäng
+Close it without saving	Stäng utan att spara
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Sluta redigera det här objektet och gå tillbaka till kartans lista över korsningar (frågar först om det finns ändringar)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	Kartans depåfiler ligger inte i dess mapp utan där spelet också hittar dem, i bussarnas mappar eller innehållets HOFs:
+Copy into the map to edit	Kopiera in i kartan för att redigera
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	En kopia hamnar i kartans mapp (och innehållets HOFs) när kartan sparas; bussens egen fil rörs inte
+Signs of the roads' rules, a row on each piece	Skyltar för vägarnas regler, en rad på varje bit
+Crossing editor: traffic lights…	Crossing editor: trafikljus…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Faserna för en korsnings trafikljus redigeras i Crossing editor, på sidan Trafikljus: vilken riktning kör när, en plans konflikter, ljusen för fotgängare. Markera korsningen först, eller välj den i listan där
+no arm of a junction made by openMapper here	här finns ingen infart till en korsning byggd av openMapper
+The arm under the cursor:	Infarten under markören:
+automatic, from the main road	automatiskt, efter huvudvägen
+Point at a junction's arm: the tile of what it has now gets a tick	Peka på en korsnings infart: rutan för det den har nu får en bock

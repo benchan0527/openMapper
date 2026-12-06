@@ -18,6 +18,12 @@ use crate::assets::{Assets, SplineModel};
 use crate::doc::{tile_of, tile_origin, Document, TileKey};
 use crate::roads::{self, Seg};
 
+mod lanes_conn;
+mod signals;
+mod turn_lane;
+pub use lanes_conn::{lane_curve, lane_view, LaneView, Link};
+pub use turn_lane::{fit_roads, ArmTurning, TurnLane, DEFAULT_STORAGE, DEFAULT_TAPER, STORAGES, TAPERS};
+
 /// One road running into the junction: the spline whose end (or start) is at its edge.
 #[derive(Debug, Clone, Copy)]
 pub struct Arm {
@@ -40,6 +46,8 @@ struct LaneEnd {
     side: f64,
     /// Traffic comes into the junction here (else it leaves; footways: both).
     incoming: bool,
+    /// A turning lane (see [`turn_lane`]): the blinker of the one way it leads by itself.
+    turn: Option<i32>,
 }
 
 /// Room a junction needs round its centre for these roads (m): the widest of them plus
@@ -94,7 +102,7 @@ fn lanes_at(model: &SplineModel, mirror: f64, ai: usize, at_end: bool, place: im
         // lateral place seen from the arm's way into the junction
         let side = if at_end { x } else { -x };
         for (incoming, flow) in ways {
-            lanes.push(LaneEnd { arm: ai, pos, flow: roads::norm_deg(flow), kind: path.kind, width: path.width as f64, side, incoming });
+            lanes.push(LaneEnd { arm: ai, pos, flow: roads::norm_deg(flow), kind: path.kind, width: path.width as f64, side, incoming, turn: None });
         }
     }
     lanes
@@ -111,11 +119,14 @@ struct PathRec {
     blinker: i32,
     /// The light its traffic waits at (`[use_traffic_light]`), if any.
     light: Option<usize>,
+    /// The arm its traffic comes in by (a way through; footways: none).
+    from: Option<usize>,
 }
 
 /// What a junction has besides its roads: traffic lights (a plan of two phases, the main
-/// road's and the side roads'), and zebra crossings on some of its arms. Kept in the
-/// junction's own `.sco` as a comment line, so it is made again with them.
+/// road's and the side roads'), zebra crossings on some of its arms, and the ways through it
+/// when they are chosen by hand. Kept in the junction's own `.sco` as a comment line, so it
+/// is made again with them.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Options {
     pub lights: bool,
@@ -127,11 +138,28 @@ pub struct Options {
     /// A fork: one road splitting in two (a Y, a slip road leaving): each lane goes on into
     /// the branch on its side, and a branch that turns off is signalled with the blinker.
     pub fork: bool,
+    /// The right of way set by hand on some arms, by their heading out of the junction
+    /// (see [`crate::traffic_rules`]); the others keep what the main road gives them.
+    pub signs: Vec<(f64, crate::traffic_rules::ArmSign)>,
+    /// Which lane leads to which, chosen by hand (turning lanes; see [`Link`]). None: every
+    /// lane coming in to the lanes going out of the other arms, as the junction matches them.
+    pub lanes: Option<Vec<Link>>,
+    /// The lanes coming in that no chosen way leads on from (an arm's heading out, the lane
+    /// counted from the right): written by the plate for the map check, not a choice.
+    pub stopping: Vec<(f64, usize)>,
+    /// A signal plan of its own (see [`crate::signal_plan`]): with the lights on, it takes the
+    /// place of the two phases of the main road and the side roads.
+    pub plan: Option<crate::signal_plan::Choice>,
+    /// A crossing piece cut into a road (two arms of it; see [`crate::crossing_insert`]): kept a
+    /// plate of its own when made again, its zebra crossing in its middle.
+    pub mid_crossing: bool,
+    /// The arms with a turning lane before the junction, or a median ending as an island.
+    pub turns: Vec<TurnLane>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false }
+        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new() }
     }
 }
 
@@ -143,7 +171,14 @@ impl Options {
         // (helpers=omsi: its spline helpers are in OMSI's order, x height forward)
         // (only a fork says so: the junctions made before keep their files' names)
         let fork = if self.fork { " fork=1" } else { "" };
-        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}", self.lights as i32, self.main_green, self.side_green, c.join(","))
+        let signs = if self.signs.is_empty() { String::new() } else { format!(" signs={}", crate::traffic_rules::signs_text(&self.signs)) };
+        // (and only a junction whose ways are chosen names them)
+        let lanes = self.lanes.as_ref().map(|l| lanes_conn::words(l, &self.stopping)).unwrap_or_default();
+        // (and only a junction with a plan, or a crossing piece, says so)
+        let plan = self.plan.as_ref().map(|p| p.words()).unwrap_or_default();
+        let piece = if self.mid_crossing { " piece=1" } else { "" };
+        let turns = if self.turns.is_empty() { String::new() } else { turn_lane::words(&self.turns) };
+        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}", self.lights as i32, self.main_green, self.side_green, c.join(","))
     }
 
     /// The options written in a junction's `.sco` text (defaults when none are).
@@ -158,6 +193,12 @@ impl Options {
                 "side" => o.side_green = v.parse().unwrap_or(o.side_green),
                 "crossings" => o.crossings = v.split(',').filter_map(|x| x.parse().ok()).collect(),
                 "fork" => o.fork = v == "1",
+                "signs" => o.signs = crate::traffic_rules::parse_signs(v),
+                "lanes" => o.lanes = Some(lanes_conn::read_links(v)),
+                "stopping" => o.stopping = lanes_conn::read_lanes(v),
+                "plan" => o.plan = crate::signal_plan::Choice::read(v),
+                "piece" => o.mid_crossing = v == "1",
+                "turns" => o.turns = turn_lane::read(v),
                 _ => {}
             }
         }
@@ -211,18 +252,28 @@ fn signed_turn(from: f64, to: f64) -> f64 {
 }
 
 /// The ways through the junction (`fork`: see [`Options::fork`]).
+#[cfg_attr(not(test), allow(dead_code))]
 fn paths(lanes: &[LaneEnd], centre: DVec3, light_of: &[Option<usize>], fork: bool) -> Vec<PathRec> {
-    let mut out = Vec::new();
-    let c2 = centre.truncate();
+    paths_of(lanes, centre, light_of, auto_ways(lanes, fork))
+}
+
+/// How a turn through the junction is signalled: the blinker right (3) or left (2), none
+/// straight on.
+fn blinker_of(turn: f64) -> i32 {
+    if turn > 30.0 { 3 } else if turn < -30.0 { 2 } else { 0 }
+}
+
+/// The ways through a junction as it makes them itself (lane in, lane out, blinker, arm in):
+/// a fork's (see [`fork_ways`]); else every lane coming in to the lanes going out of the
+/// other arms, matched by their place counted from the right (right turns from the right,
+/// left turns from the left).
+fn auto_ways(lanes: &[LaneEnd], fork: bool) -> Vec<(&LaneEnd, &LaneEnd, i32, usize)> {
     let arms = lanes.iter().map(|l| l.arm).max().map(|m| m + 1).unwrap_or(0);
-    let ways = if fork { fork_ways(lanes, arms) } else { None };
-    let forked = ways.is_some();
-    for (a, b, blinker, i) in ways.unwrap_or_default() {
-        out.extend(way(a, b, centre, blinker, light_of.get(i).copied().flatten()));
+    if let Some(ways) = if fork { fork_ways(lanes, arms) } else { None } {
+        return ways;
     }
-    // traffic: every lane coming in to the lanes going out of the other arms, matched by
-    // their place counted from the right (right turns from the right, left turns from the left)
-    for i in (0..arms).filter(|_| !forked) {
+    let mut out = Vec::new();
+    for i in 0..arms {
         let mut ins: Vec<&LaneEnd> = lanes.iter().filter(|l| l.arm == i && l.kind == 0 && l.incoming).collect();
         ins.sort_by(|a, b| b.side.total_cmp(&a.side));
         for j in (0..arms).filter(|j| *j != i) {
@@ -236,7 +287,7 @@ fn paths(lanes: &[LaneEnd], centre: DVec3, light_of: &[Option<usize>], fork: boo
             if turn.abs() > 150.0 {
                 continue;
             }
-            let blinker = if turn > 30.0 { 3 } else if turn < -30.0 { 2 } else { 0 };
+            let blinker = blinker_of(turn);
             let pairs: Vec<(&LaneEnd, &LaneEnd)> = if blinker == 3 {
                 vec![(ins[0], outs[0])]
             } else if blinker == 2 {
@@ -244,10 +295,22 @@ fn paths(lanes: &[LaneEnd], centre: DVec3, light_of: &[Option<usize>], fork: boo
             } else {
                 (0..ins.len().max(outs.len())).map(|k| (ins[k.min(ins.len() - 1)], outs[k.min(outs.len() - 1)])).collect()
             };
-            for (a, b) in pairs {
-                out.extend(way(a, b, centre, blinker, light_of.get(i).copied().flatten()));
-            }
+            out.extend(pairs.into_iter().map(|(a, b)| (a, b, blinker, i)));
         }
+    }
+    // (a turning lane leads only the way it is for, and the lanes beside it not that way)
+    turn_lane::keep_turns(&mut out);
+    out
+}
+
+/// The paths of these ways through the junction (lane in, lane out, blinker, arm in: its
+/// traffic waits at that arm's light), and the footways round its corners.
+fn paths_of(lanes: &[LaneEnd], centre: DVec3, light_of: &[Option<usize>], ways: Vec<(&LaneEnd, &LaneEnd, i32, usize)>) -> Vec<PathRec> {
+    let mut out = Vec::new();
+    let c2 = centre.truncate();
+    let arms = lanes.iter().map(|l| l.arm).max().map(|m| m + 1).unwrap_or(0);
+    for (a, b, blinker, i) in ways {
+        out.extend(way(a, b, centre, blinker, light_of.get(i).copied().flatten()));
     }
     // footways round the corners: each arm's outermost footway lane on a side to the
     // nearest one of the next arm round the junction
@@ -278,7 +341,7 @@ fn paths(lanes: &[LaneEnd], centre: DVec3, light_of: &[Option<usize>], fork: boo
                 let pa = a.pos.truncate() - c2;
                 let pb = b.pos.truncate() - c2;
                 if let Some(s) = roads::straight(pa, pb) {
-                    out.push(PathRec { seg: s, z0: a.pos.z - centre.z, z1: b.pos.z - centre.z, kind: 1, width: a.width.max(1.5), direction: 2, blinker: 0, light: None });
+                    out.push(PathRec { seg: s, z0: a.pos.z - centre.z, z1: b.pos.z - centre.z, kind: 1, width: a.width.max(1.5), direction: 2, blinker: 0, light: None, from: None });
                 }
             }
         }
@@ -301,7 +364,7 @@ fn way(a: &LaneEnd, b: &LaneEnd, centre: DVec3, blinker: i32, light: Option<usiz
         let z0 = a.pos.z + (b.pos.z - a.pos.z) * acc / total - centre.z;
         acc += s.length;
         let z1 = a.pos.z + (b.pos.z - a.pos.z) * acc / total - centre.z;
-        out.push(PathRec { seg: s, z0, z1, kind: 0, width: a.width.max(2.5), direction: 0, blinker, light: if n == 0 { light } else { None } });
+        out.push(PathRec { seg: s, z0, z1, kind: 0, width: a.width.max(2.5), direction: 0, blinker, light: if n == 0 { light } else { None }, from: Some(a.arm) });
     }
     out
 }
@@ -400,7 +463,7 @@ fn footpath(points: &[DVec3]) -> Vec<PathRec> {
         }
     }
     keep.windows(2)
-        .filter_map(|w| roads::straight(w[0].truncate(), w[1].truncate()).map(|seg| PathRec { seg, z0: w[0].z, z1: w[1].z, kind: 1, width: 3.0, direction: 2, blinker: 0, light: None }))
+        .filter_map(|w| roads::straight(w[0].truncate(), w[1].truncate()).map(|seg| PathRec { seg, z0: w[0].z, z1: w[1].z, kind: 1, width: 3.0, direction: 2, blinker: 0, light: None, from: None }))
         .collect()
 }
 
@@ -568,7 +631,12 @@ impl Mesh {
         }
         let along = (b - a) / len;
         let across = DVec2::new(-along.y, along.x) * (width * 0.5);
-        let rect = [a - across, b - across, b + across, a + across];
+        self.paint_poly(&[a - across, b - across, b + across, a + across], mat);
+    }
+
+    /// Paint over a convex polygon (the vertices' frame), laid on the roadway as
+    /// [`Mesh::paint_strip`] lays its strip.
+    fn paint_poly(&mut self, shape: &[DVec2], mat: usize) {
         let mut pieces = Vec::new();
         for t in &self.roadway {
             let (p0, p1, p2) = (t[0].truncate(), t[1].truncate(), t[2].truncate());
@@ -577,7 +645,7 @@ impl Mesh {
                 continue;
             }
             // (the rectangle cut by each side of the triangle in turn, keeping the inside)
-            let mut poly: Vec<DVec2> = rect.to_vec();
+            let mut poly: Vec<DVec2> = shape.to_vec();
             for (e0, e1) in [(p0, p1), (p1, p2), (p2, p0)] {
                 let inside = |p: DVec2| (e1 - e0).perp_dot(p - e0) * den.signum() >= 0.0;
                 let mut next = Vec::with_capacity(poly.len() + 1);
@@ -1375,7 +1443,14 @@ fn room(arms: &[ArmGeo], i: usize, centre: DVec2, most: f64, band: &dyn Fn(usize
 /// `stop_lines`, a stop line lies across the lanes coming in where those lines end (at the
 /// mouth when they do not run on; none where all its lanes leave, nor where it would lie on
 /// the other roads' lanes). All of it kept on the roadway.
+#[cfg(test)]
 fn plate_marks(mesh: &Mesh, arms: &[ArmGeo], lanes: &[LaneEnd], paint: &[Option<ArmPaint>], skip: &[bool], stop_lines: bool, centre: DVec3) -> Vec<Mark> {
+    plate_marks_for(mesh, arms, lanes, paint, skip, stop_lines, centre, &main_through(arms))
+}
+
+/// The same, with the arms that go on without a stop line given (`through`).
+#[allow(clippy::too_many_arguments)]
+fn plate_marks_for(mesh: &Mesh, arms: &[ArmGeo], lanes: &[LaneEnd], paint: &[Option<ArmPaint>], skip: &[bool], stop_lines: bool, centre: DVec3, through: &[bool]) -> Vec<Mark> {
     let c2 = centre.truncate();
     let on = |p: DVec2| mesh.roadway_z(p - c2).is_some();
     // (each arm's roadway with a margin; and where its lanes run)
@@ -1384,7 +1459,6 @@ fn plate_marks(mesh: &Mesh, arms: &[ArmGeo], lanes: &[LaneEnd], paint: &[Option<
         let v: Vec<(f64, f64)> = lanes.iter().filter(|l| l.arm == j && l.kind == 0).map(|l| (-l.side - l.width * 0.5, -l.side + l.width * 0.5)).collect();
         if v.is_empty() { (-arms[j].left_w, arms[j].right_w) } else { (v.iter().map(|s| s.0).fold(f64::MAX, f64::min), v.iter().map(|s| s.1).fold(f64::MIN, f64::max)) }
     };
-    let through = main_through(arms);
     let mut out = Vec::new();
     for (i, g) in arms.iter().enumerate() {
         let Some(p) = paint.get(i).and_then(|p| p.as_ref()) else { continue };
@@ -1419,7 +1493,7 @@ fn plate_marks(mesh: &Mesh, arms: &[ArmGeo], lanes: &[LaneEnd], paint: &[Option<
         }
         let t0 = run.max(0.05);
         let t1 = t0 + STOP_W;
-        if !stop_lines || through[i] || room(arms, i, c2, t1 + 0.1, &traffic) < t1 {
+        if !stop_lines || through.get(i).copied().unwrap_or(false) || room(arms, i, c2, t1 + 0.1, &traffic) < t1 {
             continue;
         }
         // the stop line: across the lanes coming in, from the line between them and the lanes
@@ -1919,13 +1993,23 @@ pub fn reach(doc: &Document, assets: &mut Assets, centre: DVec3, arms: &[Arm]) -
         .fold(0.0, f64::max)
 }
 
-/// The same with lights and crossings as `opts` says.
+/// The same with lights, crossings and ways chosen by hand as `opts` says.
 pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Option<&Path>, centre: DVec3, arms: &[Arm], opts: &Options) -> anyhow::Result<i64> {
     let (_, lanes) = arm_ends(doc, assets, arms).ok_or_else(|| anyhow::anyhow!("a road of the junction is not loaded"))?;
     let geo: Vec<ArmGeo> = arms.iter().map(|a| arm_geometry(doc, assets, a)).collect::<Option<_>>().ok_or_else(|| anyhow::anyhow!("a road of the junction is not loaded"))?;
     // (from here on, what goes in the file: in the object's frame, its centre the origin)
     let files: Vec<String> = arms.iter().map(|a| doc.spline(a.key, a.id).map(|s| s.file.clone()).unwrap_or_default()).collect();
-    let plate = plate_frame(&geo, &files, &lanes, centre, !opts.crossings.is_empty());
+    // (arms named by their heading on the map keep it: crossings, signs set by hand, ways chosen,
+    // turning lanes)
+    let mut plate = plate_frame(&geo, &files, &lanes, centre, !opts.crossings.is_empty() || !opts.signs.is_empty() || opts.lanes.is_some() || !opts.turns.is_empty());
+    // (the arms as their roads end: who goes first is theirs, not a turning lane's)
+    let plain = plate.arms.clone();
+    // (turning lanes and islands: the plate reaching out along those arms to where their roads end)
+    let (approaches, turns) = turn_lane::approaches(doc, assets, arms, &mut plate, DVec3::ZERO, &opts.turns);
+    // (ways chosen by hand: found again on the arms as they are now, and kept as found)
+    let (mut fitted, chosen) = lanes_conn::fit(opts, &plate);
+    fitted.turns = turns;
+    let opts = &fitted;
     let plate_lights: Vec<Option<usize>> = if opts.lights && arms.len() >= 3 {
         let outs: Vec<f64> = plate.arms.iter().map(|g| g.out).collect();
         let (a, b) = main_road(&outs);
@@ -1938,12 +2022,30 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
     for (n, i) in plate.order.iter().enumerate() {
         light_of[*i] = plate_lights[n];
     }
-    let mut recs = paths(&plate.lanes, DVec3::ZERO, &plate_lights, opts.fork);
+    let ways = match &chosen {
+        Some(c) => lanes_conn::chosen_ways(&plate.lanes, c, opts.fork),
+        None => auto_ways(&plate.lanes, opts.fork),
+    };
+    let way_ids = turn_lane::way_ids(&plate.lanes, &ways);
+    // (a plan of its own: each way waits at its movement's light)
+    let plan = signals::plan_of(opts, &plate, &chosen, doc.global.left_hand_traffic);
+    let mut recs = match &plan {
+        Some(p) => signals::paths(&plate, p, ways),
+        None => paths_of(&plate.lanes, DVec3::ZERO, &plate_lights, ways),
+    };
+    for a in &approaches {
+        recs.extend(turn_lane::paths(a));
+    }
+    if opts.mid_crossing {
+        let more = signals::other_footways(&plate, &recs);
+        recs.extend(more);
+    }
     // zebra crossings: a footway across each arm chosen, a step inside its end
     let mut zebras: Vec<(DVec2, f64, f64, f64)> = Vec::new();
     for (n, g) in plate.arms.iter().enumerate().filter(|(_, g)| opts.crossing_at(g.out)) {
         let r = roads::right(g.out);
-        let mid = g.end.truncate() - roads::dir(g.out) * 2.0;
+        // (a crossing piece's in its middle)
+        let mid = g.end.truncate() - roads::dir(g.out) * if opts.mid_crossing { g.end.truncate().length() } else { 2.0 };
         let (a, b) = (mid - r * (g.left_w + 0.5), mid + r * (g.right_w + 0.5));
         if roads::straight(a, b).is_none() {
             continue;
@@ -1965,7 +2067,11 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
         if let Some(f) = footway(b, 1.0) {
             way.push(f);
         }
+        let first = recs.len();
         recs.extend(footpath(&way));
+        if let Some(p) = &plan {
+            signals::walk_light(&mut recs[first..], p, n, mid);
+        }
         zebras.push((mid, g.out, g.left_w, g.right_w));
     }
     let id = doc.new_id();
@@ -1980,17 +2086,38 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
     // asphalt, laid along the main road through it
     let (core_tex, period, along) = roadway_texture(&plate.arms, Some(&tex_dir), asphalt);
     let mut mesh = junction_mesh(&plate.arms, DVec3::ZERO, core_tex, period, along);
+    if opts.mid_crossing {
+        signals::lower_kerbs(&mut mesh, &zebras);
+    }
+    for a in &approaches {
+        turn_lane::add_mesh(&mut mesh, a, period, along);
+    }
     // the roads' markings carried on to it: their lines, and stop lines (not across an arm
     // with a zebra crossing, which is where its traffic stops)
-    let paint: Vec<Option<ArmPaint>> = plate
+    let mut paint: Vec<Option<ArmPaint>> = plate
         .order
         .iter()
         .zip(&plate.arms)
         .map(|(i, g)| assets.spline(&files[*i]).and_then(|m| arm_paint(&road_paint(&m), g.vdir)))
         .collect();
-    let zebra_arm: Vec<bool> = plate.arms.iter().map(|g| opts.crossing_at(g.out)).collect();
-    let marks = plate_marks(&mesh, &plate.arms, &plate.lanes, &paint, &zebra_arm, true, DVec3::ZERO);
+    for a in &approaches {
+        turn_lane::widen_paint(&mut paint[a.arm], a);
+    }
+    // (a crossing piece's zebra is its middle: neither end gets a stop line or the lines in)
+    let zebra_arm: Vec<bool> = plate.arms.iter().map(|g| opts.mid_crossing || opts.crossing_at(g.out)).collect();
+    // (the right of way: the main road's arms, or the signs set by hand, keep no stop line)
+    let auto_main = main_through(&plain);
+    let outs: Vec<f64> = plate.arms.iter().map(|g| g.out).collect();
+    let through = crate::traffic_rules::through(&auto_main, &outs, &opts.signs);
+    let marks = plate_marks_for(&mesh, &plate.arms, &plate.lanes, &paint, &zebra_arm, true, DVec3::ZERO, &through);
     add_marks(&mut mesh, &marks, &tex_dir, DVec3::ZERO);
+    // (and, where the ways are chosen, arrows on the lanes coming in that show them)
+    if let Some(c) = &chosen {
+        lanes_conn::add_arrows(&mut mesh, &plate, &paint, &zebra_arm, c, &tex_dir);
+    }
+    for a in &approaches {
+        turn_lane::add_marks(&mut mesh, a, &plate.lanes, &way_ids, paint[a.arm].as_ref().map(|p| p.rgb), &tex_dir);
+    }
     if !zebras.is_empty() {
         let white = tex_dir.join("om_zebra_white.png");
         if !white.exists() {
@@ -2025,13 +2152,16 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
     // draws it once. Named by what is in it)
     let x_text = mesh_x(&mesh, &names);
     let mut body = String::new();
-    if plate_lights.iter().any(|l| l.is_some()) {
+    if let Some(p) = &plan {
+        body.push_str(&p.program_text());
+    } else if plate_lights.iter().any(|l| l.is_some()) {
         body.push_str(&light_program(opts));
     }
     // where roads join it (the editors snap to these)
-    for (g, i) in plate.arms.iter().zip(&plate.order) {
+    for (n, (g, i)) in plate.arms.iter().zip(&plate.order).enumerate() {
         let file = &files[*i];
-        let p = g.end;
+        // (an arm with an approach: where its road ends, out beyond the mouth)
+        let p = approaches.iter().find(|a| a.arm == n).map(|a| a.end).unwrap_or(g.end);
         // (OMSI's order: x, height, forward)
         let _ = write!(body, "[splinehelper]\n{file}\n{}\n{}\n{}\n{}\n0.1\n0\n\n", num(p.x), num(p.z), num(p.y), num(roads::norm_deg(g.out + 180.0)));
     }
@@ -2064,11 +2194,19 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
     let k = if doc.tiles.contains_key(&k) { k } else { arms[0].key };
     let org = tile_origin(k);
     let rel = format!("Sceneryobjects\\openMapper\\{folder}\\{name}.sco");
+    // (who goes first: `[rule] priority` on its paths, as the stock maps' crossings have it)
+    let signs = crate::traffic_rules::arm_signs(&auto_main, &outs, &opts.signs, opts.lights || opts.fork);
+    let ways: Vec<(i32, Option<usize>, i32)> = recs.iter().map(|p| (p.kind, p.from, p.blinker)).collect();
+    let rules = crate::traffic_rules::junction_rules(&ways, &signs, doc.global.left_hand_traffic);
     let t = doc.tiles.get_mut(&k).ok_or_else(|| anyhow::anyhow!("no tile"))?;
-    t.tile.objects.push(MapObject { file: rel, id, pos: [centre.x - org.x, centre.y - org.y, centre.z], rot: [roads::norm_deg(plate.turn), 0.0, 0.0], ..Default::default() });
+    t.tile.objects.push(MapObject { file: rel, id, pos: [centre.x - org.x, centre.y - org.y, centre.z], rot: [roads::norm_deg(plate.turn), 0.0, 0.0], rules, ..Default::default() });
     t.touch_content();
     // the signal heads, on poles, bound to the junction's lights by [varparent]
     let left_hand = doc.global.left_hand_traffic;
+    if let Some(p) = &plan {
+        signals::heads(doc, id, &plate, centre, p, &zebras, left_hand);
+        light_of = vec![None; arms.len()];
+    }
     for (i, g) in geo.iter().enumerate() {
         let Some(light) = light_of[i] else { continue };
         if !lanes.iter().any(|l| l.arm == i && l.kind == 0 && l.incoming) {
@@ -2076,7 +2214,9 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
         }
         // (traffic coming in keeps to the left of the way out where it keeps right)
         let side = if left_hand { roads::right(g.out) * (g.right_w + 1.2) } else { -roads::right(g.out) * (g.left_w + 1.2) };
-        let p = g.end.truncate() + side - roads::dir(g.out) * 1.0;
+        // (at the mouth, in from the road's end by an approach)
+        let inward = approaches.iter().find(|a| plate.order.get(a.arm) == Some(&i)).map(|a| a.length).unwrap_or(0.0);
+        let p = g.end.truncate() + side - roads::dir(g.out) * (1.0 + inward);
         let hk = tile_of(p);
         if !doc.tiles.contains_key(&hk) {
             continue;

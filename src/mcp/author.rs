@@ -75,13 +75,21 @@ impl Server {
             spec.marked = true;
         }
         let rel = spec.write(&self.roots.content).map_err(|e| e.to_string())?;
+        match a.get("rules") {
+            Some(r) => {
+                let r: crate::road_rules::TypeRules = serde_json::from_value(r.clone()).map_err(|e| format!("rules: {e}"))?;
+                self.ed.road_styles.set_rules(&rel, r);
+                self.ed.road_styles.save(&self.roots.content).map_err(|e| e.to_string())?;
+            }
+            None => self.ed.note_made_type(&rel, &spec),
+        }
         self.assets.forget_spline(&rel, &self.roots.content.join("Splines").join("openMapper"));
         let root = self.roots.content.clone();
         self.lib.add_file(&root, &root.join(rel.replace('\\', "/")), crate::library::Kind::Spline);
         self.wait_spline(&rel)?;
         let half = self.assets.spline(&rel).map(|m| m.half_width as f64).unwrap_or(0.0);
         Ok(json!({
-            "file": rel, "roadway_width": number(spec.roadway_width() as f64), "total_width": number(spec.total_width() as f64), "half_width": number(half),
+            "file": rel, "rules": self.ed.road_styles.rules(&rel), "roadway_width": number(spec.roadway_width() as f64), "total_width": number(spec.total_width() as f64), "half_width": number(half),
             "markings": spec.markings.iter().map(|m| json!({"x": m.x, "style": format!("{:?}", m.style), "color": m.color})).collect::<Vec<_>>(),
         }))
     }

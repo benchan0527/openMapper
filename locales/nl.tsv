@@ -5228,3 +5228,263 @@ Own:	Eigen:
 The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	De hoekstap: waarop de richting vastklikt en hoeveel R draait (kies er een, of typ je eigen waarde onder de lijst)
 The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	De rasterstap: hoe ver de plekken waar objecten en punten op vastklikken uit elkaar liggen (kies er een, of typ je eigen waarde onder de lijst)
 Type any value (or drag)	Typ een willekeurige waarde (of sleep)
+Priority road	Voorrangsweg
+Give way	Voorrang verlenen
+No sign	Geen bord
+Overtaking ban	Inhaalverbod
+This road has no lanes for cars	Deze weg heeft geen rijstroken voor auto's
+The road has that already	De weg heeft dat al
+Road pieces changed:	Gewijzigde wegstukken:
+The arm has that sign already	Deze inrit heeft dat bord al
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klik op een weg waar die een door openMapper gemaakt kruispunt in komt, of sleep er een bord op
+Traffic rules	Verkeersregels
+No overtaking	Inhalen verboden
+Right of way	Voorrang
+Overtaking	Inhalen
+Its traffic straight on and round the kerb goes first	Het verkeer rechtdoor en naar de stoeprand toe gaat eerst
+Its traffic waits for the others	Het verkeer wacht op de anderen
+No rule: who comes first goes first	Geen regel: wie het eerst komt, gaat het eerst
+As the junction's main road gives it: the road through goes first, the others give way	Zoals de hoofdweg van het kruispunt het geeft: de doorgaande weg gaat eerst, de andere verlenen voorrang
+Junctions made before have no right of way written until they are made again	Eerder gemaakte kruispunten hebben geen voorrang vastgelegd tot ze opnieuw worden gemaakt
+A click bans overtaking on the road's lanes for cars	Een klik verbiedt inhalen op de rijstroken voor auto's van de weg
+Eraser: a click takes the rule away	Gum: een klik haalt de regel weg
+The whole road (or Shift + click, double-click)	De hele weg (of Shift + klik, dubbelklik)
+Lanes coloured by	Rijstroken gekleurd naar
+Traffic density	Verkeersdichtheid
+whole road	hele weg
+No trucks	Geen vrachtwagens
+Traffic rules of a road type	Verkeersregels van een wegtype
+Traffic rules for it	Verkeersregels ervoor
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	Verkeersregels worden gegeven aan wegtypen van de inhoudsmap (hier gemaakt, of daar opgeslagen door de spline-editor). Wegen van de typen van de installatie houden de regels die op elke weg staan.
+Every lane	Elke rijstrook
+Not set	Niet ingesteld
+As every lane	Zoals elke rijstrook
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	Worden gezet op de wegen van dit type die vanaf nu worden gebouwd (getekend, gekopieerd, geknipt, geïmporteerd), op elke rijstrook naar het nummer van haar pad: een gespiegelde weg heeft ze op dezelfde rijstroken. Regels die een weg al heeft, met de hand gezet of meegekomen van de weg waaruit hij is geknipt, blijven.
+Apply to all roads of this type	Toepassen op alle wegen van dit type
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	Deze regels in één stap op elke weg van dit type op de kaart zetten: in plaats van hun regels van dezelfde soorten
+Traffic rules set on road pieces:	Verkeersregels gezet op wegstukken:
+Lanes through the junction	Rijstroken door het kruispunt
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	Klik op een inkomende rijstrook (een stip) en dan op een uitgaande (een ring) om ze te verbinden, of om de weg ertussen weg te halen. De inkomende rijstroken krijgen bijpassende geschilderde pijlen.
+Automatic: each lane leads on as the junction matches them	Automatisch: elke rijstrook gaat verder zoals het kruispunt ze koppelt
+Lanes coming in that lead nowhere:	Inkomende rijstroken die nergens heen leiden:
+Reset to automatic	Terug naar automatisch
+Junction lanes leading nowhere	Rijstroken van kruispunten die nergens heen leiden
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	De rijstroken door een kruispunt van openMapper zijn met de hand gekozen, en een inkomende rijstrook leidt naar geen enkele uitgaande: het verkeer erop staat stil op het kruispunt. Selecteer het kruispunt en verbind de rijstrook met een uitgaande onder „Rijstroken door het kruispunt”, of zet ze terug naar automatisch.
+lane from the right	rijstrook van rechts
+no lane beside it: the car stays put	geen rijstrook ernaast: de auto blijft staan
+in the lane	op de rijstrook
+on the wrong side of the lane	aan de verkeerde kant van de rijstrook
+from the lane	van de rijstrook
+facing against the traffic	tegen het verkeer in
+to the lane	ten opzichte van de rijstrook
+at a lane's end	aan het eind van een rijstrook
+beside a lane closed to cars	naast een rijstrook die dicht is voor auto's
+car park	parkeerplaats
+row of car parks	rij parkeerplaatsen
+car parks stay empty	parkeerplaatsen blijven leeg
+not installed, in	niet geïnstalleerd, in
+Car parks openOMSI's cars cannot use	Parkeerplaatsen die de auto's van openOMSI niet gebruiken
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	De auto's van openOMSI parkeren alleen in een plaats en rijden er weer uit als die 1,2 tot 4,2 m rechts van de dichtstbijzijnde rijstrook ligt (links bij linksverkeer), in de richting van de rijstrook staat (tot 12°), minstens 8 m na het begin van de rijstrook en 4 m voor het eind ligt, en de rijstrook open is voor auto's. Elk wegdeel is een eigen rijstrook, dus een plaats bij de naad van twee delen ligt aan het eind van een rijstrook: schuif hem een paar meter op. Een auto op de rijstrook staat het verkeer in de weg. Een plaats zonder rijstrook ernaast houdt zijn auto voorgoed, wat goed is op een parkeerterrein buiten de straat. "Herstellen" draait een plaats met het verkeer mee of zet hem tegen de stoeprand.
+Parking lists	Parkeerlijsten
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	Een parkeerplaats neemt een auto uit de parkeerlijst van de kaart (parklist_p.txt, of parklist_p_n.txt voor een parkeerplaats waarvan de eerste tekst n is). Zonder lijst, of met een lege, blijven de parkeerplaatsen leeg; een auto uit de lijst die niet geïnstalleerd is, wordt overgeslagen. Bewerk de lijst in Kaart > Verkeer en AI, of "Herstellen" kopieert de lijst van de kaarten van OMSI 2 (de geïnstalleerde auto's).
+Parking list from OMSI 2's maps	Parkeerlijst van de kaarten van OMSI 2
+Contour lines	Hoogtelijnen
+Show contour lines	Hoogtelijnen tonen
+Spacing by the zoom	Afstand volgens zoom
+Colour by height	Kleur naar hoogte
+ground	grond
+Contour lines over the terrain (right-click: spacing)	Hoogtelijnen over het terrein (rechtsklik: afstand)
+thick every	dik elke
+turning off	afbuigend
+straight on	rechtdoor
+switch	wissel
+New signal route	Nieuwe seinroute
+Pick it in the view	Kies in de weergave
+Ends at	Eindigt
+the next signal	bij het volgende sein
+the signal	bij het sein
+the track piece	op het spoordeel
+Overlap	Overloop
+Track pieces past the target signal the route keeps clear too	Spoordelen voorbij het doelsein die de route ook vrij houdt
+Ways over the rails (the one chosen in orange):	Wegen over het spoor (de gekozen in oranje):
+There may be more ways: pick a track piece to end at for another one.	Er kunnen meer wegen zijn: kies een spoordeel om op te eindigen voor een andere.
+No rail runs beside the signal (within 6 m) in the way it faces.	Naast het sein (binnen 6 m) loopt geen spoor in zijn richting.
+The target has no rail beside it.	Naast het doel ligt geen spoor.
+No way within 5 km.	Geen weg binnen 5 km.
+No rail leads there from the signal in the way it faces.	Vanaf het sein leidt in zijn richting geen spoor daarheen.
+Pick the signal in the view.	Kies het sein in de weergave.
+Create route	Route maken
+No track there: click on a rail	Daar ligt geen spoor: klik op rails
+Not a signal: click on one	Geen sein: klik op een sein
+signal	sein
+New route from a signal…	Nieuwe route vanaf een sein…
+Pick the signal, and the rails are searched from it for the ways to the next signal	Kies het sein, en vanaf daar worden de wegen over het spoor naar het volgende sein gezocht
+Make the junctions of a road type again	Kruispunten van een wegtype opnieuw maken
+Rows of objects of a road type	Rijen objecten van een wegtype
+its rows of objects changed: lay them on all roads of this type in the Road types window	zijn rijen objecten zijn veranderd: leg ze in het venster Wegtypen op alle wegen van dit type
+no car park object in the catalogue for its parking lanes	geen parkeerplaatsobject in de catalogus voor zijn parkeerstroken
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	kruispunten op de kaart gemaakt naar zijn oude vorm (Wegtypen: Kruispunten van dit type opnieuw maken):
+Bike lane	Fietsstrook
+Parking lane	Parkeerstrook
+Tram track	Trambaan
+Asphalt grey	Asfaltgrijs
+No line	Geen lijn
+Solid line	Doorgetrokken lijn
+Lanes of a kind	Stroken van een soort
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	Een eigen kleur, elke 25 m een geschilderde fiets en een brede lijn aan de kant van de rijbaan. Geen pad: auto's blijven eraf (OMSI heeft geen fietsen).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	Het asfalt van de rijbaan en een dunne lijn, geen pad. De geparkeerde auto's zijn een rij parkeerplaatsen die het wegtype erlangs legt als zijn wegen worden gebouwd: sla de spline op in de inhoudsmap, het venster Wegtypen houdt de rij bij.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	Groefrails in het asfalt en een railpad. Op een autostrook delen ze die, elk met een eigen pad; op een eigen strook mogen ook auto's rijden.
+Car lane	Autostrook
+A lane of its own	Een eigen strook
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	Het spoor op een autostrook leggen (auto's en trams delen die) of een eigen strook invoegen
+Goes in at	Ingevoegd bij
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	Waar dwars hij wordt ingevoegd, meter rechts van de lijn van de spline: wat verder ligt schuift zijn breedte naar buiten
+The lane lies right of that place	De strook ligt rechts van die plek
+The lane lies left of that place	De strook ligt links van die plek
+Roadway's edge	Rand van de rijbaan
+The edge of the roadway on that side, where its kerb starts	De rand van de rijbaan aan die kant, waar de stoeprand begint
+Selected corner	Gekozen hoekpunt
+Where the selected corner stands across	Waar het gekozen hoekpunt dwars staat
+Way	Richting
+A bike painted on it	Een geschilderde fiets
+Cars drive on it too	Ook auto's rijden erop
+A car path along the track as well, the way the trams run	Ook een autopad langs het spoor, in de richting van de trams
+Put it in	Invoegen
+Put the lane into the cross-section (Ctrl+Z takes it back)	De strook in het dwarsprofiel invoegen (Ctrl+Z maakt het ongedaan)
+The spline's line	De lijn van de spline
+Left edge	Linkerrand
+Right edge	Rechterrand
+Lane	Strook
+From there, to the right of the road type's way; negative: left	Vanaf daar, rechts in de richting van het wegtype; negatief: links
+Free at each end	Vrij aan elk einde
+Kept free at the start and the end of each road	Vrijgelaten aan begin en einde van elke weg
+Objects along its roads	Objecten langs zijn wegen
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	Rijen objecten worden gegeven aan wegtypen van de inhoudsmap (hier gemaakt, of daar opgeslagen door de spline-editor).
+car parks of a parking lane	parkeerplaatsen van een parkeerstrook
+Use the object chosen in the catalogue for this row	Het in de catalogus gekozen object voor deze rij gebruiken
+Take the row away (laying the rows on all roads again takes it off them)	De rij weghalen (de rijen opnieuw op alle wegen leggen haalt hem eraf)
+Across the road type:	Dwars op het wegtype:
+Add a row of	Rij toevoegen van
+A row of the object chosen in the catalogue, beside the right edge of the road type	Een rij van het in de catalogus gekozen object, bij de rechterrand van het wegtype
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	Kies een object (boom, lantaarn, paaltje) in de catalogus van het gereedschap Objecten om er een rij van toe te voegen.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	Gelegd langs de wegen van dit type die vanaf nu worden gebouwd, aan elke kant zoals het type ze heeft: een gespiegelde weg heeft ze aan de andere kant. Op alle wegen van dit type gelegd worden de rijen die het type eerder legde vervangen en blijven met de hand geplaatste rijen staan.
+Lay on all roads of this type	Op alle wegen van dit type leggen
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Deze rijen in één stap langs alle wegen van dit type op de kaart leggen: in plaats van de rijen van dit type daar
+Rebuild junctions of this type	Kruispunten van dit type opnieuw maken
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Nadat het wegtype is veranderd (breedtes, stroken of stoepranden): de kruispunten van openMapper waar zijn wegen in komen in één stap opnieuw maken voor het type zoals het nu is
+No junction of openMapper's has a road of this type	Geen kruispunt van openMapper heeft een weg van dit type
+Traffic light conflicts	Verkeerslichtconflicten
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Het verkeerslichtprogramma van een kruispunt laat stromen die elkaar kruisen tegelijk rijden, laat te weinig tijd tussen het groen van een stroom en dat van een kruisende, of laat een stroom nooit rijden. Selecteer het kruispunt en bekijk zijn regelplan, of open het in de kruispunteditor: de tijdlijn markeert waar.
+The crossing's plate needs a content folder to be written into	De plaat van de oversteek heeft een inhoudsmap nodig om in te schrijven
+A crossing goes into a road, not a track or a path	Een oversteek komt in een weg, niet in een spoor of een pad
+Insert crossing	Oversteek invoegen
+Crossing put in: cars give way to people on it	Oversteek ingevoegd: auto's geven mensen erop voorrang
+There is no room for a crossing here: too near the road's end or a junction	Hier is geen ruimte voor een oversteek: te dicht bij het eind van de weg of een kruispunt
+{a} and {b} go at the same time, {s} s a cycle	{a} en {b} rijden tegelijk, {s} s per cyclus
+{a} and {b} cross on one light	{a} en {b} kruisen elkaar op één licht
+Only {s} s from {a} to {b} (at least {n} s)	Maar {s} s van {a} tot {b} (minstens {n} s)
+{a} is never green	{a} krijgt nooit groen
+Two phases	Twee fasen
+Two phases and a turning phase	Twee fasen en een afslagfase
+Three phases (T junction)	Drie fasen (T-kruising)
+Crossing on request	Oversteek op aanvraag
+Walk across road {}	Voetgangers over weg {}
+Main road, turning	Hoofdweg, afslaand
+Side roads	Zijwegen
+Pedestrians	Voetgangers
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	Vink aan en druk dan op een weg: daar wordt een kort stuk van dezelfde weg ingevoegd met zebrastrepen, verlaagde stoepranden en een pad dwars eroverheen dat aansluit op de voetpaden aan beide kanten. Auto's geven mensen erop voorrang. Eén keer ongedaan maken haalt het weg; in zijn eigenschappen kan het verkeerslichten krijgen of weer worden weggehaald
+With lights on request	Met verkeerslicht op aanvraag
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	Verkeerslichten die groen blijven voor de voertuigen tot iemand die bij de oversteek wacht aanvraagt, met lantaarns voor de auto's en voor de mensen op beide stoepranden
+Signal plan	Regelplan
+proposed	voorgesteld
+Green, stage	Groen, fase
+All red	Alles rood
+Remove the plan	Plan verwijderen
+Take the crossing out	Oversteek weghalen
+The piece goes and the road is joined across the gap again	Het stuk verdwijnt en de weg wordt weer over de opening verbonden
+They cross	Ze kruisen
+They merge	Ze voegen samen
+The turn gives way	De afslaande geeft voorrang
+No conflicts: no two crossing streams are green at once	Geen conflicten: geen twee kruisende stromen hebben tegelijk groen
+Conflicts	Conflicten
+A road with tracks gets no turning lane or island here	Een weg met sporen krijgt hier geen afslagstrook of eiland
+Only a road with traffic both ways gets a turning lane	Alleen een weg met verkeer in beide richtingen krijgt een afslagstrook
+The road's lanes each way do not lie side by side	De rijstroken van de weg in beide richtingen liggen niet naast elkaar
+This road has no raised median to end as an island	Deze weg heeft geen verhoogde middenberm die als eiland kan eindigen
+The road is too short before the junction for the turning lane	De weg voor het kruispunt is te kort voor de afslagstrook
+Right-turn lanes	Rechtsafstroken
+Left-turn lanes	Linksafstroken
+How long the road takes to widen for the lane	Over welke lengte de weg verbreedt voor de strook
+Storage	Opstelstrook
+How long the lane runs at its full width, for the cars waiting to turn	Hoe lang de strook op volle breedte loopt, voor de auto's die wachten om af te slaan
+Usual lengths	Gebruikelijke lengtes
+Median ends as an island	Middenberm eindigt als eiland
+The median stops short of the junction with a rounded, kerbed nose	De middenberm houdt voor het kruispunt op met een afgeronde kop met band
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	De weg wordt ingekort met de verbreding en de opstelstrook, en het kruispunt neemt hun plaats in: breder, de strook gemarkeerd, de pijlen volgens de rijstroken door het kruispunt
+Tool: Traffic rules	Gereedschap: Verkeersregels
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	Kies links een bord en klik dan op een weg of een arm van een kruispunt, of sleep het bord erop; Shift+klik zet het op de hele weg
+km/h	km/u
+Density	Dichtheid
+End of the speed limit	Einde snelheidslimiet
+End of the overtaking ban	Einde inhaalverbod
+Density as the map's own	Dichtheid zoals die van de kaart
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	De AI rijdt op de autorijstroken van de weg niet sneller; de bus van de speler toont de limiet
+The AI does not overtake on the road's lanes for cars	De AI haalt niet in op de autorijstroken van de weg
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	Hoeveel AI-verkeer de rijstroken krijgen, maal dat van de kaart: 0 geen, 2 twee keer zoveel
+A click takes the rule off the road	Een klik haalt de regel van de weg
+Speed	Snelheid
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	Klik op een weg om de limiet op zijn autorijstroken te zetten, of sleep het bord erop
+Click a road to set how much AI traffic its lanes get	Klik op een weg om in te stellen hoeveel AI-verkeer zijn rijstroken krijgen
+Main	Voorrang
+Auto	Auto
+Ban	Verbod
+Own speed	Eigen snelheid
+ km/h	 km/u
+Own factor	Eigen factor
+Put on	Zetten op
+This piece	Dit stuk
+Only the road piece clicked (between two of its points)	Alleen het aangeklikte stuk weg (tussen twee van zijn punten)
+Every piece of the road of that type, up to its junctions	Elk stuk van de weg van dat type, tot aan zijn kruispunten
+Shift+click or a double-click: the whole road	Shift+klik of dubbelklik: de hele weg
+In the view	In de weergave
+speed	snelheid
+density	dichtheid
+Signs on the lanes: speed limits and bans	Borden op de rijstroken: snelheidslimieten en verboden
+Beside the cursor: the rules of the road under it	Naast de cursor: de regels van de weg eronder
+Rules by lane	Regels per rijstrook
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	Selecteer wegen met het gereedschap Selecteren (Shift+klik voegt er meer toe) om een regel op één rijstrook ervan te zetten, de regels van een rijstrook naar de andere te kopiëren of ze als voorinstelling te bewaren
+More for traffic	Meer voor verkeer
+Rules of road types…	Regels van wegtypes…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	Een snelheidslimiet, een dichtheid en busstroken bewaard bij een wegtype, voor elke weg van dat type
+Traffic lights and their phases…	Verkeerslichten en hun fasen…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	De kruispunteditor: wie wanneer rijdt, de conflicten van een plan, de lampen voor voetgangers
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	Rijstroken verbonden over een kruispunt, afslagstroken, borden en lichten van een kruispunt op maat
+The map's vehicles and how many of them drive, by the hour	De voertuigen van de kaart en hoeveel ervan rijden, per uur
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	Onder meer: rijstroken die nergens heen leiden, conflicterende lichten, parkeerplaatsen die het spel niet kan gebruiken
+no speed limit	geen snelheidslimiet
+no overtaking	inhaalverbod
+priority	voorrang
+trucks	vrachtwagens
+buses only	alleen bussen
+no cars	geen auto's
+now	nu
+set by hand	met de hand ingesteld
+from the main road	van de voorrangsweg
+No lanes for cars	Geen rijstroken voor auto's
+Click	Klik
+Quick actions	Snelle acties
+Ticked: on the top bar	Aangevinkt: in de bovenste balk
+Close this crossing	Dit kruispunt sluiten
+Save and close it	Opslaan en sluiten
+Close it without saving	Sluiten zonder opslaan
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	Stoppen met bewerken van dit object en terug naar de lijst met kruispunten van de kaart (vraagt eerst als er wijzigingen zijn)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	De remisebestanden van de kaart staan niet in haar map maar waar het spel ze ook vindt, in de mappen van de bussen of de HOFs van de content:
+Copy into the map to edit	Naar de kaart kopiëren om te bewerken
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	Bij het opslaan van de kaart komt er een kopie in de map van de kaart (en de HOFs van de content); het eigen bestand van de bus blijft onaangeroerd
+Signs of the roads' rules, a row on each piece	Borden van de regels van de wegen, een rij op elk stuk
+Crossing editor: traffic lights…	Crossing editor: verkeerslichten…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	De fasen van de verkeerslichten van een kruispunt bewerk je in de Crossing editor, op de pagina Verkeerslichten: welke richting wanneer rijdt, de conflicten van een plan, de lichten voor voetgangers. Selecteer eerst het kruispunt, of kies het daar uit de lijst
+no arm of a junction made by openMapper here	hier is geen toerit van een kruispunt gemaakt door openMapper
+The arm under the cursor:	De toerit onder de cursor:
+automatic, from the main road	automatisch, volgens de hoofdweg
+Point at a junction's arm: the tile of what it has now gets a tick	Wijs een toerit van een kruispunt aan: de tegel van wat hij nu heeft krijgt een vinkje

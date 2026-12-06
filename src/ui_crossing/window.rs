@@ -6,7 +6,6 @@ use super::*;
 impl CrossingPaths {
     /// The window.
     pub fn window(&mut self, ctx: &egui::Context, ed: &mut Editor, lib: &Library, roots: Option<&Roots>, assets: Option<&mut Assets>, actions: &mut Vec<crate::ui::Action>) {
-        let _ = lib;
         if !self.open {
             if ed.crossing_draft.is_some() {
                 ed.crossing_draft = None;
@@ -81,6 +80,7 @@ impl CrossingPaths {
         let pos = if beside { Pos2::new(screen.right() - size.x - 10.0, screen.top() + 34.0) } else { screen.center() - size * 0.5 };
         let mut save = false;
         let mut revert = false;
+        let mut leave = false;
         let mut assets = assets;
         // (the object's own mesh, read here rather than in the drawing: a drag on the map has
         // to follow the surface even when the crossing is not drawn from above)
@@ -133,7 +133,7 @@ impl CrossingPaths {
                     self.no_target(ui, ed, roots, lib);
                     return;
                 };
-                self.head(ui, &sheet, &mut save, &mut revert, roots);                ui.separator();
+                self.head(ui, &sheet, &mut save, &mut revert, &mut leave, roots);                ui.separator();
                 let body = if beside {
                     Vec2::new(ui.available_width().max(320.0), ui.available_height().max(low))
                 } else {
@@ -194,6 +194,16 @@ impl CrossingPaths {
         if !open && self.unsaved() {
             open = true;
             self.ask_close = true;
+            self.ask_leave = false;
+        }
+        // (the crossing left for the list: asked the same way when there are changes)
+        if leave {
+            if self.unsaved() {
+                self.ask_close = true;
+                self.ask_leave = true;
+            } else {
+                self.leave(ed, lib);
+            }
         }
         self.open = open;
         if !self.open {
@@ -204,7 +214,13 @@ impl CrossingPaths {
             // (asked: Save and close / Close without saving / Cancel)
             let mut answer: Option<bool> = None;
             let screen = ctx.content_rect();
-            egui::Window::new(icons::labelled(Icon::Crossing, tr("Close the crossing editor", "Закрыть редактор перекрёстка")))
+            let leaving = self.ask_leave;
+            let (title, save_text, drop_text) = if leaving {
+                (tr("Close this crossing", "Закрыть этот перекрёсток"), tr("Save and close it", "Сохранить и закрыть его"), tr("Close it without saving", "Закрыть его без сохранения"))
+            } else {
+                (tr("Close the crossing editor", "Закрыть редактор перекрёстка"), tr("Save and close", "Сохранить и закрыть"), tr("Close without saving", "Закрыть без сохранения"))
+            };
+            egui::Window::new(icons::labelled(Icon::Crossing, title))
                 .id(egui::Id::new("crossing close question"))
                 .collapsible(false)
                 .resizable(false)
@@ -214,10 +230,10 @@ impl CrossingPaths {
                     ui.label(RichText::new(tr("There are changes here that are not saved yet. Save them before closing?", "Здесь есть несохранённые правки. Сохранить их перед закрытием?")).strong());
                     ui.add_space(6.0);
                     ui.horizontal(|ui| {
-                        if ui.button(icons::labelled(Icon::Save, tr("Save and close", "Сохранить и закрыть"))).clicked() {
+                        if ui.button(icons::labelled(Icon::Save, save_text)).clicked() {
                             answer = Some(true);
                         }
-                        if ui.button(icons::labelled(Icon::Close, tr("Close without saving", "Закрыть без сохранения"))).clicked() {
+                        if ui.button(icons::labelled(Icon::Close, drop_text)).clicked() {
                             answer = Some(false);
                         }
                         if ui.button(tr("Cancel", "Отмена")).clicked() {
@@ -234,13 +250,18 @@ impl CrossingPaths {
                     }
                     self.ask_close = false;
                     if !self.unsaved() {
-                        self.open = false;
-                        self.discard();
-                        ed.crossing_draft = None;
-                        ed.crossing_selected.clear();
+                        if leaving {
+                            self.leave(ed, lib);
+                        } else {
+                            self.open = false;
+                            self.discard();
+                            ed.crossing_draft = None;
+                            ed.crossing_selected.clear();
+                        }
                     }
                 }
                 // (the file is as it was: the changes are dropped with the window)
+                Some(false) if leaving => self.leave(ed, lib),
                 Some(false) => {
                     self.discard();
                     ed.crossing_draft = None;
@@ -266,7 +287,7 @@ impl CrossingPaths {
 
     /// Above both pages: what is open, the two pages, and saving - as the crossing editor's
     /// own title bar carries them.
-    fn head(&mut self, ui: &mut egui::Ui, sheet: &Sheet, save: &mut bool, revert: &mut bool, roots: Option<&Roots>) {
+    fn head(&mut self, ui: &mut egui::Ui, sheet: &Sheet, save: &mut bool, revert: &mut bool, leave: &mut bool, roots: Option<&Roots>) {
         let name = std::path::Path::new(&self.rel.replace('\\', "/")).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| self.rel.clone());
         let copied = self.copied;
         // (beside the map the head is laid in rows: a single row of it would widen the panel
@@ -288,6 +309,8 @@ impl CrossingPaths {
             tr("The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched", "Папка объекта копируется в openMapper, пути пишутся туда, объект карты начинает ссылаться на неё: исходный файл не трогается")
         };
         let revert_hint = tr("Back to how the object was when it was opened (the file is not touched)", "Обратно к тому, каким объект был при открытии (файл не трогается)");
+        let leave_text = tr("Close this crossing", "Закрыть этот перекрёсток");
+        let leave_hint = tr("Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)", "Закончить правку этого объекта и вернуться к списку перекрёстков карты (с вопросом, если есть правки)");
         // (how it saves, and the backups it has made: the crossing editor's own "Save as")
         let menu = |ui: &mut egui::Ui, me: &mut CrossingPaths| {
             ui.menu_button("…", |ui| {
@@ -336,6 +359,7 @@ impl CrossingPaths {
             ui.horizontal(|ui| {
                 *save = ui.button(icons::labelled(Icon::Save, save_label)).on_hover_text(save_hint).clicked();
                 *revert = ui.button(icons::labelled(Icon::Undo, tr("Revert", "Отменить"))).on_hover_text(revert_hint).clicked();
+                *leave = ui.button(icons::labelled(Icon::Close, leave_text)).on_hover_text(leave_hint).clicked();
             });
         } else {
             ui.horizontal(|ui| {
@@ -356,6 +380,7 @@ impl CrossingPaths {
                     self.tab = Tab::Lights;
                 }
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    *leave = ui.button(icons::labelled(Icon::Close, leave_text)).on_hover_text(leave_hint).clicked();
                     menu(ui, self);
                     *save = ui.button(icons::labelled(Icon::Save, save_label)).on_hover_text(save_hint).clicked();
                     *revert = ui.button(icons::labelled(Icon::Undo, tr("Revert", "Отменить"))).on_hover_text(revert_hint).clicked();
