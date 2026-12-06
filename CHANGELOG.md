@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## Unreleased
+
+### Fixed
+- **Auto-Junction footways of grass**: a junction's pictures were copied into the map's one junction folder, a picture already there of the same name kept. Packs name different pictures alike, so the footways round a junction's corners could take another pack's `str_side1.bmp`, grass, as bus bays did before 0.3.4. A picture of a name already taken now goes beside the junctions under a name of its own (`str_side1_2.bmp`), and the plate's plain asphalt is made for each pack's picture, not the first one's of that name. Junctions made before keep their pictures: make them again (undo and draw the road once more) to get the right footway.
+- **A second openMapper wiped the first one's autosave**: every openMapper kept its autosave in one shared folder and cleared it when it ended, so closing a second window (or any other run) left the first one's unsaved changes unprotected until its next autosave, and one started while another ran offered that one's changes back as if it had crashed. Each openMapper now keeps an autosave folder of its own (`openMapper\autosaves`) with a lock held while it runs: it clears only its own, and only autosaves of an openMapper that ended without saving are offered back.
+
 ## 0.3.4 - 2026-12-05
 
 ### Added

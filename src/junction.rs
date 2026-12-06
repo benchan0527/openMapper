@@ -1617,18 +1617,65 @@ pub fn copy_texture(tex: &Path, to_dir: &Path) {
     }
 }
 
-/// The plain asphalt made from `tex` as `<stem>_junction2_<cm>.<same extension>` in `to_dir`
-/// (`cm`: the metres it spans, which the picture is cut for), with the same made from each of
-/// its companions (its winter pictures, in their formats) and the others (.cfg, .surf) copied
-/// under the new name. Gives the main picture's path.
+/// A texture copied into `to_dir` with everything that goes with it, under a name no other
+/// picture there has: its own, or `<stem>_2`, `_3`… when another picture of that name is there
+/// (with its companions under the same new name). Packs name different pictures alike, and
+/// kept under the one name a junction's footway took another pack's `str_side1.bmp`, grass,
+/// that was there first. The same picture there already is used as it is. Gives the name.
+pub fn place_texture(tex: &Path, to_dir: &Path) -> Option<String> {
+    let name = tex.file_name()?.to_string_lossy().to_string();
+    let stem = tex.file_stem()?.to_string_lossy().to_string();
+    let rest = name[stem.len()..].to_string();
+    let Ok(own) = std::fs::read(tex) else {
+        copy_texture(tex, to_dir);
+        return Some(name);
+    };
+    // (what is there, by name in any case: the game finds a file whatever its case)
+    let there: std::collections::HashMap<String, PathBuf> = std::fs::read_dir(to_dir).into_iter().flatten().flatten().map(|e| (e.file_name().to_string_lossy().to_lowercase(), e.path())).collect();
+    for i in 1..100 {
+        let new_stem = if i == 1 { stem.clone() } else { format!("{stem}_{i}") };
+        let new_name = format!("{new_stem}{rest}");
+        let fresh = match there.get(&new_name.to_lowercase()) {
+            Some(p) if std::fs::read(p).ok().as_deref() == Some(own.as_slice()) => false,
+            Some(_) => continue,
+            None => true,
+        };
+        if fresh && std::fs::copy(tex, to_dir.join(&new_name)).is_err() {
+            return None;
+        }
+        for c in companions(tex) {
+            let Some(n) = c.file_name().map(|f| f.to_string_lossy().to_string()) else { continue };
+            let t = to_dir.join(format!("{new_stem}{}", &n[stem.len().min(n.len())..]));
+            if !t.exists() {
+                let _ = std::fs::copy(&c, &t);
+            }
+        }
+        return Some(new_name);
+    }
+    None
+}
+
+/// The plain asphalt made from `tex` as `<stem>_junction2_<cm>_<picture>.<same extension>` in
+/// `to_dir` (`cm`: the metres it spans, which the picture is cut for; `picture`: what is in the
+/// road's picture, so two packs' asphalt of one name each get their own), with the same made
+/// from each of its companions (its winter pictures, in their formats) and the others (.cfg,
+/// .surf) copied under the new name. Gives the main picture's path.
 fn plain_like(tex: &Path, u: f64, u_per_m: f64, period: f64, lane_m: f64, to_dir: &Path) -> Option<PathBuf> {
     let stem = tex.file_stem()?.to_string_lossy().to_string();
     let ext = tex.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_else(|| "png".into());
     // (2: made with every painted line, dashed ones too, kept out; a `_junction` picture made
     // before may hold a dashed line, and a name already there is not made again. The span in
     // the name: two road types sharing a texture over different lengths each get a picture
-    // of their own scale, where one made for the other stretched the plate's grain)
-    let new_stem = format!("{stem}_junction2_{}", (period * 100.0).round() as i64);
+    // of their own scale, where one made for the other stretched the plate's grain. The
+    // picture's mark: made from one pack's `str_asphdrk_1line.bmp`, the plate of another's
+    // of that name showed the first's)
+    let picture = {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        std::fs::read(tex).ok()?.hash(&mut h);
+        h.finish() as u32
+    };
+    let new_stem = format!("{stem}_junction2_{}_{picture:08x}", (period * 100.0).round() as i64);
     let out = to_dir.join(format!("{new_stem}.{ext}"));
     // (one cut short, a full disk say, is made again)
     if out.exists() && omsi_texture::decode_file(&out).is_err() {
@@ -1970,9 +2017,7 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
             continue;
         };
         let name = p.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
-        if p.parent() != Some(tex_dir.as_path()) {
-            copy_texture(p, &tex_dir);
-        }
+        let name = if p.parent() != Some(tex_dir.as_path()) { place_texture(p, &tex_dir).unwrap_or(name) } else { name };
         names.push(name);
     }
     // (the plate is written from what it is made of, in its own frame: junctions that come out

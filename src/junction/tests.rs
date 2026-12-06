@@ -439,11 +439,50 @@ fn a_plates_asphalt_brings_its_seasons_cfg_and_surf() {
     std::fs::write(road.join("asph.png.cfg"), "[matl_nightmap]\r\n").unwrap();
     std::fs::write(road.join("asph.surf"), "[surface]\r\n1\r\n").unwrap();
     let out = plain_like(&road.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).expect("the plate's asphalt");
-    assert_eq!(out, to.join("asph_junction2_800.png"));
-    assert!(omsi_texture::decode_file(&to.join("asph_junction2_800_wintersnow.png")).is_ok(), "the winter picture, made the same way");
-    assert_eq!(std::fs::read_to_string(to.join("asph_junction2_800.png.cfg")).unwrap(), "[matl_nightmap]\r\n");
-    assert_eq!(std::fs::read_to_string(to.join("asph_junction2_800.surf")).unwrap(), "[surface]\r\n1\r\n");
+    let stem = out.file_stem().unwrap().to_string_lossy().to_string();
+    assert!(stem.starts_with("asph_junction2_800_") && out.extension().unwrap() == "png", "{out:?}");
+    assert!(omsi_texture::decode_file(&to.join(format!("{stem}_wintersnow.png"))).is_ok(), "the winter picture, made the same way");
+    assert_eq!(std::fs::read_to_string(to.join(format!("{stem}.png.cfg"))).unwrap(), "[matl_nightmap]\r\n");
+    assert_eq!(std::fs::read_to_string(to.join(format!("{stem}.surf"))).unwrap(), "[surface]\r\n1\r\n");
     assert!(!std::fs::read_dir(&to).unwrap().flatten().any(|e| e.file_name().to_string_lossy().contains("old")), "another texture taken along");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Two packs' pictures of one name (one pack's footway paving, the other's grass) each go
+/// beside the junctions as they are: the second under a name of its own, with its companions;
+/// the first again is the one already there. Asphalt of one name from two packs is made into
+/// two plate pictures, not the first's for both.
+#[test]
+fn two_packs_pictures_of_one_name_each_keep_their_own() {
+    let dir = test_dir("one_name");
+    let (a, b, to) = (dir.join("Marcel/texture"), dir.join("Other/texture"), dir.join("junctions"));
+    for d in [&a, &b, &to] {
+        std::fs::create_dir_all(d).unwrap();
+    }
+    std::fs::write(a.join("str_side1.bmp"), b"paving").unwrap();
+    std::fs::write(b.join("STR_SIDE1.bmp"), b"grass").unwrap();
+    std::fs::write(b.join("STR_SIDE1.bmp.cfg"), b"grass cfg").unwrap();
+    assert_eq!(place_texture(&b.join("STR_SIDE1.bmp"), &to).as_deref(), Some("STR_SIDE1.bmp"));
+    let paving = place_texture(&a.join("str_side1.bmp"), &to).unwrap();
+    assert!(!paving.eq_ignore_ascii_case("str_side1.bmp"), "{paving}");
+    assert_eq!(std::fs::read(to.join(&paving)).unwrap(), b"paving");
+    assert_eq!(place_texture(&a.join("str_side1.bmp"), &to).as_deref(), Some(paving.as_str()), "the same picture once");
+    assert_eq!(place_texture(&b.join("STR_SIDE1.bmp"), &to).as_deref(), Some("STR_SIDE1.bmp"));
+    assert_eq!(std::fs::read(to.join("STR_SIDE1.bmp.cfg")).unwrap(), b"grass cfg");
+    assert!(!to.join(format!("{paving}.cfg")).exists(), "the other pack's .cfg taken along");
+
+    let img = lane_texture(false);
+    let mut other = img.rgba.clone();
+    for px in other.chunks_mut(4) {
+        px[0] = px[0].saturating_add(40);
+    }
+    image::RgbaImage::from_raw(256, 128, img.rgba.clone()).unwrap().save(a.join("asph.png")).unwrap();
+    image::RgbaImage::from_raw(256, 128, other).unwrap().save(b.join("asph.png")).unwrap();
+    let pa = plain_like(&a.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).unwrap();
+    let pb = plain_like(&b.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).unwrap();
+    assert_ne!(pa, pb);
+    assert_ne!(std::fs::read(&pa).unwrap(), std::fs::read(&pb).unwrap());
+    assert_eq!(plain_like(&a.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).unwrap(), pa);
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -934,11 +934,13 @@ impl App {
     pub(super) fn recover_autosave(&mut self, yes: bool, meta: &crate::doc::autosave::Meta) {
         let Some(roots) = &self.roots else { return };
         if !yes {
-            crate::doc::autosave::clear(&roots.content);
+            crate::doc::autosave::drop_found(meta);
             return;
         }
         match crate::doc::autosave::restore(roots, meta) {
             Ok(doc) => {
+                // (this openMapper's own from now on: cleared when the map is saved)
+                crate::doc::autosave::adopt(&roots.content, meta);
                 self.after_open(doc);
                 self.ed.toast(tr("The unsaved changes are back. Save to keep them.", "Несохранённые изменения возвращены. Сохраните, чтобы оставить их."));
             }
