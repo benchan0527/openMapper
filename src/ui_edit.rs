@@ -185,8 +185,8 @@ fn snap_unit_width(ui: &egui::Ui, i: usize) -> f32 {
         18.0 + 6.0 + galley.size().x + gap
     };
     match i {
-        0 => 46.0 + gap + toggle(tr("Angle", "Угол")),
-        1 => 56.0 + gap + toggle(tr("Grid", "Сетка")),
+        0 => ANGLE_W + gap + toggle(tr("Angle", "Угол")),
+        1 => GRID_W + gap + toggle(tr("Grid", "Сетка")),
         2 => toggle(tr("Knife", "Нож")),
         3 => toggle(tr("Ruler", "Линейка")),
         4 => toggle(tr("Auto-Terrain", "Авто-рельеф")),
@@ -194,8 +194,45 @@ fn snap_unit_width(ui: &egui::Ui, i: usize) -> f32 {
         6 => toggle(tr("Auto-Junction", "Авто-перекрёсток")),
         7 => toggle(tr("Auto-Adapt", "Авто-переход")),
         8 => toggle(tr("Surface", "Поверхность")),
-        _ => toggle(tr("Auto-Align", "Авто-выравнивание")),
+        _ => REACH_W + gap + toggle(tr("Auto-Align", "Авто-выравнивание")),
     }
+}
+
+/// The widths of the status bar's steps.
+const ANGLE_W: f32 = 52.0;
+const GRID_W: f32 = 62.0;
+const REACH_W: f32 = 56.0;
+
+/// A number as short as it goes (to the thousandth): 15, 22.5, 0.25.
+fn short(v: f64) -> String {
+    let v = (v * 1000.0).round() / 1000.0;
+    format!("{v}")
+}
+
+/// A step of the status bar: its usual values to pick from, and any other typed in under them.
+fn step_combo(ui: &mut egui::Ui, id: &str, value: &mut f64, presets: &[f64], unit: &str, width: f32, range: std::ops::RangeInclusive<f64>, hover: &str) {
+    egui::ComboBox::from_id_salt(id)
+        .width(width)
+        // (every value and the own one below them, with no scrolling)
+        .height(600.0)
+        .selected_text(RichText::new(format!("{}{unit}", short(*value))).small())
+        // (open while the own value is typed or dragged)
+        .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+        .show_ui(ui, |ui| {
+            for v in presets {
+                if ui.selectable_value(value, *v, format!("{}{unit}", short(*v))).clicked() {
+                    ui.close();
+                }
+            }
+            ui.separator();
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(tr("Own:", "Своё:")).small());
+                let speed = (*value * 0.01).clamp(0.01, 1.0);
+                ui.add(egui::DragValue::new(value).range(range).speed(speed).max_decimals(3).suffix(unit)).on_hover_text(tr("Type any value (or drag)", "Впишите любое значение (или тяните)"));
+            });
+        })
+        .response
+        .on_hover_text(hover);
 }
 
 /// One snapping unit: a toggle, or a step and its toggle.
@@ -204,19 +241,11 @@ fn snap_unit(ui: &mut egui::Ui, ed: &mut Editor, i: usize) {
         0 => {
             // (laid out right to left: the toggle, then the step)
             check(ui, &mut ed.snap_angle, RichText::new(tr("Angle", "Угол")).small()).on_hover_text(tr("Snap headings to the angle step", "Привязка направления к шагу угла"));
-            egui::ComboBox::from_id_salt("angle step").width(46.0).selected_text(RichText::new(format!("{}°", ed.angle_step)).small()).show_ui(ui, |ui| {
-                for s in [1.0, 5.0, 10.0, 15.0, 22.5, 30.0, 45.0, 90.0] {
-                    ui.selectable_value(&mut ed.angle_step, s, format!("{s}°"));
-                }
-            }).response.on_hover_text(tr("The angle step: what snapping comes to and what R turns by", "Шаг угла: к чему привязывается направление и на сколько поворачивает R"));
+            step_combo(ui, "angle step", &mut ed.angle_step, &[1.0, 5.0, 10.0, 15.0, 22.5, 30.0, 45.0, 90.0], "°", ANGLE_W, 0.01..=180.0, tr("The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)", "Шаг угла: к чему привязывается направление и на сколько поворачивает R (выберите или впишите свой внизу списка)"));
         }
         1 => {
             check(ui, &mut ed.snap_grid, RichText::new(tr("Grid", "Сетка")).small()).on_hover_text(tr("Snap positions to the grid", "Привязка положения к сетке"));
-            egui::ComboBox::from_id_salt("grid step").width(56.0).selected_text(RichText::new(format!("{} m", ed.grid_step)).small()).show_ui(ui, |ui| {
-                for s in [0.5, 1.0, 2.0, 5.0, 10.0] {
-                    ui.selectable_value(&mut ed.grid_step, s, format!("{s} m"));
-                }
-            });
+            step_combo(ui, "grid step", &mut ed.grid_step, &[0.5, 1.0, 2.0, 5.0, 10.0], " m", GRID_W, 0.01..=1000.0, tr("The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)", "Шаг сетки: на каком расстоянии друг от друга места, к которым привязываются объекты и точки (выберите или впишите свой внизу списка)"));
         }
         2 => {
             let mut knife = ed.cutting;
@@ -248,6 +277,7 @@ fn snap_unit(ui: &mut egui::Ui, ed: &mut Editor, i: usize) {
         }
         _ => {
             check(ui, &mut ed.align_to_road, RichText::new(tr("Auto-Align", "Авто-выравнивание")).small()).on_hover_text(tr("Line objects up with the nearest road (Shift: put it freely)", "Выравнивать объекты по ближайшей дороге (Shift: ставить свободно)"));
+            step_combo(ui, "align reach", &mut ed.align_reach, &[5.0, 10.0, 25.0, 50.0, 100.0], " m", REACH_W, 1.0..=500.0, tr("How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)", "На каком расстоянии от дороги Авто-выравнивание ещё притягивает к ней объект (сверх его собственной глубины; остановки, парковки и куски перекрёстков — в пределах половины)"));
         }
     }
 }

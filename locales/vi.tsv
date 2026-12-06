@@ -5220,3 +5220,10 @@ Made parallel:	Đã làm song song:
 Gaps measured	Đo khoảng cách
 edge to edge	mép đến mép
 centre to centre	đường tâm đến đường tâm
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Ảnh PNG lớn cỡ nào: 1× như trang hiện trên màn hình, 2× sắc nét trên màn hình lớn hoặc độ phân giải cao, từ 3× để in. Kích thước theo điểm ảnh ghi bên dưới
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Tự căn chỉnh còn kéo vật thể về phía đường từ khoảng cách bao xa (ngoài chiều sâu của chính nó; trạm dừng, bãi đỗ và mảnh nút giao trong một nửa khoảng đó)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Xem trang gần hơn (cũng có thể Ctrl + con lăn trên trang; cuộn để di chuyển)
+Own:	Tự nhập:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Bước góc: hướng bắt vào đâu và R xoay bao nhiêu (chọn một, hoặc nhập giá trị riêng dưới danh sách)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Bước lưới: các vị trí mà vật thể và điểm bắt vào cách nhau bao xa (chọn một, hoặc nhập giá trị riêng dưới danh sách)
+Type any value (or drag)	Nhập giá trị bất kỳ (hoặc kéo)

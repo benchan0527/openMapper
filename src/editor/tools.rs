@@ -221,6 +221,7 @@ impl Editor {
     pub fn snap_settings(&self) -> crate::install::SnapBar {
         crate::install::SnapBar {
             auto_align: self.align_to_road,
+            align_reach: self.align_reach,
             auto_adapt: self.auto_adapt,
             auto_junction: self.auto_junctions,
             auto_switch: self.auto_switches,
@@ -251,6 +252,14 @@ impl Editor {
         self.snap_angle = s.angle;
         self.angle_step = s.angle_step;
         self.rot_drag = if s.rot_drag > 0.0 { s.rot_drag } else { crate::install::default_rot_drag() };
+        self.align_reach = if s.align_reach > 0.0 { s.align_reach } else { crate::install::default_align_reach() };
+        // (a step typed in: anything above nothing)
+        if !(self.grid_step > 0.0) {
+            self.grid_step = 1.0;
+        }
+        if !(self.angle_step > 0.0) {
+            self.angle_step = 15.0;
+        }
     }
 
     /// Toggle `rel` in the plant brush mix (Shift+click multi-select). If the mix was empty and

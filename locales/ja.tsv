@@ -5220,3 +5220,10 @@ Made parallel:	平行にしました：
 Gaps measured	間隔の測り方
 edge to edge	端から端
 centre to centre	中心線から中心線
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG の大きさ: 1× は画面で見たときのページ、2× は大きな画面や高解像度の画面でくっきり、3× 以上は印刷用。ピクセル単位の大きさは下に表示されます
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	自動整列がオブジェクトを道路に引き寄せる距離 (オブジェクト自身の奥行きを超えた分。停留所、駐車場、交差点パーツはその半分以内)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	ページを近くで見る (ページ上で Ctrl + ホイールでも可。スクロールで移動)
+Own:	任意:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	角度の刻み: 向きが吸着する角度と R で回る角度 (一覧から選ぶか、一覧の下に任意の値を入力)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	グリッドの刻み: オブジェクトや点が吸着する位置の間隔 (一覧から選ぶか、一覧の下に任意の値を入力)
+Type any value (or drag)	任意の値を入力 (またはドラッグ)

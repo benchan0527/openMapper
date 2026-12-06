@@ -5220,3 +5220,10 @@ Made parallel:	Ginawang parallel:
 Gaps measured	Sukat ng puwang
 edge to edge	gilid sa gilid
 centre to centre	gitnang linya sa gitnang linya
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Gaano kalaki ang PNG: 1× gaya ng hitsura ng pahina sa screen, 2× malinaw sa malaki o high-resolution na screen, 3× pataas para sa pag-print. Nakasulat sa ibaba ang laki nito sa pixel
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Gaano kalayo mula sa daan hinihila pa ng Auto-Align ang isang bagay papunta rito (lampas sa sarili nitong lalim; mga hintuan, paradahan at piraso ng sangandaan sa loob ng kalahati nito)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Tingnan nang mas malapit ang pahina (pati Ctrl + gulong sa ibabaw nito; mag-scroll para gumalaw)
+Own:	Sarili:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Ang hakbang ng anggulo: saan kumakapit ang direksyon at gaano kalaki ang ikot ng R (pumili ng isa, o i-type ang sarili mo sa ilalim ng listahan)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Ang hakbang ng grid: gaano kalayo sa isa't isa ang mga lugar na kinakapitan ng mga bagay at punto (pumili ng isa, o i-type ang sarili mo sa ilalim ng listahan)
+Type any value (or drag)	Mag-type ng anumang halaga (o i-drag)

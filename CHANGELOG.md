@@ -6,6 +6,11 @@ version from this file.
 
 ## Unreleased
 
+### Changed
+- **Steps of your own in the status bar**: the Angle and Grid steps take any value typed under their lists ("Own:"), not only the ones offered (a grid of 3.5 m, a turn of 7.5°), and kept for the next start.
+- **How far Auto-Align reaches** is set beside it in the status bar (25 m as before; 5 to 100 m offered, or your own): how far from a road an object is still turned to it and put at its side, stops, car parks and junction pieces within half of that.
+- **Plan of the map**: the PNG's "dpi" field is now a Size slider (1× as the page looks on a screen, 2× before, 3× and more for print, the size in pixels shown under it); the page can be looked at up to 64× (Ctrl + wheel over it too), the part in view drawn sharp, and a zoom keeps the middle of the view.
+
 ### Fixed
 - **Auto-Junction footways of grass**: a junction's pictures were copied into the map's one junction folder, a picture already there of the same name kept. Packs name different pictures alike, so the footways round a junction's corners could take another pack's `str_side1.bmp`, grass, as bus bays did before 0.3.4. A picture of a name already taken now goes beside the junctions under a name of its own (`str_side1_2.bmp`), and the plate's plain asphalt is made for each pack's picture, not the first one's of that name. Junctions made before keep their pictures: make them again (undo and draw the road once more) to get the right footway.
 - **A second openMapper wiped the first one's autosave**: every openMapper kept its autosave in one shared folder and cleared it when it ended, so closing a second window (or any other run) left the first one's unsaved changes unprotected until its next autosave, and one started while another ran offered that one's changes back as if it had crashed. Each openMapper now keeps an autosave folder of its own (`openMapper\autosaves`) with a lock held while it runs: it clears only its own, and only autosaves of an openMapper that ended without saving are offered back.

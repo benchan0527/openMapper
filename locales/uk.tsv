@@ -5218,3 +5218,10 @@ Made parallel:	Зроблено паралельними:
 Gaps measured	Проміжки вимірюються
 edge to edge	від краю до краю
 centre to centre	від осі до осі
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Наскільки великий PNG: 1× - як сторінка виглядає на екрані, 2× - чітко на великому екрані або екрані високої чіткості, від 3× - для друку. Розмір у пікселях написано нижче
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	На якій відстані від дороги Авто-вирівнювання ще притягує до неї об'єкт (понад його власну глибину; зупинки, парковки й шматки перехресть - у межах половини)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Роздивитися сторінку ближче (також Ctrl + коліщатко над нею; прокрутка для переміщення)
+Own:	Своє:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Крок кута: до чого прив'язується напрямок і на скільки повертає R (виберіть або впишіть свій унизу списку)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Крок сітки: на якій відстані одне від одного місця, до яких прив'язуються об'єкти й точки (виберіть або впишіть свій унизу списку)
+Type any value (or drag)	Впишіть будь-яке значення (або тягніть)

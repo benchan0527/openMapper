@@ -5220,3 +5220,10 @@ Made parallel:	Ustawione równolegle:
 Gaps measured	Odstępy mierzone
 edge to edge	od krawędzi do krawędzi
 centre to centre	od osi do osi
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Jak duży jest PNG: 1× tak, jak strona wygląda na ekranie, 2× ostro na dużym ekranie lub ekranie o wysokiej rozdzielczości, 3× i więcej do druku. Rozmiar w pikselach podano poniżej
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Z jakiej odległości od drogi Auto-wyrównanie wciąż przyciąga do niej obiekt (poza jego własną głębokością; przystanki, parkingi i elementy skrzyżowań w połowie tej odległości)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Przyjrzyj się stronie z bliska (także Ctrl + kółko nad nią; przewijaj, aby się przesuwać)
+Own:	Własny:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Krok kąta: do czego przyciąga się kierunek i o ile obraca R (wybierz jeden lub wpisz własny pod listą)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Krok siatki: jak daleko od siebie leżą miejsca, do których przyciągają się obiekty i punkty (wybierz jeden lub wpisz własny pod listą)
+Type any value (or drag)	Wpisz dowolną wartość (lub przeciągnij)

@@ -732,6 +732,8 @@ pub struct Editor {
     pub object_type: Option<String>,
     pub place_heading: f64,
     pub align_to_road: bool,
+    /// How far (m) from a road Auto-Align still pulls an object to it (status bar).
+    pub align_reach: f64,
     /// Aligned to a road, the object's front is put at the roadside, this far (m) from the
     /// road's edge (else it is only turned).
     pub align_front: bool,
@@ -995,6 +997,7 @@ impl Default for Editor {
             object_type: None,
             place_heading: 0.0,
             align_to_road: true,
+            align_reach: crate::install::default_align_reach(),
             align_front: true,
             road_setback: 2.0,
             align_guide: None,

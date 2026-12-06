@@ -5220,3 +5220,10 @@ Made parallel:	Rese parallele:
 Gaps measured	Distanze misurate
 edge to edge	da bordo a bordo
 centre to centre	da asse ad asse
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Quanto è grande il PNG: 1× come la pagina appare sullo schermo, 2× nitido su uno schermo grande o ad alta risoluzione, 3× e oltre per la stampa. La dimensione in pixel è scritta sotto
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Fino a che distanza da una strada l'Allineamento automatico attira ancora un oggetto verso di essa (oltre la sua profondità; fermate, parcheggi e pezzi di incrocio entro la metà)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Guarda la pagina più da vicino (anche Ctrl + rotellina sopra; scorri per spostarti)
+Own:	Personale:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Il passo dell'angolo: a cosa si aggancia la direzione e di quanto ruota R (scegline uno o scrivi il tuo sotto l'elenco)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Il passo della griglia: quanto distano tra loro i punti a cui si agganciano oggetti e punti (scegline uno o scrivi il tuo sotto l'elenco)
+Type any value (or drag)	Scrivi qualsiasi valore (o trascina)

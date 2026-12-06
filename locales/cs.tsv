@@ -5220,3 +5220,10 @@ Made parallel:	Srovnáno rovnoběžně:
 Gaps measured	Mezery měřeny
 edge to edge	od okraje k okraji
 centre to centre	od osy k ose
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Jak velké je PNG: 1× jak stránka vypadá na obrazovce, 2× ostře na velké obrazovce nebo obrazovce s vysokým rozlišením, 3× a více pro tisk. Velikost v pixelech je uvedena níže
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Do jaké vzdálenosti od silnice k ní Auto-zarovnání ještě přitahuje objekt (nad jeho vlastní hloubku; zastávky, parkoviště a díly křižovatek v polovině této vzdálenosti)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Prohlédnout stránku zblízka (také Ctrl + kolečko nad ní; posouváním se pohybujete)
+Own:	Vlastní:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Krok úhlu: k čemu se směr přichytává a o kolik otáčí R (vyberte jeden nebo zapište vlastní pod seznamem)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Krok mřížky: jak daleko od sebe leží místa, ke kterým se přichytávají objekty a body (vyberte jeden nebo zapište vlastní pod seznamem)
+Type any value (or drag)	Zapište libovolnou hodnotu (nebo táhněte)

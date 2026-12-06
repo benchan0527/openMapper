@@ -5220,3 +5220,10 @@ Made parallel:	समानांतर बनाए गए:
 Gaps measured	अंतर कैसे मापें
 edge to edge	किनारे से किनारे तक
 centre to centre	मध्य रेखा से मध्य रेखा तक
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG कितना बड़ा हो: 1× जैसा पेज स्क्रीन पर दिखता है, 2× बड़ी या हाई-रिज़ॉल्यूशन स्क्रीन पर साफ़, 3× और ज़्यादा छपाई के लिए। पिक्सल में इसका आकार नीचे लिखा है
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	ऑटो-अलाइन किसी वस्तु को सड़क की ओर कितनी दूरी से अब भी खींचता है (उसकी अपनी गहराई से आगे; स्टॉप, पार्किंग और जंक्शन के टुकड़े इसके आधे के भीतर)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	पेज को पास से देखें (उस पर Ctrl + व्हील से भी; घूमने के लिए स्क्रॉल करें)
+Own:	अपना:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	कोण का कदम: दिशा किस पर चिपकती है और R कितना घुमाता है (एक चुनें, या सूची के नीचे अपना लिखें)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	ग्रिड का कदम: जिन जगहों पर वस्तुएँ और बिंदु चिपकते हैं वे एक-दूसरे से कितनी दूर हैं (एक चुनें, या सूची के नीचे अपना लिखें)
+Type any value (or drag)	कोई भी मान लिखें (या खींचें)

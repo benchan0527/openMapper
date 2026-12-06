@@ -5218,3 +5218,10 @@ Made parallel:	Rendus parallèles :
 Gaps measured	Écarts mesurés
 edge to edge	de bord à bord
 centre to centre	d'axe à axe
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Taille du PNG : 1× comme la page s'affiche à l'écran, 2× net sur un grand écran ou un écran haute résolution, 3× et plus pour l'impression. Sa taille en pixels est indiquée dessous
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Jusqu'à quelle distance d'une route l'Alignement auto attire encore un objet vers elle (au-delà de sa propre profondeur ; arrêts, parkings et pièces de carrefour dans la moitié de cette distance)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Regarder la page de plus près (aussi Ctrl + molette au-dessus ; faire défiler pour se déplacer)
+Own:	Autre :
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Le pas d'angle : ce sur quoi la direction s'aimante et de combien R fait tourner (choisissez-en un, ou tapez le vôtre sous la liste)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Le pas de la grille : l'écart entre les points où s'aimantent les objets et les points (choisissez-en un, ou tapez le vôtre sous la liste)
+Type any value (or drag)	Tapez n'importe quelle valeur (ou faites glisser)

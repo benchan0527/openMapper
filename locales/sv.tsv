@@ -5220,3 +5220,10 @@ Made parallel:	Gjorda parallella:
 Gaps measured	Mellanrum mäts
 edge to edge	kant till kant
 centre to centre	mittlinje till mittlinje
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Hur stor PNG-filen blir: 1× som sidan ser ut på en skärm, 2× skarp på en stor eller högupplöst skärm, 3× och mer för utskrift. Storleken i pixlar står nedanför
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Hur långt från en väg Auto-justering fortfarande drar ett objekt till den (utöver objektets eget djup; hållplatser, parkeringar och korsningsdelar inom hälften av det)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Titta närmare på sidan (även Ctrl + hjulet över den; rulla för att flytta runt)
+Own:	Eget:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Vinkelsteget: vad riktningen fäster mot och hur mycket R vrider (välj ett, eller skriv ett eget under listan)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Rutnätets steg: hur långt isär platserna som objekt och punkter fäster mot ligger (välj ett, eller skriv ett eget under listan)
+Type any value (or drag)	Skriv valfritt värde (eller dra)

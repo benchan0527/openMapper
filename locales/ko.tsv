@@ -5220,3 +5220,10 @@ Made parallel:	평행하게 만듦:
 Gaps measured	간격 측정
 edge to edge	가장자리에서 가장자리
 centre to centre	중심선에서 중심선
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG 크기: 1×는 화면에서 보이는 페이지 그대로, 2×는 큰 화면이나 고해상도 화면에서 선명하게, 3× 이상은 인쇄용입니다. 픽셀 크기는 아래에 표시됩니다
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	자동 정렬이 객체를 도로 쪽으로 끌어당기는 거리 (객체 자체 깊이를 넘어선 거리; 정류장, 주차장, 교차로 조각은 그 절반 이내)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	페이지를 더 가까이 보기 (페이지 위에서 Ctrl + 휠로도 가능; 스크롤로 이동)
+Own:	직접 입력:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	각도 간격: 방향이 맞춰지는 각도와 R로 회전하는 양 (하나를 고르거나 목록 아래에 직접 입력)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	격자 간격: 객체와 점이 맞춰지는 자리 사이의 거리 (하나를 고르거나 목록 아래에 직접 입력)
+Type any value (or drag)	아무 값이나 입력 (또는 드래그)

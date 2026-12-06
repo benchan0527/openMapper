@@ -5218,3 +5218,10 @@ Made parallel:	Parallel ausgerichtet:
 Gaps measured	Abstände gemessen
 edge to edge	von Rand zu Rand
 centre to centre	von Achse zu Achse
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Wie groß das PNG wird: 1× wie die Seite auf einem Bildschirm aussieht, 2× scharf auf großen oder hochauflösenden Bildschirmen, ab 3× für den Druck. Die Größe in Pixeln steht darunter
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Wie weit entfernt von einer Straße Auto-Ausrichten ein Objekt noch an sie heranzieht (über seine eigene Tiefe hinaus; Haltestellen, Parkplätze und Kreuzungsteile innerhalb der Hälfte davon)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Die Seite näher ansehen (auch Strg + Mausrad darüber; zum Bewegen scrollen)
+Own:	Eigener:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Der Winkelschritt: worauf die Richtung einrastet und um wie viel R dreht (einen wählen oder unter der Liste einen eigenen eintragen)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Der Rasterschritt: wie weit die Stellen auseinanderliegen, an denen Objekte und Punkte einrasten (einen wählen oder unter der Liste einen eigenen eintragen)
+Type any value (or drag)	Beliebigen Wert eintragen (oder ziehen)

@@ -334,8 +334,12 @@ impl App {
             self.road_types.show_type(&rel);
         }
         // OPENMAPPER_PLAN=1: the plan's window open (screenshots)
-        if std::env::var_os("OPENMAPPER_PLAN").is_some() {
+        // (OPENMAPPER_PLAN=<zoom>: looked at that closely, the page's middle in view)
+        if let Some(v) = std::env::var_os("OPENMAPPER_PLAN") {
             self.ui.plan.show();
+            if let Ok(z) = v.to_string_lossy().parse::<f32>() {
+                self.ui.plan.set_zoom(z);
+            }
         }
         // OPENMAPPER_PALETTE=<text>: the command search open with that typed
         if let Ok(q) = std::env::var("OPENMAPPER_PALETTE") {

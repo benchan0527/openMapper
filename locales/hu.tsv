@@ -5220,3 +5220,10 @@ Made parallel:	Párhuzamosítva:
 Gaps measured	Közök mérése
 edge to edge	széltől szélig
 centre to centre	középvonaltól középvonalig
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Mekkora a PNG: 1× ahogy az oldal a képernyőn látszik, 2× élesen nagy vagy nagy felbontású képernyőn, 3× és több nyomtatáshoz. A pixelben mért mérete alatta olvasható
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Milyen messziről húzza még az Automatikus igazítás az objektumot az úthoz (a saját mélységén túl; megállók, parkolók és csomópontdarabok ennek felén belül)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Az oldal közelebbről (Ctrl + görgő fölötte is; görgetéssel mozoghat)
+Own:	Saját:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	A szöglépés: mihez igazodik az irány, és mennyit fordít az R (válasszon egyet, vagy írja be a sajátját a lista alá)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	A rácslépés: milyen messze vannak egymástól a helyek, amelyekhez az objektumok és pontok igazodnak (válasszon egyet, vagy írja be a sajátját a lista alá)
+Type any value (or drag)	Írjon be bármilyen értéket (vagy húzza)

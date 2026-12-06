@@ -204,6 +204,9 @@ pub struct SnapBar {
     /// Degrees a rotation field turns by for each pixel it is dragged (#166).
     #[serde(default = "default_rot_drag")]
     pub rot_drag: f64,
+    /// How far (m) from a road Auto-Align pulls an object to it.
+    #[serde(default = "default_align_reach")]
+    pub align_reach: f64,
 }
 
 fn default_on() -> bool {
@@ -218,6 +221,11 @@ fn default_angle_step() -> f64 {
     15.0
 }
 
+/// 25 m: what Auto-Align reached before it could be set.
+pub fn default_align_reach() -> f64 {
+    25.0
+}
+
 /// 0.05° a pixel: 0.01 (0.3.0 and 0.3.1) made a turn of 90° a drag across the screen ten
 /// times over (#166); 0.5 (before) made a fine turn hard to hit.
 pub fn default_rot_drag() -> f64 {
@@ -226,7 +234,7 @@ pub fn default_rot_drag() -> f64 {
 
 impl Default for SnapBar {
     fn default() -> Self {
-        Self { auto_align: true, auto_adapt: true, auto_junction: true, auto_switch: true, auto_terrain: true, surface: false, knife: false, ruler: false, grid: false, grid_step: 1.0, angle: false, angle_step: 15.0, rot_drag: default_rot_drag() }
+        Self { auto_align: true, auto_adapt: true, auto_junction: true, auto_switch: true, auto_terrain: true, surface: false, knife: false, ruler: false, grid: false, grid_step: 1.0, angle: false, angle_step: 15.0, rot_drag: default_rot_drag(), align_reach: default_align_reach() }
     }
 }
 

@@ -5220,3 +5220,10 @@ Made parallel:	Hechos paralelos:
 Gaps measured	Separaciones medidas
 edge to edge	de borde a borde
 centre to centre	de eje a eje
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Tamaño del PNG: 1× como se ve la página en pantalla, 2× nítido en una pantalla grande o de alta resolución, 3× o más para imprimir. Su tamaño en píxeles aparece debajo
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	A qué distancia de una carretera la Alineación automática aún atrae un objeto hacia ella (más allá de su propia profundidad; paradas, aparcamientos y piezas de cruce dentro de la mitad)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Ver la página más de cerca (también Ctrl + rueda sobre ella; desplácese para moverse)
+Own:	Propio:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	El paso de ángulo: a qué se ajusta la dirección y cuánto gira R (elija uno o escriba el suyo bajo la lista)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	El paso de la cuadrícula: a qué distancia entre sí están los sitios a los que se ajustan objetos y puntos (elija uno o escriba el suyo bajo la lista)
+Type any value (or drag)	Escriba cualquier valor (o arrastre)

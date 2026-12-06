@@ -5220,3 +5220,10 @@ Made parallel:	Fets paral·lels:
 Gaps measured	Separacions mesurades
 edge to edge	de vora a vora
 centre to centre	d'eix a eix
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Mida del PNG: 1× com es veu la pàgina en pantalla, 2× nítid en una pantalla gran o d'alta resolució, 3× o més per imprimir. La mida en píxels s'indica a sota
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	A quina distància d'una carretera l'Alineació automàtica encara atreu un objecte cap a ella (més enllà de la seva pròpia profunditat; parades, aparcaments i peces de cruïlla dins de la meitat)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Mirar la pàgina més de prop (també Ctrl + roda a sobre; desplaceu-vos per moure-us)
+Own:	Propi:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	El pas d'angle: a què s'ajusta la direcció i quant gira R (trieu-ne un o escriviu el vostre sota la llista)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	El pas de la quadrícula: a quina distància entre si són els llocs on s'ajusten objectes i punts (trieu-ne un o escriviu el vostre sota la llista)
+Type any value (or drag)	Escriviu qualsevol valor (o arrossegueu)

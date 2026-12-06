@@ -5221,3 +5221,10 @@ Made parallel:	Parallel gemaakt:
 Gaps measured	Tussenruimtes gemeten
 edge to edge	van rand tot rand
 centre to centre	van middenlijn tot middenlijn
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Hoe groot de PNG wordt: 1× zoals de pagina op een scherm oogt, 2× scherp op een groot of hoge-resolutiescherm, 3× en meer voor afdrukken. De grootte in pixels staat eronder
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Hoe ver van een weg Auto-uitlijnen een object er nog naartoe trekt (voorbij zijn eigen diepte; haltes, parkeerplaatsen en kruispuntdelen binnen de helft daarvan)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	De pagina van dichterbij bekijken (ook Ctrl + wieltje erboven; scrollen om te verplaatsen)
+Own:	Eigen:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	De hoekstap: waarop de richting vastklikt en hoeveel R draait (kies er een, of typ je eigen waarde onder de lijst)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	De rasterstap: hoe ver de plekken waar objecten en punten op vastklikken uit elkaar liggen (kies er een, of typ je eigen waarde onder de lijst)
+Type any value (or drag)	Typ een willekeurige waarde (of sleep)

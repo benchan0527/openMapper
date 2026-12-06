@@ -5216,3 +5216,10 @@ Made parallel:	已设为平行：
 Gaps measured	间距基准
 edge to edge	边缘到边缘
 centre to centre	中心线到中心线
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG 的大小：1× 与页面在屏幕上显示的一样，2× 在大屏或高分辨率屏幕上清晰，3× 及以上用于打印。下方写有其像素尺寸
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	自动对齐在离道路多远时仍把物体吸到道路上（超出物体自身深度的距离；站点、停车场和路口部件在其一半以内）
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	近看页面（也可在页面上按 Ctrl + 滚轮；滚动以移动）
+Own:	自定义：
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	角度步长：方向吸附到的角度以及 R 旋转的角度（选一个，或在列表下方输入自己的值）
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	网格步长：物体和点吸附位置之间的间距（选一个，或在列表下方输入自己的值）
+Type any value (or drag)	输入任意值（或拖动）

@@ -90,8 +90,19 @@ impl Painter<'_> {
 pub fn render(sc: &Scene, px_per_mm: f64) -> Option<Pixmap> {
     let k = px_per_mm.min(MAX_SIDE as f64 / sc.w.max(sc.h));
     let (w, h) = ((sc.w * k).ceil().max(1.0) as u32, (sc.h * k).ceil().max(1.0) as u32);
+    render_part(sc, k, [0.0, 0.0], [w, h])
+}
+
+/// A part of the page at `px_per_mm`: `size` pixels from `origin` (pixels from the page's
+/// corner at that resolution). A page looked at closely is drawn only where it is seen: whole
+/// it would be far over `MAX_SIDE`.
+pub fn render_part(sc: &Scene, px_per_mm: f64, origin: [f64; 2], size: [u32; 2]) -> Option<Pixmap> {
+    let (k, [w, h]) = (px_per_mm, size);
+    if w == 0 || h == 0 || w > MAX_SIDE || h > MAX_SIDE {
+        return None;
+    }
     let mut px = Pixmap::new(w, h)?;
-    let t = Transform::from_scale(k as f32, k as f32);
+    let t = Transform::from_row(k as f32, 0.0, 0.0, k as f32, -origin[0] as f32, -origin[1] as f32);
     if let Some(p) = sc.paper {
         px.fill(tiny_skia::Color::from_rgba8(p.0[0], p.0[1], p.0[2], p.0[3]));
     }

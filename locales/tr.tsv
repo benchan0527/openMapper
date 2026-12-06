@@ -5220,3 +5220,10 @@ Made parallel:	Paralel yapıldı:
 Gaps measured	Boşluk ölçüsü
 edge to edge	kenardan kenara
 centre to centre	orta çizgiden orta çizgiye
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG ne kadar büyük: 1× sayfanın ekranda göründüğü gibi, 2× büyük ya da yüksek çözünürlüklü ekranda keskin, 3× ve üstü baskı için. Piksel cinsinden boyutu aşağıda yazar
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Otomatik hizalamanın bir nesneyi yola hâlâ hangi uzaklıktan çektiği (kendi derinliğinin ötesinde; duraklar, otoparklar ve kavşak parçaları bunun yarısı içinde)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Sayfaya daha yakından bakın (üzerinde Ctrl + tekerlek de olur; gezinmek için kaydırın)
+Own:	Kendi:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Açı adımı: yönün neye oturduğu ve R'nin ne kadar döndürdüğü (birini seçin ya da listenin altına kendinizinkini yazın)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Izgara adımı: nesnelerin ve noktaların oturduğu yerlerin birbirine uzaklığı (birini seçin ya da listenin altına kendinizinkini yazın)
+Type any value (or drag)	Herhangi bir değer yazın (ya da sürükleyin)

@@ -34,6 +34,11 @@ enum Tab {
     Area,
 }
 
+/// The closest the page is looked at.
+const MAX_ZOOM: f32 = 64.0;
+/// Up to this zoom the whole page is drawn; closer, the part in view.
+const BASE_ZOOM: f32 = 3.0;
+
 struct Job {
     rx: Receiver<PlanData>,
     progress: Arc<AtomicU32>,
@@ -59,7 +64,16 @@ pub struct PlanWindow {
     drag_from: Option<DVec2>,
     tab: Tab,
     zoom: f32,
-    dpi: f32,
+    /// The zoom and the scroll the page was last shown at (a zoom keeps the middle in view).
+    shown_zoom: f32,
+    scroll: egui::Vec2,
+    /// The PNG's size against the page on a screen (1×: 96 dots an inch).
+    png_scale: f32,
+    /// The part of the page in view drawn sharp at a zoom the whole page is too big for:
+    /// what it is of, where on the page (points) and its picture.
+    detail: Option<(u64, egui::Rect, egui::TextureHandle)>,
+    /// The part asked for and since when (drawn once the view rests a moment).
+    detail_wanted: Option<(u64, egui::Rect, Instant)>,
     data: Option<Arc<PlanData>>,
     /// Counts the times the map was read (the pictures made from the last one are kept).
     data_rev: u64,
@@ -89,7 +103,11 @@ impl Default for PlanWindow {
             drag_from: None,
             tab: Tab::Page,
             zoom: 1.0,
-            dpi: 200.0,
+            shown_zoom: 1.0,
+            scroll: egui::Vec2::ZERO,
+            png_scale: 2.0,
+            detail: None,
+            detail_wanted: None,
             data: None,
             data_rev: 0,
             data_map: Default::default(),
@@ -290,15 +308,26 @@ impl PlanWindow {
                 && let Some(out) = rfd::FileDialog::new().add_filter("PNG", &["png"]).set_file_name(format!("{name} plan.png")).set_title(tr("Export a plan of the map", "Экспорт плана карты")).save_file()
             {
                 let sc = self.scene();
-                let r = raster::png(&sc, self.dpi as f64).and_then(|b| std::fs::write(&out, b).map_err(|e| e.to_string()));
+                let r = raster::png(&sc, self.dpi()).and_then(|b| std::fs::write(&out, b).map_err(|e| e.to_string()));
                 self.saved_to(ed, &out, r);
             }
-            ui.add(egui::DragValue::new(&mut self.dpi).range(36.0..=600.0).speed(2.0).suffix(" dpi")).on_hover_text(tr("Dots per inch of the PNG: 96 for a screen, 300 for print", "Точек на дюйм для PNG: 96 для экрана, 300 для печати"));
+            ui.label(RichText::new(tr("Size", "Размер")).small());
+            ui.add(egui::Slider::new(&mut self.png_scale, 0.5..=8.0).step_by(0.25).suffix("×")).on_hover_text(tr("How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below", "Насколько большой PNG: 1× - как страница выглядит на экране, 2× - чётко на большом экране или экране высокой чёткости, от 3× - для печати. Размер в пикселях написан ниже"));
         });
         if let Some(s) = &self.page {
             let px = |dpi: f64| ((s.scene.w.max(s.scene.h) * dpi / 25.4).round() as u32).min(raster::MAX_SIDE);
-            ui.label(RichText::new(format!("{} {:.0} × {:.0} mm, 1:{} · PNG {} px", tr("Page", "Страница"), s.scene.w, s.scene.h, scene::nice_scale(s.scene.scale), px(self.dpi as f64))).small().color(pal().text_dim)).on_hover_text(tr("The page's size on paper and its scale; the PNG's longer side in pixels (at most 14000: a bigger page is made at a lower resolution)", "Размер страницы на бумаге и масштаб; длинная сторона PNG в пикселях (не больше 14000: большая страница делается с меньшим разрешением)"));
+            ui.label(RichText::new(format!("{} {:.0} × {:.0} mm, 1:{} · PNG {} px", tr("Page", "Страница"), s.scene.w, s.scene.h, scene::nice_scale(s.scene.scale), px(self.dpi()))).small().color(pal().text_dim)).on_hover_text(tr("The page's size on paper and its scale; the PNG's longer side in pixels (at most 14000: a bigger page is made at a lower resolution)", "Размер страницы на бумаге и масштаб; длинная сторона PNG в пикселях (не больше 14000: большая страница делается с меньшим разрешением)"));
         }
+    }
+
+    /// Look at the page this closely (checks).
+    pub fn set_zoom(&mut self, z: f32) {
+        self.zoom = z.clamp(1.0, MAX_ZOOM);
+    }
+
+    /// The PNG's dots an inch.
+    fn dpi(&self) -> f64 {
+        96.0 * self.png_scale as f64
     }
 
     fn saved_to(&self, ed: &mut Editor, out: &std::path::Path, r: Result<(), String>) {
@@ -520,7 +549,8 @@ impl PlanWindow {
             ui.selectable_value(&mut self.tab, Tab::Page, icons::labelled(Icon::Visible, tr("Page", "Страница"))).on_hover_text(tr("The plan as it will be saved", "План в том виде, как он будет сохранён"));
             ui.selectable_value(&mut self.tab, Tab::Area, icons::labelled(Icon::Fit, tr("Map area", "Область карты"))).on_hover_text(tr("The whole map: pick tiles or drag a rectangle to say what goes on the page", "Вся карта: выберите тайлы или протяните прямоугольник, чтобы задать, что попадёт на страницу"));
             if self.tab == Tab::Page {
-                ui.add(egui::DragValue::new(&mut self.zoom).range(1.0..=8.0).speed(0.02).fixed_decimals(1).prefix(format!("{} ", Icon::ZoomIn.ch())).suffix("×")).on_hover_text(tr("Look closer at the page (scroll to move about)", "Рассмотреть страницу ближе (прокрутка для перемещения)"));
+                ui.label(Icon::ZoomIn.ch().to_string());
+                ui.add(egui::Slider::new(&mut self.zoom, 1.0..=MAX_ZOOM).logarithmic(true).max_decimals(1).suffix("×")).on_hover_text(tr("Look closer at the page (Ctrl + wheel over it too; scroll to move about)", "Рассмотреть страницу ближе (также Ctrl + колесо над ней; прокрутка для перемещения)"));
             }
             if ui.add_enabled(self.job.is_none(), egui::Button::new(icons::labelled(Icon::Refresh, tr("Read the map again", "Перечитать карту")))).on_hover_text(tr("Read the map again for its plan (after editing it with the window open)", "Перечитать карту для плана (после правок при открытом окне)")).clicked() {
                 self.stale = true;
@@ -545,7 +575,11 @@ impl PlanWindow {
 
     fn page_view(&mut self, ui: &mut egui::Ui, data: &PlanData, avail: egui::Vec2) {
         let area = self.area();
-        let key = hash_of(&(serde_json::to_string(&self.style).unwrap_or_default(), format!("{area:?}"), self.data_rev, (avail.x as i32 / 16, avail.y as i32 / 16), (self.zoom * 20.0) as i32));
+        let ppp = ui.ctx().pixels_per_point();
+        // (the whole page is drawn up to a zoom of BASE_ZOOM; closer, only what is in view is
+        // drawn sharp over it: the whole page would be far too big a picture)
+        let base_zoom = self.zoom.min(BASE_ZOOM);
+        let key = hash_of(&(serde_json::to_string(&self.style).unwrap_or_default(), format!("{area:?}"), self.data_rev, (avail.x as i32 / 16, avail.y as i32 / 16), (base_zoom * 20.0) as i32));
         let now = Instant::now();
         let stale = self.page.as_ref().is_none_or(|p| p.key != key);
         if stale {
@@ -561,20 +595,36 @@ impl PlanWindow {
             if self.page.is_none() || now.duration_since(since).as_secs_f32() > 0.15 {
                 let sc = scene::compose(data, &self.style, &area);
                 let fit = ((avail.x as f64 - 8.0) / sc.w).min((avail.y as f64 - 8.0) / sc.h).max(0.05);
-                let k = fit * self.zoom as f64 * ui.ctx().pixels_per_point() as f64;
+                let k = fit * base_zoom as f64 * ppp as f64;
                 if let Some(px) = raster::render(&sc, k) {
                     let img = egui::ColorImage::from_rgba_premultiplied([px.width() as usize, px.height() as usize], px.data());
                     let tex = ui.ctx().load_texture("plan page", img, egui::TextureOptions::LINEAR);
-                    self.page = Some(Shown { key, tex, scene: sc, k: k / ui.ctx().pixels_per_point() as f64 });
+                    self.page = Some(Shown { key, tex, scene: sc, k: k / ppp as f64 });
                 }
             } else {
                 ui.ctx().request_repaint_after(std::time::Duration::from_millis(60));
             }
         }
         let Some(p) = &self.page else { return };
-        let size = egui::vec2((p.scene.w * p.k) as f32, (p.scene.h * p.k) as f32);
-        egui::ScrollArea::both().id_salt("plan page view").auto_shrink([false, false]).show(ui, |ui| {
-            let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
+        let fit = ((avail.x as f64 - 8.0) / p.scene.w).min((avail.y as f64 - 8.0) / p.scene.h).max(0.05);
+        // the page's points a millimetre as it is shown
+        let kv = fit * self.zoom as f64;
+        let size = egui::vec2((p.scene.w * kv) as f32, (p.scene.h * kv) as f32);
+        let sharp = p.k >= kv * 0.99;
+        let dkey = hash_of(&(p.key, (self.zoom * 100.0) as i32));
+        // (a zoom keeps the middle of the view where it was)
+        let mut area_ = egui::ScrollArea::both().id_salt("plan page view").auto_shrink([false, false]);
+        if self.zoom != self.shown_zoom {
+            let half = avail * 0.5;
+            let r = self.zoom / self.shown_zoom;
+            area_ = area_.scroll_offset(((self.scroll + half) * r - half).max(egui::Vec2::ZERO));
+            self.shown_zoom = self.zoom;
+        }
+        let mut want: Option<egui::Rect> = None;
+        let mut wheel_zoom = 1.0;
+        let detail = &self.detail;
+        let out = area_.show_viewport(ui, |ui, viewport| {
+            let (rect, resp) = ui.allocate_exact_size(size, Sense::hover());
             let painter = ui.painter_at(rect);
             // (a chequer under a transparent page)
             if p.scene.paper.is_none() {
@@ -582,8 +632,55 @@ impl PlanWindow {
             } else {
                 painter.rect_filled(rect.translate(egui::vec2(3.0, 3.0)), 0.0, Color32::from_black_alpha(60));
             }
-            painter.image(p.tex.id(), rect, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
+            let uv = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
+            painter.image(p.tex.id(), rect, uv, Color32::WHITE);
+            if !sharp {
+                match detail {
+                    Some((k, region, tex)) if *k == dkey => {
+                        painter.image(tex.id(), region.translate(rect.min.to_vec2()), uv, Color32::WHITE);
+                        if !region.expand(1.0).contains_rect(viewport.intersect(egui::Rect::from_min_size(egui::Pos2::ZERO, size))) {
+                            want = Some(viewport);
+                        }
+                    }
+                    _ => want = Some(viewport),
+                }
+            }
+            if resp.hovered() {
+                wheel_zoom = ui.input(|i| i.zoom_delta());
+            }
         });
+        self.scroll = out.state.offset;
+        if wheel_zoom != 1.0 {
+            self.zoom = (self.zoom * wheel_zoom).clamp(1.0, MAX_ZOOM);
+        }
+        let Some(v) = want else { return };
+        // the part in view and a quarter of it round it, drawn once the view rests a moment
+        let page = egui::Rect::from_min_size(egui::Pos2::ZERO, size);
+        let region = v.expand2(v.size() * 0.25).intersect(page);
+        if !region.is_positive() {
+            return;
+        }
+        let since = match self.detail_wanted {
+            Some((k, r, t)) if k == dkey && r.contains_rect(v.intersect(page)) => t,
+            _ => {
+                self.detail_wanted = Some((dkey, region, now));
+                now
+            }
+        };
+        let region = self.detail_wanted.map(|w| w.1).unwrap_or(region);
+        if now.duration_since(since).as_secs_f32() < 0.1 {
+            ui.ctx().request_repaint_after(std::time::Duration::from_millis(40));
+            return;
+        }
+        let Some(p) = &self.page else { return };
+        let k = kv * ppp as f64;
+        let px_size = [(region.width() * ppp).ceil() as u32, (region.height() * ppp).ceil() as u32];
+        if let Some(px) = raster::render_part(&p.scene, k, [(region.min.x * ppp) as f64, (region.min.y * ppp) as f64], px_size) {
+            let img = egui::ColorImage::from_rgba_premultiplied([px.width() as usize, px.height() as usize], px.data());
+            let tex = ui.ctx().load_texture("plan page detail", img, egui::TextureOptions::LINEAR);
+            self.detail = Some((dkey, region, tex));
+            ui.ctx().request_repaint();
+        }
     }
 
     fn area_view(&mut self, ui: &mut egui::Ui, data: &PlanData, avail: egui::Vec2) {

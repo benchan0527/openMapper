@@ -5220,3 +5220,10 @@ Made parallel:	Dijadikan selari:
 Gaps measured	Sela diukur
 edge to edge	tepi ke tepi
 centre to centre	garisan tengah ke garisan tengah
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	Berapa besar PNG: 1× seperti halaman kelihatan pada skrin, 2× tajam pada skrin besar atau resolusi tinggi, 3× dan lebih untuk cetakan. Saiznya dalam piksel ditulis di bawah
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Sejauh mana dari jalan Penjajaran-auto masih menarik objek ke jalan itu (melebihi kedalaman objek itu sendiri; hentian, tempat letak kereta dan kepingan simpang dalam separuh daripadanya)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Lihat halaman dengan lebih dekat (juga Ctrl + roda di atasnya; tatal untuk bergerak)
+Own:	Sendiri:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Langkah sudut: ke mana arah melekat dan berapa banyak R memusing (pilih satu, atau taip nilai sendiri di bawah senarai)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Langkah grid: berapa jauh tempat-tempat yang menjadi lekatan objek dan titik antara satu sama lain (pilih satu, atau taip nilai sendiri di bawah senarai)
+Type any value (or drag)	Taip sebarang nilai (atau seret)

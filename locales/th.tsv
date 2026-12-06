@@ -5220,3 +5220,10 @@ Made parallel:	ทำให้ขนานแล้ว:
 Gaps measured	วัดระยะห่าง
 edge to edge	ขอบถึงขอบ
 centre to centre	เส้นกึ่งกลางถึงเส้นกึ่งกลาง
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	ขนาดของ PNG: 1× เท่ากับหน้าที่เห็นบนจอ, 2× คมชัดบนจอใหญ่หรือจอความละเอียดสูง, 3× ขึ้นไปสำหรับพิมพ์ ขนาดเป็นพิกเซลเขียนอยู่ด้านล่าง
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	การจัดแนวอัตโนมัติยังดึงวัตถุเข้าหาถนนได้จากระยะเท่าใด (เกินความลึกของวัตถุเอง; ป้ายรถ ที่จอดรถ และชิ้นทางแยกภายในครึ่งหนึ่งของระยะนี้)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	ดูหน้าใกล้ขึ้น (หรือ Ctrl + ล้อเมาส์บนหน้า; เลื่อนเพื่อเคลื่อนที่)
+Own:	กำหนดเอง:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	ระยะมุม: ทิศทางจะยึดกับค่าใด และ R หมุนไปเท่าใด (เลือกหนึ่งค่า หรือพิมพ์ค่าของคุณใต้รายการ)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	ระยะกริด: ตำแหน่งที่วัตถุและจุดยึดห่างกันเท่าใด (เลือกหนึ่งค่า หรือพิมพ์ค่าของคุณใต้รายการ)
+Type any value (or drag)	พิมพ์ค่าใดก็ได้ (หรือลาก)

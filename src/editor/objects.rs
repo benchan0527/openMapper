@@ -25,8 +25,9 @@ impl Editor {
         if self.align_to_road && !self.shift_held && (entry || park || stop) {
             if let Some(doc) = self.doc.as_ref() {
                 let lht = doc.global.left_hand_traffic;
-                let (lanes, _) = crate::lanes::near(doc, assets, c.truncate(), 25.0);
-                let best = lanes.iter().filter(|l| l.kind == 0).filter_map(|l| l.nearest(c.truncate()).map(|n| (n, l.direction))).filter(|(n, _)| n.2 < 12.0).min_by(|a, b| a.0 .2.total_cmp(&b.0 .2));
+                // (the lane within half the reach: 12 m of the 25 set first)
+                let (lanes, _) = crate::lanes::near(doc, assets, c.truncate(), self.align_reach.max(25.0));
+                let best = lanes.iter().filter(|l| l.kind == 0).filter_map(|l| l.nearest(c.truncate()).map(|n| (n, l.direction))).filter(|(n, _)| n.2 < self.align_reach * 0.48).min_by(|a, b| a.0 .2.total_cmp(&b.0 .2));
                 if let Some(((q, h, _, _), dir)) = best {
                     let flow = if dir == 1 { roads::norm_deg(h + 180.0) } else { h };
                     // (the kerb: right of the traffic where it keeps right)
@@ -64,7 +65,7 @@ impl Editor {
         // a junction or crossing piece (spline helpers) clicks onto the road ends near it:
         // turned and moved so one of its helpers meets an end, facing along it
         if let (true, false, Some(m)) = (self.align_to_road, free, model.as_ref().filter(|m| !m.helpers.is_empty())) {
-            let reach = m.radius() as f64 + 12.0;
+            let reach = m.radius() as f64 + self.align_reach * 0.48;
             let mut best: Option<(f64, DVec3, f64, DVec3)> = None;
             for e in self.free_road_ends(assets, c.truncate(), reach) {
                 for (h, _) in &m.helpers {
@@ -94,7 +95,7 @@ impl Editor {
         if self.align_to_road && !free && on_road.is_none() {
             // its depth decides how far from a road it still belongs to it
             let depth = model.as_ref().map(|m| (m.hi.y - m.lo.y) as f64).unwrap_or(10.0);
-            if let Some((q, h, n, hw, _)) = self.nearest_road(assets, c.truncate(), depth + 25.0) {
+            if let Some((q, h, n, hw, _)) = self.nearest_road(assets, c.truncate(), depth + self.align_reach) {
                 // stand facing the road; the user's turns are added
                 heading = roads::norm_deg(h + self.place_heading);
                 if self.align_front && self.place_heading.rem_euclid(360.0) < 1e-6 {

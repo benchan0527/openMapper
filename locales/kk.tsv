@@ -5220,3 +5220,10 @@ Made parallel:	Параллель етілді:
 Gaps measured	Аралық өлшемі
 edge to edge	шетінен шетіне дейін
 centre to centre	орталық сызықтан орталық сызыққа дейін
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG қаншалықты үлкен: 1× - бет экранда көрінгендей, 2× - үлкен немесе жоғары ажыратымдылықты экранда анық, 3× және одан көп - басып шығару үшін. Пиксельдегі өлшемі төменде жазылған
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	Авто-туралау нысанды жолдан қандай қашықтықта әлі де жолға тартады (өз тереңдігінен тыс; аялдамалар, тұрақтар және қиылыс бөліктері - оның жартысы шегінде)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	Бетті жақынырақ қарау (сондай-ақ оның үстінде Ctrl + дөңгелек; жылжу үшін айналдыру)
+Own:	Өзіңіздікі:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	Бұрыш қадамы: бағыт неге байланады және R қаншаға бұрады (біреуін таңдаңыз немесе тізім астына өзіңіздікін жазыңыз)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	Тор қадамы: нысандар мен нүктелер байланатын орындардың бір-бірінен қашықтығы (біреуін таңдаңыз немесе тізім астына өзіңіздікін жазыңыз)
+Type any value (or drag)	Кез келген мәнді жазыңыз (немесе сүйреңіз)
