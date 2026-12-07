@@ -78,6 +78,7 @@ pub fn editor(root: &mut egui::Ui, st: &mut UiState, u: EditorUi, actions: &mut 
     crate::ui_palette::window(&ctx, st, ed, actions);
     super::quick_dialog::window(&ctx, st, ed);
     st.vcs.window(&ctx, ed, actions);
+    st.lidar.windows(&ctx, ed, lib, status.cam.map(|c| c.eye));
     if let Some(doc) = &ed.doc {
         crate::doc::safe::versions_window(&ctx, &mut st.versions_open, &doc.dir, actions);
     }
@@ -455,6 +456,12 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 }
                 if menu_item(ui, Icon::Public, tr("From OpenStreetMap…", "Из OpenStreetMap…"), "", true) {
                     actions.push(Action::Osm);
+                }
+                if menu_item(ui, Icon::Terrain, tr("Import LiDAR…", "Импорт LiDAR…"), "", true) {
+                    st.lidar.open = true;
+                }
+                if menu_item(ui, Icon::Road, tr("Road types from LiDAR…", "Типы дорог по LiDAR…"), "", true) {
+                    st.lidar.suggest_open = true;
                 }
                 if menu_item(ui, Icon::Gps, tr("GPS tracks to trace…", "GPS-треки для обводки…"), "", true) {
                     actions.push(Action::Trace);

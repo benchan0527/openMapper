@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## Unreleased
+
+### Added
+- **LiDAR import** (Terrain panel, Map menu, command search): LAS, LAZ, XYZ / TXT / CSV and GeoTIFF elevation rasters laid on the map as its ground, as Train Sim World's editor does. The ground points (class 2, or the lowest point of each cell) are placed by the cloud's coordinates (UTM zones in WGS84, ETRS89 and NAD83, read from the GeoTIFF keys, the well-known text or a `.prj`) on the map's place on the Earth, or put on the view's middle; the ground is replaced or blended in at the edges, holes under buildings filled, in one undo step.
+- **Road types from LiDAR**: the fine surface the import keeps with the map (`openMapper/lidar_surface.bin`) is read across a road every 3 m: kerbs, the asphalt's width, footways. A road's properties show what was measured and the catalogue's road type that fits best, applied with a click; "Road types from LiDAR" lists every road whose type does not fit, with Apply per road or Apply all.
+
 ## 0.3.7 - 2026-12-06
 
 ### Changed

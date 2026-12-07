@@ -400,6 +400,8 @@ fn menus() -> Vec<Command> {
             ed.set_tool(Tool::Terrain);
             ed.terrain_mode = crate::editor::TerrainMode::Ramp;
         }),
+        cmd!(Icon::Terrain, "Import LiDAR…", "Импорт LiDAR…", "lidar point cloud las laz xyz geotiff dem dtm elevation scan облако точек рельеф", "", |st, _, _| st.lidar.open = true),
+        cmd!(Icon::Road, "Suggest types for all roads from LiDAR", "Подобрать типы всех дорог по LiDAR", "lidar road type width kerb footway fit тип дороги ширина бордюр тротуар", "", |st, _, _| st.lidar.suggest_open = true),
         cmd!(Icon::Terrain, "Height map import or export", "Импорт или экспорт карты высот", "heightmap png world machine gaea", "", |_, ed, _| {
             ed.set_tool(Tool::Terrain);
             ed.toast(tr("Height map: at the end of the Terrain panel", "Карта высот: в конце панели «Рельеф»"));

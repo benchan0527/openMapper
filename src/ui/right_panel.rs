@@ -820,6 +820,7 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                 return;
             }
             crate::ui_edit::apply_ends(ed, ui.ctx(), k, id, ends);
+            st.lidar.spline_row(ui, ed, lib, k, id);
             crate::ui_edit::parallel_section(ui, ed, lib);
             crate::ui_edit::end_junction_section(ui, ed, lib, actions);
             if let Some((a, b, mode)) = spline_extra {
