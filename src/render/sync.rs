@@ -456,7 +456,7 @@ impl Renderer {
                     let mut bbox = Aabb::EMPTY;
                     m.positions.iter().for_each(|p| bbox.add_sphere(*p + corner, 0.0));
                     let material = Material { texture: water_tex.clone(), color: [0.22, 0.38, 0.45, 0.72], alpha: Alpha::Blend, glow: None };
-                    let mesh = Some(upload_mesh(device, &m));
+                    let mesh = Some(upload_mesh(device, &self.queue, &m));
                     self.splines.insert(key, SplineEntry { hash: h, mesh, cpu: None, bounds: [0.0, 0.0, t, t], bbox, cuts: false, drivable: false, technical: true, hidden: false, outlines: Vec::new(), rims: Vec::new(), trough: None, materials: vec![material], instance: 0, in_chunk: false });
                     self.warm_pending = true;
                 }
@@ -539,7 +539,7 @@ impl Renderer {
             s.pos[1] -= anchor.y;
             let mesh = build_spline(&model, &s, DVec2::ZERO);
             ghost_spline_instances.push(Instance::new(Mat4::IDENTITY, *tint).surface(SURF_SPLINE));
-            self.ghost_spline_meshes.push((0, mesh.map(|m| upload_mesh(device, &m)), model.materials.clone(), 0));
+            self.ghost_spline_meshes.push((0, mesh.map(|m| upload_mesh(device, &self.queue, &m)), model.materials.clone(), 0));
         }
 
         // what changes from frame to frame (splines, ghosts) in a buffer of its own: the
@@ -631,7 +631,7 @@ impl Renderer {
                 list
             };
             let verts: Vec<OverlayVertex> = list.iter().map(|p| OverlayVertex { pos: (p.pos - anchor).as_vec3().to_array(), color: p.color }).collect();
-            let b = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some(label), contents: bytemuck::cast_slice(&verts), usage: wgpu::BufferUsages::VERTEX });
+            let b = crate::gpu::buffer_with(device, queue, label, bytemuck::cast_slice(&verts), wgpu::BufferUsages::VERTEX);
             Some((b, list.len() as u32))
         };
         self.overlay_buf = upload(&extras.overlay, "overlay");
@@ -688,7 +688,7 @@ impl Renderer {
                 if e.in_chunk {
                     e.mesh = None;
                 } else if e.mesh.is_none() {
-                    e.mesh = e.cpu.as_deref().map(|m| upload_mesh(device, m));
+                    e.mesh = e.cpu.as_deref().map(|m| upload_mesh(device, &self.queue, m));
                 }
             }
             let at = Instance::new(Mat4::from_translation(Vec3::new((org.x - anchor.x) as f32, (org.y - anchor.y) as f32, 0.0)), [0.0; 4]).surface(SURF_SPLINE);
@@ -724,7 +724,7 @@ impl Renderer {
             let parts: Vec<(&MeshData, &[Material], Aabb)> = ids.iter().filter_map(|id| self.splines.get(&(key, *id))).filter_map(|e| e.cpu.as_deref().map(|m| (m, e.materials.as_slice(), e.bbox))).collect();
             merge_meshes(&parts, &self.picture_alpha)
         };
-        let mesh = (!mesh.indices.is_empty()).then(|| upload_mesh(device, &mesh));
+        let mesh = (!mesh.indices.is_empty()).then(|| upload_mesh(device, &self.queue, &mesh));
         let chunks = if editor { &mut self.editor_chunks } else { &mut self.chunks };
         chunks.insert(key, Chunk { members, mesh, materials, bbox, instance: 0 });
     }

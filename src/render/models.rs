@@ -71,7 +71,7 @@ impl Renderer {
                 None => 0.0,
             };
             let u = MatUniform { color, mode: [key.alpha as f32, has_tex, 1.0, glow_mode], pbr: flags };
-            let buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("material"), contents: bytemuck::bytes_of(&u), usage: wgpu::BufferUsages::UNIFORM });
+            let buf = crate::gpu::buffer_with(device, queue, "material", bytemuck::bytes_of(&u), wgpu::BufferUsages::UNIFORM);
             let albedo = t.map(|t| &t.albedo).unwrap_or(&self.white);
             let normal = t.and_then(|t| t.normal.as_ref()).unwrap_or(&self.flat_normal);
             let orm = t.and_then(|t| t.orm.as_ref()).unwrap_or(&self.default_orm);
@@ -163,7 +163,7 @@ impl Renderer {
             return;
         }
         // (a signal head's lenses wait for the crossing's program: dark until then)
-        let parts = m.parts.iter().filter(|p| p.lamp().is_none()).map(|p| (upload_mesh(device, &p.mesh), p.materials.clone())).collect::<Vec<_>>();
+        let parts = m.parts.iter().filter(|p| p.lamp().is_none()).map(|p| (upload_mesh(device, &self.queue, &p.mesh), p.materials.clone())).collect::<Vec<_>>();
         // (in place of one made of an older read: the materials may be new)
         if self.models.insert(key.to_string(), Some(GpuModel { parts, src: Arc::downgrade(m), technical: m.technical || m.editor_parts })).is_some() {
             self.warm_pending = true;
@@ -231,7 +231,7 @@ impl Renderer {
             if !self.swap_ready(&key, parts.iter().flat_map(|(_, mats)| mats.iter())) {
                 return key;
             }
-            let parts = parts.into_iter().map(|(mesh, mats)| (upload_mesh(device, mesh), mats)).collect();
+            let parts = parts.into_iter().map(|(mesh, mats)| (upload_mesh(device, &self.queue, mesh), mats)).collect();
             if self.models.insert(key.clone(), Some(GpuModel { parts, src: Arc::downgrade(m), technical: m.technical || m.editor_parts })).is_some() {
                 self.warm_pending = true;
             }
@@ -271,7 +271,7 @@ impl Renderer {
     pub(super) fn lens_model(&mut self, device: &wgpu::Device, key: &str, m: &Arc<ObjectModel>, part: usize) -> String {
         let key = format!("{key}\u{3}{part}");
         if !self.has_model(&key, m) && self.swap_ready(&key, m.parts.get(part).into_iter().flat_map(|p| p.materials.iter())) {
-            let parts = m.parts.get(part).map(|p| vec![(upload_mesh(device, &p.mesh), p.materials.clone())]).unwrap_or_default();
+            let parts = m.parts.get(part).map(|p| vec![(upload_mesh(device, &self.queue, &p.mesh), p.materials.clone())]).unwrap_or_default();
             self.models.insert(key.clone(), Some(GpuModel { parts, src: Arc::downgrade(m), technical: m.technical || m.editor_parts }));
             // (a lamp's own picture and glow are warmed before it is drawn)
             self.warm_pending = true;

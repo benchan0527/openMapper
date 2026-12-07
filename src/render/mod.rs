@@ -403,6 +403,8 @@ pub struct Thumb {
 pub const THUMB: u32 = 112;
 
 pub struct Renderer {
+    /// The GPU's queue, for what is uploaded where only the device is passed (gpu::buffer_with).
+    queue: wgpu::Queue,
     /// The hour the view is lit at (View menu; None: openOMSI's plain day).
     pub daytime: Option<daylight::Daytime>,
     /// The splines are left out of the view (FrameExtras::hide).
@@ -664,7 +666,7 @@ fn tile_bind(device: &wgpu::Device, layout: &wgpu::BindGroupLayout, uniform: &wg
     })
 }
 
-fn upload_mesh(device: &wgpu::Device, m: &MeshData) -> GpuMesh {
+fn upload_mesh(device: &wgpu::Device, queue: &wgpu::Queue, m: &MeshData) -> GpuMesh {
     let verts: Vec<MeshVertex> = (0..m.positions.len())
         .map(|i| MeshVertex {
             pos: m.positions[i].to_array(),
@@ -672,8 +674,8 @@ fn upload_mesh(device: &wgpu::Device, m: &MeshData) -> GpuMesh {
             uv: m.uvs.get(i).map(|u| u.to_array()).unwrap_or([0.0, 0.0]),
         })
         .collect();
-    let vb = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("mesh vb"), contents: bytemuck::cast_slice(&verts), usage: wgpu::BufferUsages::VERTEX });
-    let ib = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("mesh ib"), contents: bytemuck::cast_slice(&m.indices), usage: wgpu::BufferUsages::INDEX });
+    let vb = crate::gpu::buffer_with(device, queue, "mesh vb", bytemuck::cast_slice(&verts), wgpu::BufferUsages::VERTEX);
+    let ib = crate::gpu::buffer_with(device, queue, "mesh ib", bytemuck::cast_slice(&m.indices), wgpu::BufferUsages::INDEX);
     GpuMesh { vb, ib, ranges: m.ranges.clone(), one_sided: m.one_sided }
 }
 
