@@ -31,14 +31,17 @@ pub enum Axis {
     North,
 }
 
+/// The most things shown again that are also selected (more: the selection stays).
+pub const SHOWN_SELECTED: usize = 500;
+
 /// How far round the levelled circle the ground blends back into what it was (m).
 pub const LEVEL_BLEND: f64 = 6.0;
 
 impl Editor {
-    /// The selected objects drawn no more and passed by by clicks, until shown again or the
-    /// map is closed. Roads stay (only objects can be left out of the view). How many.
+    /// The selection (objects and roads) drawn no more and passed by by clicks, until shown
+    /// again or the map is closed (Hammer's H). How many.
     pub fn hide_selected(&mut self) -> usize {
-        let v: Vec<Sel> = self.selection().into_iter().filter(|s| !matches!(s, Sel::Spline(..))).collect();
+        let v: Vec<Sel> = self.selection();
         let n = v.len();
         self.view_marks.hidden.extend(v);
         if n > 0 {
@@ -59,11 +62,15 @@ impl Editor {
         n
     }
 
-    /// Everything hidden shown again (and selected, to be seen). How many.
+    /// Everything hidden shown again (and selected, to be seen, when it is a handful: after
+    /// "Hide everything else" it is most of the map, and the selection is left as it was).
+    /// How many.
     pub fn show_hidden(&mut self) -> usize {
         let v: Vec<Sel> = std::mem::take(&mut self.view_marks.hidden).into_iter().filter(|s| self.thing_exists(*s)).collect();
         let n = v.len();
-        self.set_selection(v);
+        if n <= SHOWN_SELECTED {
+            self.set_selection(v);
+        }
         n
     }
 

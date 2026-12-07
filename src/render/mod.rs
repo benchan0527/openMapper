@@ -205,6 +205,9 @@ pub struct FrameExtras {
     /// Objects drawn at another size along their own axes (a scale being dragged); zero
     /// hides one (an object whose mesh is being edited is drawn by the edit view).
     pub resized: Vec<(Sel, DVec3)>,
+    /// Splines left out of the view: hidden (H, Shift+H) or outside the cordon. They are kept
+    /// out of their tile's merged mesh and not drawn.
+    pub hidden_splines: std::collections::HashSet<Sel>,
     /// Triangles drawn solid among the map (hidden by what is in front, hiding what is
     /// behind): a mesh being edited.
     pub solid: Vec<OverlayPoint>,

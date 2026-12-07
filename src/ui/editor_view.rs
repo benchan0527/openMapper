@@ -75,6 +75,7 @@ pub fn editor(root: &mut egui::Ui, st: &mut UiState, u: EditorUi, actions: &mut 
     history_window(&ctx, st, ed, actions);
     st.merge.window(&ctx, ed, lib);
     st.plan.window(&ctx, ed);
+    st.hammer.windows(&ctx, ed, lib, actions);
     crate::ui_palette::window(&ctx, st, ed, actions);
     super::quick_dialog::window(&ctx, st, ed);
     st.vcs.window(&ctx, ed, actions);
@@ -190,6 +191,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Duplicate, tr("Duplicate", "Дублировать"), &key(Cmd::Duplicate), any) {
                     actions.push(Action::Duplicate);
                 }
+                crate::ui_hammer::edit_menu(ui, &mut st.hammer, ed);
                 if menu_item(ui, Icon::History, tr("Edit history…", "История правок…"), "", true) {
                     st.history_open = true;
                 }
@@ -223,6 +225,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 check(ui, &mut ed.show_lanes, icons::labelled(Icon::Route, tr("AI lanes", "Полосы ИИ")));
                 check(ui, &mut ed.show_names, icons::labelled(Icon::Label, tr("Names of stops and start points", "Названия остановок и точек старта")));
                 crate::ui_contours::view_menu(ui, &mut ed.contours);
+                crate::ui_hammer::view_menu(ui, ed);
                 ui.menu_button(icons::labelled(Icon::Layers, tr("Show", "Показывать")), |ui| {
                     // (what is hidden cannot be clicked either: handy in a dense town)
                     for (i, name, icon) in [(0, tr("Trees", "Деревья"), Icon::Tree), (1, tr("Objects", "Объекты"), Icon::Building), (2, tr("Roads and splines", "Дороги и сплайны"), Icon::Road)] {
@@ -644,6 +647,7 @@ pub(super) fn status_bar(root: &mut egui::Ui, help_line: Option<String>, st: &mu
                 }
                 ui.separator();
                 crate::ui_contours::status(ui, ed, status.cursor);
+                crate::ui_hammer::status(ui, ed);
                 if show_gpu {
                     ui.label(RichText::new(&status.gpu).small().color(pal().text_dim));
                     ui.separator();

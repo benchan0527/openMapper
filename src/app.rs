@@ -741,11 +741,11 @@ impl ApplicationHandler for App {
                                 if let Some(assets) = self.assets.as_mut() {
                                     self.ed.left_press(assets, &self.lib, self.keys.shift);
                                 }
-                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() && (self.keys.shift || self.keys.ctrl || self.fly_style()) {
+                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() && !self.ed.cordon_drawing() && (self.keys.shift || self.keys.ctrl || self.fly_style()) {
                                 // (Unity: a drag on nothing draws a selection box)
                                 // Shift / Ctrl + drag on empty ground: a selection box
                                 self.ed.select_box = Some([self.mouse.pos, self.mouse.pos]);
-                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() {
+                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() && !self.ed.cordon_drawing() {
                                 // drag the map by its empty ground
                                 self.mouse.grab = true;
                                 self.mouse.grab_anchor = self.grab_point();

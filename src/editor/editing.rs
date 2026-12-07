@@ -1096,7 +1096,7 @@ impl Editor {
         let extras = FrameExtras { show_technical: self.show_technical || self.tool == Tool::Logic, hide: self.hide, ..Default::default() };
         let found = selection::in_box(doc, cam, (a.0 - vx, a.1 - vy), (b.0 - vx, b.1 - vy), w, h, |f| assets.object(f).map(|m| m.technical && !extras.show_technical || crate::render::hidden_layer(&m, &extras)).unwrap_or(false), !self.hide[2]);
         let mut v = if add { self.selection() } else { Vec::new() };
-        for s in found.into_iter().filter(|s| !self.view_marks.skips(*s)) {
+        for s in found.into_iter().filter(|s| !self.passes_by(*s)) {
             if !v.contains(&s) {
                 v.push(s);
             }
@@ -1124,6 +1124,8 @@ impl Editor {
                     .chain(t.tile.splines.iter().filter(|s| !s.deleted).map(move |s| Sel::Spline(*k, s.id)))
             })
             .collect();
+        // (what is hidden or outside the cordon is not taken, as in Hammer)
+        let v: Vec<Sel> = v.into_iter().filter(|s| !self.passes_by(*s)).collect();
         self.set_selection(v);
     }
 

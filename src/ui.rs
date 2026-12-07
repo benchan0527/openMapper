@@ -70,6 +70,8 @@ pub enum Action {
     DriveStart(crate::drive::Request),
     /// A keyboard command, chosen in the command search instead of pressed.
     RunCmd(crate::controls::Cmd),
+    /// A window of the Hammer tools opened (the view's right-click menu).
+    Hammer(crate::ui_hammer::Window),
     /// Paste at this ground point (the view's menu).
     PasteAt(Option<glam::DVec3>),
     /// The toolbox opens; with something selected, "Save as preset…" for it too.
@@ -338,6 +340,8 @@ pub struct UiState {
     pub geo: crate::ui_geo::Bridge,
     /// The Objects tab of the Select panel: everything on the map by folder.
     pub outliner: crate::ui_outliner::Outliner,
+    /// Hammer's tools: the Paste special and Randomize windows.
+    pub hammer: crate::ui_hammer::HammerUi,
     /// The view's right-click menu, while it is open.
     pub view_menu: Option<crate::ui_menu::ViewMenu>,
     /// The Terrain tool's height map export and import.
@@ -411,6 +415,7 @@ impl Default for UiState {
             map_picture_looked: None,
             geo: Default::default(),
             outliner: Default::default(),
+            hammer: Default::default(),
             view_menu: None,
             heightmap: Default::default(),
             lidar: Default::default(),

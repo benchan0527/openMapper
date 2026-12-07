@@ -211,6 +211,33 @@ The complete list. A short overview is in the [README](../README.md).
   `Ctrl+Shift+1…9` keeps the view there.
 * **Layers** (View > Show): trees, other objects, roads and splines each hidden or shown;
   what is hidden is not picked or box-selected either, handy in a dense town.
+* **Hiding as in Hammer**: `H` hides the selection (objects and roads alike), `Shift+H` hides
+  everything else, `Ctrl+H` (`Cmd+Shift+H` on a Mac, where `Cmd+H` hides the program) shows it
+  all again; also in Edit > Visibility, View > Hidden things, the right-click menu's
+  Visibility, and the status bar's eye with the count (a click shows all). What is hidden is
+  not drawn, picked, box-selected or taken by `Ctrl+A`; nothing is written into the map.
+* **Visgroups in the Objects list** (Select tool > Objects): an eye on every folder, every kind
+  and every single thing hides or shows it (dimmed while hidden; half hidden: the eye hides all
+  of it), "All / Objects / Splines" beside the search, and how many are hidden with Show all.
+* **Selection sets** (Objects list > Selection sets): "Save the selection as a set" keeps it
+  under a name until the map is closed; a click selects it again, `Shift`+click adds it. Unlike
+  a group, its things are still picked one by one.
+* **Paste special** (`Ctrl+Shift+V`, Edit menu, right-click > Paste special…, command search):
+  N copies of the selection, each an offset (east, north, up) on from the one before, turned
+  a step more round its middle and grown a step (scaled copies of the type, as the scale
+  handles make them), or along the selected road (else the nearest) every so many metres,
+  turning as the road turns. Green ghosts show where they go while the window is open; one
+  undo step.
+* **Randomize** (Edit menu, right-click > Align > Randomize…): each selected object turned,
+  tilted, moved and grown by its own random amount within the ranges given; one undo step, and
+  pressing again gives another throw.
+* **Replace with the chosen asset** (Edit menu, command search; right-click > Replace with for a
+  search): the selected objects become the object chosen in the catalogue, where they stand,
+  turned and lifted as they were; a scaled copy keeps its size.
+* **Cordon** (View > Cordon, right-click > Visibility > Cordon to the selection, the status bar):
+  a box on the map, drawn with two clicks or a drag or put round the selection, outside which
+  tiles, objects and roads are not drawn or picked. Only the view: the map is saved whole. The
+  status bar's "cordon" switches it off and on.
 * **Copies in a row** (an object's or a selection's properties): a fence, a row of houses, an
   avenue: N copies a step apart, each turned a few degrees more if wanted, and in several
   rows for a grid (an orchard, a car park), in one undo step.
@@ -549,4 +576,29 @@ them.
   `Q / E` move the camera here as they do in every other set (the camera is first, as it is
   everywhere in openMapper), so Blender's scale is on `Shift+S` and its select all is left to
   the menu; the mouse stays openMapper's own. Every key is changeable in Help > Controls.
+
+## Hammer users
+
+Coming from Hammer (Source 2's level editor)? Its tools and where they are here:
+
+| Hammer | openMapper |
+| --- | --- |
+| `H` hide selected | `H` (Edit > Visibility > Hide the selection) |
+| `Shift+H` hide unselected | `Shift+H` (Hide everything else) |
+| `U` / `Ctrl+H` unhide all | `Ctrl+H`, `Cmd+Shift+H` on a Mac (`U` is the ruler here) |
+| Visgroups / layers | the eyes in Select > Objects; View > Show for whole layers (trees, objects, roads) |
+| Selection sets | Select > Objects > Selection sets |
+| Cordon | View > Cordon (draw a box, or round the selection) |
+| Paste Special (`Ctrl+Shift+V`) | `Ctrl+Shift+V` (Paste special: copies, offset, turn, size step, along a road) |
+| Duplicate (`Ctrl+D` / `Shift`+drag) | `Ctrl+D` |
+| Randomize transform | Edit > Randomize… |
+| Replace entity / model | Edit > Replace with the chosen asset; right-click > Replace with |
+| Select all of this model | right-click > Select > on the map |
+| Groups (`Ctrl+G`) | `Ctrl+G` / `Ctrl+Shift+G` |
+| Command palette | `Ctrl+K` |
+| Mesh vertex / edge / face modes | `Tab` on an object (openMapper's own mesh editor) |
+| Grid snap, `[` `]` | status bar Grid; `[` `]` are the brush size here |
+| Hide / lock | right-click > Visibility > Lock |
+
+Every key is changeable in Help > Controls.
 

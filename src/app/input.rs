@@ -162,6 +162,8 @@ impl App {
                 self.ed.cancel_edge_snap();
             } else if std::mem::take(&mut self.ed.cutting) {
                 // (only the knife goes, the selection stays)
+            } else if self.ed.hammer.cordon.drawing.take().is_some() {
+                // (only the cordon being drawn is called off)
             } else if self.ed.link_pick.take().is_some() | self.ed.link_pick_many.take().is_some() {
                 // (only the linking is called off, the object stays selected)
             } else if self.ed.take_path_connect() {
@@ -363,6 +365,10 @@ impl App {
             Cmd::Focus => actions.push(Action::FocusSelection),
             Cmd::TestDrive => actions.push(if shift { Action::PlayHere(false) } else { Action::Play }),
             Cmd::Picture => actions.push(Action::ViewPicture),
+            Cmd::HideSelected => crate::ui_hammer::hide_selected(&mut self.ed),
+            Cmd::HideUnselected => crate::ui_hammer::isolate(&mut self.ed),
+            Cmd::UnhideAll => crate::ui_hammer::unhide_all(&mut self.ed),
+            Cmd::PasteSpecial => self.ui.hammer.open(crate::ui_hammer::Window::Array),
             // (the crossing editor has its own use for the keys)
             Cmd::SnapVertex | Cmd::SnapEdge => {}
         }
