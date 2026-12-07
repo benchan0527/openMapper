@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.3.6 - 2026-12-06
+
+### Fixed
+- **The catalogue emptied itself and the editor ran at a frame a second** (#168): any file that changed in the installation's Sceneryobjects, Splines or Texture folders (a texture, a `.cfg`) began a new reading of every object and spline. The catalogue was emptied first, so only a few folders showed for many minutes on a big installation, and a reading still under way went on beside the new one, slowing the whole editor. Now only the objects and splines that changed are read again; a full reading keeps the catalogue as it was until it is done, and stops the one before it.
+- **"Buffer with 'material' label is invalid" (or 'overlay')**: when the graphics card ran out of memory, openMapper closed with this error in place of going on without the part it could not make. It now goes on, as it does for textures.
+
 ## 0.3.5 - 2026-12-06
 
 openMapper 0.3.5 is about traffic: a tool for the rules of the road, junctions that tell the AI
