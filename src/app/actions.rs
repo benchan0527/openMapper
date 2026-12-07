@@ -1849,6 +1849,7 @@ impl App {
             Action::Traffic => self.traffic.open = !self.traffic.open,
             Action::Geo => self.geo.open = !self.geo.open,
             Action::Osm => self.osm.open = !self.osm.open,
+            Action::MapGen => self.mapgen.open = !self.mapgen.open,
             Action::Gtfs => self.gtfs.open = !self.gtfs.open,
             Action::Trace => self.trace.open = !self.trace.open,
             Action::GameCheck => self.game_check(),

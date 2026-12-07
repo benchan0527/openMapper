@@ -92,13 +92,20 @@ fn a_slip_road_is_not_squared_to_the_road_it_joins() {
 }
 
 #[test]
-fn a_divided_street_with_a_side_road_on_one_side_only_is_two_one_way_roads() {
+fn a_divided_street_with_a_side_road_on_one_side_only_is_still_one_divided_street() {
+    // (two carriageways 15 m apart, a side road joining the eastbound one only: a four-lane
+    // road with a right turn in and out, not two roads)
     let mut ways = merge_ways();
     ways[3] = way(4, &[("highway", "residential")], &[(200.0, -60.0), (200.0, 0.0)], &[6, 2]);
     let net = network(&ways);
-    let n = net.nodes.iter().position(|p| (*p - DVec2::new(200.0, 0.0)).length() < 0.1).unwrap();
-    assert_eq!(net.degree(n), 3);
     assert!(net.merges.is_empty());
+    let div: Vec<&Street> = net.streets.iter().filter(|s| s.median > 0.0).collect();
+    assert_eq!(div.len(), 2, "{:?}", net.streets.iter().map(|s| (s.median, s.oneway, s.ends)).collect::<Vec<_>>());
+    assert!(div.iter().all(|s| !s.oneway && (s.median - 15.0).abs() < 1.0));
+    // (the side road meets it at its middle line, where the two pieces join)
+    let mid = net.nodes.iter().position(|p| (*p - DVec2::new(200.0, 7.5)).length() < 1.0).expect("a node on the middle line");
+    assert_eq!(net.degree(mid), 3);
+    assert!(net.streets.iter().filter(|s| s.median == 0.0).all(|s| s.class == 1), "only the side road is left undivided");
     // but one meeting both carriageways at their ends is one divided street
     let ways = vec![
         way(1, &[("highway", "primary"), ("oneway", "yes")], &[(0.0, 0.0), (200.0, 0.0)], &[1, 2]),
@@ -237,4 +244,30 @@ fn settled_paths_bend_through_two_way_nodes_and_stop_at_the_corridor() {
     // fitted, it runs smoothly through the corner
     let segs = fit_g1(pts, 3);
     assert!(max_break(&segs) < 0.02 && max_gap(&segs) < 0.01, "{segs:?}");
+}
+
+#[test]
+fn a_motorway_drawn_as_two_carriageways_is_one_road() {
+    // (motorways are one-way without a tag; side streets need not line up)
+    let ways = vec![
+        way(1, &[("highway", "motorway")], &[(0.0, 0.0), (500.0, 0.0)], &[1, 2]),
+        way(2, &[("highway", "motorway")], &[(500.0, 30.0), (0.0, 30.0)], &[3, 4]),
+    ];
+    let net = network(&ways);
+    assert_eq!(net.streets.len(), 1, "{:?}", net.streets.iter().map(|s| (s.median, s.oneway)).collect::<Vec<_>>());
+    assert!(net.streets[0].median > 25.0);
+}
+
+#[test]
+fn a_one_way_pair_with_cross_streets_on_each_side_at_other_places_pairs_piece_by_piece() {
+    let ways = vec![
+        way(1, &[("highway", "primary"), ("oneway", "yes")], &[(0.0, 0.0), (150.0, 0.0), (400.0, 0.0)], &[1, 2, 3]),
+        way(2, &[("highway", "primary"), ("oneway", "yes")], &[(400.0, 14.0), (250.0, 14.0), (0.0, 14.0)], &[4, 5, 6]),
+        way(3, &[("highway", "residential")], &[(150.0, -80.0), (150.0, 0.0)], &[7, 2]),
+        way(4, &[("highway", "residential")], &[(250.0, 14.0), (250.0, 90.0)], &[5, 8]),
+    ];
+    let net = network(&ways);
+    let div = net.streets.iter().filter(|s| s.median > 0.0).count();
+    let one_way = net.streets.iter().filter(|s| s.oneway).count();
+    assert_eq!((div, one_way), (3, 0), "{:?}", net.streets.iter().map(|s| (s.class, s.median, s.oneway, s.ends)).collect::<Vec<_>>());
 }

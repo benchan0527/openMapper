@@ -457,7 +457,10 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Satellite, tr("Satellite and terrain…", "Спутник и рельеф…"), &key(Cmd::Imagery), true) {
                     actions.push(Action::Geo);
                 }
-                if menu_item(ui, Icon::Public, tr("From OpenStreetMap…", "Из OpenStreetMap…"), "", true) {
+                if menu_item(ui, Icon::Public, tr("Map generator (OSM + LiDAR)…", "Генератор карты (OSM + LiDAR)…"), "", true) {
+                    actions.push(Action::MapGen);
+                }
+                if menu_item(ui, Icon::Public, tr("From OpenStreetMap, by hand…", "Из OpenStreetMap, вручную…"), "", true) {
                     actions.push(Action::Osm);
                 }
                 if menu_item(ui, Icon::Bus, tr("Import GTFS…", "Импорт GTFS…"), "", true) {

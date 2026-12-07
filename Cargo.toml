@@ -66,6 +66,8 @@ ufbx = "0.11"
 # .svg drawings made into meshes: parsed without fonts or text (usvg), paths filled and
 # stroked into triangles (lyon)
 usvg = { version = "0.50", default-features = false }
+# OpenStreetMap .osm files read by the map generator (src/mapgen/osm.rs): the XML reader usvg already brings
+roxmltree = "0.21"
 lyon_tessellation = "1"
 # a glTF's pictures given inline (data: URIs)
 data-url = "0.3"

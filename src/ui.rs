@@ -224,6 +224,8 @@ pub enum Action {
     Geo,
     /// Open or close Roads from OpenStreetMap.
     Osm,
+    /// The map generator (OSM, LiDAR).
+    MapGen,
     /// The Import GTFS window.
     Gtfs,
     /// View > Season: the textures of a season (`None`: summer's).

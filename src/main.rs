@@ -111,6 +111,8 @@ mod signal_plan;
 mod sli;
 mod stops;
 mod street_model;
+#[allow(dead_code)]
+mod mapgen;
 mod road_ends;
 mod street_check;
 mod ed_author;
@@ -173,6 +175,7 @@ mod ui_minimap;
 mod ui_merge;
 mod ui_plan;
 mod ui_osm;
+mod ui_mapgen;
 mod ui_gtfs;
 mod ui_outliner;
 mod ui_path_rules;

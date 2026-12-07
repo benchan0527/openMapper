@@ -71,7 +71,13 @@ pub fn role(w: &RawWay) -> Option<Role> {
 }
 
 pub fn is_oneway(w: &RawWay) -> bool {
-    matches!(w.tag("oneway"), "yes" | "1" | "true") || w.tag("junction") == "roundabout"
+    // (a motorway is one-way in OSM unless tagged otherwise; `oneway=-1` ways are turned to
+    // run the way they are driven before they come here, see `mapgen::roads`)
+    match w.tag("oneway") {
+        "yes" | "1" | "true" | "-1" => true,
+        "no" | "false" | "0" => false,
+        _ => w.tag("junction") == "roundabout" || w.tag("highway") == "motorway" || w.tag("highway") == "motorway_link",
+    }
 }
 
 /// Default carriageway width (m) of a class when nothing better is known.
@@ -969,6 +975,92 @@ pub fn network(ways: &[RawWay]) -> Network {
             edges[si].nodes = [far, m];
         }
     }
+    // a divided road's cross streets: one that joins only one carriageway (a right turn in
+    // and out) cuts that carriageway at a junction node, the other runs on past it. The other
+    // is cut across from it too (a node of its own, a break of the chain there), so the two
+    // carriageways end across from each other everywhere and are paired into one divided
+    // street piece by piece; the side road then meets the divided street at its middle node.
+    let mut breaks: HashSet<usize> = HashSet::new();
+    {
+        let inc = incidence(&edges, net.nodes.len());
+        let carriage = |e: &Edge| e.oneway && e.class <= 1 && !links.contains(&e.way);
+        let boxes: Vec<(DVec2, DVec2)> = edges.iter().map(|e| bbox(&e.pts)).collect();
+        // (edge, point on it, along its segment) to cut at
+        let mut cuts: Vec<(usize, usize, DVec2)> = Vec::new();
+        for n in 0..net.nodes.len() {
+            if inc[n].len() < 3 {
+                continue;
+            }
+            let on: Vec<usize> = inc[n].iter().map(|x| x.0).filter(|&k| carriage(&edges[k])).collect();
+            // (where a slip road joins is a merge or a diverge of that carriageway alone)
+            if on.len() != 2 || edges[on[0]].class != edges[on[1]].class || inc[n].iter().any(|x| links.contains(&edges[x.0].way)) {
+                continue;
+            }
+            let p = net.nodes[n];
+            // the carriageway's way through the node
+            let into = on.iter().find(|&&k| edges[k].nodes[1] == n).copied();
+            let Some(k_in) = into else { continue };
+            let q = &edges[k_in].pts;
+            let dir = (q[q.len() - 1] - q[q.len() - 2]).normalize_or_zero();
+            let mut best: Option<(usize, usize, DVec2, f64)> = None;
+            for (k, e) in edges.iter().enumerate() {
+                if on.contains(&k) || !carriage(e) || e.class != edges[on[0]].class || beyond(p, boxes[k], 40.0) {
+                    continue;
+                }
+                let (d, seg, _) = polyline_dist(p, &e.pts);
+                if !(6.0..=40.0).contains(&d) {
+                    continue;
+                }
+                let (a, b) = (e.pts[seg], e.pts[seg + 1]);
+                let ed = (b - a).normalize_or_zero();
+                if ed.dot(dir) > -0.8 {
+                    continue;
+                }
+                let t = ((p - a).dot(b - a) / (b - a).length_squared().max(1e-9)).clamp(0.0, 1.0);
+                let foot = a + (b - a) * t;
+                // (straight across, not ahead or behind)
+                if (foot - p).normalize_or_zero().dot(dir).abs() > 0.35 {
+                    continue;
+                }
+                if best.map_or(true, |x| d < x.3) {
+                    best = Some((k, seg, foot, d));
+                }
+            }
+            let Some((k, seg, foot, _)) = best else { continue };
+            // (a node of its own there already: that one is the break)
+            if let Some(&m) = edges[k].nodes.iter().find(|m| (net.nodes[**m] - foot).length() < 4.0) {
+                if inc[m].len() == 2 {
+                    breaks.insert(m);
+                }
+                continue;
+            }
+            cuts.push((k, seg, foot));
+        }
+        // the cuts, each edge's from its far end back (its segments' numbers stay right)
+        cuts.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then_with(|| {
+            let e = &edges[a.0].pts[a.1];
+            (b.2 - *e).length().total_cmp(&(a.2 - *e).length())
+        }));
+        cuts.dedup_by(|a, b| a.0 == b.0 && (a.2 - b.2).length() < 4.0);
+        for (k, seg, foot) in cuts {
+            let old = edges[k].clone_edge();
+            let mut first: Vec<DVec2> = old.pts[..=seg].to_vec();
+            if (*first.last().unwrap() - foot).length() < 0.1 {
+                first.pop();
+            }
+            first.push(foot);
+            let mut second = vec![foot];
+            second.extend(old.pts[seg + 1..].iter().copied().filter(|q| (*q - foot).length() >= 0.1));
+            if first.len() < 2 || second.len() < 2 {
+                continue;
+            }
+            net.nodes.push(foot);
+            let m = net.nodes.len() - 1;
+            breaks.insert(m);
+            edges[k] = Edge { way: old.way, class: old.class, oneway: old.oneway, name: old.name.clone(), nodes: [old.nodes[0], m], pts: first };
+            edges.push(Edge { way: old.way, class: old.class, oneway: old.oneway, name: old.name, nodes: [m, old.nodes[1]], pts: second });
+        }
+    }
     // streets: edges chained through degree-2 nodes of the same class (and name); a one-way
     // street only on along its own way (two one-way roads running into each other are two)
     struct Chain {
@@ -997,7 +1089,7 @@ pub fn network(ways: &[RawWay]) -> Network {
         for forward in [true, false] {
             loop {
                 let n = if forward { ends[1] } else { ends[0] };
-                if deg(n, &edges) != 2 {
+                if deg(n, &edges) != 2 || breaks.contains(&n) {
                     break;
                 }
                 let along = |k: usize| !e.oneway || (edges[k].nodes[0] == n) == forward;
@@ -1073,7 +1165,8 @@ pub fn network(ways: &[RawWay]) -> Network {
                 continue;
             }
             let near: Vec<f64> = si.iter().map(|p| polyline_dist(*p, &b.pts).0).collect();
-            let ok = near.iter().filter(|d| (6.0..30.0).contains(*d)).count();
+            let far = if a.class == 0 { 40.0 } else { 30.0 };
+            let ok = near.iter().filter(|d| (6.0..far).contains(*d)).count();
             if ok * 10 < si.len() * 7 {
                 continue;
             }

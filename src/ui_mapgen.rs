@@ -1,0 +1,263 @@
+//! Map generator (Map menu): one window. The data (OpenStreetMap for the map's place, or a file;
+//! the map's LiDAR surface when there is one), what to make, then a plan worked out in the
+//! background and shown before anything is put on the map; Generate lays it as one undo step.
+
+use std::path::PathBuf;
+use std::sync::atomic::Ordering;
+use std::sync::mpsc::{channel, Receiver};
+use std::sync::Arc;
+
+use glam::DVec2;
+
+use crate::doc::{tile_origin, tile_size};
+use crate::editor::Editor;
+use crate::geo::Georef;
+use crate::i18n::tr;
+use crate::lidar::surface::{self, Surface};
+use crate::mapgen::{self, catalogue, osm::OsmData, Options, Plan, Progress};
+
+/// A plan worked out, with the surface it was made with.
+pub struct Ready {
+    pub plan: Plan,
+    pub opt: Options,
+    pub lidar: Option<Arc<Surface>>,
+}
+
+#[derive(Default)]
+pub struct MapgenUi {
+    pub open: bool,
+    opt: Options,
+    osm: Option<Arc<OsmData>>,
+    /// Where the data came from (shown).
+    source: String,
+    download: Option<Receiver<Result<OsmData, String>>>,
+    reader: catalogue::Reader,
+    cat_ready: bool,
+    job: Option<(Arc<Progress>, Receiver<Ready>)>,
+    ready: Option<Ready>,
+    status: Option<(String, bool)>,
+    /// Asked for: lay the plan (the app has the assets).
+    pub go: Option<Ready>,
+    pub cat: Option<catalogue::Catalogue>,
+}
+
+/// The map's tiles' box (world).
+fn map_box(ed: &Editor) -> Option<(DVec2, DVec2)> {
+    let doc = ed.doc.as_ref()?;
+    let b = doc.tiles.keys().fold((DVec2::splat(f64::MAX), DVec2::splat(f64::MIN)), |(a, b), k| (a.min(tile_origin(*k)), b.max(tile_origin(*k) + DVec2::splat(tile_size()))));
+    (b.0.x < b.1.x).then_some(b)
+}
+
+impl MapgenUi {
+    pub fn window(&mut self, ctx: &egui::Context, ed: &Editor, lib: &crate::library::Library, roots: Option<&crate::install::Roots>, assets: Option<&mut crate::assets::Assets>, georef: Option<Georef>) {
+        if !self.open {
+            return;
+        }
+        self.poll(ctx);
+        // the catalogue: read once, while the window is open (the models load on the assets' threads)
+        if let (Some(r), Some(a)) = (roots, assets) {
+            if !self.reader.started() {
+                self.reader.start(lib, &r.omsi);
+            }
+            if !self.cat_ready && self.reader.poll(a) {
+                self.cat_ready = true;
+            }
+            if !self.cat_ready {
+                ctx.request_repaint_after(std::time::Duration::from_millis(100));
+            }
+        }
+        let mut open = self.open;
+        egui::Window::new(tr("Map generator", "Генератор карты")).open(&mut open).default_width(440.0).resizable(true).show(ctx, |ui| {
+            let Some(doc) = ed.doc.as_ref() else {
+                ui.label(tr("Open or make a map first: the generator fills its tiles.", "Сначала откройте или создайте карту: генератор заполняет её тайлы."));
+                return;
+            };
+            ui.label(tr(
+                "Reads OpenStreetMap (and LiDAR, when the map has it) the way a mapper would: two one-way roads side by side are one divided road, lanes and widths from tags or the scan, building heights from tags or LiDAR, trees where the scan sees crowns.",
+                "Читает OpenStreetMap (и LiDAR, если он есть у карты) как маппер: две односторонние дороги рядом — одна дорога с разделителем, полосы и ширина по тегам или скану, высота домов по тегам или LiDAR, деревья там, где скан видит кроны.",
+            ));
+            ui.separator();
+            // 1. the data
+            ui.strong(tr("1. Data", "1. Данные"));
+            ui.horizontal(|ui| {
+                let busy = self.download.is_some();
+                let can = georef.is_some() && !busy;
+                if ui.add_enabled(can, egui::Button::new(tr("Download OSM for the map's area", "Скачать OSM для области карты"))).on_disabled_hover_text(tr("The map has no place on Earth yet (Satellite and terrain…)", "У карты ещё нет места на Земле (Спутник и рельеф…)")).clicked() {
+                    if let Some(bbox) = georef.as_ref().and_then(|g| crate::ui_osm::bbox(ed, g)) {
+                        let (tx, rx) = channel();
+                        let q = mapgen::osm::query(bbox);
+                        let c = ctx.clone();
+                        std::thread::spawn(move || {
+                            let r = crate::geo::fetch::overpass(&q).map_err(|e| e.to_string()).and_then(|b| mapgen::osm::parse_json(&b));
+                            let _ = tx.send(r);
+                            c.request_repaint();
+                        });
+                        self.download = Some(rx);
+                        self.status = Some((tr("Downloading…", "Скачивание…").into(), false));
+                    }
+                }
+                if busy {
+                    ui.spinner();
+                }
+                if ui.button(tr("Open a file (.osm, .json)…", "Открыть файл (.osm, .json)…")).clicked() {
+                    if let Some(p) = rfd::FileDialog::new().add_filter("OpenStreetMap", &["osm", "xml", "json"]).pick_file() {
+                        self.load_file(p);
+                    }
+                }
+            });
+            if let Some(o) = &self.osm {
+                ui.label(format!("{} · {} {}, {} {}, {} {}", self.source, o.ways.len(), tr("ways", "линий"), o.areas.len(), tr("areas", "областей"), o.points.len(), tr("points", "точек")));
+            }
+            let lidar = surface::path_of(&doc.dir);
+            if lidar.exists() {
+                ui.label(format!("LiDAR: {}", tr("the map's surface is used (heights of ground, buildings and trees)", "используется поверхность карты (высоты земли, домов и деревьев)")));
+            } else {
+                ui.weak(tr("LiDAR: none for this map (Map → LiDAR… imports it); OSM alone is used", "LiDAR: у карты нет (Карта → LiDAR… импортирует); используется только OSM"));
+            }
+            if !self.cat_ready {
+                ui.horizontal(|ui| {
+                    ui.spinner();
+                    ui.label(format!("{} {}/{}", tr("Reading the installation's models", "Читаю модели установки"), self.reader.total - self.reader.left(), self.reader.total));
+                });
+            } else {
+                let c = &self.reader.cat;
+                ui.weak(format!("{} {} · {} {} · {}", c.buildings.len(), tr("building models", "моделей зданий"), c.trees.len(), tr("tree models", "моделей деревьев"), if c.asphalt.is_some() { tr("asphalt found", "асфальт найден") } else { tr("no asphalt texture", "нет текстуры асфальта") }));
+            }
+            ui.separator();
+            // 2. what to make
+            ui.strong(tr("2. What to make", "2. Что строить"));
+            let o = &mut self.opt;
+            let before = format!("{o:?}");
+            ui.horizontal_wrapped(|ui| {
+                ui.checkbox(&mut o.roads, tr("Roads and junctions", "Дороги и перекрёстки"));
+                ui.checkbox(&mut o.paths, tr("Footpaths", "Тротуары/дорожки"));
+                ui.checkbox(&mut o.buildings, tr("Buildings", "Здания"));
+                ui.checkbox(&mut o.vegetation, tr("Trees and woods", "Деревья и леса"));
+                ui.checkbox(&mut o.water, tr("Water", "Вода"));
+                ui.checkbox(&mut o.stops, tr("Stops", "Остановки"));
+                ui.add_enabled(lidar.exists(), egui::Checkbox::new(&mut o.terrain, tr("Ground from LiDAR", "Рельеф по LiDAR")));
+            });
+            ui.collapsing(tr("More", "Ещё"), |ui| {
+                ui.checkbox(&mut o.left_hand, tr("Left-hand traffic", "Левостороннее движение"));
+                ui.add(egui::Slider::new(&mut o.model_fit, 0.0..=1.0).text(tr("How loosely models may fit footprints", "Насколько свободно модели подбираются к контурам")));
+                ui.checkbox(&mut o.make_buildings, tr("Buildings no model fits: leave out (made models come later)", "Здания без подходящей модели: пропустить"));
+                ui.add(egui::Slider::new(&mut o.forest_density, 50.0..=1200.0).text(tr("Trees a hectare in woods (without LiDAR)", "Деревьев на гектар в лесу (без LiDAR)")));
+                ui.add(egui::DragValue::new(&mut o.seed).prefix(tr("Variation ", "Вариант ")));
+            });
+            if format!("{:?}", self.opt) != before {
+                // (what is shown is made with what is ticked)
+                self.ready = None;
+            }
+            ui.separator();
+            // 3. the plan
+            ui.strong(tr("3. Plan, then generate", "3. План, потом генерация"));
+            if let Some((p, _)) = &self.job {
+                let done = p.permille.load(Ordering::Relaxed) as f32 / 1000.0;
+                let step = p.step.lock().map(|s| s.clone()).unwrap_or_default();
+                ui.add(egui::ProgressBar::new(done).text(step).show_percentage());
+                if ui.button(tr("Cancel", "Отмена")).clicked() {
+                    p.cancel.store(true, Ordering::Relaxed);
+                }
+            } else {
+                let can = self.osm.is_some() && self.cat_ready;
+                if ui.add_enabled(can, egui::Button::new(tr("Work out the plan", "Составить план"))).clicked() {
+                    if let (Some(g), Some(clip)) = (georef.clone(), map_box(ed)) {
+                        self.start(ctx, g, clip, doc.dir.clone());
+                    }
+                }
+            }
+            if let Some(r) = &self.ready {
+                ui.label(r.plan.summary());
+                if !r.plan.notes.is_empty() {
+                    egui::CollapsingHeader::new(format!("{} ({})", tr("How it was read", "Как это прочитано"), r.plan.notes.len())).show(ui, |ui| {
+                        egui::ScrollArea::vertical().max_height(160.0).show(ui, |ui| {
+                            for n in &r.plan.notes {
+                                ui.label(n);
+                            }
+                        });
+                    });
+                }
+                if ui.button(egui::RichText::new(tr("Generate (one undo step)", "Сгенерировать (один шаг отмены)")).strong()).clicked() {
+                    self.go = self.ready.take();
+                    self.cat = Some(self.reader.cat.clone());
+                }
+            }
+            if let Some((s, bad)) = &self.status {
+                if *bad {
+                    ui.colored_label(egui::Color32::from_rgb(220, 90, 80), s);
+                } else {
+                    ui.weak(s);
+                }
+            }
+        });
+        self.open = open;
+    }
+
+    fn load_file(&mut self, p: PathBuf) {
+        match mapgen::osm::parse_file(&p) {
+            Ok(d) => {
+                self.source = p.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
+                self.osm = Some(Arc::new(d));
+                self.ready = None;
+                self.status = None;
+            }
+            Err(e) => self.status = Some((e, true)),
+        }
+    }
+
+    /// The download and the plan, when they come.
+    fn poll(&mut self, ctx: &egui::Context) {
+        if let Some(rx) = &self.download {
+            if let Ok(r) = rx.try_recv() {
+                self.download = None;
+                match r {
+                    Ok(d) => {
+                        self.source = "OpenStreetMap".into();
+                        self.osm = Some(Arc::new(d));
+                        self.ready = None;
+                        self.status = None;
+                    }
+                    Err(e) => self.status = Some((format!("{} {e}", tr("Download failed:", "Скачать не удалось:")), true)),
+                }
+            }
+        }
+        if let Some((p, rx)) = &self.job {
+            match rx.try_recv() {
+                Ok(r) => {
+                    let cancelled = p.cancelled();
+                    self.job = None;
+                    if cancelled {
+                        self.status = Some((tr("Cancelled", "Отменено").into(), false));
+                    } else {
+                        self.status = None;
+                        self.ready = Some(r);
+                    }
+                }
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                    self.job = None;
+                    self.status = Some((tr("The plan could not be made (see the log)", "План составить не удалось (см. журнал)").into(), true));
+                }
+                Err(_) => ctx.request_repaint_after(std::time::Duration::from_millis(100)),
+            }
+        }
+    }
+
+    fn start(&mut self, ctx: &egui::Context, georef: Georef, clip: (DVec2, DVec2), dir: PathBuf) {
+        let Some(osm) = self.osm.clone() else { return };
+        let progress = Arc::new(Progress::default());
+        let (tx, rx) = channel();
+        let (opt, cat, p, c) = (self.opt.clone(), self.reader.cat.clone(), progress.clone(), ctx.clone());
+        std::thread::spawn(move || {
+            p.set(10, tr("LiDAR", "LiDAR"));
+            let path = surface::path_of(&dir);
+            let lidar = path.exists().then(|| Surface::load(&path)).and_then(|r| r.map_err(|e| log::warn!("LiDAR surface {}: {e}", path.display())).ok()).map(Arc::new);
+            let ev = mapgen::Evidence { osm: (*osm).clone(), georef, clip, lidar: lidar.clone() };
+            let plan = mapgen::interpret(&ev, &opt, &cat, &p);
+            let _ = tx.send(Ready { plan, lidar, opt });
+            c.request_repaint();
+        });
+        self.job = Some((progress, rx));
+        self.ready = None;
+        self.status = None;
+    }
+}

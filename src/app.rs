@@ -156,6 +156,7 @@ pub struct App {
     geo: crate::ui_geo::GeoUi,
     osm: crate::ui_osm::OsmUi,
     gtfs: crate::ui_gtfs::GtfsUi,
+    mapgen: crate::ui_mapgen::MapgenUi,
     /// Map > GPS tracks to trace.
     trace: crate::ui_trace::TraceWindow,
     /// The import dialog of models, pictures and drawings.
@@ -285,6 +286,7 @@ impl App {
             geo: Default::default(),
             osm: Default::default(),
             gtfs: Default::default(),
+            mapgen: Default::default(),
             trace: Default::default(),
             importer: Default::default(),
             gamecheck: Default::default(),

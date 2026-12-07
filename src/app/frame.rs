@@ -377,6 +377,7 @@ impl App {
                 self.ui.views.follow(self.ed.doc.as_ref().map(|d| d.dir.as_path()));
                 self.ui.views.window(&ctx, &mut self.cam);
                 self.osm.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
+                self.mapgen.window(&ctx, &self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), self.geo.georef());
                 self.gtfs.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 self.trace.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 // (within 12 m of a side with no tile beyond, or 2 m of a road's dead end: the
@@ -457,6 +458,16 @@ impl App {
             }
         }
         self.gtfs.apply_pending(&mut self.ed, self.assets.as_mut(), self.roots.as_ref());
+        if let (Some(r), Some(assets), Some(roots)) = (self.mapgen.go.take(), self.assets.as_mut(), self.roots.as_ref()) {
+            let cat = self.mapgen.cat.take().unwrap_or_default();
+            let rep = crate::mapgen::lay(&mut self.ed, assets, roots, &self.lib, &r.plan, &r.opt, &cat, r.lidar.as_deref(), &mut |_| None);
+            let mut text = format!("{} {} · {} {} · {} {} · {} {} · {} {}", tr("Roads:", "Дорог:"), rep.roads, tr("junctions:", "перекрёстков:"), rep.junctions, tr("buildings:", "зданий:"), rep.buildings, tr("trees:", "деревьев:"), rep.trees, tr("stops:", "остановок:"), rep.stops);
+            if let Some(p) = rep.problems.first() {
+                text += &format!(" · {p}");
+            }
+            log::info!("map generator: {text} {:?}", rep.problems);
+            self.ed.toast(text);
+        }
         if let (Some(b), Some(assets)) = (self.osm.build.take(), self.assets.as_mut()) {
             let mark = self.ed.history.mark();
             let (roads, junctions) = self.ed.build_osm(assets, &b.roads, &b.types, b.oneway_type.as_deref());
