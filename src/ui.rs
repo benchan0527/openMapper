@@ -342,6 +342,8 @@ pub struct UiState {
     pub view_menu: Option<crate::ui_menu::ViewMenu>,
     /// The Terrain tool's height map export and import.
     pub heightmap: crate::heightmap::HeightMapUi,
+    /// The LiDAR import, the roads' fit and its list.
+    pub lidar: crate::ui_lidar::LidarUi,
     /// The Paint tool's rule by slope and height.
     pub autopaint: crate::autopaint::Rule,
     /// The hour the view is lit at (View menu; None: plain day as openOMSI's).
@@ -411,6 +413,7 @@ impl Default for UiState {
             outliner: Default::default(),
             view_menu: None,
             heightmap: Default::default(),
+            lidar: Default::default(),
             autopaint: Default::default(),
             daytime: None,
             time_flows: false,

@@ -710,6 +710,7 @@ pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
         actions.push(Action::FlattenTerrain);
     }
     st.heightmap.panel(ui, ed);
+    st.lidar.panel(ui, ed);
 }
 
 pub(super) fn paint_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, swatches: &HashMap<String, egui::TextureHandle>, wanted: &mut Vec<String>, actions: &mut Vec<Action>) {
