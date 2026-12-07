@@ -155,6 +155,18 @@ The complete list. A short overview is in the [README](../README.md).
   A map without a start point gets one on a lane some 40 m before a bus stop, so the town
   can be driven at once. All a build brings is one undo step. © OpenStreetMap contributors
   (ODbL).
+* **Import GTFS** (Map menu, command search): a transit agency's GTFS timetable (a `.zip`, or
+  a folder) for a map placed on the Earth. One window: the feed's agency and dates, its
+  vehicles (bus, trolleybus, tram) and the routes through the map ticked, the day (the busiest
+  weekday; weekdays, Saturday and Sunday each with their own tours; or a date). Import puts
+  each stop down at the kerb of the nearest road on the side its buses go (a stop served both
+  ways one each side, a stop the map has there used, a stop with no road within 25 m or too
+  near the map's edge left out), makes a line for each route named by its number, a trip for
+  each way through the map's stops (the way found along the roads, the feed's times at the
+  stops fixed in the trip's profiles), and the day's departures tours: those of one GTFS block
+  together, else each bus taking the next departure from where it ended. The timetable is the
+  feed's own departures, or as many spread evenly from the first to the last. One undo step;
+  a report says what was placed, left out and made.
 * **Tiles from another map** (Map menu): another map's tiles (ground, painting, water,
   objects, roads, start points) put beside or into this one: its tiles shown over this
   map's on a small plan, picked by a click and moved into place, raised if wanted, the

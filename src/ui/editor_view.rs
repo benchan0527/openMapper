@@ -456,6 +456,9 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Public, tr("From OpenStreetMap…", "Из OpenStreetMap…"), "", true) {
                     actions.push(Action::Osm);
                 }
+                if menu_item(ui, Icon::Bus, tr("Import GTFS…", "Импорт GTFS…"), "", true) {
+                    actions.push(Action::Gtfs);
+                }
                 if menu_item(ui, Icon::Gps, tr("GPS tracks to trace…", "GPS-треки для обводки…"), "", true) {
                     actions.push(Action::Trace);
                 }

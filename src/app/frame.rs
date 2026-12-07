@@ -377,6 +377,7 @@ impl App {
                 self.ui.views.follow(self.ed.doc.as_ref().map(|d| d.dir.as_path()));
                 self.ui.views.window(&ctx, &mut self.cam);
                 self.osm.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
+                self.gtfs.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 self.trace.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 // (within 12 m of a side with no tile beyond, or 2 m of a road's dead end: the
                 // game samples a lane's last point on the very edge of its road)
@@ -455,6 +456,7 @@ impl App {
                 self.ed.toast(format!("{} {n} · {} {j}", tr("Roads built:", "Дорог построено:"), tr("junctions:", "перекрёстков:")));
             }
         }
+        self.gtfs.apply_pending(&mut self.ed, self.assets.as_mut(), self.roots.as_ref());
         if let (Some(b), Some(assets)) = (self.osm.build.take(), self.assets.as_mut()) {
             let mark = self.ed.history.mark();
             let (roads, junctions) = self.ed.build_osm(assets, &b.roads, &b.types, b.oneway_type.as_deref());

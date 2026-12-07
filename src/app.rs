@@ -155,6 +155,7 @@ pub struct App {
     /// The Satellite and terrain window and the overlay on the ground.
     geo: crate::ui_geo::GeoUi,
     osm: crate::ui_osm::OsmUi,
+    gtfs: crate::ui_gtfs::GtfsUi,
     /// Map > GPS tracks to trace.
     trace: crate::ui_trace::TraceWindow,
     /// The import dialog of models, pictures and drawings.
@@ -283,6 +284,7 @@ impl App {
             chrono: Default::default(),
             geo: Default::default(),
             osm: Default::default(),
+            gtfs: Default::default(),
             trace: Default::default(),
             importer: Default::default(),
             gamecheck: Default::default(),
