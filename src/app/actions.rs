@@ -1142,9 +1142,14 @@ impl App {
     pub(super) fn reload_changed(&mut self, changed: Option<&[(PathBuf, bool)]>) {
         let Some(roots) = &self.roots else { return };
         omsi_cfg::content_changed();
-        let named = |exts: &[&str]| changed.is_none_or(|c| c.iter().any(|(p, _)| p.extension().is_some_and(|e| exts.iter().any(|x| e.eq_ignore_ascii_case(x)))));
-        if named(&["sco", "sli", "cfg", "x", "o3d", "bmp", "png", "jpg", "jpeg", "dds", "tga"]) {
-            self.lib.start_scan(roots);
+        // (the files that changed are known: only their entries in the catalogue are read again.
+        // A change anywhere began a scan of the whole installation, which on a big one took
+        // many minutes and the frame rate with it, #168)
+        match changed {
+            Some(c) => {
+                self.lib.apply_changes(roots, c);
+            }
+            None => self.lib.start_scan(roots),
         }
         let scope = changed.map_or(crate::assets::Scope::All, crate::assets::Scope::Files);
         let read = self.assets.as_mut().map(|a| a.refresh(scope)).unwrap_or_default();
