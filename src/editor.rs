@@ -840,6 +840,8 @@ pub struct Editor {
     pub hide: [bool; 3],
     /// Things the right-click menu hid or locked for the session (`ctx_menu`).
     pub view_marks: menu_ops::ViewMarks,
+    /// Hammer's tools: the cordon, Paste special's ghosts, selection sets (`hammer`).
+    pub hammer: hammer::HammerState,
     /// The AI's lanes are drawn as arrows (always with the Logic tool).
     pub show_lanes: bool,
     /// The names of bus stops and start points float over them in the view.
@@ -1063,6 +1065,7 @@ impl Default for Editor {
             show_technical: true,
             hide: [false; 3],
             view_marks: Default::default(),
+            hammer: Default::default(),
             show_lanes: false,
             show_names: true,
             contours: Default::default(),
@@ -1777,6 +1780,7 @@ impl Editor {
         self.pending_options.clear();
         self.pending_arms.clear();
         self.view_marks.clear();
+        self.hammer = Default::default();
         self.paint_layer = if doc.global.ground_textures.len() > 1 { 1 } else { 0 };
         self.session_first_id = doc.global.next_id_code;
         let mut doc = doc;
@@ -1974,6 +1978,7 @@ mod terrain_tools;
 mod tiles;
 mod tools;
 pub mod menu_ops;
+pub mod hammer;
 
 mod streets;
 pub use streets::*;

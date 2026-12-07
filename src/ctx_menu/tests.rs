@@ -111,7 +111,7 @@ fn an_object_gets_object_entries_and_a_road_road_entries() {
     }
     assert!(has(&road, &Do::SplineEditor("Splines\\road.sli".into())));
     assert!(has(&road, &Do::CopyProfile("Splines\\road.sli".into())));
-    assert!(!has(&road, &Do::Hide), "roads are not hidden");
+    assert!(has(&road, &Do::Hide) && has(&road, &Do::HideOthers), "roads are hidden as objects are (H, Shift+H)");
     assert!(!has(&road, &Do::ResetScale));
     assert_eq!(why(&road, &Do::SplitHere), None, "the click was on it");
     assert_eq!(why(&road, &Do::JoinNext), None);
@@ -242,12 +242,12 @@ fn hiding_and_locking_last_until_shown_or_unlocked() {
     ed.set_selection(vec![a, road]);
     act(&mut ed, Do::Hide, Target::Many(2), None);
     assert!(ed.view_marks.hidden.contains(&a));
-    assert!(!ed.view_marks.hidden.contains(&road), "roads are not hidden");
+    assert!(ed.view_marks.hidden.contains(&road), "roads are hidden too");
     assert!(ed.view_marks.skips(a));
     assert!(ed.selection().is_empty(), "what is hidden is let go");
     act(&mut ed, Do::ShowHidden, Target::Nothing, None);
     assert!(ed.view_marks.hidden.is_empty());
-    assert_eq!(ed.selection(), vec![a], "shown again and selected");
+    assert_eq!(ed.selection().len(), 2, "shown again and selected");
     ed.set_selection(vec![road]);
     act(&mut ed, Do::Lock, Target::Spline((0, 0), 20), None);
     assert!(ed.view_marks.skips(road));
@@ -471,7 +471,7 @@ fn the_menu_draws_and_a_click_does_the_entry() {
     assert!(menu.is_some(), "it stays open");
     let out = out.unwrap();
     // (its words are drawn: the entries and the submenus)
-    for w in [Do::Copy.label(&lib), Do::Hide.label(&lib), Do::GoTo.label(&lib), "Select".to_string(), "Align".to_string()] {
+    for w in [Do::Copy.label(&lib), Do::PasteSpecial.label(&lib), Do::GoTo.label(&lib), "Visibility".to_string(), "Select".to_string(), "Align".to_string()] {
         assert!(text_at(&out, &w).is_some(), "{w} is in the menu");
     }
     // a submenu opens on hover: its entries are drawn

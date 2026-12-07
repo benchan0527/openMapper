@@ -1310,6 +1310,7 @@ impl App {
             }
             // (the bottom bar's button and F5: close the session that runs, else ask what to drive)
             Action::Play => self.drive.button(),
+            Action::Hammer(w) => self.ui.hammer.open(w),
             Action::RunCmd(c) => {
                 let mut more = Vec::new();
                 self.run_cmd(c, false, &mut more);

@@ -553,6 +553,15 @@ impl App {
                     g.renderer.set_live(set.clone());
                     self.stream_set = Some((set, stamp));
                 }
+                // (the cordon: only the tiles it reaches are drawn; when it goes, those the
+                // streaming chose come back)
+                let cordon = &mut self.ed.hammer.cordon;
+                if cordon.active() || cordon.applied {
+                    let streamed = self.stream_set.as_ref().and_then(|s| s.0.as_ref());
+                    let live = if cordon.active() { Some(cordon.live_tiles(doc.tiles.keys().copied(), streamed)) } else { streamed.cloned() };
+                    g.renderer.set_live(live);
+                    cordon.applied = cordon.active();
+                }
                 g.renderer.sync(&g.gpu, doc, assets, &extras, &self.cam);
                 let ppp = full.pixels_per_point;
                 let (w, h) = (g.gpu.config.width as f32, g.gpu.config.height as f32);

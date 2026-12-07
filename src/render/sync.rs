@@ -350,6 +350,8 @@ impl Renderer {
         // a third of an idle frame on a city)
         let taken = self.builder.take();
         let picked = extras.selected_more.iter().fold(extras.selected_more.len() as u64, |a, s| a.wrapping_add(hash_of(s)));
+        // (a spline hidden or shown again changes them too)
+        let picked = extras.hidden_splines.iter().fold(picked ^ (extras.hidden_splines.len() as u64).rotate_left(32), |a, s| a.wrapping_add(hash_of(s).rotate_left(7)));
         let stamp = self.splines_stamp(extras, assets, picked, anchor);
         let quiet = taken.is_empty() && self.spline_swaps.is_empty() && self.builder.busy() == 0 && self.splines_quiet.as_ref().is_some_and(|q| q.0 == stamp);
         let (spline_instances, mut complete) = if let (true, Some(q)) = (quiet, &self.splines_quiet) {
@@ -421,7 +423,7 @@ impl Renderer {
                         }
                     }
                     if let Some(e) = self.splines.get_mut(&(*k, s.id)) {
-                        e.hidden = spline_hidden(e.technical, extras);
+                        e.hidden = spline_hidden(e.technical, extras) || extras.hidden_splines.contains(&Sel::Spline(*k, s.id));
                         e.instance = spline_instances.len() as u32;
                         spline_instances.push(Instance::new(Mat4::from_translation(corner), tint).surface(SURF_SPLINE));
                     }
@@ -667,7 +669,8 @@ impl Renderer {
             for s in t.splines.iter().filter(|s| !s.deleted) {
                 let Some(e) = self.splines.get(&(*k, s.id)) else { continue };
                 let sel = Sel::Spline(*k, s.id);
-                let picked = extras.selected == Some(sel) || extras.hover == Some(sel) || extras.selected_more.contains(&sel);
+                // (a hidden one is kept out of the merged mesh as a picked one is, and not drawn)
+                let picked = extras.selected == Some(sel) || extras.hover == Some(sel) || extras.selected_more.contains(&sel) || extras.hidden_splines.contains(&sel);
                 match spline_batch(e.technical, picked, e.cpu.is_some()) {
                     Some(false) => {
                         members.insert(s.id, e.hash);
@@ -687,7 +690,7 @@ impl Renderer {
                 e.in_chunk = road == Some(e.hash) || editor == Some(e.hash);
                 if e.in_chunk {
                     e.mesh = None;
-                } else if e.mesh.is_none() {
+                } else if e.mesh.is_none() && !e.hidden {
                     e.mesh = e.cpu.as_deref().map(|m| upload_mesh(device, &self.queue, m));
                 }
             }

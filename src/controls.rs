@@ -217,6 +217,10 @@ pub enum Cmd {
     PolygonClick,
     NextPiece,
     PrevPiece,
+    HideSelected,
+    HideUnselected,
+    UnhideAll,
+    PasteSpecial,
 }
 
 use Cmd::*;
@@ -225,6 +229,7 @@ pub const ALL: &[Cmd] = &[
     Forward, Back, Left, Right, TurnLeft, TurnRight, LookDown, View2d, Focus, TileGrid, Overview, Assets, Lines, Traffic, Imagery, ToolSelect, ToolRoads, ToolObjects, ToolLogic,
     ToolTerrain, ToolPaint, ToolTiles, ToolTraffic, NewObject, XformMove, XformRotate, XformScale, SnapVertex, SnapEdge, EditMesh, JoinObjects, Rotate, Ruler, Knife, CompleteTo, BuildRoad, Confirm, BrushSmaller, BrushLarger, Delete, Group, Ungroup, Copy, Cut, Paste, Duplicate, SelectAll, Undo,
     Redo, Save, Find, Commands, Settings, TestDrive, Picture, Polygon, PolygonClick, NextPiece, PrevPiece,
+    HideSelected, HideUnselected, UnhideAll, PasteSpecial,
 ];
 
 impl Cmd {
@@ -290,6 +295,10 @@ impl Cmd {
             PrevPiece => "prev_piece",
             SnapVertex => "snap_vertex",
             SnapEdge => "snap_edge",
+            HideSelected => "hide_selected",
+            HideUnselected => "hide_unselected",
+            UnhideAll => "unhide_all",
+            PasteSpecial => "paste_special",
         }
     }
 
@@ -354,6 +363,10 @@ impl Cmd {
             PolygonClick => tr("Polygon: click its corners", "Многоугольник: кликать по углам"),
             SnapVertex => tr("Snap vertex to vertex", "Привязать вершину к вершине"),
             SnapEdge => tr("Snap edge to edge", "Привязать ребро к ребру"),
+            HideSelected => tr("Hide the selection", "Скрыть выделенное"),
+            HideUnselected => tr("Hide everything else (isolate the selection)", "Скрыть всё остальное (оставить только выделенное)"),
+            UnhideAll => tr("Show everything hidden", "Показать всё скрытое"),
+            PasteSpecial => tr("Paste special: copies with an offset, turn and size step…", "Особая вставка: копии со сдвигом, поворотом и шагом размера…"),
         }
     }
 
@@ -419,6 +432,13 @@ impl Cmd {
             // (V and L alone are the move handles and the Lines window)
             SnapVertex => Chord { code: KeyCode::KeyV, ctrl: false, shift: true },
             SnapEdge => Chord { code: KeyCode::KeyL, ctrl: false, shift: true },
+            // (Hammer's: H hides, Shift+H hides the rest; Ctrl+H shows it all again - on a Mac
+            // Cmd+H hides the whole program, so there it is Cmd+Shift+H)
+            HideSelected => Chord::key(KeyCode::KeyH),
+            HideUnselected => Chord { code: KeyCode::KeyH, ctrl: false, shift: true },
+            UnhideAll => Chord { code: KeyCode::KeyH, ctrl: true, shift: cfg!(target_os = "macos") },
+            // (Hammer's Paste Special)
+            PasteSpecial => Chord { code: KeyCode::KeyV, ctrl: true, shift: true },
         }
     }
 
@@ -650,6 +670,17 @@ mod tests {
         assert_eq!(omsi.find(KeyCode::KeyN, false, false), Some(Cmd::Ruler));
         assert_eq!(omsi.chord(Cmd::NewObject), None);
         assert_eq!(omsi.find(KeyCode::KeyR, false, false), Some(Cmd::Rotate));
+    }
+
+    #[test]
+    fn hammer_keys_hide_isolate_and_show_again() {
+        for preset in Preset::ALL {
+            let map = Keymap::of(&BTreeMap::new(), preset);
+            assert_eq!(map.find(KeyCode::KeyH, false, false), Some(Cmd::HideSelected), "{preset:?}");
+            assert_eq!(map.find(KeyCode::KeyH, false, true), Some(Cmd::HideUnselected), "{preset:?}");
+            assert_eq!(map.find(KeyCode::KeyH, true, cfg!(target_os = "macos")), Some(Cmd::UnhideAll), "{preset:?}");
+            assert_eq!(map.find(KeyCode::KeyV, true, true), Some(Cmd::PasteSpecial), "{preset:?}");
+        }
     }
 
     #[test]

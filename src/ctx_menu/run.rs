@@ -66,6 +66,15 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             let n = ed.hide_selected();
             toast_n(ed, tr("Hidden:", "Скрыто:"), n);
         }
+        Do::HideOthers => crate::ui_hammer::isolate(ed),
+        Do::PasteSpecial => r.actions.push(Action::Hammer(crate::ui_hammer::Window::Array)),
+        Do::Randomize => r.actions.push(Action::Hammer(crate::ui_hammer::Window::Randomize)),
+        Do::CordonToSelection => {
+            if ed.cordon_to_selection() {
+                ed.toast(tr("The view is cut down to the cordon; the status bar turns it off", "Вид ограничен кордоном; выключается в строке состояния"));
+            }
+        }
+        Do::CordonOff => ed.hammer.cordon = Default::default(),
         Do::Lock => {
             let n = ed.lock_selected();
             toast_n(ed, tr("Locked:", "Заблокировано:"), n);
@@ -85,7 +94,8 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             }
         }
         Do::Replace(rel) => {
-            ed.replace_selected_objects(rel);
+            // (a scaled copy keeps its size: the new type is scaled the same)
+            ed.replace_with_asset(rel);
             r.actions.push(Action::UsedAsset(rel.clone()));
         }
         Do::LeanGround => ed.lean_objects(true),

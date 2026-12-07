@@ -175,6 +175,7 @@ mod ui_profile;
 mod ui_uv;
 mod ui_views;
 mod ui_xform;
+mod ui_hammer;
 mod ui_pbr;
 mod ui_roads;
 mod ui_road_rules;

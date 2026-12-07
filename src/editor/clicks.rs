@@ -9,6 +9,10 @@ impl Editor {
         if self.doc.is_none() {
             return;
         }
+        // (a cordon box being drawn takes the clicks)
+        if self.cordon_press() {
+            return;
+        }
         if self.placing.is_some() {
             self.place_preset(lib);
             return;
@@ -371,6 +375,9 @@ impl Editor {
     /// The left button let go; `dragged`: the mouse moved since it went down (a road is
     /// built by dragging from its start to its end, as well as by two clicks).
     pub fn left_release(&mut self, assets: &mut Assets, lib: &Library, dragged: bool) {
+        if self.cordon_release(dragged) {
+            return;
+        }
         if self.acts_as() == Tool::Roads && self.roundabout && dragged && self.ring_centre.is_some() {
             self.ring_click(assets);
             return;
@@ -387,6 +394,9 @@ impl Editor {
     /// A right click without a drag: what the tool was doing is called off; true when the
     /// view's menu is to open instead.
     pub fn right_click(&mut self) -> bool {
+        if self.hammer.cordon.drawing.take().is_some() {
+            return false;
+        }
         if self.placing.take().is_some() {
             return false;
         }

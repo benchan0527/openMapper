@@ -97,9 +97,19 @@ pub enum Do {
     Group,
     Ungroup,
     Hide,
+    /// Everything but the selection hidden (Hammer's Shift+H).
+    HideOthers,
     Lock,
     ShowHidden,
     UnlockAll,
+    /// Paste special: copies with an offset (its window).
+    PasteSpecial,
+    /// Random turns, tilts, sizes and places (its window).
+    Randomize,
+    /// The view cut down to a box round the selection.
+    CordonToSelection,
+    /// The whole map in sight again.
+    CordonOff,
     AlikeTile,
     AlikeMap,
     // one object
@@ -169,7 +179,10 @@ impl Do {
             Do::GoTo => Icon::Focus,
             Do::Group => Icon::Group,
             Do::Ungroup => Icon::Ungroup,
-            Do::Hide => Icon::Hidden,
+            Do::Hide | Do::HideOthers => Icon::Hidden,
+            Do::PasteSpecial => Icon::Duplicate,
+            Do::Randomize => Icon::Shuffle,
+            Do::CordonToSelection | Do::CordonOff => Icon::Fit,
             Do::ShowHidden => Icon::Visible,
             Do::Lock => Icon::Lock,
             Do::UnlockAll => Icon::Unlock,
@@ -226,6 +239,11 @@ impl Do {
             Do::Group => tr("Group", "Сгруппировать").into(),
             Do::Ungroup => tr("Ungroup", "Разгруппировать").into(),
             Do::Hide => tr("Hide", "Скрыть").into(),
+            Do::HideOthers => tr("Hide everything else", "Скрыть всё остальное").into(),
+            Do::PasteSpecial => tr("Paste special…", "Особая вставка…").into(),
+            Do::Randomize => tr("Randomize…", "Случайный разброс…").into(),
+            Do::CordonToSelection => tr("Cordon to the selection", "Кордон по выделенному").into(),
+            Do::CordonOff => tr("Cordon off: the whole map", "Убрать кордон: вся карта").into(),
             Do::Lock => tr("Lock", "Заблокировать").into(),
             Do::ShowHidden => tr("Show what is hidden", "Показать скрытое").into(),
             Do::UnlockAll => tr("Unlock all", "Разблокировать всё").into(),
@@ -292,6 +310,10 @@ impl Do {
             Do::GoTo => Cmd::Focus,
             Do::Group => Cmd::Group,
             Do::Ungroup => Cmd::Ungroup,
+            Do::Hide => Cmd::HideSelected,
+            Do::HideOthers => Cmd::HideUnselected,
+            Do::ShowHidden => Cmd::UnhideAll,
+            Do::PasteSpecial => Cmd::PasteSpecial,
             Do::CompleteTo => Cmd::CompleteTo,
             Do::PolygonFromSplines => Cmd::Polygon,
             Do::DrawPolygon => Cmd::PolygonClick,
@@ -318,7 +340,12 @@ impl Do {
             Do::Ungroup => tr("They are single things again", "Снова отдельные вещи"),
             Do::Hide => tr("Left out of the view and of clicks until shown again or the map is closed; the map files are not changed", "Не видно и не выбирается кликом, пока не будет показано снова или карта не закроется; файлы карты не меняются"),
             Do::Lock => tr("Clicks and boxes in the view pass it by, so it cannot be moved by mistake; until unlocked or the map is closed", "Клики и рамки в виде его пропускают, так его не сдвинуть случайно; пока не разблокировано или карта не закрыта"),
-            Do::ShowHidden => tr("Everything hidden from this menu is drawn again and selected", "Всё скрытое из этого меню снова видно и выделено"),
+            Do::HideOthers => tr("Only the selection stays in sight, as Hammer's isolate; the map files are not changed", "Видно остаётся только выделенное; файлы карты не меняются"),
+            Do::ShowHidden => tr("Everything hidden is drawn again (and selected, when it is a handful)", "Всё скрытое снова видно (и выделено, если этого немного)"),
+            Do::PasteSpecial => tr("Copies of the selection with an offset, a turn and a size step, or along a road; one undo step", "Копии выделенного со сдвигом, поворотом и шагом размера или вдоль дороги; один шаг отмены"),
+            Do::Randomize => tr("Each selected object turned, tilted, grown and moved by its own random amount", "Каждый выбранный объект повёрнут, наклонён, увеличен и сдвинут на своё случайное значение"),
+            Do::CordonToSelection => tr("Outside a box round the selection nothing is drawn or picked; only the view, the map is saved whole", "Вне рамки вокруг выделенного ничего не рисуется и не выбирается; только вид, карта сохраняется целиком"),
+            Do::CordonOff => tr("The cordon box goes: everything is drawn again", "Рамка кордона убирается: снова видно всё"),
             Do::UnlockAll => tr("Everything locked from this menu can be clicked again and is selected", "Всё заблокированное из этого меню снова выбирается кликом и выделено"),
             Do::AlikeTile => tr("Every one of this type on the tile it stands on", "Все такие на тайле, где он стоит"),
             Do::AlikeMap => tr("Select every one of this type on the map", "Выбрать все такие на карте"),
@@ -412,6 +439,8 @@ pub struct Facts {
     pub grouped: bool,
     pub hidden: usize,
     pub locked: usize,
+    /// The view is cut down to a cordon box.
+    pub cordon: bool,
     pub tiles: usize,
     /// The file of the one thing clicked, and its category.
     pub file: Option<String>,
@@ -447,6 +476,7 @@ impl Facts {
             grouped: ed.selection_grouped(),
             hidden: ed.view_marks.hidden.len(),
             locked: ed.view_marks.locked.len(),
+            cordon: ed.hammer.cordon.active(),
             tiles: ed.doc.as_ref().map(|d| d.tiles.len()).unwrap_or(0),
             assets,
             tile_here: Err(""),
@@ -542,8 +572,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 v.push(ok(Do::OffRoad));
             }
             group_block(&mut v, f);
-            v.push(ok(Do::Hide));
-            v.push(ok(Do::Lock));
+            view_marks_block(&mut v);
             v.push(Item::Sep);
             if matches!(sel, Sel::Object(..)) {
                 v.push(ok(Do::CrossingEditor));
@@ -582,7 +611,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 v.push(ok(Do::CopyProfile(file.clone())));
             }
             group_block(&mut v, f);
-            v.push(ok(Do::Lock));
+            view_marks_block(&mut v);
             v.push(Item::Sep);
             if let Some(file) = &f.file {
                 v.push(ok(Do::Reveal(file.clone())));
@@ -607,8 +636,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 v.push(Item::Sub(tr("Roads", "Дороги"), Icon::Road, tr("What can be done to the selected roads", "Что можно сделать с выделенными дорогами"), roads));
             }
             group_block(&mut v, f);
-            v.push(on(Do::Hide, unless(f.objects > 0, tr("Only objects can be hidden", "Скрыть можно только объекты"))));
-            v.push(ok(Do::Lock));
+            view_marks_block(&mut v);
             v.push(Item::Sep);
             v.push(ok(Do::SavePreset));
             v.push(ok(Do::ExportModel));
@@ -657,6 +685,12 @@ fn edit_block(v: &mut Vec<Item>, f: &Facts) {
     v.push(ok(Do::Cut));
     v.push(on(Do::Paste, unless(f.clip, tr("Nothing copied yet", "Ещё ничего не скопировано"))));
     v.push(ok(Do::Duplicate));
+    v.push(ok(Do::PasteSpecial));
+}
+
+/// Hide, hide the rest, lock, cordon: the selection's ways of being looked at.
+fn view_marks_block(v: &mut Vec<Item>) {
+    v.push(Item::Sub(tr("Visibility", "Видимость"), Icon::Visible, tr("Hide it, hide everything else, lock it, cut the view down to it", "Скрыть, скрыть всё остальное, заблокировать, ограничить вид"), vec![ok(Do::Hide), ok(Do::HideOthers), ok(Do::Lock), Item::Sep, ok(Do::CordonToSelection)]));
 }
 
 fn group_block(v: &mut Vec<Item>, f: &Facts) {
@@ -673,6 +707,7 @@ fn align_one(f: &Facts) -> Vec<Item> {
         ok(Do::LeanSurface),
         on(Do::Upright, unless(f.tilted, tr("It stands upright already", "Он уже стоит ровно"))),
         ok(Do::AlongRoad),
+        ok(Do::Randomize),
         Item::Sep,
         on(Do::ResetRotation, unless(f.turned, tr("It is not turned", "Он не повёрнут"))),
         on(Do::ResetScale, unless(f.scaled, tr("It is not scaled", "Он не масштабирован"))),
@@ -691,6 +726,7 @@ fn align_many(f: &Facts) -> Vec<Item> {
         on(Do::SameHeading, unless(f.objects > 1, tr("Needs two or more objects", "Нужно два объекта или больше"))),
         ok(Do::AlongRoad),
         ok(Do::RandomHeadings),
+        ok(Do::Randomize),
         Item::Sep,
         ok(Do::LeanGround),
         ok(Do::LeanSurface),
@@ -718,8 +754,11 @@ fn view_block(v: &mut Vec<Item>) {
 }
 
 fn marks_block(v: &mut Vec<Item>, f: &Facts) {
-    if f.hidden > 0 || f.locked > 0 {
+    if f.hidden > 0 || f.locked > 0 || f.cordon {
         v.push(Item::Sep);
+    }
+    if f.cordon {
+        v.push(ok(Do::CordonOff));
     }
     if f.hidden > 0 {
         v.push(ok(Do::ShowHidden));

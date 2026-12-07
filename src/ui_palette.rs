@@ -182,6 +182,15 @@ fn menus() -> Vec<Command> {
         cmd!(Icon::Cut, "Cut", "Вырезать", "", "Ctrl+X", |_, _, a| a.push(Action::Cut)),
         cmd!(Icon::Paste, "Paste", "Вставить", "", "Ctrl+V", |_, _, a| a.push(Action::Paste)),
         cmd!(Icon::Duplicate, "Duplicate", "Дублировать", "clone", "Ctrl+D", |_, _, a| a.push(Action::Duplicate)),
+        cmd!(Icon::Duplicate, "Paste special…", "Особая вставка…", "array copies offset rotate scale along road hammer массив копии сдвиг поворот вдоль дороги", "Ctrl+Shift+V", |st, _, _| st.hammer.open(crate::ui_hammer::Window::Array)),
+        cmd!(Icon::Shuffle, "Randomize…", "Случайный разброс…", "random transform jitter scatter rotation scale tilt hammer случайно поворот масштаб наклон", "", |st, _, _| st.hammer.open(crate::ui_hammer::Window::Randomize)),
+        cmd!(Icon::Swap, "Replace the selection with the chosen asset", "Заменить выделенное выбранным ассетом", "swap model entity hammer заменить модель", "", |_, ed, _| crate::ui_hammer::replace_with_chosen(ed)),
+        cmd!(Icon::Bookmark, "Save the selection as a set", "Сохранить выделенное как набор", "selection set hammer набор выделения", "", |st, ed, _| {
+            if ed.save_selection_set().is_some() {
+                ed.set_tool(Tool::Select);
+                st.outliner.open = true;
+            }
+        }),
         cmd!(Icon::SelectAll, "Select all", "Выбрать всё", "", "Ctrl+A", |_, _, a| a.push(Action::SelectAll)),
         cmd!(Icon::Delete, "Delete", "Удалить", "remove erase убрать стереть", "Del", |_, ed, _| ed.delete_selected()),
         cmd!(Icon::History, "Edit history…", "История правок…", "undo steps шаги", "", |st, _, _| st.history_open = true),
@@ -286,6 +295,14 @@ fn menus() -> Vec<Command> {
         cmd!(Icon::Flatten, "Flatten the terrain (roads follow)", "Убрать рельеф (дороги подстроятся)", "level flat ровно плоский", "", |_, _, a| a.push(Action::FlattenTerrain)),
         cmd!(Icon::Texture, "Ground textures…", "Текстуры земли…", "paint layers покраска слои", "", |_, ed, _| ed.set_tool(Tool::Paint)),
         cmd!(Icon::Tree, "Hide trees", "Скрыть деревья", "trees foliage bushes show hide деревья кусты скрыть показать", "", |_, ed, _| ed.hide[0] = !ed.hide[0]),
+        cmd!(Icon::Fit, "Draw a cordon box", "Нарисовать рамку кордона", "cordon clip region box hammer кордон рамка область", "", |_, ed, _| ed.draw_cordon()),
+        cmd!(Icon::Fit, "Cordon to the selection", "Кордон по выделенному", "cordon clip region isolate hammer кордон область", "", |_, ed, _| {
+            ed.cordon_to_selection();
+        }),
+        cmd!(Icon::Fit, "Cordon on / off", "Кордон вкл / выкл", "cordon clip region hammer кордон", "", |_, ed, _| {
+            let c = &mut ed.hammer.cordon;
+            c.on = !c.on && c.has_box();
+        }),
         cmd!(Icon::Building, "Hide objects", "Скрыть объекты", "buildings houses show hide здания дома скрыть показать", "", |_, ed, _| ed.hide[1] = !ed.hide[1]),
         cmd!(Icon::Road, "Hide roads and splines", "Скрыть дороги и сплайны", "streets tracks show hide улицы пути скрыть показать", "", |_, ed, _| ed.hide[2] = !ed.hide[2]),
         cmd!(Icon::Camera, "Save a picture of the view", "Сохранить картинку вида", "screenshot скриншот", "F12", |_, _, a| a.push(Action::ViewPicture)),

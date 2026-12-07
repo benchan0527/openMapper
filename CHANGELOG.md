@@ -4,6 +4,22 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## Unreleased
+
+### Added
+- **Hammer (Source 2) tools**, each in a menu, the right-click menu, the command search (`Ctrl+K`) and, where Hammer has one, on its key:
+  - **Hiding**: `H` hides the selection, roads included (they could not be hidden before), `Shift+H` hides everything else, `Ctrl+H` shows it all again (`Cmd+Shift+H` on a Mac). The status bar counts what is hidden; a click shows it.
+  - **Visgroups in the Objects list**: an eye on every folder, kind and thing, an All / Objects / Splines filter beside the search, and the number hidden with Show all.
+  - **Selection sets** in the Objects list: the selection kept under a name for the session and selected again with a click.
+  - **Paste special** (`Ctrl+Shift+V`): N copies with an offset, a turn and a size step a copy, or along a road; ghosts show where they go; one undo step.
+  - **Randomize**: random turns, tilts, sizes and places within ranges for the selected objects; one undo step.
+  - **Replace with the chosen asset**: the selected objects become the catalogue's object where they stand; a scaled copy keeps its size (right-click > Replace with does too now).
+  - **Cordon**: a box on the map (drawn, or round the selection) outside which nothing is drawn or picked; View > Cordon and the status bar. Only the view.
+  - A "Hammer users" table in the features list.
+
+### Changed
+- `Ctrl+A` no longer takes what is hidden, locked or outside the cordon. "Show what is hidden" selects what it shows only when it is a handful.
+
 ## 0.3.7 - 2026-12-06
 
 ### Changed
