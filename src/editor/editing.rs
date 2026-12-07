@@ -210,8 +210,11 @@ impl Editor {
         let Some(doc) = self.doc.as_ref() else { return Vec::new() };
         let pieces: Vec<(TileKey, i64)> = if self.editing_paths() {
             self.selection().into_iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }).collect()
+        } else if let Some(one) = self.single_spline() {
+            vec![one]
         } else {
-            self.single_spline().into_iter().collect()
+            // (several splines selected: each shows its balls, dragged together)
+            self.multi_grip_splines()
         };
         let mut out = Vec::new();
         for (k, id) in pieces.iter().copied() {
@@ -1054,6 +1057,10 @@ impl Editor {
                 self.finish_step();
                 if self.editing_paths() {
                     self.select_path_pieces(k, id);
+                } else if self.multi_grip_splines().len() > 1 {
+                    // (dragged together: they stay selected together)
+                    let v = self.selection();
+                    self.set_selection(v);
                 } else {
                     self.select(Some(Sel::Spline(k, id)));
                 }

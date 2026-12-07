@@ -96,11 +96,56 @@ fn make_buttons(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
     });
 }
 
-/// The Objects tool's buttons for a new shape.
+/// The Objects tool's block for a new shape: in sight, with a word on what it is.
 pub fn makers(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
-    ui.add_space(6.0);
-    ui.label(dim(tr("Custom shape", "Произвольная форма")));
-    make_buttons(ui, actions);
+    ui.add_space(4.0);
+    egui::Frame::new().fill(pal().field).stroke(egui::Stroke::new(1.0, pal().widget)).inner_margin(egui::Margin::same(6)).corner_radius(egui::CornerRadius::same(4)).show(ui, |ui| {
+        ui.label(icons::heading(Icon::Shapes, tr("Custom shapes", "Произвольные формы")));
+        ui.label(dim(tr(
+            "A surface of your own (a square, a platform, a pavement, an island): click its outline on the map, or pick roads or kerbs first and make it between them. Its vertices, texture, Flip UV and Fit To Mesh are on the right once it is made",
+            "Своя поверхность (площадь, платформа, тротуар, островок): обведите контур кликами на карте или сначала выделите дороги или бордюры и создайте её между ними. Её вершины, текстура, Flip UV и прилегание к мешу — справа, когда она создана"
+        )));
+        make_buttons(ui, actions);
+    });
+}
+
+/// The left panel while an outline is clicked out: what the clicks do, how many vertices
+/// there are, and the ways to close it, take a vertex back or stop.
+pub fn draw_panel(ui: &mut egui::Ui, ed: &mut Editor) {
+    let Some(d) = ed.shape_draw.as_ref() else { return };
+    let (n, hole) = (d.pts.len(), d.hole_in.is_some());
+    ui.label(if hole {
+        tr("Click the hole's vertices inside the shape, one after another round it", "Кликайте по вершинам дыры внутри формы, одну за другой по кругу")
+    } else {
+        tr("Click the shape's vertices on the ground or a road, one after another round it", "Кликайте по вершинам формы на земле или дороге, одну за другой по кругу")
+    });
+    ui.add_space(4.0);
+    ui.label(dim(tr(
+        "The first vertex clicked again, or Enter, closes the outline. A right click, Esc or Backspace takes the last vertex back",
+        "Снова первая вершина или Enter замыкает контур. Правый клик, Esc или Backspace убирает последнюю вершину"
+    )));
+    ui.add_space(4.0);
+    ui.label(RichText::new(format!("{} {n}", tr("Vertices:", "Вершин:"))).strong());
+    let mut close = false;
+    let mut back = false;
+    let mut stop = false;
+    ui.horizontal_wrapped(|ui| {
+        close = ui.add_enabled(n >= 3, egui::Button::new(icons::labelled(Icon::Check, tr("Close the outline (Enter)", "Замкнуть контур (Enter)")))).on_disabled_hover_text(tr("A shape needs three vertices", "Для формы нужны три вершины")).clicked();
+        back = ui.add_enabled(n > 0, egui::Button::new(icons::labelled(Icon::Undo, tr("Last vertex back (Esc)", "Убрать последнюю (Esc)")))).clicked();
+        stop = ui.button(icons::labelled(Icon::Close, tr("Cancel", "Отмена"))).on_hover_text(tr("Stop drawing: no shape is made", "Прекратить рисование: форма не создаётся")).clicked();
+    });
+    ui.add_space(8.0);
+    ui.label(dim(tr(
+        "Then: drag its vertices, Ctrl+click on an edge adds one, Tab when done. Its texture, Flip UV and Fit To Mesh are in the properties on the right",
+        "Потом: тащите её вершины, Ctrl+клик по ребру добавляет вершину, Tab — готово. Текстура, Flip UV и прилегание к мешу — в свойствах справа"
+    )));
+    if close {
+        ed.finish_shape_draw();
+    } else if back {
+        ed.shape_draw_back();
+    } else if stop {
+        ed.shape_draw = None;
+    }
 }
 
 /// The selected shape's panel (in place of an object's mesh panel), and its textures along
@@ -262,11 +307,8 @@ fn uv_ui(ui: &mut egui::Ui, s: &mut Session, sh: &mut CustomShape, actions: &mut
             }
         });
         ui.end_row();
-        ui.label(dim(tr("Mirror", "Отразить")));
-        ui.horizontal(|ui| {
-            ui.toggle_value(&mut uv.mirror[0], icons::labelled(Icon::Flip, "U")).on_hover_text(tr("Mirror the texture along U", "Отразить текстуру по U"));
-            ui.toggle_value(&mut uv.mirror[1], icons::labelled(Icon::SwapVert, "V")).on_hover_text(tr("Mirror the texture along V", "Отразить текстуру по V"));
-        });
+        ui.label(dim("Flip UV"));
+        ui.horizontal(|ui| flip_buttons(ui, &mut uv));
         ui.end_row();
     });
     ui.horizontal_wrapped(|ui| {
@@ -309,6 +351,12 @@ fn uv_ui(ui: &mut egui::Ui, s: &mut Session, sh: &mut CustomShape, actions: &mut
             sh.set_face_uv(&faces, &uv);
         }
     }
+}
+
+/// Flip UV: the texture mirrored left to right (U) or top to bottom (V), lit while it is.
+fn flip_buttons(ui: &mut egui::Ui, uv: &mut UvMap) {
+    ui.toggle_value(&mut uv.mirror[0], icons::labelled(Icon::Flip, tr("Flip U", "Flip U"))).on_hover_text(tr("Flip the texture left to right (mirror along U); again to put it back", "Отразить текстуру слева направо (по U); ещё раз — вернуть"));
+    ui.toggle_value(&mut uv.mirror[1], icons::labelled(Icon::SwapVert, tr("Flip V", "Flip V"))).on_hover_text(tr("Flip the texture top to bottom (mirror along V); again to put it back", "Отразить текстуру сверху вниз (по V); ещё раз — вернуть"));
 }
 
 /// "Texture properties" of the texture shown (the picked faces', else the main one): what OMSI

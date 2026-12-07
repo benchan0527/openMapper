@@ -542,6 +542,17 @@ pub fn group_properties(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, paren
         }
         if splines > 1 {
             ui.add_space(4.0);
+            // (how they are bent together: by their balls, in the view)
+            if splines <= crate::editor::MULTI_GRIPS {
+                ui.label(RichText::new(tr("Drag a ball of one of them: the matching balls of the others beside it come along, and splines lying side by side stay parallel", "Тяните шарик одного из них: соответствующие шарики остальных, лежащих рядом, идут следом, и сплайны, лежащие рядом, остаются параллельными")).small().color(pal().text_dim));
+            }
+            if ui
+                .button(icons::labelled(Icon::Shapes, tr("Custom shape between them", "Произвольная форма между ними")))
+                .on_hover_text(tr("A custom shape filling the space between the selected splines (two kerbs, road edges), or what they close when they join round an outline. Its vertices, texture and Flip UV are then on the right", "Произвольная форма, заполняющая место между выделенными сплайнами (два бордюра, края дороги), или то, что они замыкают, если смыкаются в контур. Её вершины, текстура и Flip UV потом справа"))
+                .clicked()
+            {
+                actions.push(crate::ui::Action::Shape(crate::ui_shape::ShapeAction::FromEdges));
+            }
             if ui.button(icons::labelled(Icon::Slope, tr("Even slope along them", "Ровный уклон вдоль них"))).on_hover_text(tr("One chain of roads: from the height at one end to that at the other, evenly (a bridge, a ramp)", "Одна цепочка дорог: от высоты на одном конце до высоты на другом, равномерно (мост, пандус)")).clicked() {
                 ed.even_selected_chain();
             }

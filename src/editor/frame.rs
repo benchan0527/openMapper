@@ -294,6 +294,12 @@ impl Editor {
                     Handle::Mid if ai => reshape::drag_mid(doc, k, id, p, &|_| true).or_else(|_| reshape::drag_mid(doc, k, id, p, &locked)),
                     Handle::Mid => reshape::drag_mid(doc, k, id, p, &locked),
                 });
+                // (several splines selected: the matching balls of the others beside it come along)
+                if !ai && matches!(self.reshape, Some(Ok(_))) {
+                    if let Some(Ok(plan)) = self.reshape.take() {
+                        self.reshape = Some(Ok(self.with_followers(plan, k, id, h, &locked)));
+                    }
+                }
             }
             Drag::None => {}
         }

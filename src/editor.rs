@@ -1954,6 +1954,8 @@ mod tests;
 mod bay_tool;
 mod clicks;
 mod custom_shape;
+mod multi_grips;
+pub use multi_grips::MULTI_GRIPS;
 mod clipboard;
 mod drawing;
 mod frame;

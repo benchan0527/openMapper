@@ -14,6 +14,12 @@ pub(super) fn tool_panel(
     wanted_swatches: &mut Vec<String>,
     actions: &mut Vec<Action>,
 ) {
+    // (an outline being clicked out: what to do now, and the way out, in place of the tool's panel)
+    if ed.shape_drawing() {
+        section(ui, Icon::Polygon, tr("Draw custom shape", "Рисование произвольной формы"));
+        Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| crate::ui_shape::draw_panel(ui, ed));
+        return;
+    }
     if ed.shape_editing() {
         section(ui, Icon::Shapes, tr("Edit custom shape", "Редактирование формы"));
         Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| scrolled(ui, "shape scroll", |ui| crate::ui_shape::edit_panel(ui, ed, actions)));
@@ -79,11 +85,13 @@ fn tool_body(
                     snap_buttons_for(ui, ed);
                     ui.add_space(4.0);
                 }
-                egui::CollapsingHeader::new(icons::heading(Icon::Shapes, tr("Shapes and lamps", "Фигуры и светильники"))).id_salt("shapes").default_open(false).show(ui, |ui| {
+                // (custom shapes in sight, not folded away with the primitives)
+                crate::ui_shape::makers(ui, actions);
+                ui.add_space(4.0);
+                egui::CollapsingHeader::new(icons::heading(Icon::Shapes, tr("Primitives and lamps", "Примитивы и светильники"))).id_salt("shapes").default_open(false).show(ui, |ui| {
                     crate::ui_mesh::primitives_grid(ui, actions);
                     crate::ui_mesh::lamp_makers(ui, &mut st.signal_lamps, actions);
                     crate::ui_mesh::extra_makers(ui, &mut st.makers, actions);
-                    crate::ui_shape::makers(ui, actions);
                     if ed.poly_settings != st.makers {
                         ed.poly_settings = st.makers.clone();
                     }

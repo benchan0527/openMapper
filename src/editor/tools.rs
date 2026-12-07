@@ -397,8 +397,14 @@ impl Editor {
         }
         if self.acts_as() == Tool::Select {
             let eye = cam.eye();
+            // (the balls of the other selected splines that go with the one held or pointed at)
+            let held = match self.drag {
+                Drag::Reshape(k, i, d) => Some(((k, i), d)),
+                _ => self.hover_handle_of.zip(self.hover_handle),
+            };
+            let along = held.map(|((k, i), d)| self.grip_followers(k, i, d)).unwrap_or_default();
             for (sp, h, p) in self.handles() {
-                let on = (self.hover_handle == Some(h) && self.hover_handle_of == Some(sp)) || matches!(self.drag, Drag::Reshape(k, i, d) if d == h && (k, i) == sp);
+                let on = (self.hover_handle == Some(h) && self.hover_handle_of == Some(sp)) || matches!(self.drag, Drag::Reshape(k, i, d) if d == h && (k, i) == sp) || along.contains(&(sp, h));
                 let picked = self.path_point == Some((sp, h));
                 let (c, r) = self.grip(assets, sp, h, p, (p - eye).length());
                 ball(&mut x.overlay_depth, c, r, if picked { ORANGE } else if on { GREEN } else { WHITE });

@@ -184,6 +184,10 @@ impl Editor {
     pub(super) fn dragged_splines(&self) -> Vec<(TileKey, i64)> {
         let Drag::Reshape(k, id, _) = self.drag else { return Vec::new() };
         let mut out = vec![(k, id)];
+        // (and the selected ones dragged along with it)
+        if let Drag::Reshape(_, _, h) = self.drag {
+            out.extend(self.grip_followers(k, id, h).into_iter().map(|f| f.0));
+        }
         if let Some(s) = self.doc.as_ref().and_then(|d| d.spline(k, id)) {
             for n in [s.prev_id, s.next_id] {
                 if n != 0 && !out.iter().any(|(_, o)| *o == n) {

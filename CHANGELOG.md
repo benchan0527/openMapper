@@ -4,6 +4,16 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## Unreleased
+
+### Changed
+- **Several splines bent together by their balls**: with two to sixteen splines selected (a road and its pavements, two tracks), each shows its balls. Dragging a ball of one brings the matching ball of every other spline beside it along: it keeps its place beside the dragged one and turns as it turned, so splines lying side by side stay parallel, round a bend as arcs round one centre. The far ends stay. One undo step for all, and they stay selected.
+- **Custom shapes are in sight**: the Objects tool shows a "Custom shapes" block above the catalogue (no longer folded away with the primitives), the command search and menus have "Custom shape: draw on the map" and "Custom shape from the selected splines", and several selected splines have "Custom shape between them" in their properties.
+- **Drawing a custom shape's outline has its own panel**: what the clicks do, how many vertices there are, and buttons to close the outline, take the last vertex back or cancel.
+
+### Added
+- **Flip UV** for custom shapes: "Flip U" and "Flip V" in the shape's texture mapping, in place of the toggles called Mirror.
+
 ## 0.3.6 - 2026-12-06
 
 ### Fixed

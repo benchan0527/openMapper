@@ -242,6 +242,8 @@ fn menus() -> Vec<Command> {
         }),
         cmd!(Icon::Traffic, "Traffic rules", "Правила движения", "tool right of way priority give way sign speed limit overtaking ban lanes density инструмент право проезда приоритет главная уступите знак ограничение скорости обгон полосы плотность", "8", |_, ed, _| ed.set_tool(Tool::Traffic)),
         cmd!(Icon::Straighten, "Ruler", "Линейка", "measure distance gradient area perimeter square metres hectares измерить расстояние уклон площадь периметр гектар", "U", |_, ed, _| ed.toggle_ruler()),
+        cmd!(Icon::Polygon, "Custom shape: draw on the map", "Произвольная форма: нарисовать на карте", "custom shape surface area square platform pavement fill outline vertices uv flip texture nEditor произвольная форма поверхность площадь площадка тротуар заливка контур вершины текстура", "", |_, _, a| a.push(Action::Shape(crate::ui_shape::ShapeAction::New))),
+        cmd!(Icon::Shapes, "Custom shape from the selected splines", "Произвольная форма по выделенным сплайнам", "custom shape edges kerbs between road fill произвольная форма края бордюры между дорога заливка", "", |_, _, a| a.push(Action::Shape(crate::ui_shape::ShapeAction::FromEdges))),
         // Map
         cmd!(Icon::Tune, "Map settings…", "Настройки карты…", "money tickets depot years seasons деньги билеты депо годы", "", |_, _, a| a.push(Action::MapSettings)),
         cmd!(Icon::Code, "Scripts…", "Скрипты…", "lua osc script code plugin скрипт код плагин программа", "", |_, _, a| a.push(Action::Scripts)),
