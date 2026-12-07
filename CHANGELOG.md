@@ -4,7 +4,7 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
-## Unreleased
+## 0.3.7 - 2026-12-06
 
 ### Changed
 - **Several splines bent together by their balls**: with two to sixteen splines selected (a road and its pavements, two tracks), each shows its balls. Dragging a ball of one brings the matching ball of every other spline beside it along: it keeps its place beside the dragged one and turns as it turned, so splines lying side by side stay parallel, round a bend as arcs round one centre. The far ends stay. One undo step for all, and they stay selected.
