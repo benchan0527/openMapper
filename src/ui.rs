@@ -117,6 +117,15 @@ pub enum Action {
     EditComplexJunction(crate::doc::TileKey, i64),
     /// The PBR window on an object's textures.
     PbrForObject(String),
+    /// The Textures window on an object's look (None: the selected object's).
+    Retexture(Option<String>),
+    /// A look (the original or a texture variant) put on the selected objects, or on every
+    /// object of their kind.
+    PutLook { rel: String, all: bool },
+    /// A look's files were written: read again, said.
+    LookWritten { rel: String, files: Vec<std::path::PathBuf>, toast: String },
+    /// A look deleted, its objects put back on the original.
+    DeleteLook { rel: String, base_rel: String },
     /// The PBR window on a road type's textures.
     PbrForSpline(String),
     /// The selected roads' lanes made into AI paths of their own.

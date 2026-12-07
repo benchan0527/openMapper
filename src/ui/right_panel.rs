@@ -139,6 +139,12 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                 if r.clicked() {
                     actions.push(Action::PbrForObject(o.file.clone()));
                 }
+                // its looks: the same model with other pictures (texture variants)
+                let r = ui.button(icons::labelled(Icon::Image, tr("Textures and looks…", "Текстуры и образы…")));
+                help(st, &r, tr("Change the object's pictures or put on another look of it: one model, as many looks as you like, for one object or every one of its kind", "Поменять картинки объекта или надеть другой его образ: одна модель — сколько угодно образов, для одного объекта или для всех таких"));
+                if r.clicked() {
+                    actions.push(Action::Retexture(Some(o.file.clone())));
+                }
                 // its paths, if it is a crossing: edited in a copy of the object
                 if matches!(sel, Sel::Object(..)) {
                     let r = ui.button(icons::labelled(Icon::Crossing, tr("Crossing editor", "Редактор перекрёстка")));

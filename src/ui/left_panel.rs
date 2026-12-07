@@ -372,7 +372,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
             });
         }
         // the plant brush
-        check(ui, &mut ed.plant_brush, icons::labelled(Icon::Tree, tr("Plant brush: sow trees by painting", "Кисть растений: сажать деревья кистью")));
+        check(ui, &mut ed.plant_brush, icons::labelled(Icon::Brush, tr("Spray brush: paint trees or any objects", "Кисть-распылитель: рисовать деревьями или любыми объектами")));
         if ed.plant_brush {
             super::scatter_panel::plant_brush(ui, ed, lib);
         }

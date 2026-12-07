@@ -406,6 +406,20 @@ impl AssetBrowser {
                 actions.push(Action::ToggleFavourite(a.rel.clone()));
                 ui.close();
             }
+            if a.kind == Kind::Object {
+                if ui.button(icons::labelled(Icon::Brush, tr("Spray it with the brush", "Распылять кистью"))).on_hover_text(tr("Paint it over the map with the mouse held down, scattered and turned at random (the Objects tool's spray brush)", "Рисуйте им по карте с зажатой кнопкой мыши: разбрасывается и поворачивается случайно (кисть-распылитель инструмента «Объекты»)")).clicked() {
+                    ed.spray_with(&a.rel, false);
+                    ui.close();
+                }
+                if ui.button(icons::labelled(Icon::Add, tr("Add to the spray mix", "Добавить в смесь распылителя"))).clicked() {
+                    ed.spray_with(&a.rel, true);
+                    ui.close();
+                }
+                if ui.button(icons::labelled(Icon::Image, tr("Textures and looks…", "Текстуры и образы…"))).clicked() {
+                    actions.push(Action::Retexture(Some(a.rel.clone())));
+                    ui.close();
+                }
+            }
             if ui.button(icons::labelled(Icon::Folder, tr("Show in the file manager", "Показать в файловом менеджере"))).clicked() {
                 actions.push(Action::RevealAsset(a.rel.clone()));
                 ui.close();
@@ -427,6 +441,9 @@ impl AssetBrowser {
         let use_label = if a.kind == Kind::Spline { tr("Build with it", "Строить им") } else { tr("Place it", "Поставить") };
         if ui.button(icons::labelled(if a.kind == Kind::Spline { Icon::Road } else { Icon::Objects }, use_label)).clicked() {
             use_asset(ed, a);
+        }
+        if a.kind == Kind::Object && ui.button(icons::labelled(Icon::Brush, tr("Spray it with the brush", "Распылять кистью"))).on_hover_text(tr("Shift+click more assets in the grid to spray a mix", "Shift+клик по другим ассетам в сетке — распылять смесь")).clicked() {
+            ed.spray_with(&a.rel, false);
         }
         let starred = favourites.iter().any(|f| f.eq_ignore_ascii_case(&a.rel));
         if ui.button(icons::labelled(Icon::Star, if starred { tr("Remove from favourites", "Убрать из избранного") } else { tr("Add to favourites", "В избранное") })).clicked() {

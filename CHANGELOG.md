@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## Unreleased
+
+### Added
+- **Textures and looks**: one model, as many looks as you like. Select an object and press "Textures and looks…" (its properties, or the Assets panel's right-click): the window shows the object's looks (the original and its texture variants) side by side, and one click puts a look on the selected objects or on every object of their kind on the map (one undo step). Each of its pictures can be changed with a live before / after: another picture put in (picked, or dropped onto the window; made the original's size), hue, saturation, brightness, contrast, a colour laid over it with its light and dark kept, mirrored. "Save as new look" writes a texture variant (a copy of the `.sco` in `Variants\<name>\` beside the original, whose `[model]` points back at the original's model, and a `texture` folder with only the changed pictures, as DDS); "Save into" changes a look for every object wearing it, "Delete look" puts its objects back on the original. The original's files are never touched, and a look opens again with its sliders where they were.
+- **Spray brush from the Assets panel**: right-click an object (or its details) and "Spray it with the brush" or "Add to the spray mix": the Objects tool's brush, renamed the spray brush, paints it (or a mix) over the map, scattered and turned at random.
+
 ## 0.3.7 - 2026-12-06
 
 ### Changed

@@ -280,6 +280,28 @@ impl Editor {
         }
     }
 
+    /// The spray brush (the Objects tool's plant brush, which sows any objects) armed with
+    /// `rel`: in place of what it held, or added to its mix. Painting with the mouse held
+    /// down sows them at once, as Hammer's object spray does.
+    pub fn spray_with(&mut self, rel: &str, add: bool) {
+        if self.tool != Tool::Objects {
+            self.set_tool(Tool::Objects);
+        }
+        self.plant_brush = true;
+        self.plant_erase = false;
+        self.plant_area = false;
+        self.plant_line = false;
+        if add {
+            if !self.plant_mix.iter().any(|m| m.eq_ignore_ascii_case(rel)) {
+                self.toggle_plant_mix(rel);
+            }
+        } else {
+            self.plant_mix.clear();
+            self.plant_mix.push(rel.to_string());
+            self.object_type = Some(rel.to_string());
+        }
+    }
+
     /// The plant brush's settings and chosen mix, to save in prefs.
     pub fn plant_settings(&self, prev: &crate::install::PlantSettings) -> crate::install::PlantSettings {
         crate::install::PlantSettings {

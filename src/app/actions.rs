@@ -1132,6 +1132,29 @@ impl App {
 
     /// The content read again: the catalogue, and the models and pictures in place - the view
     /// draws the ones it has until their new reads are here, and replaces each then.
+    /// The Textures window opened on the look `rel` of an object: its pictures and its
+    /// original's (the model read, waited for a moment if it is not yet).
+    pub(super) fn open_retexture(&mut self, rel: &str) {
+        let (Some(a), Some(roots)) = (self.assets.as_mut(), &self.roots) else { return };
+        let base_rel = crate::retexture::base_rel(rel).unwrap_or_else(|| rel.to_string());
+        let (dir, stem) = crate::editable::folder_of(roots, &base_rel);
+        let base_sco = dir.join(format!("{stem}.sco"));
+        let base_sco = if base_sco.is_file() { base_sco } else { omsi_cfg::resolve_path(&roots.content, &base_rel) };
+        let textures_of = |a: &mut crate::assets::Assets, r: &str| -> Vec<PathBuf> {
+            let Some(m) = a.object_wait(r, 3000) else { return Vec::new() };
+            let mut out: Vec<PathBuf> = Vec::new();
+            for t in m.parts.iter().flat_map(|p| p.materials.iter()).filter_map(|mat| mat.texture.clone()) {
+                if !out.contains(&t) {
+                    out.push(t);
+                }
+            }
+            out
+        };
+        let textures = textures_of(a, rel);
+        let base_textures = if base_rel.eq_ignore_ascii_case(rel) { textures.clone() } else { textures_of(a, &base_rel) };
+        self.retex.open_with(crate::ui_retexture::Opening { rel: rel.to_string(), base_rel, base_sco, textures, base_textures });
+    }
+
     pub(super) fn reload_content(&mut self) {
         self.reload_changed(None);
     }
@@ -1436,6 +1459,64 @@ impl App {
                         self.ed.toast(tr("This object has no textures to make PBR maps of", "У этого объекта нет текстур для PBR-карт"));
                     } else {
                         self.pbr.open_for(textures, r);
+                    }
+                }
+            }
+            Action::Retexture(rel) => {
+                let rel = rel.or_else(|| {
+                    let doc = self.ed.doc.as_ref()?;
+                    self.ed.selection().into_iter().find_map(|s| match s {
+                        Sel::Object(k, id) => crate::selection::any_object(doc, k, id).map(|o| o.file.clone()),
+                        _ => None,
+                    })
+                });
+                match rel {
+                    Some(rel) => self.open_retexture(&rel),
+                    None => self.ed.toast(tr("Select an object to change its textures", "Выделите объект, чтобы поменять его текстуры")),
+                }
+            }
+            Action::PutLook { rel, all } => {
+                if all {
+                    let mut kinds: Vec<String> = Vec::new();
+                    if let Some(doc) = self.ed.doc.as_ref() {
+                        for s in self.ed.selection() {
+                            if let Sel::Object(k, id) = s {
+                                if let Some(o) = crate::selection::any_object(doc, k, id) {
+                                    if !kinds.iter().any(|f| f.eq_ignore_ascii_case(&o.file)) && !o.file.eq_ignore_ascii_case(&rel) {
+                                        kinds.push(o.file.clone());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    let n: usize = kinds.iter().map(|from| self.ed.replace_everywhere(from, &rel, false)).sum();
+                    self.ed.toast(format!("{} {n}", tr("Look put on:", "Образ надет на:")));
+                } else {
+                    let n = self.ed.selection().iter().filter(|s| !matches!(s, Sel::Spline(..))).count();
+                    self.ed.replace_selected_objects(&rel);
+                    self.ed.toast(format!("{} {n}", tr("Look put on:", "Образ надет на:")));
+                }
+            }
+            Action::LookWritten { rel, files, toast } => {
+                let changed: Vec<(PathBuf, bool)> = files.into_iter().map(|f| {
+                    let came = f.exists();
+                    (f, came)
+                }).collect();
+                self.reload_changed(Some(&changed));
+                self.forget_object(&rel);
+                self.ed.toast(toast);
+            }
+            Action::DeleteLook { rel, base_rel } => {
+                if let Some(roots) = &self.roots {
+                    let (dir, stem) = crate::editable::folder_of(roots, &rel);
+                    let sco = dir.join(format!("{stem}.sco"));
+                    let n = self.ed.replace_everywhere(&rel, &base_rel, false);
+                    match crate::retexture::delete_variant(&sco) {
+                        Ok(()) => {
+                            self.reload_changed(Some(&[(sco, false)]));
+                            self.ed.toast(format!("{} {n}", tr("Look deleted; back to the original:", "Образ удалён; возвращено к оригиналу:")));
+                        }
+                        Err(e) => self.ed.toast(format!("{}: {e}", tr("The look could not be deleted", "Не удалось удалить образ"))),
                     }
                 }
             }

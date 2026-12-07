@@ -141,6 +141,7 @@ pub struct App {
     /// The Traffic and AI window.
     traffic: crate::ui_traffic::TrafficUi,
     pbr: crate::ui_pbr::PbrWindow,
+    retex: crate::ui_retexture::RetextureWindow,
     road_types: crate::ui_roads::RoadTypes,
     spline_ed: crate::ui_spline::SplineEditor,
     cj: crate::ui_cjunction::ComplexJunctions,
@@ -269,6 +270,7 @@ impl App {
             tt: crate::ui_timetable::TimetableUi::new(),
             traffic: Default::default(),
             pbr: Default::default(),
+            retex: Default::default(),
             road_types: Default::default(),
             spline_ed: Default::default(),
             cj: Default::default(),
@@ -912,7 +914,10 @@ impl ApplicationHandler for App {
                 let ext = p.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
                 // (a GPS track: to trace; a picture dropped with the Tiles tool on: the clicked
                 // tile's own picture)
-                if ["gpx", "kml", "geojson"].contains(&ext.as_str()) && self.ed.doc.is_some() {
+                if self.retex.open && ["png", "jpg", "jpeg", "bmp", "tga", "dds", "tif", "tiff", "webp"].contains(&ext.as_str()) {
+                    // (a picture dropped while the Textures window is open goes into it)
+                    self.retex.drop_file(p);
+                } else if ["gpx", "kml", "geojson"].contains(&ext.as_str()) && self.ed.doc.is_some() {
                     self.trace.add_file(&p);
                     self.trace.open = true;
                 } else if self.ed.tool != Tool::Tiles || !self.geo.drop_picture(&p, &mut self.ed) {
