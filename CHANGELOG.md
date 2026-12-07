@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## Unreleased
+
+### Added
+- **Import GTFS** (Map menu, command search): a transit agency's GTFS feed (`.zip` or folder) put onto a map placed on the Earth in one window. Tick the vehicles and routes, pick the day (the busiest weekday by default; or weekdays, Saturday and Sunday; or a date), and Import: the stops go down at the kerb of the nearest road on the side their buses go, each route becomes a line with a trip for each way through the map's stops (the way found along the roads, the feed's stop times kept), and the day's departures become tours, exactly as the feed has them or evenly by headway. One undo step, and a report of the stops placed, those left out (no road near, off the map), and the lines, trips and tours made.
+
 ## 0.3.7 - 2026-12-06
 
 ### Changed

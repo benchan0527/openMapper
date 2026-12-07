@@ -1607,7 +1607,6 @@ impl Server {
         doc.timetable.sync_stops(entries);
         let mut files = Files::new(roots);
         let net = Network::build(doc, &mut files);
-        let left = doc.global.left_hand_traffic;
         let line = doc.timetable.add_line(&name);
         let mut trips: Vec<(String, f32)> = Vec::new();
         let mut problems = Vec::new();
@@ -1616,23 +1615,21 @@ impl Server {
                 continue;
             }
             let (a0, b0) = (name_of(stops[0]).unwrap_or_default(), name_of(*stops.last().unwrap()).unwrap_or_default());
-            let trip = doc.timetable.add_trip(&line, &format!("{line}_{a0}-{b0}"), stops.clone());
+            let (trip, way) = route::add_trip(doc, &mut files, &net, &line, &format!("{line}_{a0}-{b0}"), stops);
             if let Some(t) = doc.timetable.trip_mut(&trip) {
                 t.terminus = b0.clone();
             }
-            let pos: Vec<Option<DVec3>> = stops.iter().map(|id| crate::timetable::stop_world(doc, &mut files, *id)).collect();
-            let r = route::find(&net, &pos, left, None);
-            if !r.ok() {
-                problems.push(format!("trip {trip}: no way found over the lanes: {:?}", r.problems));
-                continue;
-            }
-            let m = ((r.length() / 1000.0 / speed * 60.0) + 0.5 * stops.len() as f64).ceil().max(2.0) as f32;
-            let tt = &mut doc.timetable;
-            tt.set_route(&trip, r.track(&net, &doc.order), r.links(&net, &doc.order, stops));
-            if let Some(p) = tt.trip_mut(&trip).and_then(|x| x.profiles.first_mut()) {
+            let length = match way {
+                Ok(l) => l,
+                Err(p) => {
+                    problems.push(format!("trip {trip}: no way found over the lanes: {p:?}"));
+                    continue;
+                }
+            };
+            let m = ((length / 1000.0 / speed * 60.0) + 0.5 * stops.len() as f64).ceil().max(2.0) as f32;
+            if let Some(p) = doc.timetable.trip_mut(&trip).and_then(|x| x.profiles.first_mut()) {
                 p.factor = m;
             }
-            tt.reroute.remove(&trip.to_lowercase());
             trips.push((trip, m));
         }
         if trips.is_empty() || !problems.is_empty() {

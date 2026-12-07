@@ -260,6 +260,7 @@ fn menus() -> Vec<Command> {
         cmd!(Icon::Signpost, "Depot files (destinations)…", "Файлы депо (конечные)…", "hof destinations ibis routes terminus signs конечные указатели маршруты", "", |_, _, a| a.push(Action::Depots)),
         cmd!(Icon::Satellite, "Satellite and terrain…", "Спутник и рельеф…", "imagery aerial photo heights place world спутник снимок высоты место", "I", |_, _, a| a.push(Action::Geo)),
         cmd!(Icon::Public, "From OpenStreetMap…", "Из OpenStreetMap…", "osm real place streets buildings реальное место улицы здания", "", |_, _, a| a.push(Action::Osm)),
+        cmd!(Icon::Bus, "Import GTFS…", "Импорт GTFS…", "gtfs transit feed timetable stops routes trips import zip расписание остановки маршруты рейсы импорт", "", |_, _, a| a.push(Action::Gtfs)),
         cmd!(Icon::Gps, "GPS tracks to trace…", "GPS-треки для обводки…", "gpx kml geojson trace route recorded phone трек маршрут телефон", "", |_, _, a| a.push(Action::Trace)),
         cmd!(Icon::Polygon, "Draw a polygon", "Нарисовать многоугольник", "fill area shape island sheet slab многоугольник площадь", "Shift+P", |_, _, a| a.push(Action::Mesh(crate::ui_mesh::MeshAction::PolygonDraw))),
         cmd!(Icon::Line, "From the selected splines", "По выделенным сплайнам", "polygon fill outline kerb island многоугольник контур", "P", |_, _, a| a.push(Action::Mesh(crate::ui_mesh::MeshAction::PolygonFromSplines))),

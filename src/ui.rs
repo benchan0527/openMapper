@@ -213,6 +213,8 @@ pub enum Action {
     Geo,
     /// Open or close Roads from OpenStreetMap.
     Osm,
+    /// The Import GTFS window.
+    Gtfs,
     /// View > Season: the textures of a season (`None`: summer's).
     SetSeason(Option<&'static str>),
     /// View > Graphics quality.

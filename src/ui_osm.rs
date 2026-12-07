@@ -141,7 +141,7 @@ fn map_box(ed: &Editor) -> (DVec2, DVec2) {
 }
 
 /// The map's tiles as a box of latitudes and longitudes (south, west, north, east).
-fn bbox(ed: &Editor, g: &Georef) -> Option<[f64; 4]> {
+pub(crate) fn bbox(ed: &Editor, g: &Georef) -> Option<[f64; 4]> {
     let doc = ed.doc.as_ref()?;
     let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
     for k in doc.tiles.keys() {

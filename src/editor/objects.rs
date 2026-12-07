@@ -644,22 +644,16 @@ impl Editor {
     /// or a stop the map has within 10 m, is left out. One undo step; how many were put.
     pub fn place_osm_stops(&mut self, assets: &mut Assets, stops: &[(DVec2, String)], rel: &str) -> usize {
         let Some(doc) = self.doc.as_ref() else { return 0 };
-        let lht = doc.global.left_hand_traffic;
         // where the map's stops stand (the ones put here count too)
         let mut stood: Vec<DVec2> = doc.tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().filter(|o| o.extra.len() >= 4 && o.flag == 7).map(move |o| tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]))).collect();
         self.history.begin(tr("Stops from OpenStreetMap", "Остановки из OpenStreetMap"));
         let mut n = 0;
         for (p, name) in stops {
             let Some(doc) = self.doc.as_ref() else { break };
-            let (lanes, _) = crate::lanes::near(doc, assets, *p, 25.0);
-            let best = lanes.iter().filter(|l| l.kind == 0).filter_map(|l| l.nearest(*p).map(|q| (q, l.direction))).filter(|(q, _)| q.2 < 25.0).min_by(|a, b| a.0 .2.total_cmp(&b.0 .2));
-            let Some(((q, h, _, _), dir)) = best else {
-                log::debug!("osm stop {name} at {p:?}: no lane near ({} lanes)", lanes.len());
+            let Some((at, flow)) = kerb_spot(doc, assets, *p, 25.0, None) else {
+                log::debug!("osm stop {name} at {p:?}: no lane near");
                 continue;
             };
-            let flow = if dir == 1 { roads::norm_deg(h + 180.0) } else { h };
-            let kerb = roads::right(flow) * if lht { -1.0 } else { 1.0 };
-            let at = q.truncate() + kerb * 3.2;
             if stood.iter().any(|s| (*s - at).length() < 10.0) {
                 continue;
             }
@@ -686,6 +680,11 @@ impl Editor {
             self.history.commit();
         }
         n
+    }
+
+    /// Where a stop for `p` stands at the kerb of the lane nearest to it (see [`kerb_spot`]).
+    pub fn stop_spot(&self, assets: &mut Assets, p: DVec2, reach: f64, travel: Option<f64>) -> Option<(DVec2, f64)> {
+        kerb_spot(self.doc.as_ref()?, assets, p, reach, travel)
     }
 
     /// A car park click with rows on: the first click starts a row, the second fills it to
@@ -736,4 +735,37 @@ impl Editor {
         let _ = lib;
         self.toast(format!("{} {placed}", tr("Car parks placed:", "Парковок поставлено:")));
     }
+}
+
+/// Where a stop for `p` stands, as one placed by hand: 3.2 m to the kerb side of the car
+/// lane nearest to it within `reach`, facing the way the traffic goes there (spot, heading).
+/// With `travel` (a heading) only traffic going within a quarter turn of it counts, so a
+/// stop of trips going one way lands on that side of the road.
+fn kerb_spot(doc: &Document, assets: &mut Assets, p: DVec2, reach: f64, travel: Option<f64>) -> Option<(DVec2, f64)> {
+    let lht = doc.global.left_hand_traffic;
+    let (lanes, _) = crate::lanes::near(doc, assets, p, reach);
+    let turn = |a: f64, b: f64| ((a - b + 540.0).rem_euclid(360.0) - 180.0).abs();
+    let mut best: Option<(f64, DVec2, f64)> = None;
+    for l in lanes.iter().filter(|l| l.kind == 0) {
+        let Some((q, h, d, _)) = l.nearest(p) else { continue };
+        if d >= reach || best.map(|b| d >= b.0).unwrap_or(false) {
+            continue;
+        }
+        // (the ways its traffic goes: along it, against it, or both)
+        let flows: &[f64] = match l.direction {
+            1 => &[roads::norm_deg(h + 180.0)],
+            2 => &[h, roads::norm_deg(h + 180.0)],
+            _ => &[h],
+        };
+        let flow = match travel {
+            Some(t) => flows.iter().copied().find(|f| turn(*f, t) < 90.0),
+            None => flows.first().copied(),
+        };
+        if let Some(f) = flow {
+            best = Some((d, q.truncate(), f));
+        }
+    }
+    let (_, q, flow) = best?;
+    let kerb = roads::right(flow) * if lht { -1.0 } else { 1.0 };
+    Some((q + kerb * 3.2, flow))
 }
