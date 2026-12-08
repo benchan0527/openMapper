@@ -59,7 +59,8 @@ fn has(name: &str, words: &[&str]) -> bool {
 pub fn candidates(lib: &Library) -> (Vec<String>, Vec<String>) {
     let mut b = Vec::new();
     let mut t = Vec::new();
-    for a in lib.assets.iter().filter(|a| a.kind == Kind::Object) {
+    // (openMapper's own objects are not a catalogue: buildings it made for other maps, junctions)
+    for a in lib.assets.iter().filter(|a| a.kind == Kind::Object && !a.rel.to_ascii_lowercase().starts_with("sceneryobjects\\openmapper\\")) {
         if a.category == Category::Trees || (has(&a.rel, &["tree", "baum", "plant", "дерев", "bush", "busch", "strauch"]) && a.category == Category::Objects) {
             t.push(a.rel.clone());
         } else if a.category == Category::Objects && has(&format!("{} {}", a.dir, a.name), BUILDING_WORDS) && !has(&a.rel, NOT_BUILDING) {

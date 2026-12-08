@@ -256,9 +256,8 @@ fn buildings_are_written_once_and_exported() {
     assert!(is_generated(&rel));
     assert!(crate::editable::is_editable(&roots, &rel));
     let (folder, _) = crate::editable::folder_of(&roots, &rel);
-    for t in a.textures() {
-        assert!(folder.join("texture").join(t.name()).is_file(), "{}", t.name());
-    }
+    // no drawn textures: one plain texture of its own, the slot a painted picture goes into
+    assert!(folder.join("texture").join(own_texture(&a.key())).is_file());
     // OMSI reads it: its mesh has the building's triangles
     let sco = omsi_scenery::sco::SceneryObject::load(&crate::editable::sco_path(&roots, &rel).unwrap()).unwrap();
     assert_eq!(sco.model.meshes.len(), 1);
@@ -274,13 +273,11 @@ fn buildings_are_written_once_and_exported() {
     assert!(out.join("house.obj").is_file() && out.join("house.mtl").is_file());
     assert!(written.iter().any(|p| p.extension().is_some_and(|e| e == "png")));
     let mtl = std::fs::read_to_string(out.join("house.mtl")).unwrap();
-    assert!(mtl.contains("map_Kd bg_flats_upper_"), "{mtl}");
-    // its UV layout: a copy of its own gets the packed layout and its own texture, the
-    // building itself stays as it was
+    assert!(mtl.contains(&format!("map_Kd B{}_atlas.png", a.key())), "{mtl}");
+    // it is made on the packed layout with its own texture: painting it needs no copy
+    assert!(export::is_packed(&crate::editable::load(&roots, &rel).unwrap(), &rel));
     let own = export::painted_copy(&roots, &rel).unwrap();
-    assert_ne!(own, rel);
-    assert!(!export::is_packed(&crate::editable::load(&roots, &rel).unwrap(), &rel));
-    assert_eq!(export::painted_copy(&roots, &own).unwrap(), own, "a painted copy is its own");
+    assert_eq!(own, rel, "a made building is its own to paint");
     let written = export::export_uv(&roots, &own, &out.join("house_uv.png")).unwrap();
     assert_eq!(written.len(), 2);
     let layout = image::open(out.join("house_uv.png")).unwrap();
@@ -288,9 +285,9 @@ fn buildings_are_written_once_and_exported() {
     let src = crate::editable::load(&roots, &own).unwrap();
     assert!(export::is_packed(&src, &own));
     assert!(folder.join("texture").join(export::atlas_name(&own)).is_file());
-    // the facades glow at night: a night map with lit glass and a dark wall, and a collision mesh
+    // a collision mesh, and no night maps (nothing drawn to light)
     let sco_text = std::fs::read_to_string(crate::editable::sco_path(&roots, &rel).unwrap()).unwrap();
-    assert!(sco_text.contains("[matl_nightmap]") && sco_text.contains("_night.dds"), "{sco_text}");
+    assert!(!sco_text.contains("[matl_nightmap]"), "{sco_text}");
     assert!(sco_text.contains("[collision_mesh]"), "{sco_text}");
     // the baked texture shows the facade (not black) where a wall lies
     let tex = image::open(out.join("house_uv_texture.png")).unwrap().to_rgba8();
@@ -353,23 +350,6 @@ fn many_turned_and_odd_footprints_all_close_quickly() {
     assert!(per < 0.02, "{per} s a building");
 }
 
-#[test]
-fn night_maps_light_the_glass_only() {
-    use super::texture::{Facade, Tex};
-    for f in [Facade::House, Facade::Apartments, Facade::Commercial, Facade::Industrial, Facade::Public, Facade::Church] {
-        for t in [Tex::Upper(f, [200, 180, 160]), Tex::Ground(f, [90, 120, 150])] {
-            let n = t.draw_night().unwrap();
-            assert_eq!((n.width(), n.height()), (t.draw().width(), t.draw().height()));
-            let lit = n.pixels().filter(|p| p.0[0] as u32 + p.0[1] as u32 + p.0[2] as u32 > 200).count();
-            let share = lit as f64 / (n.width() * n.height()) as f64;
-            assert!(share > 0.005 && share < 0.7, "{t:?}: {share}");
-            // the wall's corner is dark
-            assert_eq!(n.get_pixel(1, 1).0[..3], [0, 0, 0], "{t:?}");
-        }
-    }
-    // a garage has no glass upstairs; roofs have no night map
-    assert!(Tex::Roof(super::texture::RoofLook::Tiles, [150, 70, 50]).night_name().is_none());
-}
 
 #[test]
 fn a_half_hipped_roof_fits_any_convex_footprint() {

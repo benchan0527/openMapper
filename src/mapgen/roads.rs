@@ -44,7 +44,7 @@ impl RoadPlan {
 /// one-way direction, `oneway=-1`, turned round).
 pub fn raw_ways(ev: &Evidence) -> Vec<RawWay> {
     let mut out = Vec::new();
-    for w in ev.osm.ways.iter().filter(|w| !w.tag("highway").is_empty()) {
+    for w in ev.osm.ways.iter().filter(|w| !w.tag("highway").is_empty() && !skipped(w)) {
         let mut pts: Vec<DVec2> = w.pts.iter().map(|p| ev.world(*p)).collect();
         let mut nodes = w.nodes.clone();
         if nodes.len() != pts.len() || pts.len() < 2 {
@@ -70,7 +70,27 @@ pub fn raw_ways(ev: &Evidence) -> Vec<RawWay> {
         }
         out.push(RawWay { id: w.id, tags, nodes, pts });
     }
+    // service ways touching no other road (a car park's aisle mapped on its own, a yard): they
+    // would stand on the map as loose strips of asphalt
+    let mut uses: HashMap<i64, u32> = HashMap::new();
+    for w in &out {
+        for n in &w.nodes {
+            *uses.entry(*n).or_default() += 1;
+        }
+    }
+    out.retain(|w| {
+        let service = matches!(w.tag("highway"), "service" | "track");
+        !service || w.nodes.iter().any(|n| uses.get(n).copied().unwrap_or(0) > 1)
+    });
     out
+}
+
+/// Ways of the highway key that are not roads to build: a car park's aisles, driveways, ways
+/// planned or being built, areas, platforms and corridors.
+fn skipped(w: &super::osm::Way) -> bool {
+    matches!(w.tag("highway"), "construction" | "proposed" | "planned" | "abandoned" | "razed" | "platform" | "corridor" | "elevator" | "raceway" | "bus_stop" | "services" | "rest_area")
+        || matches!(w.tag("service"), "parking_aisle" | "driveway" | "drive-through" | "emergency_access")
+        || w.tag("area") == "yes"
 }
 
 fn num(s: &str) -> Option<f64> {
@@ -154,6 +174,7 @@ pub fn plan(ev: &Evidence, opt: &Options) -> RoadPlan {
         }
         lanes.push((f, b, src));
     }
+    uniform_sections(&mut net, &mut lanes);
     street_model::smooth_joints(&mut net);
     net.settle_paths();
     if !opt.paths {
@@ -309,3 +330,78 @@ mod tests {
         assert_eq!((p.lanes[j].0, p.lanes[j].1), (1, 1));
     }
 }
+
+/// One cross-section along a whole street: the pieces of a street of one name and class take
+/// the lanes, median width and sidewalks most of its length has (rounded to half metres), so
+/// its pieces are made with one road type and the median and footways run on unbroken instead
+/// of stepping where the carriageways happen to be drawn a little further apart, and a turn
+/// lane mapped before a junction does not put a junction plate (with stop lines) mid-street.
+pub fn uniform_sections(net: &mut street_model::Network, lanes: &mut [(u8, u8, Source)]) {
+    fn round_half(x: f64) -> f64 {
+        (x * 2.0).round() / 2.0
+    }
+    fn weighted_median(mut v: Vec<(f64, f64)>) -> Option<f64> {
+        v.retain(|(x, w)| x.is_finite() && *w > 0.0);
+        if v.is_empty() {
+            return None;
+        }
+        v.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let half = v.iter().map(|x| x.1).sum::<f64>() * 0.5;
+        let mut acc = 0.0;
+        for (x, w) in &v {
+            acc += w;
+            if acc >= half {
+                return Some(*x);
+            }
+        }
+        v.last().map(|x| x.0)
+    }
+    let len = |s: &street_model::Street| s.axis.windows(2).map(|w| w[0].distance(w[1])).sum::<f64>().max(0.1);
+    let mut groups: HashMap<(String, u8, bool, bool, i64), Vec<usize>> = HashMap::new();
+    for (i, s) in net.streets.iter().enumerate() {
+        let key = (s.name.to_lowercase(), s.class, s.oneway, s.median > 0.0, 0i64);
+        // (streets with no name are not known to be one street)
+        let key = if s.name.trim().is_empty() { (format!("#{i}"), key.1, key.2, key.3, key.4) } else { key };
+        groups.entry(key).or_default().push(i);
+    }
+    for idx in groups.into_values() {
+        // the lanes most of its length has
+        let mut by_lanes: HashMap<(u8, u8), f64> = HashMap::new();
+        for &i in &idx {
+            if let Some(l) = lanes.get(i) {
+                *by_lanes.entry((l.0, l.1)).or_default() += len(&net.streets[i]);
+            }
+        }
+        if let Some(((f, b), _)) = by_lanes.into_iter().max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.cmp(&a.0))) {
+            for &i in &idx {
+                if let Some(l) = lanes.get_mut(i) {
+                    l.0 = f;
+                    l.1 = b;
+                }
+                let s = &mut net.streets[i];
+                let half_gap = s.median - s.width * 0.5;
+                s.width = (f + b) as f64 * LANE;
+                if s.median > 0.0 {
+                    s.median = s.width * 0.5 + half_gap.max(1.0);
+                }
+            }
+        }
+        let gap = weighted_median(idx.iter().filter(|&&i| net.streets[i].median > 0.0).map(|&i| (net.streets[i].median - net.streets[i].width * 0.5, len(&net.streets[i]))).collect());
+        // (one width for both sides: the pieces of a street are not all drawn the same way round)
+        let walk = weighted_median(idx.iter().flat_map(|&i| net.streets[i].sidewalk.iter().flatten().map(move |x| (*x, i))).map(|(x, i)| (x, len(&net.streets[i]))).collect());
+        for &i in &idx {
+            let s = &mut net.streets[i];
+            if let Some(g) = gap.filter(|_| s.median > 0.0) {
+                s.median = s.width * 0.5 + round_half(g).max(1.0);
+            }
+            if let Some(w) = walk {
+                for k in 0..2 {
+                    if s.sidewalk[k].is_some() || s.class < 2 {
+                        s.sidewalk[k] = Some(round_half(w));
+                    }
+                }
+            }
+        }
+    }
+}
+

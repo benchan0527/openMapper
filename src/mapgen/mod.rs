@@ -44,7 +44,7 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Options {
-        Options { roads: true, paths: true, buildings: true, vegetation: true, water: true, stops: true, terrain: true, left_hand: false, model_fit: 0.35, make_buildings: true, forest_density: 400.0, seed: 1 }
+        Options { roads: true, paths: true, buildings: true, vegetation: true, water: true, stops: true, terrain: true, left_hand: false, model_fit: 0.0, make_buildings: true, forest_density: 400.0, seed: 1 }
     }
 }
 

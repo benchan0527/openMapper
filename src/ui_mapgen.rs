@@ -147,8 +147,8 @@ impl MapgenUi {
             });
             ui.collapsing(tr("More", "Ещё"), |ui| {
                 ui.checkbox(&mut o.left_hand, tr("Left-hand traffic", "Левостороннее движение"));
-                ui.add(egui::Slider::new(&mut o.model_fit, 0.0..=1.0).text(tr("How loosely models may fit footprints", "Насколько свободно модели подбираются к контурам")));
-                ui.checkbox(&mut o.make_buildings, tr("Buildings no model fits: leave out (made models come later)", "Здания без подходящей модели: пропустить"));
+                ui.add(egui::Slider::new(&mut o.model_fit, 0.0..=1.0).text(tr("Use library models where they fit (0 = off, only made buildings)", "Брать модели из библиотеки, где подходят (0 = нет, только сгенерированные)")));
+                ui.checkbox(&mut o.make_buildings, tr("Make 3D buildings from OSM (untextured, for your own texturing)", "Генерировать 3D-здания по OSM (без текстур, под свои текстуры)"));
                 ui.add(egui::Slider::new(&mut o.forest_density, 50.0..=1200.0).text(tr("Trees a hectare in woods (without LiDAR)", "Деревьев на гектар в лесу (без LiDAR)")));
                 ui.add(egui::DragValue::new(&mut o.seed).prefix(tr("Variation ", "Вариант ")));
             });

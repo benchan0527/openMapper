@@ -131,6 +131,8 @@ pub fn export_uv(roots: &Roots, rel: &str, png: &Path) -> anyhow::Result<Vec<Pat
     crate::uv_grid::layout(&tris, ATLAS, None).save(png)?;
     let stem = png.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
     let tex = png.with_file_name(format!("{stem}_texture.png"));
-    read_picture(&texture_dir(roots, rel).join(atlas_name(rel)))?.save(&tex)?;
+    // (the texture at the layout's size, to paint on over it)
+    let pic = read_picture(&texture_dir(roots, rel).join(atlas_name(rel)))?;
+    image::imageops::resize(&pic, ATLAS, ATLAS, image::imageops::FilterType::Nearest).save(&tex)?;
     Ok(vec![png.to_path_buf(), tex])
 }

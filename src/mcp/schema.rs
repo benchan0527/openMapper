@@ -6,7 +6,7 @@ use super::Server;
 
 /// The tools that change the map or write files (refused when the server is read-only).
 pub const EDITS: &[&str] = &["road_type", "plate", "lay_spline", "complex_junction", 
-    "new_map", "set_editor", "click", "stroke", "command", "undo", "redo", "draw_road", "roundabout", "bus_pocket", "place_objects", "bus_stop", "start_point", "ai_path", "terrain_brush", "ramp", "water", "paint", "paint_area", "track_beds", "ground_under", "form_ground", "plant", "edit_object", "edit_spline", "build_streets", "auto_junctions", "delete", "tiles", "ground_textures", "make_line", "fix", "sample", "save", "export",
+    "new_map", "set_editor", "click", "stroke", "command", "undo", "redo", "draw_road", "roundabout", "bus_pocket", "place_objects", "bus_stop", "start_point", "ai_path", "terrain_brush", "ramp", "water", "paint", "paint_area", "track_beds", "ground_under", "form_ground", "plant", "edit_object", "edit_spline", "build_streets", "generate", "auto_junctions", "delete", "tiles", "ground_textures", "make_line", "fix", "sample", "save", "export",
 ];
 
 fn point() -> Value {
@@ -221,6 +221,10 @@ impl Server {
                 "start_height": { "type": "number" }, "end_height": { "type": "number" }, "start_grade": { "type": "number" }, "end_grade": { "type": "number" },
                 "start_cant": { "type": "number" }, "end_cant": { "type": "number" }, "cut_at": { "type": "number" }
             }), &["id"], false),
+            tool("generate", "The map generator (Map > Real place > Generate the map from OpenStreetMap): an OpenStreetMap file (Overpass JSON or .osm) read like a mapper reads it, the plan worked out (divided roads, lanes, buildings with heights and made models, trees, water, stops, tracks) and laid on the open map as one undo step. `lat`/`lon` place tile 0,0 on the Earth first. Toggles: roads, paths, buildings, vegetation, water, stops, terrain, make_buildings.", json!({
+                "file": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" },
+                "roads": { "type": "boolean" }, "paths": { "type": "boolean" }, "buildings": { "type": "boolean" }, "vegetation": { "type": "boolean" }, "water": { "type": "boolean" }, "stops": { "type": "boolean" }, "terrain": { "type": "boolean" }, "make_buildings": { "type": "boolean" }
+            }), &["file"], false),
             tool("build_streets", "Build streets from OpenStreetMap the right way (docs/street-model.md): the ways read as evidence into a street model (streets chained through their nodes, divided streets from pairs of one-way ways, sidewalk lines absorbed into their street, footways cut at the street's edge, crossings found), each axis fitted as tangent-continuous straights and arcs, junction plates at the model's nodes with their arms named, paths laid. `file`: an Overpass JSON answer (`out geom`) with highway ways; `types`: {main: [two-way, one-way], street: [...], service: [...], path} spline files. Gives back counts and the crossings (point, street heading) for zebras. `model_only`: nothing built, the street model given back instead (nodes with degree, streets, merges).", json!({
                 "file": { "type": "string" }, "types": { "type": "object" }, "model_only": { "type": "boolean" },
                 "heights": { "type": "string", "description": "a JSON file of designed heights where roads leave the ground: [[[x, y, z], ...], ...], one line of points per way; streets are laid at them (pieces of 15 m there) and their plates made for them" }

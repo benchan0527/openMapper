@@ -25,13 +25,13 @@ use openmapper_mesh::{Face, Material, Mesh, Model, Part};
 use sha2::{Digest, Sha256};
 
 pub use roof::Shape;
-use texture::{Facade, RoofLook, Tex};
+use texture::{Facade, RoofLook};
 
 use crate::install::Roots;
 use crate::mapgen::buildings::{BuildingPlan, Use};
 
 /// Changes whenever the same spec would make a different building (old ones are not reused).
-const VERSION: u32 = 2;
+const VERSION: u32 = 3;
 
 /// The folder (below the content folder) the made buildings go in, one folder a map.
 pub const FOLDER: &str = "Sceneryobjects\\openMapper\\Buildings";
@@ -125,11 +125,6 @@ impl Spec {
         h.update(self.roof_colour);
         let d = h.finalize();
         d[..6].iter().map(|b| format!("{b:02x}")).collect()
-    }
-
-    /// The textures its materials use, in material order.
-    pub fn textures(&self) -> [Tex; 4] {
-        [Tex::Upper(self.facade, self.wall), Tex::Ground(self.facade, self.wall), Tex::Concrete, Tex::Roof(self.roof_look, self.roof_colour)]
     }
 }
 
@@ -336,17 +331,72 @@ pub fn build(s: &Spec) -> Built {
     Built { mesh, shape: r.shape }
 }
 
-/// The materials of a made building.
-pub fn materials(s: &Spec) -> Vec<Material> {
-    let names = ["Facade", "Ground floor", "Concrete", "Roof"];
-    s.textures().iter().zip(names).map(|(t, n)| Material { name: n.into(), color: [1.0, 1.0, 1.0, 1.0], texture: Some(t.name()), night_map: t.night_name(), specular: [0.05; 3], ..Default::default() }).collect()
+/// The texels a side of a building's own plain texture (flat colours need no more; a painted
+/// picture put in its place may be any size).
+pub const PLAIN: u32 = 128;
+const PLAIN_PAD: f32 = 2.0 / PLAIN as f32;
+
+/// The name of a building's own texture (the one its plain look is in and a painted picture
+/// replaces).
+pub fn own_texture(key: &str) -> String {
+    format!("B{key}_atlas.dds")
 }
 
-/// The openMapper object of a building.
-pub fn source(s: &Spec) -> crate::editable::Source {
-    let built = build(s);
+/// The openMapper object of a building, as it is made: no drawn textures. The walls and the
+/// roof in flat colours on the packed UV layout (every wall and roof plane an island of its
+/// own in 0..1, all at one scale, none overlapping), in one small texture of its own: the slot
+/// a painted picture goes into (Textures and looks, or after its UV layout is exported).
+fn source_of(s: &Spec, mesh: Mesh) -> crate::editable::Source {
     // (buses and cars hit its walls: the building is its own collision mesh)
-    crate::editable::Source { name: format!("Building {}", s.key()), model: Model { parts: vec![Part::new("Building", built.mesh)], materials: materials(s) }, collision: true, ..Default::default() }
+    crate::editable::Source { name: format!("Building {}", s.key()), model: Model { parts: vec![Part::new("Building", mesh)], materials: vec![Material { name: "Building".into(), color: [1.0; 4], texture: Some(own_texture(&s.key())), specular: [0.05; 3], ..Default::default() }] }, collision: true, ..Default::default() }
+}
+
+/// The building's mesh on the packed layout (one material) and its plain texture: the walls
+/// in the wall colour, the footing in concrete, the roof planes in the roof colour.
+pub fn plain(s: &Spec) -> (Mesh, image::RgbaImage) {
+    let mut mesh = build(s).mesh;
+    let target = uv::packed(&mesh, PLAIN_PAD);
+    let mut img = image::RgbaImage::from_pixel(PLAIN, PLAIN, image::Rgba([s.wall[0], s.wall[1], s.wall[2], 255]));
+    for fi in 0..mesh.faces.len() {
+        let colour = match mesh.faces[fi].material {
+            ROOF => s.roof_colour,
+            CONCRETE => [150, 148, 144],
+            _ => continue,
+        };
+        for t in mesh.triangulate_face(fi) {
+            let tri = t.map(|c| target[fi][c] * PLAIN as f32);
+            fill_triangle(&mut img, tri, image::Rgba([colour[0], colour[1], colour[2], 255]));
+        }
+    }
+    for (f, uvs) in mesh.faces.iter_mut().zip(target) {
+        f.uvs = uvs;
+        f.material = 0;
+    }
+    (mesh, img)
+}
+
+/// Paint a triangle (texel coordinates) and a texel round it, so its edge does not bleed.
+fn fill_triangle(img: &mut image::RgbaImage, t: [glam::Vec2; 3], c: image::Rgba<u8>) {
+    let lo = t[0].min(t[1]).min(t[2]).floor() - glam::Vec2::ONE;
+    let hi = t[0].max(t[1]).max(t[2]).ceil() + glam::Vec2::ONE;
+    let edge = |a: glam::Vec2, b: glam::Vec2, p: glam::Vec2| (b - a).perp_dot(p - a);
+    let area = edge(t[0], t[1], t[2]);
+    if area.abs() < 1e-9 {
+        return;
+    }
+    for y in lo.y.max(0.0) as u32..(hi.y as u32).min(img.height()) {
+        for x in lo.x.max(0.0) as u32..(hi.x as u32).min(img.width()) {
+            // (the texel's middle, or within one texel of the triangle)
+            let p = glam::Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
+            let inside = |p: glam::Vec2| {
+                let (a, b, cc) = (edge(t[1], t[2], p) / area, edge(t[2], t[0], p) / area, edge(t[0], t[1], p) / area);
+                a >= 0.0 && b >= 0.0 && cc >= 0.0
+            };
+            if [glam::Vec2::ZERO, glam::Vec2::X, -glam::Vec2::X, glam::Vec2::Y, -glam::Vec2::Y].iter().any(|d| inside(p + *d)) {
+                img.put_pixel(x, y, c);
+            }
+        }
+    }
 }
 
 /// Where the made building of `key` goes on map `map` (as the map names it).
@@ -366,10 +416,11 @@ pub fn make(roots: &Roots, map: &str, s: &Spec) -> anyhow::Result<String> {
         return Ok(rel);
     }
     let (dir, _) = crate::editable::folder_of(roots, &rel);
-    for t in s.textures() {
-        texture::ensure(&dir.join("texture"), t)?;
-    }
-    crate::editable::save(roots, &rel, &source(s))?;
+    let tex = dir.join("texture");
+    std::fs::create_dir_all(&tex)?;
+    let (mesh, img) = plain(s);
+    std::fs::write(tex.join(own_texture(&s.key())), crate::import3d::textures::dds_dxt(&img, 0))?;
+    crate::editable::save(roots, &rel, &source_of(s, mesh))?;
     Ok(rel)
 }
 
@@ -383,24 +434,6 @@ pub fn make_all(roots: &Roots, map: &str, specs: &[Spec]) -> Vec<Option<String>>
     }
     let mut todo: Vec<usize> = first.values().copied().collect();
     todo.sort_unstable();
-    // the textures first (several buildings share each)
-    if let Some(s) = specs.first() {
-        let (dir, _) = crate::editable::folder_of(roots, &rel_of(map, &s.key()));
-        let mut texs: Vec<Tex> = Vec::new();
-        for &i in &todo {
-            for t in specs[i].textures() {
-                if !texs.contains(&t) {
-                    texs.push(t);
-                }
-            }
-        }
-        let dir = dir.join("texture");
-        parallel(texs.len(), |k| {
-            if let Err(e) = texture::ensure(&dir, texs[k]) {
-                log::warn!("building texture {}: {e}", texs[k].name());
-            }
-        });
-    }
     let made: Vec<std::sync::Mutex<Option<String>>> = todo.iter().map(|_| std::sync::Mutex::new(None)).collect();
     parallel(todo.len(), |k| {
         let r = make(roots, map, &specs[todo[k]]).map_err(|e| log::warn!("building {}: {e}", keys[todo[k]])).ok();

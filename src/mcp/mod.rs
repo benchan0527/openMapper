@@ -17,6 +17,7 @@
 
 mod author;
 mod edit;
+mod generate;
 mod overlay;
 mod raster;
 mod shot;
@@ -307,6 +308,7 @@ impl Server {
             // in one call
             "draw_road" => self.edit(|s| s.draw_road(a)),
             "build_streets" => self.edit(|s| s.build_streets(a)),
+            "generate" => self.edit(|s| s.generate(a)),
             "auto_junctions" => self.edit(|s| s.auto_junctions(a)),
             "roundabout" => self.edit(|s| s.roundabout(a)),
             "bus_pocket" => self.edit(|s| s.bus_pocket(a)),
