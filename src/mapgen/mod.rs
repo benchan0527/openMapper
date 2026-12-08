@@ -224,6 +224,8 @@ pub struct Report {
     pub trees: usize,
     pub water: usize,
     pub stops: usize,
+    /// Rails and tram tracks laid (pieces).
+    pub tracks: usize,
     pub tiles_added: usize,
     pub problems: Vec<String>,
 }

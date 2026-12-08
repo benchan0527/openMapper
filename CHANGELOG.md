@@ -24,6 +24,9 @@ version from this file.
   - **Cordon**: a box on the map (drawn, or round the selection) outside which nothing is drawn or picked; View > Cordon and the status bar. Only the view.
   - A "Hammer users" table in the features list.
 
+- **Made buildings, finished**: their windows glow at night (a night map per facade: the glass lit warm, offices and works cooler, the walls dark), buses and cars hit their walls (the building is its own collision mesh), half-hipped roofs fit any convex footprint (not only four corners), and the right-click menu has "Export the building (OBJ)…", "UV layout to paint…" and, for any object, "Textures and looks…". "UV layout to paint" now makes the selected building a copy of its own with one texture (its look baked in), so the other buildings of its kind stay as they are. Buildings made before are made again once with all this.
+- **Map generator: rails and tram tracks** from OpenStreetMap are laid with the catalogue's track splines (a tram track by its name), cut to the map's tiles.
+
 ### Changed
 - `Ctrl+A` no longer takes what is hidden, locked or outside the cordon. "Show what is hidden" selects what it shows only when it is a handful.
 

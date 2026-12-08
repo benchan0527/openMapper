@@ -103,7 +103,7 @@ pub fn build(r: &RoofIn) -> RoofOut {
     let made = match shape {
         Shape::Flat => return flat(r),
         Shape::Gabled | Shape::Saltbox | Shape::Gambrel | Shape::Round | Shape::Skillion => profile(r, shape),
-        Shape::HalfHipped if convex && outer.len() == 4 => envelope(r, shape),
+        Shape::HalfHipped if convex => envelope(r, shape),
         Shape::HalfHipped => profile(r, Shape::Gabled),
         Shape::Hipped | Shape::Mansard if convex => envelope(r, shape),
         Shape::Pyramidal if convex => envelope(r, shape),

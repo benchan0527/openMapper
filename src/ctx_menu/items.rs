@@ -127,6 +127,10 @@ pub enum Do {
     ToGround,
     CrossingEditor,
     Reveal(String),
+    /// The Textures and looks window for an object's type.
+    Looks(String),
+    /// A made building out as OBJ, or (true) its UV layout to paint on.
+    ExportBuilding(String, bool),
     // a road
     WholeRoad,
     Reverse,
@@ -197,6 +201,8 @@ impl Do {
             Do::ToGround => Icon::Ground,
             Do::CrossingEditor => Icon::Crossing,
             Do::Reveal(_) => Icon::Folder,
+            Do::Looks(_) => Icon::Texture,
+            Do::ExportBuilding(_, _) => Icon::UploadFile,
             Do::Reverse => Icon::Reverse,
             Do::JoinNext | Do::JoinPrev => Icon::Link,
             Do::Straighten => Icon::Straighten,
@@ -262,6 +268,9 @@ impl Do {
             Do::ToGround => tr("Turn into ground…", "Превратить в землю…").into(),
             Do::CrossingEditor => tr("Paths through this junction…", "Пути через этот перекрёсток…").into(),
             Do::Reveal(_) => tr("Open its folder", "Открыть его папку").into(),
+            Do::Looks(_) => tr("Textures and looks…", "Текстуры и облики…").into(),
+            Do::ExportBuilding(_, false) => tr("Export the building (OBJ)…", "Экспорт здания (OBJ)…").into(),
+            Do::ExportBuilding(_, true) => tr("UV layout to paint…", "UV-развёртка для раскраски…").into(),
             Do::WholeRoad => tr("The whole road", "Всю дорогу").into(),
             Do::Reverse => tr("Reverse direction", "Развернуть направление").into(),
             Do::SplitHere => tr("Cut the road here", "Разрезать дорогу здесь").into(),
@@ -363,6 +372,9 @@ impl Do {
             Do::ToGround => tr("The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it", "Режим «Объекты в землю» инструмента «Рельеф» для выделенного: земля принимает форму его верха и красится под ним"),
             Do::CrossingEditor => tr("The paths of a crossing or junction object, its blocking and its traffic light program, edited on the map", "Пути объекта перекрёстка, блокировки и программа светофора правятся на карте"),
             Do::Reveal(_) => tr("Its file shown in the file manager", "Его файл показывается в файловом менеджере"),
+            Do::Looks(_) => tr("Its looks (texture variants) side by side; one click puts one on, or change a picture of it", "Его облики (варианты текстур) рядом; один клик надевает, или поменяйте его картинку"),
+            Do::ExportBuilding(_, false) => tr("The made building as a Wavefront OBJ with its textures (PNG)", "Сгенерированное здание в Wavefront OBJ с текстурами (PNG)"),
+            Do::ExportBuilding(_, true) => tr("This building becomes a copy of its own with one texture; its UV layout (2048 px PNG) and that texture are written to paint on", "Это здание становится своей копией с одной текстурой; UV-развёртка (PNG 2048 px) и эта текстура пишутся для раскраски"),
             Do::WholeRoad => tr("Every piece linked on from this one (or double-click the road)", "Все куски, связанные с этим (или двойной клик по дороге)"),
             Do::Reverse => crate::ui_edit::reverse_help(),
             Do::SplitHere => tr("Two pieces where the click was, still joined", "Два куска там, где был клик, всё ещё соединённые"),
@@ -578,6 +590,13 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 v.push(ok(Do::CrossingEditor));
             }
             if let Some(file) = &f.file {
+                if matches!(sel, Sel::Object(..)) {
+                    v.push(ok(Do::Looks(file.clone())));
+                }
+                if crate::building_gen::is_generated(file) {
+                    v.push(ok(Do::ExportBuilding(file.clone(), false)));
+                    v.push(ok(Do::ExportBuilding(file.clone(), true)));
+                }
                 v.push(ok(Do::Reveal(file.clone())));
             }
             v.push(ok(Do::ExportModel));

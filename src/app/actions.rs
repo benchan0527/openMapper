@@ -1467,14 +1467,26 @@ impl App {
                 let stem = rel.rsplit('\\').next().unwrap_or("Building").trim_end_matches(".sco").to_string();
                 let (ext, name, title) = if uv { ("png", format!("{stem}_uv.png"), tr("UV layout of the building", "UV-развёртка здания")) } else { ("obj", format!("{stem}.obj"), tr("Export the building", "Экспорт здания")) };
                 let path = self.roots.is_some().then(|| rfd::FileDialog::new().add_filter(ext, &[ext]).set_file_name(name).set_title(title).save_file()).flatten();
-                let done = path.zip(self.roots.clone()).map(|(path, roots)| if uv { crate::building_gen::export::export_uv(&roots, &rel, &path) } else { crate::building_gen::export::export_obj(&roots, &rel, &path) });
+                // (the UV layout: the selected building becomes a copy of its own to paint, the
+                // others of its kind stay as they are)
+                let done = path.zip(self.roots.clone()).map(|(path, roots)| {
+                    if uv {
+                        let own = crate::building_gen::export::painted_copy(&roots, &rel)?;
+                        let files = crate::building_gen::export::export_uv(&roots, &own, &path)?;
+                        Ok((files, Some(own)))
+                    } else {
+                        crate::building_gen::export::export_obj(&roots, &rel, &path).map(|f| (f, None))
+                    }
+                });
                 match done {
-                    Some(Ok(files)) => {
-                        // (the UV layout gave it a texture of its own: read it again)
-                        if uv {
+                    Some(Ok((files, own))) => {
+                        if let Some(own) = own.filter(|o| *o != rel) {
+                            self.ed.replace_selected_objects(&own);
+                            self.ed.toast(format!("{} {} · {}", tr("Files written:", "Записано файлов:"), files.len(), tr("the selected building is now a copy of its own to paint (Textures and looks puts the painted picture on)", "выделенное здание теперь своя копия для раскраски (нарисованное надевается в «Текстуры и облики»)")));
+                        } else {
                             self.forget_object(&rel);
+                            self.ed.toast(format!("{} {}", tr("Files written:", "Записано файлов:"), files.len()));
                         }
-                        self.ed.toast(format!("{} {}", tr("Files written:", "Записано файлов:"), files.len()));
                     }
                     Some(Err(e)) => self.ed.error(format!("{}: {e}", tr("The building could not be exported", "Здание не удалось экспортировать"))),
                     None => {}

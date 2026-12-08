@@ -275,14 +275,23 @@ fn buildings_are_written_once_and_exported() {
     assert!(written.iter().any(|p| p.extension().is_some_and(|e| e == "png")));
     let mtl = std::fs::read_to_string(out.join("house.mtl")).unwrap();
     assert!(mtl.contains("map_Kd bg_flats_upper_"), "{mtl}");
-    // its UV layout: the building gets the packed layout and its own texture
-    let written = export::export_uv(&roots, &rel, &out.join("house_uv.png")).unwrap();
+    // its UV layout: a copy of its own gets the packed layout and its own texture, the
+    // building itself stays as it was
+    let own = export::painted_copy(&roots, &rel).unwrap();
+    assert_ne!(own, rel);
+    assert!(!export::is_packed(&crate::editable::load(&roots, &rel).unwrap(), &rel));
+    assert_eq!(export::painted_copy(&roots, &own).unwrap(), own, "a painted copy is its own");
+    let written = export::export_uv(&roots, &own, &out.join("house_uv.png")).unwrap();
     assert_eq!(written.len(), 2);
     let layout = image::open(out.join("house_uv.png")).unwrap();
     assert_eq!((layout.width(), layout.height()), (2048, 2048));
-    let src = crate::editable::load(&roots, &rel).unwrap();
-    assert!(export::is_packed(&src, &rel));
-    assert!(folder.join("texture").join(export::atlas_name(&rel)).is_file());
+    let src = crate::editable::load(&roots, &own).unwrap();
+    assert!(export::is_packed(&src, &own));
+    assert!(folder.join("texture").join(export::atlas_name(&own)).is_file());
+    // the facades glow at night: a night map with lit glass and a dark wall, and a collision mesh
+    let sco_text = std::fs::read_to_string(crate::editable::sco_path(&roots, &rel).unwrap()).unwrap();
+    assert!(sco_text.contains("[matl_nightmap]") && sco_text.contains("_night.dds"), "{sco_text}");
+    assert!(sco_text.contains("[collision_mesh]"), "{sco_text}");
     // the baked texture shows the facade (not black) where a wall lies
     let tex = image::open(out.join("house_uv_texture.png")).unwrap().to_rgba8();
     let f = src.model.parts[0].mesh.faces.iter().find(|f| f.verts.len() == 4).unwrap();
@@ -342,4 +351,34 @@ fn many_turned_and_odd_footprints_all_close_quickly() {
     let per = started.elapsed().as_secs_f64() / n as f64;
     // (thousands of buildings in a generation: well under a few milliseconds each)
     assert!(per < 0.02, "{per} s a building");
+}
+
+#[test]
+fn night_maps_light_the_glass_only() {
+    use super::texture::{Facade, Tex};
+    for f in [Facade::House, Facade::Apartments, Facade::Commercial, Facade::Industrial, Facade::Public, Facade::Church] {
+        for t in [Tex::Upper(f, [200, 180, 160]), Tex::Ground(f, [90, 120, 150])] {
+            let n = t.draw_night().unwrap();
+            assert_eq!((n.width(), n.height()), (t.draw().width(), t.draw().height()));
+            let lit = n.pixels().filter(|p| p.0[0] as u32 + p.0[1] as u32 + p.0[2] as u32 > 200).count();
+            let share = lit as f64 / (n.width() * n.height()) as f64;
+            assert!(share > 0.005 && share < 0.7, "{t:?}: {share}");
+            // the wall's corner is dark
+            assert_eq!(n.get_pixel(1, 1).0[..3], [0, 0, 0], "{t:?}");
+        }
+    }
+    // a garage has no glass upstairs; roofs have no night map
+    assert!(Tex::Roof(super::texture::RoofLook::Tiles, [150, 70, 50]).night_name().is_none());
+}
+
+#[test]
+fn a_half_hipped_roof_fits_any_convex_footprint() {
+    // a house with its corners cut off (8 corners), and a pentagon
+    let cut = vec![DVec2::new(1.0, 0.0), DVec2::new(15.0, 0.0), DVec2::new(16.0, 1.0), DVec2::new(16.0, 9.0), DVec2::new(15.0, 10.0), DVec2::new(1.0, 10.0), DVec2::new(0.0, 9.0), DVec2::new(0.0, 1.0)];
+    let penta = vec![DVec2::new(0.0, 0.0), DVec2::new(14.0, 0.0), DVec2::new(16.0, 5.0), DVec2::new(14.0, 10.0), DVec2::new(0.0, 10.0)];
+    for (what, ring) in [("cut corners", cut), ("pentagon", penta)] {
+        let b = check(&spec(vec![ring], Shape::HalfHipped), what);
+        assert_eq!(b.shape, Shape::HalfHipped, "{what}");
+        assert!((top(&b.mesh) - 13.0).abs() < 1e-3, "{what}: {}", top(&b.mesh));
+    }
 }

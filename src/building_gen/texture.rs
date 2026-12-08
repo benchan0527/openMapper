@@ -4,6 +4,7 @@
 //! colour into the buildings' shared `texture` folder as a DXT1 DDS with its mipmaps, the same
 //! bytes every time.
 
+use std::cell::Cell;
 use std::path::Path;
 
 use image::{Rgba, RgbaImage};
@@ -134,6 +135,37 @@ impl Tex {
         }
     }
 
+    /// Its night map's file name (the facades: their windows lit), if it has one. The same
+    /// for every colour of a facade, as only the glass shows at night.
+    pub fn night_name(self) -> Option<String> {
+        match self {
+            Tex::Upper(f, _) => Some(format!("bg_{}_upper_night.dds", f.code())),
+            Tex::Ground(f, _) => Some(format!("bg_{}_ground_night.dds", f.code())),
+            _ => None,
+        }
+    }
+
+    /// Its night map: black, with the glass lit (warm, here and there a curtain or a room
+    /// lit less), so the windows glow when OMSI turns the night lights on.
+    pub fn draw_night(self) -> Option<RgbaImage> {
+        let (mask, w, h) = match self {
+            Tex::Upper(f, _) => glass_mask(|| upper(f, [128, 128, 128])),
+            Tex::Ground(f, _) => glass_mask(|| ground(f, [128, 128, 128])),
+            _ => return None,
+        };
+        let cool = matches!(self, Tex::Upper(Facade::Industrial, _) | Tex::Ground(Facade::Industrial, _) | Tex::Upper(Facade::Commercial, _) | Tex::Ground(Facade::Commercial, _));
+        Some(RgbaImage::from_fn(w, h, |x, y| {
+            if mask[(y * w + x) as usize] == 0 {
+                return Rgba([0, 0, 0, 255]);
+            }
+            let curtain = 0.75 + 0.25 * noise(x / 6, 0, 41) * (1.0 - (y as f32 / h as f32 * 9.0).fract() * 0.3);
+            let lamp = 0.85 + 0.15 * noise(x / 24, y / 24, 43);
+            let k = curtain * lamp;
+            let c = if cool { [210.0, 225.0, 235.0] } else { [255.0, 196.0, 120.0] };
+            Rgba([(c[0] * k) as u8, (c[1] * k) as u8, (c[2] * k) as u8, 255])
+        }))
+    }
+
     pub fn draw(self) -> RgbaImage {
         match self {
             Tex::Upper(f, c) => upper(f, c),
@@ -146,16 +178,38 @@ impl Tex {
 
 /// Write the texture into `dir` unless it is there.
 pub fn ensure(dir: &Path, t: Tex) -> std::io::Result<()> {
-    let path = dir.join(t.name());
+    write_once(dir, &t.name(), || t.draw())?;
+    if let Some(n) = t.night_name() {
+        write_once(dir, &n, || t.draw_night().unwrap_or_default())?;
+    }
+    Ok(())
+}
+
+fn write_once(dir: &Path, name: &str, draw: impl FnOnce() -> RgbaImage) -> std::io::Result<()> {
+    let path = dir.join(name);
     if path.is_file() {
         return Ok(());
     }
     std::fs::create_dir_all(dir)?;
-    let bytes = crate::import3d::textures::dds_dxt(&t.draw(), 0);
+    let bytes = crate::import3d::textures::dds_dxt(&draw(), 0);
     // (written beside, then moved: another run reading it never sees half a file)
-    let tmp = dir.join(format!("{}.tmp{}", t.name(), std::process::id()));
+    let tmp = dir.join(format!("{name}.tmp{}", std::process::id()));
     std::fs::write(&tmp, bytes)?;
     std::fs::rename(&tmp, &path)
+}
+
+thread_local! {
+    /// Set by [`glass`] while a texel is drawn: the canvas marks it as glass.
+    static GLASSY: Cell<bool> = const { Cell::new(false) };
+    /// The glass texels of the last picture drawn while recording (None: not recording).
+    static MASK: std::cell::RefCell<Option<(Vec<u8>, u32, u32)>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Draw a picture and keep which of its texels are glass.
+fn glass_mask(draw: impl FnOnce() -> RgbaImage) -> (Vec<u8>, u32, u32) {
+    MASK.with(|m| *m.borrow_mut() = Some((Vec::new(), 0, 0)));
+    let img = draw();
+    MASK.with(|m| m.borrow_mut().take()).filter(|m| m.1 == img.width()).unwrap_or_else(|| (vec![0; (img.width() * img.height()) as usize], img.width(), img.height()))
 }
 
 // ---- drawing ----
@@ -181,6 +235,8 @@ struct Canvas {
     w: u32,
     h: u32,
     px: Vec<[f32; 3]>,
+    /// Which texels are glass (their last paint).
+    glass: Vec<u8>,
 }
 
 impl Canvas {
@@ -193,7 +249,7 @@ impl Canvas {
                 px.push(shade(c, 0.95 + n - 0.05));
             }
         }
-        Canvas { w, h, px }
+        Canvas { w, h, px, glass: vec![0; (w * h) as usize] }
     }
 
     /// Fill the rectangle (fractions of the picture, y from the top) with `f(u, v)` (0..1 in it).
@@ -206,12 +262,25 @@ impl Canvas {
                 let u = (x - ax) as f32 / (bx - ax).max(1) as f32;
                 let v = (y - ay) as f32 / (by - ay).max(1) as f32;
                 let i = (y * self.w + x) as usize;
-                self.px[i] = f(u, v, self.px[i]);
+                GLASSY.with(|g| g.set(false));
+                let was = self.px[i];
+                self.px[i] = f(u, v, was);
+                // (glass drawn: glass; left as it was: as it was; else painted over)
+                if GLASSY.with(|g| g.get()) {
+                    self.glass[i] = 1;
+                } else if self.px[i] != was {
+                    self.glass[i] = 0;
+                }
             }
         }
     }
 
     fn image(self) -> RgbaImage {
+        MASK.with(|m| {
+            if let Some(m) = m.borrow_mut().as_mut() {
+                *m = (self.glass.clone(), self.w, self.h);
+            }
+        });
         RgbaImage::from_fn(self.w, self.h, |x, y| {
             let p = self.px[(y * self.w + x) as usize];
             Rgba([p[0].clamp(0.0, 255.0) as u8, p[1].clamp(0.0, 255.0) as u8, p[2].clamp(0.0, 255.0) as u8, 255])
@@ -224,6 +293,7 @@ const DARK_FRAME: [f32; 3] = [70.0, 72.0, 76.0];
 
 /// Glass: dark, the sky's light at the top, a slanting reflection.
 fn glass(u: f32, v: f32) -> [f32; 3] {
+    GLASSY.with(|g| g.set(true));
     let sky = mix([46.0, 56.0, 70.0], [120.0, 138.0, 156.0], (1.0 - v).powi(2) * 0.6);
     let streak = ((u * 1.4 + v * 0.8) * 3.0).fract();
     if streak < 0.18 {
@@ -261,6 +331,9 @@ fn arched(c: &mut Canvas, x0: f32, y0: f32, x1: f32, y1: f32, aspect: f32) {
         } else {
             let t = ((x - x0) / (x1 - x0) * 3.0).fract();
             let lead = t < 0.05 || ((y - y0) / (y1 - y0) * 6.0).fract() < 0.04;
+            if !lead {
+                GLASSY.with(|g| g.set(true));
+            }
             if lead { [40.0, 40.0, 44.0] } else { mix([60.0, 70.0, 110.0], [150.0, 120.0, 80.0], ((x * 37.0).sin() * 0.5 + 0.5) * 0.5) }
         }
     });

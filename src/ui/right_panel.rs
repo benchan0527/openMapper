@@ -154,7 +154,7 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                             actions.push(Action::ExportBuilding { rel: o.file.clone(), uv: false });
                         }
                         let r = ui.button(tr("UV layout…", "UV-развёртка…"));
-                        help(st, &r, tr("The building gets a texture of its own (its look baked in) and its UV layout is written as a 2048 px PNG with that texture beside it: paint it, then put it on in Textures and looks", "Зданию даётся своя текстура (с его нынешним видом), а UV-развёртка пишется в PNG 2048 px вместе с этой текстурой: раскрасьте её и наденьте в «Текстуры и образы»"));
+                        help(st, &r, tr("The selected building becomes a copy of its own with one texture (its look baked in; the others of its kind stay as they are), and its UV layout is written as a 2048 px PNG with that texture beside it: paint it, then put it on in Textures and looks", "Выделенное здание становится своей копией с одной текстурой (с его нынешним видом; остальные такие же не меняются), а UV-развёртка пишется в PNG 2048 px вместе с этой текстурой: раскрасьте её и наденьте в «Текстуры и облики»"));
                         if r.clicked() {
                             actions.push(Action::ExportBuilding { rel: o.file.clone(), uv: true });
                         }

@@ -468,6 +468,12 @@ impl App {
             let made = if r.opt.make_buildings { crate::building_gen::Made::for_plan(roots, &map, &r.plan.buildings, r.opt.seed) } else { Default::default() };
             let rep = crate::mapgen::lay(&mut self.ed, assets, roots, &self.lib, &r.plan, &r.opt, &cat, r.lidar.as_deref(), &mut |b| made.get(b));
             let mut text = format!("{} {} · {} {} · {} {} · {} {} · {} {}", tr("Roads:", "Дорог:"), rep.roads, tr("junctions:", "перекрёстков:"), rep.junctions, tr("buildings:", "зданий:"), rep.buildings, tr("trees:", "деревьев:"), rep.trees, tr("stops:", "остановок:"), rep.stops);
+            if rep.tracks > 0 {
+                text += &format!(" · {} {}", tr("tracks:", "путей:"), rep.tracks);
+            }
+            if rep.made_models > 0 {
+                text += &format!(" · {} {}", tr("buildings made:", "зданий сгенерировано:"), rep.made_models);
+            }
             if let Some(p) = rep.problems.first() {
                 text += &format!(" · {p}");
             }

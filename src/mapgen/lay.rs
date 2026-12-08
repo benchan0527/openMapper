@@ -52,6 +52,24 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
             _ => rep.problems.push(tr("No asphalt texture was found in the installation's Texture folder: roads were left out", "В папке Texture установки не найдена текстура асфальта: дороги не построены").into()),
         }
     }
+    // rails and tram tracks: each kind with its track spline, cut to the map's tiles
+    if let Some(r) = plan.roads.as_ref().filter(|r| !r.tracks.is_empty()) {
+        let tiles: std::collections::HashSet<_> = ed.doc.as_ref().map(|d| d.tiles.keys().copied().collect()).unwrap_or_default();
+        let mut list = Vec::new();
+        for (pts, tram) in &r.tracks {
+            let class = if *tram { crate::osm::Class::Tram } else { crate::osm::Class::Rail };
+            for run in pts.split(|p| !tiles.contains(&tile_of(*p))).filter(|run| run.len() >= 2) {
+                list.push(crate::osm::Road { class, oneway: false, points: run.to_vec() });
+            }
+        }
+        let types: Vec<(crate::osm::Class, String)> = [(crate::osm::Class::Tram, &cat.tram_track), (crate::osm::Class::Rail, &cat.rail_track)].into_iter().filter_map(|(c, t)| t.clone().map(|t| (c, t))).collect();
+        if types.is_empty() {
+            rep.problems.push(tr("No track spline in the catalogue: rails and tram tracks were left out", "В каталоге нет сплайна путей: рельсы и трамвайные пути не построены").into());
+        } else if !list.is_empty() {
+            let (n, _) = ed.build_osm(assets, &list, &types, None);
+            rep.tracks = n;
+        }
+    }
     // 4. buildings, 5. vegetation, 6. stops: objects put straight into their tiles
     ed.history.begin(tr("Map generator: objects", "Генератор карты: объекты"));
     if let Some(doc) = ed.doc.as_ref() {

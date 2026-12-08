@@ -36,6 +36,9 @@ pub struct Catalogue {
     pub trees: Vec<TreeModel>,
     pub bus_stop: Option<String>,
     pub tram_stop: Option<String>,
+    /// Track splines for tram lines and railways.
+    pub tram_track: Option<String>,
+    pub rail_track: Option<String>,
     /// Roadway and paving textures the road maker makes the streets' types with.
     pub asphalt: Option<PathBuf>,
     pub paving: Option<PathBuf>,
@@ -88,6 +91,9 @@ impl Reader {
         self.cat = Catalogue::default();
         self.cat.bus_stop = lib.find("Sceneryobjects\\Generic\\bus_stop.sco").map(|a| a.rel.clone()).or_else(|| lib.assets.iter().find(|a| a.is_bus_stop).map(|a| a.rel.clone()));
         self.cat.tram_stop = lib.assets.iter().find(|a| a.is_bus_stop && has(&a.rel, &["tram", "strab", "strassenbahn"])).map(|a| a.rel.clone()).or_else(|| self.cat.bus_stop.clone());
+        let (tram, rail) = track_types(lib);
+        self.cat.tram_track = tram;
+        self.cat.rail_track = rail;
         self.cat.asphalt = crate::junction::asphalt_texture(omsi);
         self.cat.paving = find_texture(omsi, &["gehweg", "pavement", "sidewalk", "pflaster", "footpath", "bstein", "trottoir"]);
         self.started = true;
@@ -134,6 +140,18 @@ impl Reader {
         }
         false
     }
+}
+
+const TRAM: &[&str] = &["tram", "strab", "strassenbahn", "straßenbahn", "трам"];
+
+/// The track splines for tram lines and for railways (a tram track by its name, a railway one
+/// any other; each the other's stand-in when there is only one kind).
+pub fn track_types(lib: &Library) -> (Option<String>, Option<String>) {
+    let mut v: Vec<&str> = lib.assets.iter().filter(|a| a.kind == Kind::Spline && a.category == Category::Tracks).map(|a| a.rel.as_str()).collect();
+    v.sort_unstable();
+    let tram = v.iter().find(|r| has(r, TRAM)).map(|r| r.to_string());
+    let rail = v.iter().find(|r| !has(r, TRAM)).map(|r| r.to_string());
+    (tram.clone().or_else(|| rail.clone()), rail.or(tram))
 }
 
 /// A texture of the installation's `Texture` folder whose name has one of the words.

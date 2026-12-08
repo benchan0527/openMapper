@@ -31,7 +31,7 @@ use crate::install::Roots;
 use crate::mapgen::buildings::{BuildingPlan, Use};
 
 /// Changes whenever the same spec would make a different building (old ones are not reused).
-const VERSION: u32 = 1;
+const VERSION: u32 = 2;
 
 /// The folder (below the content folder) the made buildings go in, one folder a map.
 pub const FOLDER: &str = "Sceneryobjects\\openMapper\\Buildings";
@@ -339,13 +339,14 @@ pub fn build(s: &Spec) -> Built {
 /// The materials of a made building.
 pub fn materials(s: &Spec) -> Vec<Material> {
     let names = ["Facade", "Ground floor", "Concrete", "Roof"];
-    s.textures().iter().zip(names).map(|(t, n)| Material { name: n.into(), color: [1.0, 1.0, 1.0, 1.0], texture: Some(t.name()), specular: [0.05; 3], ..Default::default() }).collect()
+    s.textures().iter().zip(names).map(|(t, n)| Material { name: n.into(), color: [1.0, 1.0, 1.0, 1.0], texture: Some(t.name()), night_map: t.night_name(), specular: [0.05; 3], ..Default::default() }).collect()
 }
 
 /// The openMapper object of a building.
 pub fn source(s: &Spec) -> crate::editable::Source {
     let built = build(s);
-    crate::editable::Source { name: format!("Building {}", s.key()), model: Model { parts: vec![Part::new("Building", built.mesh)], materials: materials(s) }, ..Default::default() }
+    // (buses and cars hit its walls: the building is its own collision mesh)
+    crate::editable::Source { name: format!("Building {}", s.key()), model: Model { parts: vec![Part::new("Building", built.mesh)], materials: materials(s) }, collision: true, ..Default::default() }
 }
 
 /// Where the made building of `key` goes on map `map` (as the map names it).

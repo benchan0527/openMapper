@@ -136,6 +136,8 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
         }
         Do::CrossingEditor => r.actions.push(Action::CrossingPaths),
         Do::Reveal(rel) => r.actions.push(Action::RevealAsset(rel.clone())),
+        Do::Looks(rel) => r.actions.push(Action::Retexture(Some(rel.clone()))),
+        Do::ExportBuilding(rel, uv) => r.actions.push(Action::ExportBuilding { rel: rel.clone(), uv: *uv }),
         Do::WholeRoad => {
             if let Some(Sel::Spline(k, id)) = the_one(ed, t) {
                 ed.select_chain(k, id);

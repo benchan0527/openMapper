@@ -99,14 +99,28 @@ pub fn to_packed(roots: &Roots, rel: &str, src: &mut editable::Source) -> anyhow
     editable::save(roots, rel, src)
 }
 
-/// Write the building's UV layout (packed, [`ATLAS`] texels square) as `png`, and its
-/// texture as `<png's name>_texture.png` beside it, giving it the packed layout first if it
-/// has not got it; the files written.
-pub fn export_uv(roots: &Roots, rel: &str, png: &Path) -> anyhow::Result<Vec<PathBuf>> {
+/// A building of its own to paint: a copy of `rel` beside it (`<name>_p<n>.sco`) with the
+/// packed layout and its present look baked into its own texture. The building `rel` itself
+/// and its other copies on the map are left as they are. A building that is such a copy
+/// already is its own.
+pub fn painted_copy(roots: &Roots, rel: &str) -> anyhow::Result<String> {
     let mut src = load(roots, rel)?;
-    if !is_packed(&src, rel) {
-        to_packed(roots, rel, &mut src)?;
+    if is_packed(&src, rel) {
+        return Ok(rel.to_string());
     }
+    let stem = rel.strip_suffix(".sco").unwrap_or(rel);
+    let out = (1..10_000).map(|n| format!("{stem}_p{n}.sco")).find(|r| editable::sco_path(roots, r).is_none()).ok_or_else(|| anyhow::anyhow!("no free name"))?;
+    src.name = format!("{} ({})", src.name, tr("painted", "раскраска"));
+    to_packed(roots, &out, &mut src)?;
+    Ok(out)
+}
+
+/// Write the building's UV layout (packed, [`ATLAS`] texels square) as `png`, and its
+/// texture as `<png's name>_texture.png` beside it; the building must have the packed layout
+/// ([`painted_copy`]). The files written.
+pub fn export_uv(roots: &Roots, rel: &str, png: &Path) -> anyhow::Result<Vec<PathBuf>> {
+    let src = load(roots, rel)?;
+    anyhow::ensure!(is_packed(&src, rel), "not a painted copy");
     let mesh = src.model.joined();
     let mut tris: Vec<[Vec2; 3]> = Vec::new();
     for (fi, f) in mesh.faces.iter().enumerate() {
