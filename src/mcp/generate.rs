@@ -26,11 +26,16 @@ impl Server {
         let clip = doc.tiles.keys().fold((DVec2::splat(f64::MAX), DVec2::splat(f64::MIN)), |(a, b), k| (a.min(tile_origin(*k)), b.max(tile_origin(*k) + DVec2::splat(tile_size()))));
         let dir = doc.dir.clone();
         let mut opt = crate::mapgen::Options::default();
-        for (k, v) in [("roads", &mut opt.roads), ("paths", &mut opt.paths), ("buildings", &mut opt.buildings), ("vegetation", &mut opt.vegetation), ("water", &mut opt.water), ("stops", &mut opt.stops), ("terrain", &mut opt.terrain), ("make_buildings", &mut opt.make_buildings)] {
+        for (k, v) in [("roads", &mut opt.roads), ("paths", &mut opt.paths), ("buildings", &mut opt.buildings), ("vegetation", &mut opt.vegetation), ("water", &mut opt.water), ("stops", &mut opt.stops), ("terrain", &mut opt.terrain), ("make_buildings", &mut opt.make_buildings), ("lights", &mut opt.lights), ("lights_major", &mut opt.lights_major), ("crossings", &mut opt.crossings), ("lamps", &mut opt.lamps), ("street_trees", &mut opt.street_trees), ("furniture", &mut opt.furniture), ("barriers", &mut opt.barriers), ("ground", &mut opt.ground)] {
             if let Some(b) = a.bool(k) {
                 *v = b;
             }
         }
+        opt.look = match a.str("look") {
+            None | Some("plain") => crate::building_gen::Look::Plain,
+            Some("drawn") => crate::building_gen::Look::Drawn,
+            Some(dir) => crate::building_gen::Look::Pack(dir.into()),
+        };
         // the catalogue, read as the window reads it
         let mut reader = crate::mapgen::catalogue::Reader::default();
         reader.start(&self.lib, &self.roots.omsi);
@@ -47,7 +52,7 @@ impl Server {
         let plan = crate::mapgen::interpret(&ev, &opt, &cat, &progress);
         let planned = t0.elapsed().as_secs_f64();
         let map = dir.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "Shared".into());
-        let made = if opt.make_buildings { crate::building_gen::Made::for_plan(&self.roots, &map, &plan.buildings, opt.seed) } else { Default::default() };
+        let made = if opt.make_buildings { crate::building_gen::Made::for_plan(&self.roots, &map, &plan.buildings, opt.seed, &opt.look) } else { Default::default() };
         let roots = self.roots.clone();
         let rep = crate::mapgen::lay(&mut self.ed, &mut self.assets, &roots, &self.lib, &plan, &opt, &cat, lidar.as_deref(), &mut |b| made.get(b));
         self.settle();
@@ -55,7 +60,7 @@ impl Server {
             "plan": plan.summary(),
             "notes": plan.notes,
             "catalogue": { "buildings": cat.buildings.len(), "trees": cat.trees.len(), "asphalt": cat.asphalt.as_ref().map(|p| p.display().to_string()), "tram_track": cat.tram_track, "rail_track": cat.rail_track },
-            "laid": { "roads": rep.roads, "junctions": rep.junctions, "buildings": rep.buildings, "made_models": rep.made_models, "trees": rep.trees, "water": rep.water, "stops": rep.stops, "tracks": rep.tracks },
+            "laid": { "roads": rep.roads, "junctions": rep.junctions, "lit_junctions": rep.lit, "buildings": rep.buildings, "made_models": rep.made_models, "trees": rep.trees, "props": rep.props, "barriers": rep.barriers, "ground_texels": rep.painted, "water": rep.water, "stops": rep.stops, "tracks": rep.tracks },
             "problems": rep.problems,
             "seconds": { "plan": planned, "all": t0.elapsed().as_secs_f64() },
         }))

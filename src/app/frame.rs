@@ -465,18 +465,9 @@ impl App {
             let cat = self.mapgen.cat.take().unwrap_or_default();
             // (the buildings no catalogue model fits are made first, on several threads)
             let map = self.ed.doc.as_ref().and_then(|d| d.dir.file_name()).map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "Shared".into());
-            let made = if r.opt.make_buildings { crate::building_gen::Made::for_plan(roots, &map, &r.plan.buildings, r.opt.seed) } else { Default::default() };
+            let made = if r.opt.make_buildings { crate::building_gen::Made::for_plan(roots, &map, &r.plan.buildings, r.opt.seed, &r.opt.look) } else { Default::default() };
             let rep = crate::mapgen::lay(&mut self.ed, assets, roots, &self.lib, &r.plan, &r.opt, &cat, r.lidar.as_deref(), &mut |b| made.get(b));
-            let mut text = format!("{} {} · {} {} · {} {} · {} {} · {} {}", tr("Roads:", "Дорог:"), rep.roads, tr("junctions:", "перекрёстков:"), rep.junctions, tr("buildings:", "зданий:"), rep.buildings, tr("trees:", "деревьев:"), rep.trees, tr("stops:", "остановок:"), rep.stops);
-            if rep.tracks > 0 {
-                text += &format!(" · {} {}", tr("tracks:", "путей:"), rep.tracks);
-            }
-            if rep.made_models > 0 {
-                text += &format!(" · {} {}", tr("buildings made:", "зданий сгенерировано:"), rep.made_models);
-            }
-            if let Some(p) = rep.problems.first() {
-                text += &format!(" · {p}");
-            }
+            let text = rep.text();
             log::info!("map generator: {text} {:?}", rep.problems);
             self.ed.toast(text);
         }

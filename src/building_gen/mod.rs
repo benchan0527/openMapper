@@ -11,6 +11,7 @@
 //! every time.
 
 pub mod export;
+pub mod pack;
 pub mod poly;
 pub mod roof;
 pub mod skeleton;
@@ -25,13 +26,13 @@ use openmapper_mesh::{Face, Material, Mesh, Model, Part};
 use sha2::{Digest, Sha256};
 
 pub use roof::Shape;
-use texture::{Facade, RoofLook};
+use texture::{Facade, RoofLook, Tex};
 
 use crate::install::Roots;
 use crate::mapgen::buildings::{BuildingPlan, Use};
 
 /// Changes whenever the same spec would make a different building (old ones are not reused).
-const VERSION: u32 = 3;
+const VERSION: u32 = 4;
 
 /// The folder (below the content folder) the made buildings go in, one folder a map.
 pub const FOLDER: &str = "Sceneryobjects\\openMapper\\Buildings";
@@ -41,6 +42,29 @@ pub const UPPER: u32 = 0;
 pub const GROUND: u32 = 1;
 pub const CONCRETE: u32 = 2;
 pub const ROOF: u32 = 3;
+
+/// How the made buildings look (chosen in the map generator).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub enum Look {
+    /// Plain colours on the packed UV layout: one small texture of its own, to paint over.
+    #[default]
+    Plain,
+    /// Textured as blosm does, with facades, ground floors and roofs drawn by openMapper
+    /// (windows lit at night).
+    Drawn,
+    /// Textured with the pictures of a pack folder (`pack`), openMapper's drawn ones where the
+    /// pack has none for a part.
+    Pack(std::path::PathBuf),
+}
+
+/// A building's textures as they were chosen for it.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub enum Skin {
+    #[default]
+    Plain,
+    /// The drawn textures, with pack pictures over them where given (upper, ground, roof).
+    Textured { upper: Option<pack::PackTex>, ground: Option<pack::PackTex>, roof: Option<pack::PackTex> },
+}
 
 /// Everything a building is made from (local metres: x east, y north, from the object's
 /// origin).
@@ -65,6 +89,7 @@ pub struct Spec {
     pub sink: f64,
     /// A floor under it (closes the mesh; for a part that floats, such as over a passage).
     pub floor: bool,
+    pub skin: Skin,
 }
 
 impl Spec {
@@ -123,6 +148,14 @@ impl Spec {
         }
         h.update(self.wall);
         h.update(self.roof_colour);
+        if let Skin::Textured { upper, ground, roof } = &self.skin {
+            h.update([1u8]);
+            for t in [upper, ground, roof].into_iter().flatten() {
+                h.update(t.file.to_string_lossy().as_bytes());
+                h.update(q(t.across));
+                h.update(q(t.up));
+            }
+        }
         let d = h.finalize();
         d[..6].iter().map(|b| format!("{b:02x}")).collect()
     }
@@ -179,6 +212,7 @@ pub fn spec_of(b: &BuildingPlan, seed: u64) -> Option<Spec> {
         roof_colour: round_colour(b.roof_colour.unwrap_or_else(|| pick(roof_look.palette(), 8))),
         sink: if base > 0.0 { 0.0 } else { 1.5 },
         floor: base > 0.0,
+        skin: Skin::Plain,
     })
 }
 
@@ -399,6 +433,80 @@ fn fill_triangle(img: &mut image::RgbaImage, t: [glam::Vec2; 3], c: image::Rgba<
     }
 }
 
+/// The textures its materials use, in material order (textured buildings).
+pub fn textures(s: &Spec) -> [Tex; 4] {
+    [Tex::Upper(s.facade, s.wall), Tex::Ground(s.facade, s.wall), Tex::Concrete, Tex::Roof(s.roof_look, s.roof_colour)]
+}
+
+/// A pack picture's name in the buildings' `texture` folder: by what it is, so a picture
+/// changed in the pack is a new one.
+fn pack_name(t: &pack::PackTex) -> String {
+    let mut h = Sha256::new();
+    h.update(t.file.to_string_lossy().as_bytes());
+    if let Ok(m) = std::fs::metadata(&t.file) {
+        h.update(m.len().to_le_bytes());
+        if let Ok(at) = m.modified().map(|m| m.duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)) {
+            h.update(at.to_le_bytes());
+        }
+    }
+    let d = h.finalize();
+    format!("pk_{}.dds", d[..6].iter().map(|b| format!("{b:02x}")).collect::<String>())
+}
+
+/// A pack picture written into the buildings' `texture` folder as a DDS (once).
+fn ensure_pack(dir: &std::path::Path, t: &pack::PackTex) -> anyhow::Result<String> {
+    let name = pack_name(t);
+    let path = dir.join(&name);
+    if !path.is_file() {
+        // (OMSI's own formats as the game reads them, else what the image library reads)
+        let img = match omsi_texture::decode_file(&t.file) {
+            Ok(i) => image::RgbaImage::from_raw(i.width, i.height, i.rgba).ok_or_else(|| anyhow::anyhow!("{}: bad picture", t.file.display()))?,
+            Err(_) => image::open(&t.file).map_err(|e| anyhow::anyhow!("{}: {e}", t.file.display()))?.to_rgba8(),
+        };
+        // (a power of two each way, at most 2048: as the game wants its textures)
+        let fit = |n: u32| n.next_power_of_two().min(2048).max(4);
+        let img = if img.width() != fit(img.width()) || img.height() != fit(img.height()) { image::imageops::resize(&img, fit(img.width()), fit(img.height()), image::imageops::FilterType::Triangle) } else { img };
+        let tmp = dir.join(format!("{name}.tmp{}", std::process::id()));
+        std::fs::write(&tmp, crate::import3d::textures::dds_dxt(&img, 0))?;
+        std::fs::rename(&tmp, &path)?;
+    }
+    Ok(name)
+}
+
+/// A textured building's mesh (its UVs stretched where a pack picture covers more than one
+/// bay, storey or metre) and its materials, its textures written into `dir`.
+fn textured(s: &Spec, dir: &std::path::Path) -> anyhow::Result<(Mesh, Vec<Material>)> {
+    let Skin::Textured { upper, ground, roof } = &s.skin else { anyhow::bail!("not a textured building") };
+    let mut mesh = build(s).mesh;
+    let texs = textures(s);
+    let packs = [upper.as_ref(), ground.as_ref(), None, roof.as_ref()];
+    for t in texs {
+        texture::ensure(dir, t)?;
+    }
+    for f in mesh.faces.iter_mut() {
+        let Some(t) = packs.get(f.material as usize).copied().flatten() else { continue };
+        for uv in f.uvs.iter_mut() {
+            *uv = match f.material {
+                // (the picture's bottom storey on the building's first upper storey)
+                UPPER => Vec2::new(uv.x / t.across as f32, (uv.y - 1.0) / t.up as f32 + 1.0),
+                // (the drawn ground floor is two bays a picture)
+                GROUND => Vec2::new(uv.x * 2.0 / t.across as f32, uv.y),
+                _ => *uv * (s.roof_look.size() / t.across) as f32,
+            };
+        }
+    }
+    let names = ["Facade", "Ground floor", "Concrete", "Roof"];
+    let mut materials = Vec::new();
+    for (i, (t, n)) in texs.iter().zip(names).enumerate() {
+        let (texture, night_map) = match packs[i] {
+            Some(p) => (ensure_pack(dir, p)?, None),
+            None => (t.name(), t.night_name()),
+        };
+        materials.push(Material { name: n.into(), color: [1.0; 4], texture: Some(texture), night_map, specular: [0.05; 3], ..Default::default() });
+    }
+    Ok((mesh, materials))
+}
+
 /// Where the made building of `key` goes on map `map` (as the map names it).
 pub fn rel_of(map: &str, key: &str) -> String {
     format!("{FOLDER}\\{}\\B{key}.sco", crate::editable::safe_name(map))
@@ -418,6 +526,13 @@ pub fn make(roots: &Roots, map: &str, s: &Spec) -> anyhow::Result<String> {
     let (dir, _) = crate::editable::folder_of(roots, &rel);
     let tex = dir.join("texture");
     std::fs::create_dir_all(&tex)?;
+    if s.skin != Skin::Plain {
+        let (mesh, materials) = textured(s, &tex)?;
+        // (buses and cars hit its walls: the building is its own collision mesh)
+        let src = crate::editable::Source { name: format!("Building {}", s.key()), model: Model { parts: vec![Part::new("Building", mesh)], materials }, collision: true, ..Default::default() };
+        crate::editable::save(roots, &rel, &src)?;
+        return Ok(rel);
+    }
     let (mesh, img) = plain(s);
     std::fs::write(tex.join(own_texture(&s.key())), crate::import3d::textures::dds_dxt(&img, 0))?;
     crate::editable::save(roots, &rel, &source_of(s, mesh))?;
@@ -472,9 +587,29 @@ fn plan_key(b: &BuildingPlan) -> Option<(i64, u64, u64)> {
 }
 
 impl Made {
-    /// Make every building of the plan no catalogue model was put on.
-    pub fn for_plan(roots: &Roots, map: &str, buildings: &[BuildingPlan], seed: u64) -> Made {
-        let todo: Vec<(&BuildingPlan, Spec)> = buildings.iter().filter(|b| b.model.is_none()).filter_map(|b| Some((b, spec_of(b, seed)?))).collect();
+    /// Make every building of the plan no catalogue model was put on, looking as `look` says
+    /// (a pack that cannot be read: the drawn textures, the reason logged).
+    pub fn for_plan(roots: &Roots, map: &str, buildings: &[BuildingPlan], seed: u64, look: &Look) -> Made {
+        let pack = match look {
+            Look::Pack(dir) => pack::Pack::read(dir).map_err(|e| log::warn!("texture pack {}: {e}", dir.display())).unwrap_or_default(),
+            _ => pack::Pack::default(),
+        };
+        let todo: Vec<(&BuildingPlan, Spec)> = buildings
+            .iter()
+            .filter(|b| b.model.is_none())
+            .filter_map(|b| {
+                let mut s = spec_of(b, seed)?;
+                if *look != Look::Plain {
+                    let pick = |salt: u64| crate::mapgen::buildings::chance(b.osm_id, seed, salt);
+                    s.skin = Skin::Textured {
+                        upper: pack.pick(pack::Slot::Upper, s.facade, s.roof_look, pick(61)).cloned(),
+                        ground: pack.pick(pack::Slot::Ground, s.facade, s.roof_look, pick(62)).cloned(),
+                        roof: pack.pick(pack::Slot::Roof, s.facade, s.roof_look, pick(63)).cloned(),
+                    };
+                }
+                Some((b, s))
+            })
+            .collect();
         let specs: Vec<Spec> = todo.iter().map(|t| t.1.clone()).collect();
         let files = make_all(roots, map, &specs);
         Made { files: todo.iter().zip(files).filter_map(|((b, _), f)| Some((plan_key(b)?, f?))).collect() }
