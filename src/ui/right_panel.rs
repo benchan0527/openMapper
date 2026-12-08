@@ -32,6 +32,10 @@ pub(super) fn water_panel(ui: &mut egui::Ui, ed: &mut Editor) {
     if check(ui, &mut lamps, tr("Lamps light the ground at night", "Фонари освещают землю ночью")).on_hover_text(tr("The game works out the light pools of the street lamps on and round this tile when it loads it ([variable_terrainlightmap]); off, it shows the tile's light map file as it is", "Игра рассчитывает пятна света фонарей на этом тайле и вокруг при загрузке ([variable_terrainlightmap]); выключено: показывает файл карты освещения тайла как есть")).changed() {
         ed.set_tile_lamplight(k, lamps);
     }
+    let can = ed.doc.as_ref().map(|d| crate::tile_revert::can_revert(d, k)).unwrap_or(false);
+    if ui.add_enabled(can, egui::Button::new(icons::labelled(Icon::History, tr("Back as last saved", "Вернуть как было сохранено")))).on_hover_text(tr("This tile alone read again from the saved map: its changes since go, the other tiles keep theirs (Undo brings them back)", "Только этот тайл читается заново из сохранённой карты: его изменения с тех пор пропадают, другие тайлы свои сохраняют (отмена вернёт)")).clicked() {
+        ed.revert_tile(k);
+    }
 }
 
 /// The edits made this session: a click on one goes back (or forward) to just after it.
@@ -100,6 +104,7 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
     // (skew at the start and the end, the ground's mode: 0 none, 1 cut under it, 2–4 the
     // ends held)
     let mut spline_extra: Option<(f64, f64, u8)> = None;
+    let mut tex_offset: Option<f64> = None;
     let mut whole_road = false;
     // (the piece joined at the start (false) or the end (true), to select)
     let mut step: Option<bool> = None;
@@ -486,6 +491,13 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                             }
                         });
                     });
+                    prop_row(ui, tr("Texture offset", "Сдвиг текстуры"), |ui| {
+                        let mut t = s.tex_offset;
+                        let r = ui.add(egui::DragValue::new(&mut t).speed(0.05).max_decimals(3).suffix(" m"));
+                        if r.on_hover_text(tr("Where along its textures the spline starts: the markings, sleepers or kerb stones slide along it (OMSI counts it on along a linked road)", "С какого места текстур начинается сплайн: разметка, шпалы или бордюрные камни сдвигаются вдоль него (OMSI ведёт его дальше по связанной дороге)")).changed() && t != s.tex_offset {
+                            tex_offset = Some(t);
+                        }
+                    });
                     prop_row(ui, tr("Ground", "Земля"), |ui| {
                         let names = [tr("as it is", "как есть"), tr("cut away under it", "вырезать под ним"), tr("cut, held at the end", "вырезать, до конца"), tr("cut, held at the start", "вырезать, от начала"), tr("cut, held at both ends", "вырезать, оба конца")];
                         let before = mode;
@@ -855,6 +867,9 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
             crate::ui_edit::end_junction_section(ui, ed, lib, actions);
             if let Some((a, b, mode)) = spline_extra {
                 ed.set_spline_extra(k, id, a, b, mode);
+            }
+            if let Some(t) = tex_offset {
+                ed.set_spline_tex_offset(k, id, t);
             }
             crate::ui_edit::rules_section(ui, ed, sel);
             let presets = st.rule_presets.clone();

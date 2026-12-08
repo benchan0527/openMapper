@@ -16,7 +16,7 @@ impl Server {
         if let (Some(lat), Some(lon)) = (a.f64("lat"), a.f64("lon")) {
             let dir = self.ed.doc.as_ref().ok_or("no map")?.dir.clone();
             let mut g = crate::geo::GeoFile::load(&dir);
-            g.anchor = Some(crate::geo::Anchor { tile: [0, 0], lat, lon, rotation: 0.0 });
+            g.anchor = Some(crate::geo::Anchor::new([0, 0], lat, lon));
             std::fs::create_dir_all(dir.join("openMapper")).map_err(|e| e.to_string())?;
             g.save(&dir).map_err(|e| e.to_string())?;
         }

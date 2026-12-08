@@ -12,6 +12,13 @@ version from this file.
 - **Map generator: the ground painted by land use**: grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways and on industrial yards, with the installation's ground textures, each kind on a layer of its own.
 - **Map generator: building parts** (`building:part`): towers, domes and wings made each with its own height, `min_height` and roof, as blosm makes them; a building its parts cover is made of its parts.
 - The generator window is grouped by what a mapper thinks of (Roads, Street, Buildings, Nature, Terrain), each option with a short explanation, and the plan is shown as a table. The MCP `generate` tool takes the new switches.
+- **Rail lines in the map check**: tracks that end in the open (not at the map's edge or a buffer stop), switch branches that lead nowhere, switches with broken switch data in their `.sco`, and tracks that part with no switch. Each finding flies there with a click.
+- **Precise placement on the Earth** (Satellite and terrain): pin a point of the map to a pasted "lat, lon", move the placement by metres north and east, set its scale, or fit its turn and scale to two points. Imagery and OpenStreetMap follow; tiles whose picture no longer fits are made again with one button.
+- **Clean heights on terrain import**: single-pixel spikes and pits removed (on by default), and OpenStreetMap's water laid flat at the level of its banks (an option).
+- **Back as last saved for one tile** (the tile panel, or right-click the ground > Tile): one tile restored from the saved map as one undo step.
+- **Playing a light program** in the crossing editor: Play, Pause and a cursor dragged along the timeline; the drawing's paths and the linked signal heads on the map show each second.
+- **Texture offset** of a road or spline in its properties, with undo.
+- **Terrain tiles exported as DirectX `.x`** as well as OBJ.
 
 ## 0.3.9 - 2026-12-08
 
