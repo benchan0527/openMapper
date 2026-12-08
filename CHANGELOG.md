@@ -4,7 +4,7 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
-## Unreleased
+## 0.3.10 - 2026-12-08
 
 ### Added
 - **Map generator: zebra crossings at junctions** from OSM's `highway=crossing` nodes and the footways that cross a road there.
@@ -19,6 +19,9 @@ version from this file.
 - **Playing a light program** in the crossing editor: Play, Pause and a cursor dragged along the timeline; the drawing's paths and the linked signal heads on the map show each second.
 - **Texture offset** of a road or spline in its properties, with undo.
 - **Terrain tiles exported as DirectX `.x`** as well as OBJ.
+
+### Fixed
+- **Releases**: both macOS packages are built on one runner, and a release is published with the packages that were made even when one platform's runner never comes (0.3.9 was held back by an Apple silicon runner that was never assigned).
 
 ## 0.3.9 - 2026-12-08
 
