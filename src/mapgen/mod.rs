@@ -43,10 +43,6 @@ pub struct Options {
     pub forest_density: f64,
     /// The randomness of the choices (models, turns), so a run can be made again exactly.
     pub seed: u64,
-    /// Traffic lights where OSM has them (at the kerb corners, bound to the junction's program).
-    pub lights: bool,
-    /// And at junctions of two main roads OSM says nothing of.
-    pub lights_major: bool,
     /// Zebra crossings at junctions where OSM has a crossing.
     pub crossings: bool,
     /// Street lamps along the streets (and OSM's own).
@@ -59,8 +55,6 @@ pub struct Options {
     pub barriers: bool,
     /// The ground painted by what is there: grass in parks, forest floor in woods, fields.
     pub ground: bool,
-    /// How the made buildings look: plain colours, or textured as blosm does.
-    pub look: crate::building_gen::Look,
 }
 
 impl Default for Options {
@@ -78,15 +72,12 @@ impl Default for Options {
             make_buildings: true,
             forest_density: 400.0,
             seed: 1,
-            lights: true,
-            lights_major: true,
             crossings: true,
             lamps: true,
             street_trees: true,
             furniture: true,
             barriers: true,
             ground: true,
-            look: Default::default(),
         }
     }
 }
@@ -186,8 +177,8 @@ impl Plan {
             self.stops.len(),
             tr("stops", "остановок"),
         );
-        if !self.junctions.lights.is_empty() || !self.junctions.crossings.is_empty() {
-            s += &format!(", {} {} ({} {}), {} {}", self.junctions.lights.len(), tr("junctions with lights", "перекрёстков со светофорами"), self.junctions.tagged, tr("from OSM", "из OSM"), self.junctions.crossings.len(), tr("crossings", "переходов"));
+        if !self.junctions.crossings.is_empty() {
+            s += &format!(", {} {}", self.junctions.crossings.len(), tr("crossings", "переходов"));
         }
         for k in furniture::Prop::ALL {
             let n = self.props.iter().filter(|p| p.kind == k).count();
@@ -240,8 +231,8 @@ pub fn interpret(ev: &Evidence, opt: &Options, cat: &catalogue::Catalogue, progr
     if progress.cancelled() {
         return plan;
     }
-    if let Some(r) = plan.roads.as_ref().filter(|_| opt.lights || opt.crossings) {
-        progress.set(780, crate::i18n::tr("Traffic lights and crossings", "Светофоры и переходы"));
+    if let Some(r) = plan.roads.as_ref().filter(|_| opt.crossings) {
+        progress.set(780, crate::i18n::tr("Crossings", "Переходы"));
         plan.junctions = junctions::plan(ev, opt, r);
     }
     if opt.lamps || opt.furniture || opt.street_trees {
@@ -316,8 +307,6 @@ pub struct Report {
     pub stops: usize,
     /// Rails and tram tracks laid (pieces).
     pub tracks: usize,
-    /// Junctions made with traffic lights.
-    pub lit: usize,
     /// Street lamps and furniture put.
     pub props: usize,
     /// Fences and walls laid (pieces).
@@ -333,7 +322,7 @@ impl Report {
     pub fn text(&self) -> String {
         use crate::i18n::tr;
         let mut t = format!("{} {} · {} {} · {} {} · {} {} · {} {}", tr("Roads:", "Дорог:"), self.roads, tr("junctions:", "перекрёстков:"), self.junctions, tr("buildings:", "зданий:"), self.buildings, tr("trees:", "деревьев:"), self.trees, tr("stops:", "остановок:"), self.stops);
-        for (n, label) in [(self.lit, tr("with lights:", "со светофорами:")), (self.props, tr("lamps and furniture:", "фонарей и мебели:")), (self.barriers, tr("fences and walls:", "заборов и стен:")), (self.tracks, tr("tracks:", "путей:")), (self.made_models, tr("buildings made:", "зданий сгенерировано:"))] {
+        for (n, label) in [(self.props, tr("lamps and furniture:", "фонарей и мебели:")), (self.barriers, tr("fences and walls:", "заборов и стен:")), (self.tracks, tr("tracks:", "путей:")), (self.made_models, tr("buildings made:", "зданий сгенерировано:"))] {
             if n > 0 {
                 t += &format!(" · {label} {n}");
             }

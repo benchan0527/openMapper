@@ -23,7 +23,6 @@ fn spec(rings: Vec<Vec<DVec2>>, shape: Shape) -> Spec {
         roof_colour: [150, 70, 50],
         sink: 1.5,
         floor: true,
-        skin: Skin::Plain,
     }
 }
 
@@ -296,53 +295,6 @@ fn buildings_are_written_once_and_exported() {
     let c = f.uvs.iter().copied().sum::<Vec2>() / 4.0;
     let px = tex.get_pixel((c.x * 2048.0) as u32, (c.y * 2048.0) as u32);
     assert!(px.0[0] as u32 + px.0[1] as u32 + px.0[2] as u32 > 60, "{px:?}");
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
-#[test]
-fn textured_buildings_take_drawn_textures_and_a_packs_pictures() {
-    let dir = std::env::temp_dir().join(format!("om-building-tex-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(dir.join("content")).unwrap();
-    std::fs::create_dir_all(dir.join("omsi")).unwrap();
-    let roots = Roots { omsi: dir.join("omsi"), content: dir.join("content") };
-    // drawn: four materials with their textures, the facades lit at night
-    let mut a = spec(vec![rect()], Shape::Gabled);
-    a.skin = Skin::Textured { upper: None, ground: None, roof: None };
-    assert_ne!(a.key(), spec(vec![rect()], Shape::Gabled).key(), "a textured building is another file");
-    let rel = make(&roots, "Tex", &a).unwrap();
-    let (folder, _) = crate::editable::folder_of(&roots, &rel);
-    for t in textures(&a) {
-        assert!(folder.join("texture").join(t.name()).is_file(), "{}", t.name());
-    }
-    let sco_text = std::fs::read_to_string(crate::editable::sco_path(&roots, &rel).unwrap()).unwrap();
-    assert!(sco_text.contains("[matl_nightmap]"), "{sco_text}");
-    assert!(sco_text.contains("[collision_mesh]"));
-    // a pack: its facade picture (3 bays × 2 storeys) on the upper floors, stretched to it
-    let pack_dir = dir.join("pack");
-    std::fs::create_dir_all(&pack_dir).unwrap();
-    image::RgbaImage::from_pixel(96, 64, image::Rgba([200, 100, 50, 255])).save(pack_dir.join("facade_apartments_3x2.png")).unwrap();
-    let pack = pack::Pack::read(&pack_dir).unwrap();
-    let upper = pack.pick(pack::Slot::Upper, Facade::Apartments, RoofLook::Tiles, 0.5).cloned();
-    assert!(upper.is_some());
-    let mut b = spec(vec![rect()], Shape::Gabled);
-    b.skin = Skin::Textured { upper: upper.clone(), ground: None, roof: None };
-    let tex = dir.join("t");
-    std::fs::create_dir_all(&tex).unwrap();
-    let (mesh, mats) = textured(&b, &tex).unwrap();
-    let pk = mats[UPPER as usize].texture.clone().unwrap();
-    assert!(pk.starts_with("pk_") && tex.join(&pk).is_file(), "{pk}");
-    assert!(mats[UPPER as usize].night_map.is_none(), "a pack picture has no drawn night map");
-    assert_eq!(mats[GROUND as usize].texture.as_deref(), Some(textures(&b)[1].name().as_str()), "the drawn ground floor where the pack has none");
-    // the first upper storey's bottom edge on the picture's bottom (v = 1), the storey above
-    // it half the picture higher (two storeys a picture), a bay a third of it across
-    let plain = build(&b).mesh;
-    for (f, g) in mesh.faces.iter().zip(&plain.faces).filter(|(f, _)| f.material == UPPER) {
-        for (uv, uv0) in f.uvs.iter().zip(&g.uvs) {
-            assert!((uv.x - uv0.x / 3.0).abs() < 1e-4);
-            assert!((uv.y - ((uv0.y - 1.0) / 2.0 + 1.0)).abs() < 1e-4);
-        }
-    }
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -7,13 +7,11 @@ version from this file.
 ## Unreleased
 
 ### Added
-- **Map generator: traffic lights at the kerb corners.** Junctions OSM gives `highway=traffic_signals` nodes on their approaches (or on the junction) are made with traffic lights, and, unless switched off, every junction where two main roads meet. The heads are not put where OSM drew its nodes but where a road designer puts them: on a pole at the kerb of each arm traffic comes in by, at the stop line, facing it, bound to the junction's light program, with pedestrian heads at its crossings. Merges, slip roads and roundabouts get none.
 - **Map generator: zebra crossings at junctions** from OSM's `highway=crossing` nodes and the footways that cross a road there.
 - **Map generator: street lamps and street furniture.** Lamps along every street on the sidewalk by the kerb (both sides of wide and divided streets, out of step), OSM's own lamps where a street has them; trees along residential streets in the verge behind the sidewalk where there is room; benches, bins, hydrants, bollards, post boxes and bicycle stands where OSM has them, each turned to its street. The installation's models of each kind are found by name and size; without a lamp model, openMapper's own lamp (it lights up at night) is used.
 - **Map generator: the ground painted by land use**: grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways and on industrial yards, with the installation's ground textures, each kind on a layer of its own.
 - **Map generator: building parts** (`building:part`): towers, domes and wings made each with its own height, `min_height` and roof, as blosm makes them; a building its parts cover is made of its parts.
-- **Map generator: textured buildings (optional), like blosm.** Look: *Plain colours* (as before, to paint over), *Textured* (openMapper's drawn facades by use, a window bay a storey, doors and shop windows on the ground floor, tiled / metal / gravel roofs, windows lit at night), or *My texture pack…*: a folder of real facade, ground floor and roof pictures named by what they cover (`facade_apartments_3x4.jpg`, `ground_commercial_2.png`, `roof_tiles_4m.jpg`), tiled so whole windows and storeys fall on each wall.
-- The generator window is grouped by what a mapper thinks of (Roads, Street, Buildings, Nature, Terrain), each option with a short explanation, and the plan is shown as a table. The MCP `generate` tool takes the new switches and `look`.
+- The generator window is grouped by what a mapper thinks of (Roads, Street, Buildings, Nature, Terrain), each option with a short explanation, and the plan is shown as a table. The MCP `generate` tool takes the new switches.
 
 ## 0.3.8 - 2026-12-07
 

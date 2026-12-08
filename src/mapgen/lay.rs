@@ -51,13 +51,12 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
                     apron: None,
                     paved: Vec::new(),
                     heights: None,
-                    lights: plan.junctions.lights.iter().copied().collect(),
+                    lights: Default::default(),
                     crossings: plan.junctions.crossings.clone(),
                 };
                 let sr = ed.build_streets(assets, &r.net, &types);
                 rep.roads = sr.pieces;
                 rep.junctions = sr.plates;
-                rep.lit = sr.lit;
                 rep.problems.extend(sr.skipped.into_iter().take(20));
             }
             _ => rep.problems.push(tr("No asphalt texture was found in the installation's Texture folder: roads were left out", "В папке Texture установки не найдена текстура асфальта: дороги не построены").into()),

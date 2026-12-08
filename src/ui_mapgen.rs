@@ -150,9 +150,6 @@ impl MapgenUi {
             let has_lidar = lidar.exists();
             let o = &mut self.opt;
             let before = format!("{o:?}");
-            let hint = |ui: &mut egui::Ui, text: &str| {
-                ui.label(egui::RichText::new(text).small().color(crate::theme::pal().text_dim));
-            };
             egui::Grid::new("mapgen what").num_columns(2).spacing([18.0, 6.0]).striped(false).show(ui, |ui| {
                 // roads
                 ui.label(egui::RichText::new(tr("Roads", "Дороги")).strong());
@@ -160,9 +157,6 @@ impl MapgenUi {
                     ui.checkbox(&mut o.roads, tr("Roads and junctions", "Дороги и перекрёстки"));
                     ui.add_enabled_ui(o.roads, |ui| {
                         ui.checkbox(&mut o.paths, tr("Footpaths and cycleways", "Пешеходные и велодорожки"));
-                        ui.checkbox(&mut o.lights, tr("Traffic lights where OSM has them", "Светофоры, где они есть в OSM"))
-                            .on_hover_text(tr("Not where OSM drew its nodes: at the kerb of each arm traffic comes in by, at the stop line, facing it, and bound to the junction's light program", "Не там, где стоят точки OSM, а у бордюра на каждом въезде, у стоп-линии, лицом к потоку, и привязаны к программе светофора перекрёстка"));
-                        ui.add_enabled(o.lights, egui::Checkbox::new(&mut o.lights_major, tr("…and where two main roads meet", "…и там, где пересекаются две главные дороги")));
                         ui.checkbox(&mut o.crossings, tr("Zebra crossings at junctions", "Пешеходные переходы на перекрёстках"));
                     });
                 });
@@ -182,34 +176,6 @@ impl MapgenUi {
                     ui.checkbox(&mut o.buildings, tr("Buildings from OSM footprints (with their parts)", "Здания по контурам OSM (с частями)"));
                     ui.add_enabled_ui(o.buildings, |ui| {
                         ui.checkbox(&mut o.make_buildings, tr("Make 3D buildings (heights, roof shapes)", "Строить 3D-здания (высоты, формы крыш)"));
-                        ui.add_enabled_ui(o.make_buildings, |ui| {
-                            ui.horizontal_wrapped(|ui| {
-                                ui.label(tr("Look:", "Вид:"));
-                                let is_pack = matches!(o.look, crate::building_gen::Look::Pack(_));
-                                if ui.selectable_label(o.look == crate::building_gen::Look::Plain, tr("Plain colours", "Простые цвета")).on_hover_text(tr("Flat colours on one packed UV layout per building: ready to paint your own texture over (right-click a building to export its layout)", "Плоские цвета на упакованной UV-развёртке каждого здания — под свою текстуру (правый клик по зданию — экспорт развёртки)")).clicked() {
-                                    o.look = crate::building_gen::Look::Plain;
-                                }
-                                if ui.selectable_label(o.look == crate::building_gen::Look::Drawn, tr("Textured (like blosm)", "С текстурами (как blosm)")).on_hover_text(tr("Facades with windows by storey and bay, doors and shop windows on the ground floor, tiled, metal or gravel roofs; windows lit at night", "Фасады с окнами по этажам и пролётам, двери и витрины на первом этаже, крыши из черепицы, металла или гравия; окна горят ночью")).clicked() {
-                                    o.look = crate::building_gen::Look::Drawn;
-                                }
-                                if ui.selectable_label(is_pack, tr("My texture pack…", "Свой пак текстур…")).on_hover_text(PACK_HELP.with(|h| h.clone())).clicked() {
-                                    if let Some(dir) = rfd::FileDialog::new().set_title(tr("Folder of facade and roof pictures", "Папка с картинками фасадов и крыш")).pick_folder() {
-                                        o.look = crate::building_gen::Look::Pack(dir);
-                                    }
-                                }
-                            });
-                            if let crate::building_gen::Look::Pack(dir) = &o.look {
-                                match crate::building_gen::pack::Pack::read(dir) {
-                                    Ok(p) => {
-                                        let [u, g, r] = p.counts();
-                                        hint(ui, &format!("{} · {u} {}, {g} {}, {r} {}", dir.display(), tr("facades", "фасадов"), tr("ground floors", "первых этажей"), tr("roofs", "крыш")));
-                                    }
-                                    Err(e) => {
-                                        ui.colored_label(crate::theme::pal().error, e);
-                                    }
-                                }
-                            }
-                        });
                         ui.add(egui::Slider::new(&mut o.model_fit, 0.0..=1.0).text(tr("library models where they fit", "модели библиотеки, где подходят"))).on_hover_text(tr("0: every building made from its footprint. Higher: a model of the installation is put where its size fits the footprint this well", "0 — все здания строятся по контурам. Больше — где модель установки подходит по размеру настолько, ставится она"));
                     });
                 });
@@ -353,22 +319,12 @@ impl MapgenUi {
     }
 }
 
-thread_local! {
-    /// How a texture pack folder's pictures are named (the hover text of its button).
-    static PACK_HELP: String = format!(
-        "{}\n\n  facade_apartments_3x4.jpg\n  ground_commercial_2.png\n  roof_tiles_4m.jpg\n\n{}",
-        tr("A folder of pictures named by what they show, as blosm's asset packs are: a facade covering bays × storeys, a ground floor covering bays, a roof covering metres:", "Папка картинок, названных по тому, что на них, как паки ассетов blosm: фасад на пролёты × этажи, первый этаж на пролёты, крыша на метры:"),
-        tr("Use: house, apartments, commercial, industrial, public, garage, church, or none (any building). Roofs: tiles, metal, gravel. Parts the pack has no picture for get openMapper's drawn ones.", "Назначение: house, apartments, commercial, industrial, public, garage, church или ничего (любое здание). Крыши: tiles, metal, gravel. Для частей, на которые в паке нет картинки, берутся нарисованные openMapper.")
-    );
-}
-
 /// The plan, a row for each kind of thing in it.
 fn plan_table(ui: &mut egui::Ui, plan: &Plan) {
     let (streets, divided) = plan.roads.as_ref().map(|r| (r.net.streets.len(), r.net.streets.iter().filter(|s| s.median > 0.0).count())).unwrap_or((0, 0));
     let made = plan.buildings.iter().filter(|b| b.model.is_none()).count();
     let mut rows: Vec<(&str, String)> = vec![
         (tr("Roads", "Дороги"), format!("{streets} ({divided} {})", tr("divided", "с разделителем"))),
-        (tr("Traffic lights", "Светофоры"), format!("{} {} ({} {})", plan.junctions.lights.len(), tr("junctions", "перекрёстков"), plan.junctions.tagged, tr("from OSM", "из OSM"))),
         (tr("Crossings", "Переходы"), plan.junctions.crossings.len().to_string()),
         (tr("Buildings", "Здания"), format!("{} ({made} {})", plan.buildings.len(), tr("made", "строится"))),
         (tr("Trees", "Деревья"), plan.trees.len().to_string()),
