@@ -6,6 +6,8 @@ version from this file.
 
 ## Unreleased
 
+## 0.3.8 - 2026-12-07
+
 ### Added
 - **Map generator (OSM + LiDAR)** (Map menu): rebuilt from scratch. One window: download OpenStreetMap for the map's area (one request) or open an `.osm` / `.json` file; the map's LiDAR surface is used when it has one. A plan is worked out in the background (with progress and Cancel) and shown before anything is put down, then laid as one undo step. OSM is read the way a mapper reads it: two one-way carriageways side by side are one divided road with a median (also where side streets join only one of them, and motorways drawn as two ways), lanes and widths from the tags or measured by the scan, building heights from tags, else LiDAR, else their use, each building made from its footprint, trees where the scan sees crowns (sized to them) and sown in woods, parks and rows from OSM, water dug, stops put at the kerb. The old window stays as "From OpenStreetMap, by hand…".
 - **3D buildings made from OpenStreetMap** (map generator), like Blender's blosm addon: every building is made from its footprint, courtyards kept, walls from `min_height` to the eaves and a roof of its `roof:shape` (flat with a parapet, gabled, hipped and pyramidal on any outline by a straight skeleton, half-hipped on any convex outline, skillion, gambrel, saltbox, round, mansard, dome, onion), with `roof:height`, `roof:direction`, `roof:orientation`, `building:levels`, `building:colour` and `roof:colour`. The buildings come **untextured**, for you to texture: each has one small texture of plain colours (walls, roof) laid on its packed UV layout, every wall and roof plane an upright island of its own in real metres. Each building is an openMapper object named by a hash of what it is made of (made once, the same every time, several threads at a time), its own collision mesh, and it opens in the mesh editor and in Textures and looks. The right-click menu exports it as OBJ, or its UV layout (2048 px PNG) to paint and put back on through Textures and looks. Library models are used in place of made buildings only if "Use library models where they fit" is raised above 0 (off by default).
@@ -23,14 +25,11 @@ version from this file.
   - **Replace with the chosen asset**: the selected objects become the catalogue's object where they stand; a scaled copy keeps its size (right-click > Replace with does too now).
   - **Cordon**: a box on the map (drawn, or round the selection) outside which nothing is drawn or picked; View > Cordon and the status bar. Only the view.
   - A "Hammer users" table in the features list.
-
 - **Map generator: tidier streets and junctions**: every piece of one street gets the same road type (lanes, median, footways), so a street no longer changes width or puts a junction with stop lines where OSM only split its way; a street split into two one-way halves round an island just before a junction is one divided street there, so two divided roads crossing make a plain cross of four arms (not six arms side by side); street corners are rounded off at least 5 m; a joint of two roads gets no stop lines; parking aisles, driveways, platforms, roads under construction, loose service stubs and scraps of sidewalk lying loose in the grass are left out.
 - **Map generator: rails and tram tracks** from OpenStreetMap are laid with the catalogue's track splines (a tram track by its name), cut to the map's tiles.
 
 ### Changed
 - `Ctrl+A` no longer takes what is hidden, locked or outside the cordon. "Show what is hidden" selects what it shows only when it is a handful.
-
-### Changed
 - **The map generator lives in the Real place window** (was Satellite and terrain): find the place, load the satellite and the terrain, then "Generate the map from OpenStreetMap (+ LiDAR)" in the same window. The separate map generator and "From OpenStreetMap" menu items are gone; the hand-made OSM import (road types per class, bus lines) opens from a small button in that section.
 - **Menus sorted by what you are doing**: Map is "From the real world", "This map", "Check and fix", "Drive it", each with a small heading; a new **Transit** menu holds lines and timetable, GTFS import, depot files, traffic, signal routes and trolleybus wire. Edit keeps undo and history, the clipboard, selection and search; the presets moved to Tools (with the editors under their own heading); "Crossing editor" is now "Paths through a junction object", which is what it edits.
 
