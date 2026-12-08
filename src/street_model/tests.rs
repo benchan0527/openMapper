@@ -271,3 +271,27 @@ fn a_one_way_pair_with_cross_streets_on_each_side_at_other_places_pairs_piece_by
     let one_way = net.streets.iter().filter(|s| s.oneway).count();
     assert_eq!((div, one_way), (3, 0), "{:?}", net.streets.iter().map(|s| (s.class, s.median, s.oneway, s.ends)).collect::<Vec<_>>());
 }
+
+#[test]
+fn a_street_split_short_before_a_junction_is_one_divided_arm() {
+    // (a street forks 40 m before a divided road into two one-way halves round a traffic
+    // island, each meeting its own carriageway, as OSM draws it: the junction has four arms,
+    // one divided street each way, not six)
+    let ow = [("highway", "tertiary"), ("oneway", "yes"), ("name", "M")];
+    let main = [("highway", "secondary"), ("oneway", "yes"), ("name", "B")];
+    let ways = vec![
+        way(1, &[("highway", "tertiary"), ("name", "M")], &[(0.0, 150.0), (0.0, 50.0)], &[1, 2]),
+        way(2, &ow, &[(0.0, 50.0), (-4.0, 30.0), (-5.0, 12.0)], &[2, 3, 4]),
+        way(3, &ow, &[(5.0, 12.0), (4.0, 30.0), (0.0, 50.0)], &[5, 6, 2]),
+        // (the divided road: its carriageways 24 m apart, the split street's halves meeting the
+        // northern one; its own carriageways cross over the median as short pieces)
+        way(4, &main, &[(-200.0, 12.0), (-5.0, 12.0), (5.0, 12.0), (200.0, 12.0)], &[10, 4, 5, 11]),
+        way(5, &main, &[(200.0, -12.0), (5.0, -12.0), (-5.0, -12.0), (-200.0, -12.0)], &[12, 13, 14, 15]),
+        way(6, &[("highway", "tertiary"), ("oneway", "yes"), ("name", "M")], &[(-5.0, 12.0), (-5.0, -12.0)], &[4, 14]),
+        way(7, &[("highway", "tertiary"), ("oneway", "yes"), ("name", "M")], &[(5.0, -12.0), (5.0, 12.0)], &[13, 5]),
+    ];
+    let net = network(&ways);
+    let split: Vec<&Street> = net.streets.iter().filter(|s| s.name == "M" && s.median > 0.0).collect();
+    assert!(!split.is_empty(), "{:?}", net.streets.iter().map(|s| (&s.name, s.oneway, s.median, s.ends)).collect::<Vec<_>>());
+    assert!(net.streets.iter().filter(|s| s.name == "M").all(|s| !s.oneway), "no one-way half left: {:?}", net.streets.iter().map(|s| (&s.name, s.oneway, s.median)).collect::<Vec<_>>());
+}

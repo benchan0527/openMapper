@@ -24,7 +24,7 @@ version from this file.
   - **Cordon**: a box on the map (drawn, or round the selection) outside which nothing is drawn or picked; View > Cordon and the status bar. Only the view.
   - A "Hammer users" table in the features list.
 
-- **Map generator: tidier streets**: every piece of one street gets the same road type (lanes, median, footways), so a street no longer changes width or puts a junction with stop lines where OSM only split its way; parking aisles, driveways, platforms, roads under construction and loose service stubs are left out.
+- **Map generator: tidier streets and junctions**: every piece of one street gets the same road type (lanes, median, footways), so a street no longer changes width or puts a junction with stop lines where OSM only split its way; a street split into two one-way halves round an island just before a junction is one divided street there, so two divided roads crossing make a plain cross of four arms (not six arms side by side); street corners are rounded off at least 5 m; a joint of two roads gets no stop lines; parking aisles, driveways, platforms, roads under construction, loose service stubs and scraps of sidewalk lying loose in the grass are left out.
 - **Map generator: rails and tram tracks** from OpenStreetMap are laid with the catalogue's track splines (a tram track by its name), cut to the map's tiles.
 
 ### Changed

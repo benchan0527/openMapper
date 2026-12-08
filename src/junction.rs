@@ -1368,6 +1368,11 @@ pub fn cut_back(doc: &Document, assets: &mut Assets, ends: &[Option<(TileKey, i6
 /// swept the footway over itself: arms added to a junction one by one at sharp angles (five or
 /// six roads) left its corners folded, the paving fanned out in steps (#152). At most `most`.
 pub fn corner_room(doc: &Document, assets: &mut Assets, arms: &[Arm], most: f64) -> Vec<f64> {
+    corner_room_at_least(doc, assets, arms, most, 0.0)
+}
+
+/// As `corner_room`, every corner rounded off at least `least` m (a street corner's kerb).
+pub fn corner_room_at_least(doc: &Document, assets: &mut Assets, arms: &[Arm], most: f64, least: f64) -> Vec<f64> {
     let geo: Vec<Option<ArmGeo>> = arms.iter().map(|a| arm_geometry(doc, assets, a)).collect();
     let mut extra = vec![0.0f64; arms.len()];
     let mut order: Vec<usize> = (0..arms.len()).filter(|i| geo[*i].is_some()).collect();
@@ -1395,13 +1400,17 @@ pub fn corner_room(doc: &Document, assets: &mut Assets, arms: &[Arm], most: f64)
         }
         // (a circle touching both lines `t` from where they meet has the radius t·tan(φ/2))
         let half = da.dot(db).clamp(-1.0, 1.0).acos() * 0.5;
-        if half < 0.05 {
+        // (with a corner asked for: two arms leaving at under 60 degrees are an island's nose or
+        // a divided road's fork, drawn as a nose, not a corner to be rounded off)
+        if half < 0.05 || (least > 0.0 && half < 30f64.to_radians()) {
             continue;
         }
         let wide = reach(&a.left).max(reach(&b.right));
         if wide <= 0.0 {
             continue;
         }
+        // (a street corner, with a footway round it, rounded off at least `least`)
+        let wide = wide.max(least - 0.5);
         let need = (wide + 0.5) / half.tan();
         extra[i] = extra[i].max(need + u);
         extra[j] = extra[j].max(need + v);
@@ -2109,7 +2118,8 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
     let auto_main = main_through(&plain);
     let outs: Vec<f64> = plate.arms.iter().map(|g| g.out).collect();
     let through = crate::traffic_rules::through(&auto_main, &outs, &opts.signs);
-    let marks = plate_marks_for(&mesh, &plate.arms, &plate.lanes, &paint, &zebra_arm, true, DVec3::ZERO, &through);
+    // (a plate of two roads, a joint, has nobody to stop for)
+    let marks = plate_marks_for(&mesh, &plate.arms, &plate.lanes, &paint, &zebra_arm, plate.arms.len() >= 3, DVec3::ZERO, &through);
     add_marks(&mut mesh, &marks, &tex_dir, DVec3::ZERO);
     // (and, where the ways are chosen, arrows on the lanes coming in that show them)
     if let Some(c) = &chosen {

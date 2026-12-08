@@ -1193,6 +1193,43 @@ pub fn network(ways: &[RawWay]) -> Network {
             }
         }
     }
+    // a street split short before a junction (a traffic island: the two one-way halves leave
+    // one fork node and end across from each other at the junction, too short and too close
+    // at the fork for the pairing above): one divided street too, so the junction has one arm
+    // there with an island in it, not two arms side by side
+    let short_ok = |c: &Chain| c.oneway && !c.link && c.class <= 1 && c.ends[0] != c.ends[1] && !c.name.is_empty() && !c.ends.iter().any(|n| link_at.contains(n)) && (12.0..90.0).contains(&poly_len(&c.pts));
+    for i in 0..chains.len() {
+        if partner.contains_key(&i) || !short_ok(&chains[i]) {
+            continue;
+        }
+        let a = &chains[i];
+        let mut best: Option<(usize, usize, usize, f64)> = None;
+        for (j, b) in chains.iter().enumerate() {
+            if i == j || partner.contains_key(&j) || !short_ok(b) || b.class != a.class || b.name != a.name {
+                continue;
+            }
+            // (a's start is b's end: the fork; a's end across from b's start; or the other way round)
+            let (x, y) = if a.ends[0] == b.ends[1] { (a.ends[1], b.ends[0]) } else if a.ends[1] == b.ends[0] { (a.ends[0], b.ends[1]) } else { continue };
+            let gap = (net.nodes[x] - net.nodes[y]).length();
+            if !(1.5..20.0).contains(&gap) {
+                continue;
+            }
+            if resample(&a.pts, 5.0).iter().any(|p| polyline_dist(*p, &b.pts).0 > 25.0) {
+                continue;
+            }
+            if best.map_or(true, |b| gap < b.3) {
+                best = Some((j, x, y, gap));
+            }
+        }
+        if let Some((j, x, y, _)) = best {
+            partner.insert(i, j);
+            partner.insert(j, i);
+            let (rx, ry) = (union_root(&mut root, x), union_root(&mut root, y));
+            if rx != ry {
+                root[rx] = ry;
+            }
+        }
+    }
     // the nodes made one: at the middle of those they were made of
     let mut members: HashMap<usize, Vec<usize>> = HashMap::new();
     for n in 0..net.nodes.len() {
@@ -1491,6 +1528,14 @@ impl Network {
             }
         }
         // (each piece starts and ends exactly at its nodes)
+        // (a short piece meeting no other path at either end: what is left of a sidewalk or a
+        // crossing drawn as a way of its own once the street took it in, lying loose in the grass)
+        let mut deg = vec![0usize; nodes.len()];
+        for (_, ab) in &edges {
+            deg[ab[0]] += 1;
+            deg[ab[1]] += 1;
+        }
+        edges.retain(|(p, ab)| !(deg[ab[0]] == 1 && deg[ab[1]] == 1 && poly_len(p) < 20.0));
         for (pts, ab) in edges.iter_mut() {
             pts[0] = nodes[ab[0]];
             *pts.last_mut().unwrap() = nodes[ab[1]];
@@ -1597,6 +1642,14 @@ impl Network {
             edges.remove(lo);
             edges.push((a, [a0, b1]));
         }
+        // (a short piece meeting no other path at either end: what is left of a sidewalk or a
+        // crossing drawn as a way of its own once the street took it in, lying loose in the grass)
+        let mut deg = vec![0usize; nodes.len()];
+        for (_, ab) in &edges {
+            deg[ab[0]] += 1;
+            deg[ab[1]] += 1;
+        }
+        edges.retain(|(p, ab)| !(deg[ab[0]] == 1 && deg[ab[1]] == 1 && poly_len(p) < 20.0));
         for (pts, ab) in edges.iter_mut() {
             pts[0] = nodes[ab[0]];
             *pts.last_mut().unwrap() = nodes[ab[1]];

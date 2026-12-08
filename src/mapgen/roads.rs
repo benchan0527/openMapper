@@ -145,8 +145,9 @@ pub fn plan(ev: &Evidence, opt: &Options) -> RoadPlan {
         // tags: a divided street's two carriageways each say their own (one-way) lanes
         let from_tags = if divided {
             let mut per: Vec<u8> = members.iter().filter_map(|w| tagged_lanes(&w.tags, true).map(|l| l.0)).collect();
+            // (the narrower: a carriageway's extra lanes are turning lanes before a junction)
             per.sort_unstable();
-            per.last().map(|n| (*n, *n))
+            per.first().map(|n| (*n, *n))
         } else {
             members.iter().filter_map(|w| tagged_lanes(&w.tags, s.oneway)).max_by_key(|l| l.0 + l.1)
         };

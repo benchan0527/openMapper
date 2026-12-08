@@ -294,6 +294,28 @@ impl Editor {
         if arms.len() < 3 {
             return Err(format!("{} of {} arms left after cutting back {:?} (arms: {:?})", arms.len(), info.len(), back.iter().map(|b| (b * 10.0).round() / 10.0).collect::<Vec<_>>(), arm_dbg));
         }
+        // (cut back further where a corner has no room to be rounded off: a side street cut
+        // back to the main road's kerb met it in a sharp corner; a few times over, as an arm cut
+        // back can bring its other corner's kerb lines to meet inside the plate)
+        let mut arms = arms;
+        if !footway && ask.back.is_none() && ask.backs.is_none() {
+            for _ in 0..2 {
+                let extra = crate::junction::corner_room_at_least(doc, assets, &arms, 8.0, 5.0);
+                let mut cut = false;
+                for (a, e) in arms.iter_mut().zip(extra) {
+                    let e = e.min(reach_along(doc, a.key, a.id, a.at_end) * 0.45 - 1.0);
+                    if e > 0.05 {
+                        if let Some(x) = doc.trim(a.key, a.id, a.at_end, e) {
+                            *a = crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 };
+                            cut = true;
+                        }
+                    }
+                }
+                if !cut {
+                    break;
+                }
+            }
+        }
         let mut opts = style_options(doc, &styles, &arms, centre);
         if let Some(l) = ask.lights {
             opts.lights = l;
