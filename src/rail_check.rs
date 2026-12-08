@@ -53,11 +53,6 @@ impl SwitchFile {
     pub fn is_switch(&self) -> bool {
         self.positions.is_some() || self.paths.iter().any(|p| p.1.is_some())
     }
-
-    /// The `[switchdir]` of a path, where it has one.
-    fn dir(&self, path: usize) -> Option<i32> {
-        self.paths.get(path).and_then(|p| p.1)
-    }
 }
 
 /// What is wrong with a switch object's data, for someone to read.
@@ -148,8 +143,9 @@ pub fn findings(net: &Network, switches: &HashMap<(TileKey, i64), &SwitchFile>, 
             out.push(if switches.contains_key(&key) { Finding::OpenBranch { tile, id, at: p } } else { Finding::OpenEnd { tile, id, at: p } });
         }
     }
-    // tracks parting: the pieces a lane runs on into, unless they are the paths of one switch
-    // that each set the points
+    // tracks parting: the pieces a lane runs on into, unless they are paths of one switch
+    // object (its own paths part where it sets the points, and its branches' ends lie close
+    // enough to run on into each other's next path)
     let mut parts: Vec<DVec2> = Vec::new();
     for (i, l) in net.lanes.iter().enumerate().filter(|(i, _)| rail(*i)) {
         let keys: HashSet<_> = l.next.iter().filter(|&&j| rail(j) && j != i).map(|&j| net.lanes[j].key).collect();
@@ -157,7 +153,7 @@ pub fn findings(net: &Network, switches: &HashMap<(TileKey, i64), &SwitchFile>, 
             continue;
         }
         let things: HashSet<(TileKey, i64)> = keys.iter().map(|k| (k.tile, k.id)).collect();
-        let one_switch = things.len() == 1 && keys.iter().all(|k| switches.get(&(k.tile, k.id)).and_then(|s| s.dir(k.path)).is_some());
+        let one_switch = things.len() == 1 && things.iter().all(|k| switches.contains_key(k));
         let at = l.pts.last().unwrap().truncate();
         if one_switch || parts.iter().any(|q| (*q - at).length() < SAME_END) {
             continue;
@@ -320,10 +316,16 @@ mod tests {
         assert!(!found.iter().any(|f| matches!(f, Finding::Branch { .. })), "{found:?}");
         // and its heels lead nowhere
         assert_eq!(found.iter().filter(|f| matches!(f, Finding::OpenBranch { id: 9, .. })).count(), 2, "{found:?}");
-        // one without its [switchdir]s is a branch without a switch
-        let bare = SwitchFile { positions: None, paths: sw.paths.iter().map(|p| (p.0, None, p.2)).collect() };
-        let switches: HashMap<(TileKey, i64), &SwitchFile> = [(((0, 0), 9), &bare)].into_iter().collect();
-        assert!(findings(&n, &switches, &tiles(), &[]).iter().any(|f| matches!(f, Finding::Branch { .. })));
+        // as OMSI 2's EW190 has it: the straight and the curve end 0.26 m apart, each running on
+        // into both paths after them; inside the switch that is no branch
+        let n = net(&[
+            (9, v(100.0, 150.0), v(110.0, 150.0), Some(0)),
+            (9, v(110.0, 150.0), v(127.0, 150.0), Some(1)),
+            (9, v(100.0, 150.0), v(109.99, 149.74), Some(2)),
+            (9, v(109.99, 149.74), v(121.0, 147.0), Some(3)),
+        ]);
+        assert!(!findings(&n, &switches, &tiles(), &[]).iter().any(|f| matches!(f, Finding::Branch { .. })));
+        assert!(findings(&n, &HashMap::new(), &tiles(), &[]).iter().any(|f| matches!(f, Finding::Branch { .. })), "an object that sets no points");
     }
 
     #[test]
