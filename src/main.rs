@@ -77,6 +77,7 @@ mod parallel;
 mod path_rules;
 mod traffic_rules;
 mod bay;
+mod building_gen;
 mod pocket;
 mod fork;
 mod place;
