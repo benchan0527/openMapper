@@ -6,6 +6,15 @@ version from this file.
 
 ## Unreleased
 
+### Added
+- **Rail lines in the map check**: tracks that end in the open (not at the map's edge or a buffer stop), switch branches that lead nowhere, switches with broken switch data in their `.sco`, and tracks that part with no switch. Each finding flies there with a click.
+- **Precise placement on the Earth** (Satellite and terrain): pin a point of the map to a pasted "lat, lon", move the placement by metres north and east, set its scale, or fit its turn and scale to two points. Imagery and OpenStreetMap follow; tiles whose picture no longer fits are made again with one button.
+- **Clean heights on terrain import**: single-pixel spikes and pits removed (on by default), and OpenStreetMap's water laid flat at the level of its banks (an option).
+- **Back as last saved for one tile** (the tile panel, or right-click the ground > Tile): one tile restored from the saved map as one undo step.
+- **Playing a light program** in the crossing editor: Play, Pause and a cursor dragged along the timeline; the drawing's paths and the linked signal heads on the map show each second.
+- **Texture offset** of a road or spline in its properties, with undo.
+- **Terrain tiles exported as DirectX `.x`** as well as OBJ.
+
 ## 0.3.9 - 2026-12-08
 
 ### Fixed

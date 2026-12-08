@@ -141,7 +141,7 @@ fn tool_body(
                 ed.toast(format!("{} {added}", tr("Tiles added:", "Тайлов добавлено:")));
             }
             let marked = ed.tile_marks.len();
-            if ui.button(icons::labelled(Icon::UploadFile, tr("Export objects and splines as OBJ…", "Экспорт объектов и сплайнов в OBJ…"))).on_hover_text(tr("Click a tile, Shift+click to add more. Writes every object, road and row of objects on those tiles into one OBJ for Blender.", "Клик по тайлу, Shift+клик добавляет ещё. Все объекты, дороги и ряды объектов этих тайлов пишутся в один OBJ для Blender.")).clicked() {
+            if ui.button(icons::labelled(Icon::UploadFile, tr("Export tiles as OBJ or DirectX .x…", "Экспорт тайлов в OBJ или DirectX .x…"))).on_hover_text(tr("Click a tile, Shift+click to add more. Writes the ground and every object, road and row of objects on those tiles into one OBJ for Blender, or one DirectX .x (choose the type in the file dialog).", "Клик по тайлу, Shift+клик добавляет ещё. Земля и все объекты, дороги и ряды объектов этих тайлов пишутся в один OBJ для Blender или один DirectX .x (тип выбирается в окне сохранения).")).clicked() {
                 actions.push(Action::ExportTiles);
             }
             if marked > 0 {

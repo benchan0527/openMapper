@@ -570,6 +570,7 @@ impl App {
                 let mut extras = self.ed.extras(&self.cam, assets);
                 self.tt.overlay(&self.ed, &self.cam, &mut extras);
                 self.cj.overlay(&self.cam, &mut extras);
+                extras.signal_preview = self.crossing.preview();
                 g.renderer.profile.add("extras", crate::render::profile::ms(t_x));
                 let t_geo = Instant::now();
                 self.geo.feed(&mut g.renderer.imagery, &g.gpu, &self.ed, super::camera_on_map(&self.cam));
