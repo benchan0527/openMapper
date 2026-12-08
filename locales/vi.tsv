@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Vẽ phố bằng công cụ Đường
 Place buildings and trees with Objects	Đặt nhà và cây bằng công cụ Đối tượng
 Add a start point and bus stops with Game logic	Thêm điểm xuất phát và trạm dừng bằng Logic trò chơi
 Drive it in openOMSI with Test drive	Lái trên bản đồ trong openOMSI bằng Lái thử
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Những gì bạn xây theo mặt đất: đường, lối đi và ray lấy độ cao của nó (tắt: chạy phẳng từ chỗ bắt đầu)

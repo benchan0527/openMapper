@@ -5506,3 +5506,4 @@ Draw the streets with Roads	Намалюйте вулиці інструмент
 Place buildings and trees with Objects	Поставте будинки й дерева інструментом «Об'єкти»
 Add a start point and bus stops with Game logic	Додайте точку старту й зупинки у «Службовому»
 Drive it in openOMSI with Test drive	Проїдьте її в openOMSI: «Тест-драйв»
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Нове підлаштовується під рельєф: дороги, шляхи й рейки беруть його висоту (вимк.: йдуть рівно від точки початку)

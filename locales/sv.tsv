@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Rita gatorna med Vägar
 Place buildings and trees with Objects	Placera byggnader och träd med Objekt
 Add a start point and bus stops with Game logic	Lägg till en startpunkt och hållplatser med Spellogik
 Drive it in openOMSI with Test drive	Kör den i openOMSI med Provkör
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Det du bygger följer marken: vägar, stigar och spår tar dess höjd (av: de löper plant från startpunkten)

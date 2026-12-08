@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Nakreslete ulice nástrojem Silnice
 Place buildings and trees with Objects	Umístěte budovy a stromy nástrojem Objekty
 Add a start point and bus stops with Game logic	Přidejte startovní bod a zastávky nástrojem Logika hry
 Drive it in openOMSI with Test drive	Projeďte ji v openOMSI: Zkušební jízda
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	To, co stavíte, sleduje zem: silnice, cesty a koleje přebírají její výšku (vypnuto: vedou rovně od počátku)

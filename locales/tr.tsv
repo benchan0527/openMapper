@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Sokakları Yollar aracıyla çizin
 Place buildings and trees with Objects	Bina ve ağaçları Nesneler aracıyla yerleştirin
 Add a start point and bus stops with Game logic	Oyun mantığı ile bir başlangıç noktası ve duraklar ekleyin
 Drive it in openOMSI with Test drive	Test sürüşü ile openOMSI'de sürün
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Yaptığınız şey zemini izler: yollar, patikalar ve raylar onun yüksekliğini alır (kapalı: başladıkları yerden düz giderler)

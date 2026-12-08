@@ -5508,3 +5508,4 @@ Draw the streets with Roads	「道路」で通りを描きます
 Place buildings and trees with Objects	「オブジェクト」で建物や木を置きます
 Add a start point and bus stops with Game logic	「ゲームロジック」で開始地点とバス停を加えます
 Drive it in openOMSI with Test drive	「テスト走行」で openOMSI で走らせます
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	作成するものが地面に追従します：道路、経路、線路が地面の高さを取ります（オフ：始点から水平）

@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Lukis jalan dengan alat Jalan
 Place buildings and trees with Objects	Letak bangunan dan pokok dengan alat Objek
 Add a start point and bus stops with Game logic	Tambah titik mula dan hentian bas dengan Logik permainan
 Drive it in openOMSI with Test drive	Pandu di openOMSI dengan Pandu uji
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Apa yang anda bina mengikut tanah: jalan, laluan dan trek mengambil ketingginya (mati: ia lurus rata dari tempat bermula)

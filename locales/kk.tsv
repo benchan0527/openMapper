@@ -5508,3 +5508,4 @@ Draw the streets with Roads	«Жолдар» құралымен көшелерд
 Place buildings and trees with Objects	«Нысандар» құралымен үйлер мен ағаштарды қойыңыз
 Add a start point and bus stops with Game logic	«Ойын логикасы» арқылы бастау нүктесі мен аялдамаларды қосыңыз
 Drive it in openOMSI with Test drive	«Сынақ жүру» арқылы оны openOMSI-де жүріп өтіңіз
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Салынатын нәрсе жерді ереді: жолдар, жолақтар мен рельстер оның биіктігін алады (өшірулі: басталған жерден тегіс жүреді)

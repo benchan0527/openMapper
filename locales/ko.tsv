@@ -5508,3 +5508,4 @@ Draw the streets with Roads	도로 도구로 거리를 그립니다
 Place buildings and trees with Objects	오브젝트 도구로 건물과 나무를 놓습니다
 Add a start point and bus stops with Game logic	게임 로직으로 시작 지점과 정류장을 추가합니다
 Drive it in openOMSI with Test drive	시험 주행으로 openOMSI에서 달려 봅니다
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	만드는 것이 지면을 따라갑니다. 도로, 경로, 선로가 지면 높이를 따릅니다(끄면 시작 높이로 평평하게 진행)

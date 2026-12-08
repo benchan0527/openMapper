@@ -5508,3 +5508,4 @@ Draw the streets with Roads	วาดถนนด้วยเครื่อง�
 Place buildings and trees with Objects	วางอาคารและต้นไม้ด้วยเครื่องมือ วัตถุ
 Add a start point and bus stops with Game logic	เพิ่มจุดเริ่มต้นและป้ายรถเมล์ด้วย ตรรกะเกม
 Drive it in openOMSI with Test drive	ขับในแผนที่ใน openOMSI ด้วย ทดลองขับ
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	สิ่งที่สร้างตามพื้นดิน: ถนน ทางเดิน และรางใช้ความสูงของพื้น (ปิด: วิ่งระดับเดียวจากจุดเริ่ม)

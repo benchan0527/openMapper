@@ -5509,3 +5509,4 @@ Draw the streets with Roads	Teken de straten met Wegen
 Place buildings and trees with Objects	Plaats gebouwen en bomen met Objecten
 Add a start point and bus stops with Game logic	Voeg een startpunt en haltes toe met Spellogica
 Drive it in openOMSI with Test drive	Rijd erover in openOMSI met Proefrit
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Wat je bouwt volgt de grond: wegen, paden en sporen nemen zijn hoogte aan (uit: ze lopen vlak vanaf het begin)

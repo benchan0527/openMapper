@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Rajzold meg az utcákat az Utak eszközzel
 Place buildings and trees with Objects	Helyezz el épületeket és fákat az Objektumok eszközzel
 Add a start point and bus stops with Game logic	Adj hozzá kezdőpontot és megállókat a Játéklogika eszközzel
 Drive it in openOMSI with Test drive	Vezess rajta az openOMSI-ban: Tesztvezetés
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Amit építesz, követi a talajt: az utak, ösvények és sínek átveszik a magasságát (ki: a kezdőponttól vízszintesen futnak)

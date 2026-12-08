@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Dibuja las calles con Carreteras
 Place buildings and trees with Objects	Coloca edificios y árboles con Objetos
 Add a start point and bus stops with Game logic	Añade un punto de inicio y paradas con Lógica de juego
 Drive it in openOMSI with Test drive	Recórrelo en openOMSI con Prueba de conducción
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Lo que construyes sigue el suelo: carreteras, rutas y vías toman su altura (desactivado: van niveladas desde donde empiezan)

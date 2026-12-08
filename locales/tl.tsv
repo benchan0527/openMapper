@@ -5508,3 +5508,4 @@ Draw the streets with Roads	Iguhit ang mga kalye gamit ang Mga kalsada
 Place buildings and trees with Objects	Maglagay ng gusali at puno gamit ang Mga object
 Add a start point and bus stops with Game logic	Magdagdag ng simulang punto at mga hintuan gamit ang Game logic
 Drive it in openOMSI with Test drive	Imaneho ito sa openOMSI gamit ang Test drive
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Sumusunod sa lupa ang itinatayo mo: kinukuha ng mga kalsada, path at track ang taas nito (naka-off: patag mula sa simula)

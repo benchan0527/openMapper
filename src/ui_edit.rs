@@ -267,23 +267,26 @@ fn auto_label(on: usize) -> String {
 /// does under it (they were a row of check boxes in the status bar, known by their tooltips).
 fn auto_switches(ui: &mut egui::Ui, ed: &mut Editor) {
     ui.set_width(330.0);
-    ui.label(RichText::new(tr("Automation", "Автоматика")).strong().color(pal().text_strong));
-    ui.label(RichText::new(tr("What openMapper does by itself as you build. Only what is built from now on; nothing already there changes", "Что openMapper делает сам, пока вы строите. Только для нового; уже построенное не меняется")).small().color(pal().text_dim));
-    ui.add_space(4.0);
-    let row = |ui: &mut egui::Ui, on: &mut bool, name: &str, what: &str| {
-        check(ui, on, name);
-        ui.indent(name, |ui| ui.label(RichText::new(what).small().color(pal().text_dim)));
-        ui.add_space(2.0);
-    };
-    row(ui, &mut ed.auto_junctions, tr("Auto-Junction", "Авто-перекрёсток"), tr("Make junctions where roads meet", "Делать перекрёстки, где дороги встречаются"));
-    row(ui, &mut ed.auto_adapt, tr("Auto-Adapt", "Авто-переход"), tr("Where roads of different width meet, a plate tapers one into the other", "Где встречаются дороги разной ширины, между ними плавный переход"));
-    row(ui, &mut ed.auto_switches, tr("Auto-Switch", "Авто-стрелки"), tr("Branching a track off another makes a switch there", "Ответвление пути от другого создаёт стрелку"));
-    row(ui, &mut ed.auto_terrain, tr("Auto-Terrain", "Авто-рельеф"), tr("What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start). Only what is built from now on; nothing already there changes", "Новое подстраивается под рельеф: дороги, пути и рельсы берут его высоту (выкл.: идут ровно от точки начала). Только то, что строится дальше; уже построенное не меняется"));
-    ui.horizontal(|ui| {
-        check(ui, &mut ed.align_to_road, tr("Auto-Align", "Авто-выравнивание"));
-        step_combo(ui, "align reach", &mut ed.align_reach, &[5.0, 10.0, 25.0, 50.0, 100.0], " m", REACH_W, 1.0..=500.0, tr("How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)", "На каком расстоянии от дороги Авто-выравнивание ещё притягивает к ней объект (сверх его собственной глубины; остановки, парковки и куски перекрёстков — в пределах половины)"));
+    // (left-aligned: in a menu's justified layout the wrapped lines were spread word from word)
+    ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
+        ui.label(RichText::new(tr("Automation", "Автоматика")).strong().color(pal().text_strong));
+        ui.label(RichText::new(tr("What openMapper does by itself as you build. Only what is built from now on; nothing already there changes", "Что openMapper делает сам, пока вы строите. Только для нового; уже построенное не меняется")).small().color(pal().text_dim));
+        ui.add_space(4.0);
+        let row = |ui: &mut egui::Ui, on: &mut bool, name: &str, what: &str| {
+            check(ui, on, name);
+            ui.indent(name, |ui| ui.label(RichText::new(what).small().color(pal().text_dim)));
+            ui.add_space(2.0);
+        };
+        row(ui, &mut ed.auto_junctions, tr("Auto-Junction", "Авто-перекрёсток"), tr("Make junctions where roads meet", "Делать перекрёстки, где дороги встречаются"));
+        row(ui, &mut ed.auto_adapt, tr("Auto-Adapt", "Авто-переход"), tr("Where roads of different width meet, a plate tapers one into the other", "Где встречаются дороги разной ширины, между ними плавный переход"));
+        row(ui, &mut ed.auto_switches, tr("Auto-Switch", "Авто-стрелки"), tr("Branching a track off another makes a switch there", "Ответвление пути от другого создаёт стрелку"));
+        row(ui, &mut ed.auto_terrain, tr("Auto-Terrain", "Авто-рельеф"), tr("What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)", "Новое подстраивается под рельеф: дороги, пути и рельсы берут его высоту (выкл.: идут ровно от точки начала)"));
+        ui.horizontal(|ui| {
+            check(ui, &mut ed.align_to_road, tr("Auto-Align", "Авто-выравнивание"));
+            step_combo(ui, "align reach", &mut ed.align_reach, &[5.0, 10.0, 25.0, 50.0, 100.0], " m", REACH_W, 1.0..=500.0, tr("How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)", "На каком расстоянии от дороги Авто-выравнивание ещё притягивает к ней объект (сверх его собственной глубины; остановки, парковки и куски перекрёстков — в пределах половины)"));
+        });
+        ui.indent("align", |ui| ui.label(RichText::new(tr("Line objects up with the nearest road (Shift: put it freely)", "Выравнивать объекты по ближайшей дороге (Shift: ставить свободно)")).small().color(pal().text_dim)));
     });
-    ui.indent("align", |ui| ui.label(RichText::new(tr("Line objects up with the nearest road (Shift: put it freely)", "Выравнивать объекты по ближайшей дороге (Shift: ставить свободно)")).small().color(pal().text_dim)));
 }
 
 /// One snapping unit: a switch, or a step and its switch; the last, the Automation button

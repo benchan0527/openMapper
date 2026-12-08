@@ -5503,3 +5503,4 @@ Draw the streets with Roads	用「道路」畫出街道
 Place buildings and trees with Objects	用「物件」放置建築與樹木
 Add a start point and bus stops with Game logic	用「遊戲邏輯」加入起點與公車站
 Drive it in openOMSI with Test drive	用「試駕」在 openOMSI 中駕駛
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	建造的內容會跟隨地面：道路、路徑和軌道採用地面高度（關閉：從起點起保持水平）
