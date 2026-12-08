@@ -13,6 +13,14 @@ version from this file.
 - **Map generator: building parts** (`building:part`): towers, domes and wings made each with its own height, `min_height` and roof, as blosm makes them; a building its parts cover is made of its parts.
 - The generator window is grouped by what a mapper thinks of (Roads, Street, Buildings, Nature, Terrain), each option with a short explanation, and the plan is shown as a table. The MCP `generate` tool takes the new switches.
 
+## 0.3.9 - 2026-12-08
+
+### Fixed
+- **Junctions on bridges**: the plate is laid at the height its roads are driven on, as wide as their roadway and with its asphalt, not at the underside of a bridge deck with the underside's texture.
+- **Mirrored one-way roads** keep their direction of travel through a junction.
+- **Joints of two roads** (a bend, or a narrow road meeting a wide one): every vehicle lane continues through, with no blinkers.
+- **Footways at junctions** follow the kerbs instead of cutting straight across the corners, and run along both sides of a two-road joint.
+
 ## 0.3.8 - 2026-12-07
 
 ### Added
