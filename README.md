@@ -80,8 +80,9 @@ Rust, written from scratch for openOMSI:
   properties on the right), status bar with help and cursor coordinates;
 * icons are Google's [Material Symbols](https://fonts.google.com/icons) (Apache 2.0), stored in
   the repository: the full font is in `assets/fonts`, and the binary embeds a ~10 KB subset of
-  the icons it uses (`tools/subset-icons.py`, add a name there to get a new icon). Nothing is
-  downloaded at run time;
+  the icons it uses (`tools/subset-icons.py`, add a name there to get a new icon). The interface
+  text is set in [Inter](https://rsms.me/inter/), a subset of the variable font in `assets/fonts`
+  at its text size (`tools/subset-inter.py`). Nothing is downloaded at run time;
 * reading and building content uses openOMSI's own crates: `omsi-map` (global.cfg, tiles,
   terrain), `omsi-scenery` (.sco/.sli), `omsi-model`, `omsi-o3d`, `omsi-geometry` (spline
   meshes exactly as in the game), `omsi-texture` (DDS/BMP/TGA, PBR), `omsi-cfg` (paths, VFS).
@@ -123,6 +124,6 @@ questions go to [Issues](https://github.com/turbo-devv/openMapper/issues).
 [GNU AGPL v3 only](LICENSE) (`AGPL-3.0-only`), matching openOMSI.
 Copyright (c) 2026 openOMSI contributors. Files carrying their own license notices retain those licenses.
 
-The logo is set in [Inter](https://rsms.me/inter/) (SIL Open Font License, in
+The logo and the interface are set in [Inter](https://rsms.me/inter/) (SIL Open Font License, in
 `assets/fonts`); the icons are Google's [Material Symbols](https://fonts.google.com/icons)
 (Apache 2.0).
