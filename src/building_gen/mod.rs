@@ -191,6 +191,7 @@ pub fn spec_of(b: &BuildingPlan, seed: u64) -> Option<Spec> {
 /// the roof it got.
 pub struct Built {
     pub mesh: Mesh,
+    #[cfg_attr(not(test), allow(dead_code))]
     pub shape: Shape,
 }
 

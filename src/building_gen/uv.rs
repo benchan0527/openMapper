@@ -153,6 +153,7 @@ pub fn packed(mesh: &Mesh, pad: f32) -> Vec<Vec<Vec2>> {
 }
 
 /// The islands' rectangles in a packed layout (for checks).
+#[cfg(test)]
 pub fn island_rects(mesh: &Mesh, uvs: &[Vec<Vec2>]) -> Vec<(Vec2, Vec2)> {
     islands(mesh)
         .iter()
