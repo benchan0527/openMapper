@@ -173,7 +173,7 @@ impl GtfsUi {
             ui.label(RichText::new(tr("A transit agency's GTFS timetable (a .zip): its stops put down at the roads of the map, its routes made lines with their trips, and its departures of a day the lines' tours. Build the roads first.", "Расписание перевозчика в формате GTFS (.zip): его остановки ставятся у дорог карты, маршруты становятся линиями с рейсами, а отправления дня: выходами линий. Сначала постройте дороги.")).small().color(pal().text_dim));
             ui.add_space(4.0);
             let Some(g) = georef else {
-                ui.label(RichText::new(tr("The map does not lie on the Earth yet: place it in Satellite and terrain (Map menu, I) first.", "Карта ещё не привязана к Земле: сначала разместите её в «Спутник и рельеф» (меню Карта, I).")).color(pal().warn));
+                ui.label(RichText::new(tr("The map does not lie on the Earth yet: place it in Real place (Map menu, I) first.", "Карта ещё не привязана к Земле: сначала разместите её в «Реальное место» (меню Карта, I).")).color(pal().warn));
                 return;
             };
             let busy = self.rx.is_some();

@@ -260,7 +260,7 @@ impl Do {
             Do::OffRoad => tr("Detach from the spline", "Отделить от сплайна").into(),
             Do::LevelUnder => tr("Level the ground under it", "Выровнять землю под ним").into(),
             Do::ToGround => tr("Turn into ground…", "Превратить в землю…").into(),
-            Do::CrossingEditor => tr("Crossing editor…", "Редактор перекрёстка…").into(),
+            Do::CrossingEditor => tr("Paths through this junction…", "Пути через этот перекрёсток…").into(),
             Do::Reveal(_) => tr("Open its folder", "Открыть его папку").into(),
             Do::WholeRoad => tr("The whole road", "Всю дорогу").into(),
             Do::Reverse => tr("Reverse direction", "Развернуть направление").into(),

@@ -26,6 +26,10 @@ version from this file.
 ### Changed
 - `Ctrl+A` no longer takes what is hidden, locked or outside the cordon. "Show what is hidden" selects what it shows only when it is a handful.
 
+### Changed
+- **The map generator lives in the Real place window** (was Satellite and terrain): find the place, load the satellite and the terrain, then "Generate the map from OpenStreetMap (+ LiDAR)" in the same window. The separate map generator and "From OpenStreetMap" menu items are gone; the hand-made OSM import (road types per class, bus lines) opens from a small button in that section.
+- **Menus sorted by what you are doing**: Map is "From the real world", "This map", "Check and fix", "Drive it", each with a small heading; a new **Transit** menu holds lines and timetable, GTFS import, depot files, traffic, signal routes and trolleybus wire. Edit keeps undo and history, the clipboard, selection and search; the presets moved to Tools (with the editors under their own heading); "Crossing editor" is now "Paths through a junction object", which is what it edits.
+
 ## 0.3.7 - 2026-12-06
 
 ### Changed

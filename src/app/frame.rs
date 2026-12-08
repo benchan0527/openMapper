@@ -373,11 +373,14 @@ impl App {
                 self.chrono.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), &mut actions);
                 self.signals.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), &mut actions);
                 self.trolley.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), &mut actions);
-                self.geo.window(&ctx, &mut self.ed, &mut self.prefs);
+                self.mapgen.tick(&ctx, &self.lib, self.roots.as_ref(), self.assets.as_mut());
+                self.geo.window(&ctx, &mut self.ed, &mut self.prefs, &mut self.mapgen);
+                if std::mem::take(&mut self.mapgen.manual) {
+                    self.osm.open = true;
+                }
                 self.ui.views.follow(self.ed.doc.as_ref().map(|d| d.dir.as_path()));
                 self.ui.views.window(&ctx, &mut self.cam);
                 self.osm.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
-                self.mapgen.window(&ctx, &self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), self.geo.georef());
                 self.gtfs.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 self.trace.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 // (within 12 m of a side with no tile beyond, or 2 m of a road's dead end: the

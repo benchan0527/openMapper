@@ -25,7 +25,10 @@ pub struct Ready {
 
 #[derive(Default)]
 pub struct MapgenUi {
-    pub open: bool,
+    /// The section is on screen (the catalogue is read only then).
+    shown: bool,
+    /// Asked for: the hand-made OSM import (roads by type, bus lines).
+    pub manual: bool,
     opt: Options,
     osm: Option<Arc<OsmData>>,
     /// Where the data came from (shown).
@@ -49,12 +52,14 @@ fn map_box(ed: &Editor) -> Option<(DVec2, DVec2)> {
 }
 
 impl MapgenUi {
-    pub fn window(&mut self, ctx: &egui::Context, ed: &Editor, lib: &crate::library::Library, roots: Option<&crate::install::Roots>, assets: Option<&mut crate::assets::Assets>, georef: Option<Georef>) {
-        if !self.open {
+    /// Each frame: the download and the plan polled, the catalogue read while the section is
+    /// shown (the models load on the assets' threads).
+    pub fn tick(&mut self, ctx: &egui::Context, lib: &crate::library::Library, roots: Option<&crate::install::Roots>, assets: Option<&mut crate::assets::Assets>) {
+        self.poll(ctx);
+        let shown = std::mem::take(&mut self.shown);
+        if !shown {
             return;
         }
-        self.poll(ctx);
-        // the catalogue: read once, while the window is open (the models load on the assets' threads)
         if let (Some(r), Some(a)) = (roots, assets) {
             if !self.reader.started() {
                 self.reader.start(lib, &r.omsi);
@@ -66,23 +71,26 @@ impl MapgenUi {
                 ctx.request_repaint_after(std::time::Duration::from_millis(100));
             }
         }
-        let mut open = self.open;
-        egui::Window::new(tr("Map generator", "Генератор карты")).open(&mut open).default_width(440.0).resizable(true).show(ctx, |ui| {
-            let Some(doc) = ed.doc.as_ref() else {
-                ui.label(tr("Open or make a map first: the generator fills its tiles.", "Сначала откройте или создайте карту: генератор заполняет её тайлы."));
-                return;
-            };
+    }
+
+    /// The generator's section (in the Satellite, terrain and OSM window).
+    pub fn contents(&mut self, ui: &mut egui::Ui, ed: &Editor, georef: Option<Georef>) {
+        self.shown = true;
+        let ctx = ui.ctx().clone();
+        let ctx = &ctx;
+        {
+            let Some(doc) = ed.doc.as_ref() else { return };
             ui.label(tr(
                 "Reads OpenStreetMap (and LiDAR, when the map has it) the way a mapper would: two one-way roads side by side are one divided road, lanes and widths from tags or the scan, building heights from tags or LiDAR, trees where the scan sees crowns.",
                 "Читает OpenStreetMap (и LiDAR, если он есть у карты) как маппер: две односторонние дороги рядом — одна дорога с разделителем, полосы и ширина по тегам или скану, высота домов по тегам или LiDAR, деревья там, где скан видит кроны.",
             ));
             ui.separator();
             // 1. the data
-            ui.strong(tr("1. Data", "1. Данные"));
+            ui.strong(tr("Data", "Данные"));
             ui.horizontal(|ui| {
                 let busy = self.download.is_some();
                 let can = georef.is_some() && !busy;
-                if ui.add_enabled(can, egui::Button::new(tr("Download OSM for the map's area", "Скачать OSM для области карты"))).on_disabled_hover_text(tr("The map has no place on Earth yet (Satellite and terrain…)", "У карты ещё нет места на Земле (Спутник и рельеф…)")).clicked() {
+                if ui.add_enabled(can, egui::Button::new(tr("Download OSM for the map's area", "Скачать OSM для области карты"))).on_disabled_hover_text(tr("Find the map's place above first", "Сначала найдите место карты выше")).clicked() {
                     if let Some(bbox) = georef.as_ref().and_then(|g| crate::ui_osm::bbox(ed, g)) {
                         let (tx, rx) = channel();
                         let q = mapgen::osm::query(bbox);
@@ -125,7 +133,7 @@ impl MapgenUi {
             }
             ui.separator();
             // 2. what to make
-            ui.strong(tr("2. What to make", "2. Что строить"));
+            ui.strong(tr("What to make", "Что строить"));
             let o = &mut self.opt;
             let before = format!("{o:?}");
             ui.horizontal_wrapped(|ui| {
@@ -150,7 +158,7 @@ impl MapgenUi {
             }
             ui.separator();
             // 3. the plan
-            ui.strong(tr("3. Plan, then generate", "3. План, потом генерация"));
+            ui.strong(tr("Plan, then generate", "План, потом генерация"));
             if let Some((p, _)) = &self.job {
                 let done = p.permille.load(Ordering::Relaxed) as f32 / 1000.0;
                 let step = p.step.lock().map(|s| s.clone()).unwrap_or_default();
@@ -189,8 +197,10 @@ impl MapgenUi {
                     ui.weak(s);
                 }
             }
-        });
-        self.open = open;
+            if ui.small_button(tr("Import roads by hand instead (types per road class, bus lines)…", "Импорт дорог вручную (типы по классам дорог, автобусные линии)…")).clicked() {
+                self.manual = true;
+            }
+        }
     }
 
     fn load_file(&mut self, p: PathBuf) {

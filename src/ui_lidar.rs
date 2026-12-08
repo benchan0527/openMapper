@@ -192,7 +192,7 @@ impl LidarUi {
         } else if crs.lat_lon(DVec2::ZERO).is_none() {
             tr("Its coordinate system is not known: its middle goes on the view's middle", "Система координат неизвестна: середина облака в центре вида")
         } else {
-            tr("The map is not placed on the Earth (Satellite and terrain): its middle goes on the view's middle", "Карта не привязана к Земле («Спутник и рельеф»): середина облака в центре вида")
+            tr("The map is not placed on the Earth (Real place): its middle goes on the view's middle", "Карта не привязана к Земле («Реальное место»): середина облака в центре вида")
         };
         let (lo, hi) = self.bounds();
         let to = eye.unwrap_or_else(|| ed.doc.as_ref().and_then(crate::heightmap::extent).map(|(a, b)| (tile_origin(a) + tile_origin((b.0 + 1, b.1 + 1))) / 2.0).unwrap_or(DVec2::ZERO));

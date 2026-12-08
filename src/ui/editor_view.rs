@@ -177,6 +177,9 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Redo, tr("Redo", "Повторить"), &key(Cmd::Redo), can_redo) {
                     actions.push(Action::Redo);
                 }
+                if menu_item(ui, Icon::History, tr("Edit history…", "История правок…"), "", true) {
+                    st.history_open = true;
+                }
                 ui.separator();
                 let any = ed.selected.is_some();
                 if menu_item(ui, Icon::Cut, tr("Cut", "Вырезать"), &key(Cmd::Cut), any) {
@@ -192,23 +195,15 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                     actions.push(Action::Duplicate);
                 }
                 crate::ui_hammer::edit_menu(ui, &mut st.hammer, ed);
-                if menu_item(ui, Icon::History, tr("Edit history…", "История правок…"), "", true) {
-                    st.history_open = true;
-                }
-                if menu_item(ui, Icon::Inventory, tr("Save as preset…", "Сохранить как пресет…"), "", any) {
-                    actions.push(Action::SavedGroups);
-                }
-                if menu_item(ui, Icon::Inventory, tr("Toolbox…", "Инструментарий…"), "", true) {
-                    st.groups.open = true;
+                ui.separator();
+                if menu_item(ui, Icon::SelectAll, tr("Select all", "Выбрать всё"), &key(Cmd::SelectAll), true) {
+                    actions.push(Action::SelectAll);
                 }
                 if menu_item(ui, Icon::Search, tr("Find in map…", "Поиск по карте…"), &key(Cmd::Find), true) {
                     st.find.show();
                 }
                 if menu_item(ui, Icon::Command, tr("Search for a command…", "Поиск команды…"), &key(Cmd::Commands), true) {
                     st.palette.show();
-                }
-                if menu_item(ui, Icon::SelectAll, tr("Select all", "Выбрать всё"), &key(Cmd::SelectAll), true) {
-                    actions.push(Action::SelectAll);
                 }
                 ui.separator();
                 if menu_item(ui, Icon::Delete, tr("Delete", "Удалить"), &key(Cmd::Delete), ed.selected.is_some()) {
@@ -373,12 +368,22 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 });
             });
             ui.menu_button(tr("Tools", "Инструменты"), |ui| {
+                menu_caption(ui, tr("Tools (the left bar)", "Инструменты (левая панель)"));
                 for t in Tool::ALL {
                     if ui.add(egui::Button::new(icons::labelled(t.icon(), t.label())).shortcut_text(crate::controls::key_text(tool_cmd(t))).selected(ed.tool == t)).clicked() {
                         ed.set_tool(t);
                     }
                 }
                 ui.separator();
+                menu_caption(ui, tr("Presets", "Пресеты"));
+                if menu_item(ui, Icon::Inventory, tr("Toolbox of presets…", "Набор пресетов…"), "", true) {
+                    st.groups.open = true;
+                }
+                if menu_item(ui, Icon::Inventory, tr("Save the selection as a preset…", "Сохранить выделенное как пресет…"), "", ed.selected.is_some()) {
+                    actions.push(Action::SavedGroups);
+                }
+                ui.separator();
+                menu_caption(ui, tr("Editors", "Редакторы"));
                 if menu_item(ui, Icon::Road, tr("Road types and junctions…", "Типы дорог и перекрёстки…"), "", true) {
                     actions.push(Action::RoadTypes);
                 }
@@ -388,13 +393,14 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Junction, tr("Complex junction editor…", "Редактор сложных перекрёстков…"), "", true) {
                     actions.push(Action::ComplexJunctions);
                 }
-                if menu_item(ui, Icon::Crossing, tr("Crossing editor…", "Редактор перекрёстков…"), "", true) {
+                if menu_item(ui, Icon::Crossing, tr("Paths through a junction object…", "Пути через объект перекрёстка…"), "", true) {
                     actions.push(Action::CrossingPaths);
                 }
                 if menu_item(ui, Icon::Texture, tr("PBR maps for a picture…", "PBR-карты для картинки…"), "", true) {
                     actions.push(Action::PbrMaker);
                 }
                 ui.separator();
+                menu_caption(ui, tr("The top bar", "Верхняя панель"));
                 // (this menu's commands put on the top bar or taken off it, a tick for each)
                 ui.menu_button(icons::labelled(Icon::Tune, tr("Quick actions", "Быстрые действия")), |ui| {
                     ui.label(RichText::new(tr("Ticked: on the top bar", "С галочкой: на верхней панели")).small().color(pal().text_dim));
@@ -416,61 +422,12 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 });
             });
             ui.menu_button(tr("Map", "Карта"), |ui| {
-                if menu_item(ui, Icon::Tune, tr("Map settings…", "Настройки карты…"), "", true) {
-                    actions.push(Action::MapSettings);
-                }
-                if menu_item(ui, Icon::Code, tr("Scripts…", "Скрипты…"), "", true) {
-                    actions.push(Action::Scripts);
-                }
-                if menu_item(ui, Icon::Calendar, tr("Calendar and place…", "Календарь и место…"), "", true) {
-                    actions.push(Action::Calendar);
-                }
-                if menu_item(ui, Icon::Traffic, tr("Signal routes…", "Маршруты сигналов…"), "", true) {
-                    actions.push(Action::SignalRoutes);
-                }
-                if menu_item(ui, Icon::Cable, tr("Trolleybus wire…", "Контактная сеть троллейбуса…"), "", true) {
-                    actions.push(Action::Trolley);
-                }
-                if menu_item(ui, Icon::Chrono, tr("Chrono scenarios…", "Хроно-сценарии…"), "", true) {
-                    actions.push(Action::Chrono);
-                }
-                if menu_item(ui, Icon::Texture, tr("Ground textures…", "Текстуры земли…"), "", true) {
-                    ed.set_tool(Tool::Paint);
-                }
-                if menu_item(ui, Icon::FactCheck, tr("Check map…", "Проверить карту…"), "", true) {
-                    st.check.open = true;
-                    st.check.issues = None;
-                }
-                if menu_item(ui, Icon::Junction, tr("Make the junctions again", "Перестроить перекрёстки"), "", true) {
-                    let n = ed.remake_all_junctions();
-                    ed.toast(format!("{} {n}", tr("Junctions made again:", "Перекрёстков перестроено:")));
-                }
-                if menu_item(ui, Icon::Bus, tr("Lines and timetable…", "Линии и расписание…"), &key(Cmd::Lines), true) {
-                    actions.push(Action::Timetable);
-                }
-                if menu_item(ui, Icon::Car, tr("Traffic and AI…", "Трафик и ИИ…"), &key(Cmd::Traffic), true) {
-                    actions.push(Action::Traffic);
-                }
-                if menu_item(ui, Icon::Signpost, tr("Depot files (destinations)…", "Файлы депо (конечные)…"), "", true) {
-                    actions.push(Action::Depots);
-                }
-                if menu_item(ui, Icon::Satellite, tr("Satellite and terrain…", "Спутник и рельеф…"), &key(Cmd::Imagery), true) {
+                menu_caption(ui, tr("From the real world", "Из реального мира"));
+                if menu_item(ui, Icon::Satellite, tr("Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…"), &key(Cmd::Imagery), true) {
                     actions.push(Action::Geo);
-                }
-                if menu_item(ui, Icon::Public, tr("Map generator (OSM + LiDAR)…", "Генератор карты (OSM + LiDAR)…"), "", true) {
-                    actions.push(Action::MapGen);
-                }
-                if menu_item(ui, Icon::Public, tr("From OpenStreetMap, by hand…", "Из OpenStreetMap, вручную…"), "", true) {
-                    actions.push(Action::Osm);
-                }
-                if menu_item(ui, Icon::Bus, tr("Import GTFS…", "Импорт GTFS…"), "", true) {
-                    actions.push(Action::Gtfs);
                 }
                 if menu_item(ui, Icon::Terrain, tr("Import LiDAR…", "Импорт LiDAR…"), "", true) {
                     st.lidar.open = true;
-                }
-                if menu_item(ui, Icon::Road, tr("Road types from LiDAR…", "Типы дорог по LiDAR…"), "", true) {
-                    st.lidar.suggest_open = true;
                 }
                 if menu_item(ui, Icon::Gps, tr("GPS tracks to trace…", "GPS-треки для обводки…"), "", true) {
                     actions.push(Action::Trace);
@@ -479,6 +436,37 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                     actions.push(Action::MergeTiles);
                 }
                 ui.separator();
+                menu_caption(ui, tr("This map", "Эта карта"));
+                if menu_item(ui, Icon::Tune, tr("Map settings…", "Настройки карты…"), "", true) {
+                    actions.push(Action::MapSettings);
+                }
+                if menu_item(ui, Icon::Calendar, tr("Calendar and place…", "Календарь и место…"), "", true) {
+                    actions.push(Action::Calendar);
+                }
+                if menu_item(ui, Icon::Texture, tr("Ground textures…", "Текстуры земли…"), "", true) {
+                    ed.set_tool(Tool::Paint);
+                }
+                if menu_item(ui, Icon::Chrono, tr("Chrono scenarios…", "Хроно-сценарии…"), "", true) {
+                    actions.push(Action::Chrono);
+                }
+                if menu_item(ui, Icon::Code, tr("Scripts…", "Скрипты…"), "", true) {
+                    actions.push(Action::Scripts);
+                }
+                ui.separator();
+                menu_caption(ui, tr("Check and fix", "Проверка и исправление"));
+                if menu_item(ui, Icon::FactCheck, tr("Check map…", "Проверить карту…"), "", true) {
+                    st.check.open = true;
+                    st.check.issues = None;
+                }
+                if menu_item(ui, Icon::Road, tr("Road types from LiDAR…", "Типы дорог по LiDAR…"), "", true) {
+                    st.lidar.suggest_open = true;
+                }
+                if menu_item(ui, Icon::Junction, tr("Make the junctions again", "Перестроить перекрёстки"), "", true) {
+                    let n = ed.remake_all_junctions();
+                    ed.toast(format!("{} {n}", tr("Junctions made again:", "Перекрёстков перестроено:")));
+                }
+                ui.separator();
+                menu_caption(ui, tr("Drive it", "Проехать"));
                 if menu_item(ui, Icon::Play, tr("Test drive in openOMSI", "Тест-драйв в openOMSI"), &key(Cmd::TestDrive), game_found) {
                     actions.push(Action::Play);
                 }
@@ -488,6 +476,29 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 }
                 if menu_item(ui, Icon::Verified, tr("Check in openOMSI…", "Проверка в openOMSI…"), "", game_found) {
                     actions.push(Action::GameCheck);
+                }
+            });
+            ui.menu_button(tr("Transit", "Транспорт"), |ui| {
+                menu_caption(ui, tr("Passengers", "Пассажиры"));
+                if menu_item(ui, Icon::Bus, tr("Lines and timetable…", "Линии и расписание…"), &key(Cmd::Lines), true) {
+                    actions.push(Action::Timetable);
+                }
+                if menu_item(ui, Icon::Bus, tr("Import GTFS (stops, lines, timetable)…", "Импорт GTFS (остановки, линии, расписание)…"), "", true) {
+                    actions.push(Action::Gtfs);
+                }
+                if menu_item(ui, Icon::Signpost, tr("Depot files (destinations)…", "Файлы депо (конечные)…"), "", true) {
+                    actions.push(Action::Depots);
+                }
+                ui.separator();
+                menu_caption(ui, tr("On the road", "На дороге"));
+                if menu_item(ui, Icon::Car, tr("Traffic and AI…", "Трафик и ИИ…"), &key(Cmd::Traffic), true) {
+                    actions.push(Action::Traffic);
+                }
+                if menu_item(ui, Icon::Traffic, tr("Signal routes…", "Маршруты сигналов…"), "", true) {
+                    actions.push(Action::SignalRoutes);
+                }
+                if menu_item(ui, Icon::Cable, tr("Trolleybus wire…", "Контактная сеть троллейбуса…"), "", true) {
+                    actions.push(Action::Trolley);
                 }
             });
             ui.menu_button(tr("Help", "Справка"), |ui| {
@@ -691,4 +702,9 @@ pub(super) fn status_bar(root: &mut egui::Ui, help_line: Option<String>, st: &mu
             });
         });
     });
+}
+
+/// A small grey heading over a group of a menu's items.
+fn menu_caption(ui: &mut egui::Ui, text: &str) {
+    ui.label(egui::RichText::new(text).small().color(crate::theme::pal().text_dim));
 }

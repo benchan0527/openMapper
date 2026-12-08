@@ -220,11 +220,9 @@ pub enum Action {
     SetContentWatch(bool),
     /// Open or close the Traffic and AI window.
     Traffic,
-    /// Open or close the Satellite and terrain window.
+    /// Open or close the Real place window (satellite, terrain, OSM).
     Geo,
-    /// Open or close Roads from OpenStreetMap.
-    Osm,
-    /// The map generator (OSM, LiDAR).
+    /// The map generator (OSM, LiDAR): its section of the Real place window.
     MapGen,
     /// The Import GTFS window.
     Gtfs,

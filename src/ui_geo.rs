@@ -82,7 +82,7 @@ pub fn tiles_panel(ui: &mut egui::Ui, b: &mut Bridge) {
     let Some(t) = &b.tile else {
         ui.label(RichText::new(tr("Click a tile to see its overlay here.", "Кликните тайл, чтобы увидеть здесь его подложку.")).color(pal().text_dim));
         osm_map_row(ui, b, None);
-        if ui.button(icons::labelled(Icon::Satellite, tr("Satellite and terrain…", "Спутник и рельеф…"))).clicked() {
+        if ui.button(icons::labelled(Icon::Satellite, tr("Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…"))).clicked() {
             b.requests.push(Request::Open);
         }
         return;
@@ -98,13 +98,13 @@ pub fn tiles_panel(ui: &mut egui::Ui, b: &mut Bridge) {
         b.requests.push(Request::Opacity(k, op));
     }
     ui.horizontal_wrapped(|ui| {
-        if ui.add_enabled(t.placed, egui::Button::new(icons::labelled(Icon::Import, tr("Load satellite imagery", "Загрузить спутник")))).on_disabled_hover_text(tr("Place the map on the Earth first (Satellite and terrain…)", "Сначала разместите карту на Земле (Спутник и рельеф…)")).clicked() {
+        if ui.add_enabled(t.placed, egui::Button::new(icons::labelled(Icon::Import, tr("Load satellite imagery", "Загрузить спутник")))).on_disabled_hover_text(tr("Place the map on the Earth first (Real place: satellite, terrain, OSM…)", "Сначала разместите карту на Земле (Реальное место…)")).clicked() {
             b.requests.push(Request::LoadImagery(k));
         }
         if ui.button(icons::labelled(Icon::Image, tr("Load image file…", "Загрузить картинку…"))).on_hover_text(tr("Your own picture for this tile (a scan, a screenshot): or drop it on the window", "Своя картинка для этого тайла (скан, скриншот): или перетащите её в окно")).clicked() {
             b.requests.push(Request::OwnPicture(k));
         }
-        if ui.button(icons::labelled(Icon::Satellite, tr("Satellite and terrain…", "Спутник и рельеф…"))).clicked() {
+        if ui.button(icons::labelled(Icon::Satellite, tr("Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…"))).clicked() {
             b.requests.push(Request::Open);
         }
     });
@@ -119,7 +119,7 @@ fn osm_map_row(ui: &mut egui::Ui, b: &mut Bridge, tile: Option<TileKey>) {
         let label = if tile.is_some() { tr("Load the OpenStreetMap map", "Загрузить карту OpenStreetMap") } else { tr("OpenStreetMap map for all tiles", "Карта OpenStreetMap для всех тайлов") };
         let r = ui.add_enabled(b.placed, egui::Button::new(icons::labelled(Icon::Map, label)));
         let r = r.on_hover_text(tr("The map as openstreetmap.org draws it (streets with their names, houses, water, green, stop signs), drawn sharp from OpenStreetMap data and laid on the tile in place of a satellite picture: to build roads and houses over by eye. Nothing is generated from it.", "Карта как на openstreetmap.org (улицы с названиями, дома, вода, зелень, значки остановок) рисуется чётко из данных OpenStreetMap и кладётся на тайл вместо спутника: чтобы строить дороги и дома поверх. Ничего не генерируется."));
-        let r = r.on_disabled_hover_text(tr("Place the map on the Earth first (Satellite and terrain…)", "Сначала разместите карту на Земле (Спутник и рельеф…)"));
+        let r = r.on_disabled_hover_text(tr("Place the map on the Earth first (Real place: satellite, terrain, OSM…)", "Сначала разместите карту на Земле (Реальное место…)"));
         if r.clicked() {
             b.requests.push(Request::LoadOsmMap(tile));
         }
@@ -1126,7 +1126,7 @@ impl GeoUi {
         self.bake_pieces(&id, true);
         self.touch();
         self.open = true;
-        ed.toast(tr("The picture is on the tiles: line it up in Satellite and terrain, Own pictures.", "Картинка на тайлах: подгоните её в «Спутник и рельеф», «Свои картинки»."));
+        ed.toast(tr("The picture is on the tiles: line it up in Satellite and terrain, Own pictures.", "Картинка на тайлах: подгоните её в «Реальное место», «Свои картинки»."));
     }
 
     fn picture_image(&mut self, id: &str) -> Option<Arc<image::RgbaImage>> {
@@ -1358,7 +1358,7 @@ impl GeoUi {
 
     // -------------------------------------------------------------- the window
 
-    pub fn window(&mut self, ctx: &egui::Context, ed: &mut Editor, prefs: &mut Prefs) {
+    pub fn window(&mut self, ctx: &egui::Context, ed: &mut Editor, prefs: &mut Prefs, mapgen: &mut crate::ui_mapgen::MapgenUi) {
         self.follow(ed);
         self.poll_aerial(ed);
         self.poll(ed, &prefs.geo);
@@ -1414,7 +1414,7 @@ impl GeoUi {
             return;
         }
         let mut open = self.open;
-        egui::Window::new(icons::labelled(Icon::Satellite, tr("Satellite and terrain", "Спутник и рельеф")))
+        egui::Window::new(icons::labelled(Icon::Satellite, tr("Real place: satellite, terrain, OSM", "Реальное место: спутник, рельеф, OSM")))
             .id(egui::Id::new("geo window"))
             .open(&mut open)
             .default_pos([300.0, 70.0])
@@ -1422,12 +1422,12 @@ impl GeoUi {
             .min_width(520.0)
             .resizable(true)
             .show(ctx, |ui| {
-                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.contents(ui, ed, prefs));
+                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.contents(ui, ed, prefs, mapgen));
             });
         self.open = open;
     }
 
-    fn contents(&mut self, ui: &mut egui::Ui, ed: &mut Editor, prefs: &mut Prefs) {
+    fn contents(&mut self, ui: &mut egui::Ui, ed: &mut Editor, prefs: &mut Prefs, mapgen: &mut crate::ui_mapgen::MapgenUi) {
         let world = omsi_map::world_coordinates();
         let geo = self.georef();
         // ---- where the map is
@@ -1703,6 +1703,10 @@ impl GeoUi {
                 self.save_at = Some(Instant::now());
             }
         });
+        ui.separator();
+        // ---- the map made from OpenStreetMap (and LiDAR)
+        crate::ui::section(ui, Icon::Public, tr("Generate the map from OpenStreetMap (+ LiDAR)", "Сгенерировать карту по OpenStreetMap (+ LiDAR)"));
+        mapgen.contents(ui, ed, geo.clone());
         ui.separator();
         // ---- the overlay
         crate::ui::section(ui, Icon::Layers, tr("Overlay on the ground", "Подложка на земле"));
