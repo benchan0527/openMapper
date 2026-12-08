@@ -145,6 +145,21 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                 if r.clicked() {
                     actions.push(Action::Retexture(Some(o.file.clone())));
                 }
+                // a made building: out as OBJ, or its UV layout to paint a texture on
+                if crate::building_gen::is_generated(&o.file) {
+                    ui.horizontal(|ui| {
+                        let r = ui.button(tr("Export OBJ…", "Экспорт OBJ…"));
+                        help(st, &r, tr("The building as a Wavefront OBJ with its textures (PNG)", "Здание в Wavefront OBJ с текстурами (PNG)"));
+                        if r.clicked() {
+                            actions.push(Action::ExportBuilding { rel: o.file.clone(), uv: false });
+                        }
+                        let r = ui.button(tr("UV layout…", "UV-развёртка…"));
+                        help(st, &r, tr("The building gets a texture of its own (its look baked in) and its UV layout is written as a 2048 px PNG with that texture beside it: paint it, then put it on in Textures and looks", "Зданию даётся своя текстура (с его нынешним видом), а UV-развёртка пишется в PNG 2048 px вместе с этой текстурой: раскрасьте её и наденьте в «Текстуры и образы»"));
+                        if r.clicked() {
+                            actions.push(Action::ExportBuilding { rel: o.file.clone(), uv: true });
+                        }
+                    });
+                }
                 // its paths, if it is a crossing: edited in a copy of the object
                 if matches!(sel, Sel::Object(..)) {
                     let r = ui.button(icons::labelled(Icon::Crossing, tr("Crossing editor", "Редактор перекрёстка")));

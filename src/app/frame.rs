@@ -460,7 +460,10 @@ impl App {
         self.gtfs.apply_pending(&mut self.ed, self.assets.as_mut(), self.roots.as_ref());
         if let (Some(r), Some(assets), Some(roots)) = (self.mapgen.go.take(), self.assets.as_mut(), self.roots.as_ref()) {
             let cat = self.mapgen.cat.take().unwrap_or_default();
-            let rep = crate::mapgen::lay(&mut self.ed, assets, roots, &self.lib, &r.plan, &r.opt, &cat, r.lidar.as_deref(), &mut |_| None);
+            // (the buildings no catalogue model fits are made first, on several threads)
+            let map = self.ed.doc.as_ref().and_then(|d| d.dir.file_name()).map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "Shared".into());
+            let made = if r.opt.make_buildings { crate::building_gen::Made::for_plan(roots, &map, &r.plan.buildings, r.opt.seed) } else { Default::default() };
+            let rep = crate::mapgen::lay(&mut self.ed, assets, roots, &self.lib, &r.plan, &r.opt, &cat, r.lidar.as_deref(), &mut |b| made.get(b));
             let mut text = format!("{} {} · {} {} · {} {} · {} {} · {} {}", tr("Roads:", "Дорог:"), rep.roads, tr("junctions:", "перекрёстков:"), rep.junctions, tr("buildings:", "зданий:"), rep.buildings, tr("trees:", "деревьев:"), rep.trees, tr("stops:", "остановок:"), rep.stops);
             if let Some(p) = rep.problems.first() {
                 text += &format!(" · {p}");

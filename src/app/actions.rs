@@ -1463,6 +1463,23 @@ impl App {
                     }
                 }
             }
+            Action::ExportBuilding { rel, uv } => {
+                let stem = rel.rsplit('\\').next().unwrap_or("Building").trim_end_matches(".sco").to_string();
+                let (ext, name, title) = if uv { ("png", format!("{stem}_uv.png"), tr("UV layout of the building", "UV-развёртка здания")) } else { ("obj", format!("{stem}.obj"), tr("Export the building", "Экспорт здания")) };
+                let path = self.roots.is_some().then(|| rfd::FileDialog::new().add_filter(ext, &[ext]).set_file_name(name).set_title(title).save_file()).flatten();
+                let done = path.zip(self.roots.clone()).map(|(path, roots)| if uv { crate::building_gen::export::export_uv(&roots, &rel, &path) } else { crate::building_gen::export::export_obj(&roots, &rel, &path) });
+                match done {
+                    Some(Ok(files)) => {
+                        // (the UV layout gave it a texture of its own: read it again)
+                        if uv {
+                            self.forget_object(&rel);
+                        }
+                        self.ed.toast(format!("{} {}", tr("Files written:", "Записано файлов:"), files.len()));
+                    }
+                    Some(Err(e)) => self.ed.error(format!("{}: {e}", tr("The building could not be exported", "Здание не удалось экспортировать"))),
+                    None => {}
+                }
+            }
             Action::Retexture(rel) => {
                 let rel = rel.or_else(|| {
                     let doc = self.ed.doc.as_ref()?;

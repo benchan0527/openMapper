@@ -22,12 +22,8 @@ pub enum Use {
     Other,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Roof {
-    Flat,
-    Gabled,
-    Hipped,
-}
+/// The roof's shape, as OSM's `roof:shape` names it (`crate::building_gen` makes them).
+pub use crate::building_gen::Shape as Roof;
 
 /// Where a building's height came from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -66,6 +62,23 @@ pub struct BuildingPlan {
     /// `building:colour` / `roof:colour` (sRGB), where OSM says.
     pub wall_colour: Option<[u8; 3]>,
     pub roof_colour: Option<[u8; 3]>,
+    /// Where its walls start (`min_height`: a part over a passage), the way its roof slopes
+    /// (`roof:direction`, degrees from north), its ridge across the long side
+    /// (`roof:orientation=across`), what its roof is made of (`roof:material`).
+    pub min_height: f64,
+    pub roof_direction: Option<f64>,
+    pub roof_across: bool,
+    pub roof_material: String,
+}
+
+/// `roof:direction`: degrees, or a point of the compass.
+fn direction(s: &str) -> Option<f64> {
+    let s = s.trim();
+    let points = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    if let Some(i) = points.iter().position(|p| p.eq_ignore_ascii_case(s)) {
+        return Some(i as f64 * 22.5);
+    }
+    s.parse::<f64>().ok().filter(|v| v.is_finite())
 }
 
 fn num(s: &str) -> Option<f64> {
@@ -264,10 +277,8 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
                     None => (uh + if usage == Use::House { 3.0 } else { 0.0 }, if usage == Use::House { 3.0 } else { 0.0 }, HeightFrom::Usual),
                 },
             };
-            let roof = match roof_tag {
-                "flat" => Roof::Flat,
-                "gabled" | "saltbox" | "gambrel" => Roof::Gabled,
-                "hipped" | "half-hipped" | "pyramidal" => Roof::Hipped,
+            let roof = match Roof::from_osm(roof_tag) {
+                Some(r) => r,
                 // (a ridge a LiDAR scan saw, else the kind's usual roof)
                 _ if roof_h > 1.5 => Roof::Gabled,
                 _ => match usage {
@@ -278,6 +289,7 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
             let roof_height = match roof {
                 Roof::Flat => 0.0,
                 _ if roof_h > 0.5 => roof_h,
+                Roof::Dome | Roof::Onion => (crate::osm_buildings::footprint(&poly, 0.0).2.min(crate::osm_buildings::footprint(&poly, 0.0).1) * 0.5).clamp(1.5, 20.0),
                 _ => (crate::osm_buildings::footprint(&poly, 0.0).2.min(crate::osm_buildings::footprint(&poly, 0.0).1) * 0.35).clamp(1.5, 5.0),
             };
             let height = (total - roof_height).max(2.2);
@@ -310,6 +322,10 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
                 model,
                 wall_colour: colour(a.tag("building:colour")),
                 roof_colour: colour(a.tag("roof:colour")),
+                min_height: num(a.tag("min_height")).or_else(|| num(a.tag("building:min_level")).map(|l| l * 3.0)).unwrap_or(0.0).min(height - 0.5).max(0.0),
+                roof_direction: direction(a.tag("roof:direction")),
+                roof_across: a.tag("roof:orientation") == "across",
+                roof_material: a.tag("roof:material").to_string(),
             });
         }
     }
@@ -327,6 +343,8 @@ mod tests {
         assert_eq!(usual_height(Use::Garage, 20.0).1, 1);
         assert_eq!(colour("#ff0000"), Some([255, 0, 0]));
         assert_eq!(colour("Grey"), Some([150, 150, 150]));
+        assert_eq!(direction("SW"), Some(225.0));
+        assert_eq!(direction("80"), Some(80.0));
         let sq = [DVec2::new(0.0, 0.0), DVec2::new(10.0, 0.0), DVec2::new(10.0, 10.0), DVec2::new(0.0, 10.0)];
         assert!((area(&sq) - 100.0).abs() < 1e-9);
         assert!(inside(&sq, DVec2::new(5.0, 5.0)) && !inside(&sq, DVec2::new(15.0, 5.0)));

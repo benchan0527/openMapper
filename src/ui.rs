@@ -121,6 +121,8 @@ pub enum Action {
     PbrForObject(String),
     /// The Textures window on an object's look (None: the selected object's).
     Retexture(Option<String>),
+    /// A made building written as OBJ, or (`uv`) its packed UV layout to paint on.
+    ExportBuilding { rel: String, uv: bool },
     /// A look (the original or a texture variant) put on the selected objects, or on every
     /// object of their kind.
     PutLook { rel: String, all: bool },
