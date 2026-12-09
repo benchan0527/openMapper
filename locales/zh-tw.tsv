@@ -5167,8 +5167,8 @@ Set kept:	組合已儲存：
 Set forgotten:	組合已刪除：
 The sets could not be written:	無法寫入組合：
 Splines from left to right across the way you draw:	橫跨繪製方向由左至右的Spline：
-Free space between this row's edge and the edge of the row before it	此排邊緣與上一排邊緣之間的空隙
-Distance from the centre line of the row before it to this one's	由上一排中心線至此排中心線的距離
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	此排邊緣與上一排邊緣之間的空隙。負數：兩排重疊
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	由上一排中心線至此排中心線的距離。負數：此排中心在左方
 Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	鏡像：左右互換（讓行人路的路緣朝向道路）
 Runs against the way you draw (the other carriageway, the other track)	與繪製方向相反（另一側行車線、另一條軌道）
 One place to the left	左移一位
@@ -5504,3 +5504,7 @@ Place buildings and trees with Objects	用「物件」放置建築與樹木
 Add a start point and bus stops with Game logic	用「遊戲邏輯」加入起點與巴士站
 Drive it in openOMSI with Test drive	用「試駕」在 openOMSI 中駕駛
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	建造的內容會跟隨地面：道路、路徑和軌道採用地面高度（關閉：從起點起保持水平）
+Parallel splines move with this one:	平行 Spline 會一齊移動：
+Splines lying side by side at the same height, running with it or back along it. Length, radius, the ends and a dragged ball change them together	並排、高度接近、同向或反向的 Spline。改長度、半徑、兩端，或拖動圓點，會一齊改變
+Add spline types and the set is shown here in 3D	加入 Spline 類型後，組合會在這裡以 3D 顯示
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	組合鋪設後的樣子。拖動旋轉，滾輪縮放，按兩下再置中。黃線是你畫的線；數字是每一排

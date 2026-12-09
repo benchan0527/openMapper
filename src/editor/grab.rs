@@ -11,6 +11,7 @@ impl Editor {
     /// selected to take hold of, or the pointer is not over the map.
     pub fn grab_begin(&mut self, mouse: (f32, f32)) -> bool {
         let Some(at) = self.cursor else { return false };
+        self.include_parallel();
         let sels = self.selection();
         if sels.is_empty() {
             return false;
@@ -327,6 +328,7 @@ impl Editor {
 
     /// Move the selection by `delta` (m), as one step.
     pub fn move_selection_by(&mut self, delta: DVec2) {
+        self.include_parallel();
         let sels = self.selection();
         let arms = self.arms_for(&sels);
         let Some(doc) = self.doc.as_mut() else { return };
@@ -419,6 +421,7 @@ impl Editor {
     }
 
     pub fn raise_selection(&mut self, dz: f64) {
+        self.include_parallel();
         let sels = self.selection();
         let arms = self.arms_for(&sels);
         let Some(doc) = self.doc.as_mut() else { return };
@@ -1879,12 +1882,21 @@ impl Editor {
     /// Height and gradient at one end of a spline (the properties); the neighbour linked
     /// there follows. Kept open as one step while a number is dragged.
     pub fn set_spline_end(&mut self, k: TileKey, id: i64, at_end: bool, z: Option<f64>, g: Option<f64>) {
+        let before = self.end_pose(k, id, at_end).map(|p| p.0.z);
+        let mates = self.parallel_end_state(k, id, at_end);
         self.heading_drag = None;
         self.heading_shown = None;
         self.begin_panel_step(tr("Edit road", "Изменение дороги"));
         let Some(doc) = self.doc.as_mut() else { return };
         selection::touch_spline(&mut self.history, doc, k, id);
         reshape::set_end(doc, k, id, at_end, z, g);
+        let dz = z.zip(before).map(|(n, o)| n - o);
+        for ((bk, bid), their_end, same, mz, _) in mates {
+            selection::touch_spline(&mut self.history, doc, bk, bid);
+            let nz = dz.map(|d| mz + d);
+            let ng = g.map(|g| if same { g } else { -g });
+            reshape::set_end(doc, bk, bid, their_end, nz, ng);
+        }
     }
 
     /// A road's length and radius by numbers: its start stays. Whatever is linked on after it
@@ -1898,6 +1910,7 @@ impl Editor {
         if (s.length - length).abs() < 1e-9 && (s.radius - radius).abs() < 1e-9 {
             return;
         }
+        let mates = self.edit_mates(k, id);
         let org = tile_origin(k);
         let old = omsi_geometry::SplineCurve::from_map(&s, org);
         let old_end = old.end_point();
@@ -1919,6 +1932,7 @@ impl Editor {
             t.touch_content();
         }
         self.relay(id, old_end, old_h, new_end, new_h);
+        self.follow_parallel_end(k, id, &mates, old_end, old_h);
     }
 
     /// Move the splines linked on after `id` from the joint `from` (leaving at `from_h`) to `to`.
@@ -2022,6 +2036,7 @@ impl Editor {
             self.heading_drag = None;
         }
         let before = at_end.then(|| self.end_pose(k, id, true)).flatten();
+        let mates = self.parallel_end_state(k, id, at_end);
         let Some(doc) = self.doc.as_ref() else { return };
         let turned = reshape::turn_this(doc, k, id, at_end, heading);
         let plan = match turned {
@@ -2046,6 +2061,9 @@ impl Editor {
                     tiles.push(tk);
                 }
             }
+            for ((tk, _), _, _, _, _) in &mates {
+                tiles.push(*tk);
+            }
             tiles.sort();
             tiles.dedup();
             let saved: Vec<(TileKey, Vec<omsi_map::MapSpline>)> = tiles.iter().filter_map(|t| doc.tiles.get(t).map(|tile| (*t, tile.tile.splines.clone()))).collect();
@@ -2060,6 +2078,13 @@ impl Editor {
         if let Some(d) = &mut self.heading_drag {
             d.end_id = end_id;
             d.last = plan;
+        }
+        for ((bk, bid), their_end, same, _, _) in mates {
+            let aim = if same { heading } else { roads::norm_deg(heading + 180.0) };
+            let Some(doc) = self.doc.as_ref() else { return };
+            if let Ok(p) = reshape::turn_this(doc, bk, bid, their_end, aim) {
+                self.apply_plan(&p);
+            }
         }
     }
 
@@ -2102,11 +2127,16 @@ impl Editor {
 
     /// A road's cant (%) at one end; the road joined there follows.
     pub fn set_spline_cant(&mut self, k: TileKey, id: i64, at_end: bool, cant: f64) {
+        let mates = self.parallel_end_state(k, id, at_end);
         self.heading_drag = None;
         self.heading_shown = None;
         self.begin_panel_step(tr("Edit road", "Изменение дороги"));
         let Some(doc) = self.doc.as_mut() else { return };
         selection::touch_spline(&mut self.history, doc, k, id);
         reshape::set_cant(doc, k, id, at_end, cant);
+        for ((bk, bid), their_end, same, _, _) in mates {
+            selection::touch_spline(&mut self.history, doc, bk, bid);
+            reshape::set_cant(doc, bk, bid, their_end, if same { cant } else { -cant });
+        }
     }
 }

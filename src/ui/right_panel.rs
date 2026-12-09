@@ -73,7 +73,8 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
         map_properties(ui, st, ed, lib, actions);
         return;
     };
-    if ed.selection().len() > 1 {
+    // (parallel splines selected together keep the ordinary road panel: length, radius, the ends)
+    if ed.selection().len() > 1 && !ed.moves_as_one_spline() {
         crate::ui_edit::group_properties(ui, ed, lib, st.parent_lights.as_ref(), actions);
         let presets = st.rule_presets.clone();
         crate::ui_path_rules::section(ui, ed, lib, &presets, actions);
@@ -89,6 +90,10 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
         });
         return;
     }
+    let parallel_with = match sel {
+        Sel::Spline(k, id) => ed.edit_mates(k, id).len(),
+        _ => 0,
+    };
     section(ui, Icon::Tune, tr("Properties", "Свойства"));
     let mut delete = false;
     let mut changed_labels: Option<Vec<String>> = None;
@@ -435,6 +440,9 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                 let a = lib.find(&s.file);
                 ui.label(RichText::new(a.map(|a| a.name.clone()).unwrap_or_else(|| s.file.clone())).strong().color(pal().text_strong));
                 ui.label(RichText::new(&s.file).small().color(pal().text_dim));
+                if parallel_with > 0 {
+                    ui.label(RichText::new(format!("{} {parallel_with}", tr("Parallel splines move with this one:", "Параллельные сплайны двигаются вместе с этим:"))).small().color(pal().text_dim)).on_hover_text(tr("Splines lying side by side at the same height, running with it or back along it. Length, radius, the ends and a dragged ball change them together", "Сплайны рядом, на той же высоте, по ходу или обратно. Длина, радиус, концы и перетаскиваемый шарик меняют их вместе"));
+                }
                 ui.add_space(4.0);
                 egui::Grid::new("spl").num_columns(2).spacing(Vec2::new(8.0, 5.0)).show(ui, |ui| {
                     prop_row(ui, "ID", |ui| {
