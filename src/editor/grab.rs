@@ -916,16 +916,38 @@ impl Editor {
             _ => None,
         }).collect();
         if objs.is_empty() {
-            self.toast(tr("Select an object first to snap its vertex", "Сначала выберите объект для привязки вершины"));
+            self.start_spline_vertex_snap();
             return;
         }
         self.cancel_edge_snap();
         self.vertex_snap = Some(VertexSnap {
             objects: objs,
+            splines: Vec::new(),
             stage: VertexSnapStage::PickSource,
             hover: None,
         });
         self.toast(tr("Vertex snap: click a source vertex on the selected object (Esc to cancel)", "Привязка вершины: выберите исходную вершину на объекте (Esc для отмены)"));
+    }
+
+    /// Vertex snap for the selected splines. Objects keep [`start_vertex_snap`](Self::start_vertex_snap).
+    fn start_spline_vertex_snap(&mut self) {
+        self.include_parallel();
+        let splines: Vec<(TileKey, i64)> = self.selection().into_iter().filter_map(|s| match s {
+            Sel::Spline(k, id) => Some((k, id)),
+            _ => None,
+        }).collect();
+        if splines.is_empty() {
+            self.toast(tr("Select an object first to snap its vertex", "Сначала выберите объект для привязки вершины"));
+            return;
+        }
+        self.cancel_edge_snap();
+        self.vertex_snap = Some(VertexSnap {
+            objects: Vec::new(),
+            splines,
+            stage: VertexSnapStage::PickSource,
+            hover: None,
+        });
+        self.toast(tr("Vertex snap: click a source vertex on the selected spline (Esc to cancel)", "Привязка вершины: выберите исходную вершину на сплайне (Esc для отмены)"));
     }
 
     /// Cancel the active vertex-to-vertex snapping.
@@ -954,6 +976,7 @@ impl Editor {
         let mut best_score = f64::MAX;
         let mut best_pt: Option<DVec3> = None;
 
+        let snap_splines = self.vertex_snap.as_ref().map(|s| s.splines.clone()).unwrap_or_default();
         let snap_objects = self.vertex_snap.as_ref().map(|s| s.objects.as_slice()).unwrap_or(&[]);
         let ground_dist = g.map(|hit| (hit - o).length());
 
@@ -990,6 +1013,9 @@ impl Editor {
                     }
                 }
             }
+            if snap_objects.is_empty() {
+                score_spline_vertices(doc, assets, &snap_splines, o, dir, max_dist, g, None, &mut best_score, &mut best_pt);
+            }
         } else {
             let anchor = target_mode.unwrap();
             let is_source2 = matches!(self.vertex_snap.as_ref().map(|s| s.stage), Some(VertexSnapStage::PickSource2 { .. }));
@@ -1021,10 +1047,13 @@ impl Editor {
                         }
                     }
                 }
+                if snap_objects.is_empty() {
+                    score_spline_vertices(doc, assets, &snap_splines, o, dir, max_dist, g, Some(anchor), &mut best_score, &mut best_pt);
+                }
             } else {
                 // The surface under the cursor owns the snap. A spline the ray only passes
                 // near, further along, does not take it from an object the ray already met.
-                if let Some(p) = self.vertex_on_aimed(assets, o, dir, g, snap_objects) {
+                if let Some(p) = self.vertex_on_aimed(assets, o, dir, g, snap_objects, &snap_splines) {
                     return Some(p);
                 }
                 // Nothing was hit: the nearest point in the aim's cone, object or spline.
@@ -1071,6 +1100,9 @@ impl Editor {
                 // Spline profile vertices (and the centre line), not only the two ends.
                 for (k, t) in doc.tiles.iter() {
                     for sp in t.tile.splines.iter().filter(|s| !s.deleted) {
+                        if snap_splines.iter().any(|(sk, sid)| sk == k && *sid == sp.id) {
+                            continue;
+                        }
                         let origin = tile_origin(*k);
                         let curve = omsi_geometry::SplineCurve::from_map(sp, origin);
                         if !spline_near_ray(&curve, sp.length, o, dir, max_dist) {
@@ -1098,6 +1130,7 @@ impl Editor {
 
     /// Apply the vertex snap translation to the selected objects.
     pub fn apply_vertex_snap(&mut self, assets: &mut Assets, delta: DVec3) {
+        let lifting_splines = self.vertex_snap.as_ref().is_some_and(|s| !s.splines.is_empty());
         let snap_objects = self.vertex_snap.as_ref().map(|s| s.objects.clone()).unwrap_or_default();
         let mut sels = self.selection();
         if sels.is_empty() && !snap_objects.is_empty() {
@@ -1147,6 +1180,9 @@ impl Editor {
                     t.touch_content();
                 }
             }
+        }
+        if lifting_splines {
+            raise_splines(doc, &mut self.history, &moved, delta.z);
         }
 
         self.selected = moved.first().copied();
@@ -1263,16 +1299,38 @@ impl Editor {
             _ => None,
         }).collect();
         if objs.is_empty() {
-            self.toast(tr("Select an object first to align its edge", "Сначала выберите объект для выравнивания ребра"));
+            self.start_spline_edge_snap();
             return;
         }
         self.cancel_vertex_snap();
         self.edge_snap = Some(EdgeSnap {
             objects: objs,
+            splines: Vec::new(),
             stage: EdgeSnapStage::PickSource,
             hover: None,
         });
         self.toast(tr("Edge snap: click a source edge on the selected object (Esc to cancel)", "Привязка ребра: выберите исходное ребро на объекте (Esc для отмены)"));
+    }
+
+    /// Edge snap for the selected splines. Objects keep [`start_edge_snap`](Self::start_edge_snap).
+    fn start_spline_edge_snap(&mut self) {
+        self.include_parallel();
+        let splines: Vec<(TileKey, i64)> = self.selection().into_iter().filter_map(|s| match s {
+            Sel::Spline(k, id) => Some((k, id)),
+            _ => None,
+        }).collect();
+        if splines.is_empty() {
+            self.toast(tr("Select an object first to align its edge", "Сначала выберите объект для выравнивания ребра"));
+            return;
+        }
+        self.cancel_vertex_snap();
+        self.edge_snap = Some(EdgeSnap {
+            objects: Vec::new(),
+            splines,
+            stage: EdgeSnapStage::PickSource,
+            hover: None,
+        });
+        self.toast(tr("Edge snap: click a source edge on the selected spline (Esc to cancel)", "Привязка ребра: выберите исходное ребро на сплайне (Esc для отмены)"));
     }
 
     /// Cancel the active edge-to-edge snapping.
@@ -1294,6 +1352,7 @@ impl Editor {
         let mut best_score = f64::MAX;
         let mut best_edge: Option<([DVec3; 2], DVec3)> = None;
 
+        let snap_splines = self.edge_snap.as_ref().map(|s| s.splines.clone()).unwrap_or_default();
         let snap_objects = self.edge_snap.as_ref().map(|s| s.objects.as_slice()).unwrap_or(&[]);
         let ground_dist = g.map(|hit| (hit - o).length());
 
@@ -1318,8 +1377,11 @@ impl Editor {
                     }
                 }
             }
+            if snap_objects.is_empty() {
+                score_spline_edges(doc, assets, &snap_splines, o, dir, max_dist, g, &mut best_score, &mut best_edge);
+            }
         } else {
-            if let Some(e) = self.edge_on_aimed(assets, o, dir, g, snap_objects) {
+            if let Some(e) = self.edge_on_aimed(assets, o, dir, g, snap_objects, &snap_splines) {
                 return Some(e);
             }
             // PickTarget: evaluate other visible objects and road splines
@@ -1369,6 +1431,9 @@ impl Editor {
             // 2. Spline edges: each profile's outline, along the spline and across it.
             for (k, tile) in doc.tiles.iter() {
                 for sp in tile.tile.splines.iter().filter(|s| !s.deleted) {
+                    if snap_splines.iter().any(|(sk, sid)| sk == k && *sid == sp.id) {
+                        continue;
+                    }
                     let origin = tile_origin(*k);
                     let curve = omsi_geometry::SplineCurve::from_map(sp, origin);
                     if !spline_near_ray(&curve, sp.length, o, dir, max_dist) {
@@ -1423,6 +1488,7 @@ impl Editor {
         target_hit: DVec3,
         shift: bool,
     ) {
+        let lifting_splines = self.edge_snap.as_ref().is_some_and(|s| !s.splines.is_empty());
         let snap_objects = self.edge_snap.as_ref().map(|s| s.objects.clone()).unwrap_or_default();
         let mut sels = self.selection();
         if sels.is_empty() && !snap_objects.is_empty() {
@@ -1503,6 +1569,9 @@ impl Editor {
                     t.touch_content();
                 }
             }
+        }
+        if lifting_splines {
+            raise_splines(doc, &mut self.history, &moved, delta_z);
         }
 
         self.selected = moved.first().copied();
@@ -2137,6 +2206,93 @@ impl Editor {
         for ((bk, bid), their_end, same, _, _) in mates {
             selection::touch_spline(&mut self.history, doc, bk, bid);
             reshape::set_cant(doc, bk, bid, their_end, if same { cant } else { -cant });
+        }
+    }
+}
+
+/// Profile vertices of the splines being snapped. Objects never call this: their source
+/// vertices stay on the mesh.
+fn score_spline_vertices(doc: &Document, assets: &mut Assets, ids: &[(TileKey, i64)], o: DVec3, dir: DVec3, max_dist: f64, g: Option<DVec3>, skip_near: Option<DVec3>, best_score: &mut f64, best_pt: &mut Option<DVec3>) {
+    for &(k, id) in ids {
+        let Some(sp) = doc.spline(k, id) else { continue };
+        let origin = tile_origin(k);
+        let model = assets.spline(&sp.file);
+        for profile in spline_profiles(sp, origin, model.as_deref()) {
+            for station in profile {
+                for pt in station {
+                    if skip_near.is_some_and(|a| (pt - a).length() < 0.02) {
+                        continue;
+                    }
+                    let Some(score) = ray_point_score(o, dir, pt, max_dist, g) else { continue };
+                    if score < *best_score {
+                        *best_score = score;
+                        *best_pt = Some(pt);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Profile edges of the splines being snapped, along the road and across a station.
+fn score_spline_edges(doc: &Document, assets: &mut Assets, ids: &[(TileKey, i64)], o: DVec3, dir: DVec3, max_dist: f64, g: Option<DVec3>, best_score: &mut f64, best_edge: &mut Option<([DVec3; 2], DVec3)>) {
+    let ground_dist = g.map(|hit| (hit - o).length());
+    for &(k, id) in ids {
+        let Some(sp) = doc.spline(k, id) else { continue };
+        let origin = tile_origin(k);
+        let curve = omsi_geometry::SplineCurve::from_map(sp, origin);
+        if !spline_near_ray(&curve, sp.length, o, dir, max_dist) {
+            continue;
+        }
+        let model = assets.spline(&sp.file);
+        let mut consider = |a: DVec3, b: DVec3| {
+            let Some((lat, along, p)) = ray_near_edge(o, dir, a, b) else { return };
+            if along <= 0.1 || along > max_dist {
+                return;
+            }
+            if let Some(gd) = ground_dist {
+                if along > gd + 3.0 && p.z < g.unwrap().z - 0.5 {
+                    return;
+                }
+            }
+            let ang = lat / along;
+            if ang > 0.045 {
+                return;
+            }
+            let score = ray_aim_score(ang, along);
+            if score < *best_score {
+                *best_score = score;
+                *best_edge = Some(([a, b], p));
+            }
+        };
+        for profile in spline_profiles(sp, origin, model.as_deref()) {
+            for (i, station) in profile.iter().enumerate() {
+                for w in station.windows(2) {
+                    consider(w[0], w[1]);
+                }
+                if let Some(next) = profile.get(i + 1) {
+                    for (a, b) in station.iter().zip(next.iter()) {
+                        consider(*a, *b);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Lift snapped splines by `dz`. Object heights are adjusted in the object snap itself.
+fn raise_splines(doc: &mut Document, hist: &mut crate::history::History, moved: &[Sel], dz: f64) {
+    if dz.abs() < 1e-12 {
+        return;
+    }
+    for s in moved {
+        let Sel::Spline(k, id) = *s else { continue };
+        hist.touch_tile(doc, k);
+        if let Some(t) = doc.tiles.get_mut(&k) {
+            if let Some(sp) = t.tile.splines.iter_mut().find(|x| x.id == id && !x.deleted) {
+                sp.pos[2] += dz;
+            }
+            t.touch_content();
         }
     }
 }

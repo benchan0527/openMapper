@@ -72,8 +72,6 @@ struct Tol {
 }
 
 const TIGHT: Tol = Tol { angle: 18.0, height: AUTO_HEIGHT, side: AUTO_SIDE, along_min: 8.0, along_frac: 0.25 };
-/// Selected together on purpose: a parapet a little shorter, or a bend's ends a little turned.
-const LOOSE: Tol = Tol { angle: 35.0, height: 6.0, side: SIDE_REACH, along_min: 15.0, along_frac: 0.5 };
 
 /// Side offset (m, to the right of `a`) when `b` lies beside `a`. `opposite`: `b` runs back
 /// along `a`.
@@ -121,40 +119,6 @@ fn road_ids(doc: &Document, id: i64) -> std::collections::HashSet<i64> {
 }
 
 impl Editor {
-    /// Splines that run beside `(k, id)` as one set: both ends side by side, the same way or
-    /// back, at the same height. The next piece of the same road is not one of them.
-    pub fn parallel_companions(&self, k: TileKey, id: i64) -> Vec<(TileKey, i64)> {
-        let Some(doc) = self.doc.as_ref() else { return Vec::new() };
-        let Some((a0, a1, _, _)) = tips_of(doc, k, id) else { return Vec::new() };
-        let length = doc.spline(k, id).map(|s| s.length).unwrap_or(0.0);
-        let mine = road_ids(doc, id);
-        let mut tiles = Vec::new();
-        for key in [tile_of(a0.pos.truncate()), tile_of(a1.pos.truncate())] {
-            for dx in -1..=1 {
-                for dy in -1..=1 {
-                    tiles.push((key.0 + dx, key.1 + dy));
-                }
-            }
-        }
-        tiles.sort();
-        tiles.dedup();
-        let mut out = Vec::new();
-        for tk in tiles {
-            let Some(tile) = doc.tiles.get(&tk) else { continue };
-            for s in tile.tile.splines.iter().filter(|s| !s.deleted && s.id != id && !mine.contains(&s.id)) {
-                let Some((b0, b1, _, _)) = tips_of(doc, tk, s.id) else { continue };
-                let hit = lines_up(&a0, &a1, &b0, &b1, length, TIGHT, AUTO_SLACK);
-                if hit {
-                    out.push((tk, s.id));
-                    if out.len() + 1 >= MULTI_GRIPS {
-                        return out;
-                    }
-                }
-            }
-        }
-        out
-    }
-
     /// Which end of `mate` lies beside the end `at_end` of `(k, id)`, and whether it runs
     /// the same way there.
     pub(super) fn parallel_end(&self, k: TileKey, id: i64, at_end: bool, mate: (TileKey, i64)) -> Option<(bool, bool)> {
@@ -164,30 +128,32 @@ impl Editor {
         let a = if at_end { &a1 } else { &a0 };
         let length = doc.spline(k, id).map(|s| s.length).unwrap_or(0.0);
         for (tip, at_their_end) in [(&b1, true), (&b0, false)] {
-            if beside(a, tip, length, false, LOOSE).is_some() {
+            if beside(a, tip, length, false, TIGHT).is_some() {
                 return Some((at_their_end, true));
             }
-            if beside(a, tip, length, true, LOOSE).is_some() {
+            if beside(a, tip, length, true, TIGHT).is_some() {
                 return Some((at_their_end, false));
             }
         }
         None
     }
 
-    /// Parallel splines an edit of `(k, id)` changes: the ones found beside it, and any
-    /// selected spline that lines up with it (a set picked by hand).
+    /// Selected splines an edit of `(k, id)` changes with it. Nothing unselected is included.
+    /// Both ends side by side (about 0.3 to 45 m), the same way or back, within about 3 m of
+    /// height. The next piece of the same road is not one of them.
     pub fn edit_mates(&self, k: TileKey, id: i64) -> Vec<(TileKey, i64)> {
-        let mut mates = self.parallel_companions(k, id);
-        let Some(doc) = self.doc.as_ref() else { return mates };
-        let Some((a0, a1, _, _)) = tips_of(doc, k, id) else { return mates };
+        let Some(doc) = self.doc.as_ref() else { return Vec::new() };
+        let Some((a0, a1, _, _)) = tips_of(doc, k, id) else { return Vec::new() };
         let length = doc.spline(k, id).map(|s| s.length).unwrap_or(0.0);
+        let mine = road_ids(doc, id);
+        let mut mates = Vec::new();
         for s in self.selection() {
             let Sel::Spline(bk, bid) = s else { continue };
-            if (bk, bid) == (k, id) || mates.contains(&(bk, bid)) {
+            if (bk, bid) == (k, id) || mine.contains(&bid) {
                 continue;
             }
             let Some((b0, b1, _, _)) = tips_of(doc, bk, bid) else { continue };
-            if lines_up(&a0, &a1, &b0, &b1, length, LOOSE, 6.0) {
+            if lines_up(&a0, &a1, &b0, &b1, length, TIGHT, AUTO_SLACK) {
                 mates.push((bk, bid));
             }
         }
@@ -209,49 +175,16 @@ impl Editor {
         (2..=MULTI_GRIPS).contains(&n)
     }
 
-    /// Put every parallel spline of the selection into the selection, the one in the
-    /// properties staying first. A shortcut then moves the set, the same as a ball or a length.
-    pub fn include_parallel(&mut self) {
-        let primary = self.selected;
-        let seeds = self.selection();
-        let mut extra = Vec::new();
-        for s in &seeds {
-            let Sel::Spline(k, id) = *s else { continue };
-            for m in self.edit_mates(k, id) {
-                let sel = Sel::Spline(m.0, m.1);
-                if !seeds.contains(&sel) && !extra.contains(&sel) {
-                    extra.push(sel);
-                }
-            }
-        }
-        if extra.is_empty() {
-            return;
-        }
-        let mut v = Vec::new();
-        if let Some(p) = primary {
-            v.push(p);
-        }
-        for s in seeds {
-            if !v.contains(&s) {
-                v.push(s);
-            }
-        }
-        v.extend(extra);
-        self.set_selection(v);
-    }
+    /// Parallel edits follow only what is already selected, so a shortcut does not pull in
+    /// the splines beside the selection.
+    pub fn include_parallel(&mut self) {}
 
-    /// The selected splines that show their balls together: two up to `MULTI_GRIPS`. One
-    /// spline selected alone brings the parallel ones beside it.
+    /// The selected splines that show their balls together: two up to `MULTI_GRIPS`.
     pub(super) fn multi_grip_splines(&self) -> Vec<(TileKey, i64)> {
         if self.editing_paths() {
             return Vec::new();
         }
-        let mut v: Vec<(TileKey, i64)> = self.selection().into_iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }).take(MULTI_GRIPS + 1).collect();
-        if v.len() == 1 {
-            let (k, id) = v[0];
-            v.extend(self.parallel_companions(k, id));
-        }
-        v.truncate(MULTI_GRIPS);
+        let v: Vec<(TileKey, i64)> = self.selection().into_iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }).take(MULTI_GRIPS).collect();
         if v.len() >= 2 { v } else { Vec::new() }
     }
 
@@ -259,14 +192,14 @@ impl Editor {
     /// an end, the nearer end of each spline lying beside it (not ahead of it, as the next
     /// piece of the same road is, nor linked to it); for the middle, the middle of each.
     pub(super) fn grip_followers(&self, k: TileKey, id: i64, h: Handle) -> Vec<((TileKey, i64), Handle)> {
-        let pieces = self.multi_grip_splines();
+        let mates = self.edit_mates(k, id);
         let Some(doc) = self.doc.as_ref() else { return Vec::new() };
-        if !pieces.contains(&(k, id)) {
+        if mates.is_empty() {
             return Vec::new();
         }
         let (Some(a), Some((pa, ha))) = (doc.spline(k, id), grip_frame(doc, k, id, h)) else { return Vec::new() };
         let mut out = Vec::new();
-        for &(bk, bid) in pieces.iter().filter(|p| **p != (k, id)) {
+        for &(bk, bid) in &mates {
             let Some(b) = doc.spline(bk, bid) else { continue };
             // (the pieces of one road: dragging a joint is the single spline's ball)
             if [a.prev_id, a.next_id].contains(&bid) || [b.prev_id, b.next_id].contains(&id) {
@@ -420,44 +353,39 @@ mod tests {
         (ed, assets, Library::default())
     }
 
-    /// One spline selected: the parallel one beside it is carried along without being selected.
+    /// A spline left unselected stays put. Selected together, the two move as one.
     #[test]
-    fn one_selected_spline_carries_the_parallel_one() {
+    fn only_the_selected_parallel_spline_follows() {
         let mut doc = flat_map(1);
         add_spline(&mut doc, (0, 0), 1, 100.0, 100.0, 0.0, 40.0, 0, 0);
         add_spline(&mut doc, (0, 0), 2, 105.0, 100.0, 0.0, 40.0, 0, 0);
         let (mut ed, mut assets, lib) = editor(doc);
         ed.set_selection(vec![Sel::Spline((0, 0), 1)]);
-        assert_eq!(ed.parallel_companions((0, 0), 1), vec![((0, 0), 2)]);
-        ed.set_selection(vec![Sel::Spline((0, 0), 1), Sel::Spline((0, 0), 2)]);
-        assert!(ed.moves_as_one_spline(), "the two are one road to the properties");
-        ed.set_selection(vec![Sel::Spline((0, 0), 1)]);
-        assert_eq!(ed.handles().len(), 6, "balls on both");
+        assert!(ed.edit_mates((0, 0), 1).is_empty());
+        assert_eq!(ed.handles().len(), 3, "balls on the selected spline only");
         drag(&mut ed, &mut assets, &lib, ((0, 0), 1), Handle::End, DVec3::new(110.0, 136.0, 0.0));
         let b = curve(&ed, 2);
-        let a = curve(&ed, 1);
-        let he = roads::norm_deg(a.heading_at(a.length));
-        assert!((b.end_point().truncate() - (a.end_point().truncate() + roads::right(he) * 5.0)).length() < 0.05, "{:?}", b.end_point());
+        assert!((b.end_point().truncate() - DVec2::new(105.0, 140.0)).length() < 1e-6, "{:?}", b.end_point());
         ed.undo();
+        ed.set_selection(vec![Sel::Spline((0, 0), 1), Sel::Spline((0, 0), 2)]);
+        assert!(ed.moves_as_one_spline());
         ed.set_spline_shape(&mut assets, (0, 0), 1, 50.0, 0.0);
         let b = curve(&ed, 2);
         assert!((b.end_point().truncate() - DVec2::new(105.0, 150.0)).length() < 0.2, "{:?}", b.end_point());
     }
 
-    /// A shortcut that moves the selection takes the parallel spline with it, and selects it.
+    /// A move shortcut does not select or move a parallel spline that was left out.
     #[test]
-    fn a_move_shortcut_takes_the_parallel_spline() {
+    fn a_move_shortcut_leaves_an_unselected_parallel_spline() {
         let mut doc = flat_map(1);
         add_spline(&mut doc, (0, 0), 1, 100.0, 100.0, 0.0, 40.0, 0, 0);
         add_spline(&mut doc, (0, 0), 2, 105.0, 100.0, 0.0, 40.0, 0, 0);
         let (mut ed, _, _) = editor(doc);
         ed.set_selection(vec![Sel::Spline((0, 0), 1)]);
         ed.move_selection_by(DVec2::new(10.0, 0.0));
-        assert!(ed.is_selected(Sel::Spline((0, 0), 2)));
-        let a = curve(&ed, 1).point_at(0.0).truncate();
+        assert!(!ed.is_selected(Sel::Spline((0, 0), 2)));
         let b = curve(&ed, 2).point_at(0.0).truncate();
-        assert!((a - DVec2::new(110.0, 100.0)).length() < 0.05, "{a:?}");
-        assert!((b - DVec2::new(115.0, 100.0)).length() < 0.05, "{b:?}");
+        assert!((b - DVec2::new(105.0, 100.0)).length() < 0.05, "{b:?}");
     }
 
     /// The carriageway under a flyover is parallel in plan and is left alone.
@@ -466,8 +394,9 @@ mod tests {
         let mut doc = flat_map(1);
         add_spline(&mut doc, (0, 0), 1, 100.0, 100.0, 0.0, 40.0, 0, 0);
         doc.tiles.get_mut(&(0, 0)).unwrap().tile.splines.push(MapSpline { file: "Splines\\road.sli".into(), id: 2, pos: [105.0, 100.0, 12.0], heading: 0.0, length: 40.0, ..Default::default() });
-        let (ed, _, _) = editor(doc);
-        assert!(ed.parallel_companions((0, 0), 1).is_empty());
+        let (mut ed, _, _) = editor(doc);
+        ed.set_selection(vec![Sel::Spline((0, 0), 1), Sel::Spline((0, 0), 2)]);
+        assert!(ed.edit_mates((0, 0), 1).is_empty(), "a deck does not take the road under it");
     }
 
     /// A road and a pavement 5 m to its right, both selected: each shows its balls, and the

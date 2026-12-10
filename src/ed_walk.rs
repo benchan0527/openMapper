@@ -130,7 +130,7 @@ mod tests {
             s.heading = 0.0;
         }
         ed.doc = Some(doc);
-        ed.set_selection(vec![Sel::Spline((0, 0), 1)]);
+        ed.set_selection(vec![Sel::Spline((0, 0), 1), Sel::Spline((0, 0), 4)]);
         assert!(ed.select_linked(true, false));
         let v = ed.selection();
         assert!(v.contains(&Sel::Spline((0, 0), 2)), "{v:?}");

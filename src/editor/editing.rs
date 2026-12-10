@@ -211,10 +211,7 @@ impl Editor {
         let pieces: Vec<(TileKey, i64)> = if self.editing_paths() {
             self.selection().into_iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }).collect()
         } else if let Some(one) = self.single_spline() {
-            let mut v = vec![one];
-            v.extend(self.parallel_companions(one.0, one.1));
-            v.truncate(MULTI_GRIPS);
-            v
+            vec![one]
         } else {
             // (several splines selected: each shows its balls, dragged together)
             self.multi_grip_splines()
