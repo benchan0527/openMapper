@@ -5505,3 +5505,7 @@ Place buildings and trees with Objects	用“物体”放置建筑和树木
 Add a start point and bus stops with Game logic	用“游戏逻辑”添加起点和公交站
 Drive it in openOMSI with Test drive	用“试驾”在 openOMSI 中驾驶
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	新建内容贴合地面：道路、路径和轨道采用地面高度（关闭：从起点起保持水平）
+Connect these two paths	接上这两条路径
+Select one path, then the other with Shift+click	请先选择一条路径，再按 Shift+点击另一条
+A new spline is laid between a free path of each, so those paths meet. The splines themselves are not linked. This is not J	两个空着的末端之间会加一段新 Spline，让两边的路径接上。两边的 Spline 不会连在一起。这不是 J
+These two have no path	这两条没有路径
