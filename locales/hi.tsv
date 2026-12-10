@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	ऑब्जेक्ट टूल से
 Add a start point and bus stops with Game logic	गेम लॉजिक से शुरुआती बिंदु और बस स्टॉप जोड़ें
 Drive it in openOMSI with Test drive	टेस्ट ड्राइव से इसे openOMSI में चलाएँ
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	जो आप बनाते हैं वह ज़मीन के साथ चलता है: सड़कें, पाथ और ट्रैक उसकी ऊँचाई लेते हैं (बंद: वे शुरुआत से समतल चलते हैं)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	वर्टेक्स स्नैप: चयनित Spline पर स्रोत वर्टेक्स पर क्लिक करें (रद्द करने के लिए Esc)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	एज स्नैप: चयनित Spline पर स्रोत किनारे पर क्लिक करें (रद्द करने के लिए Esc)
+Parallel splines move with this one:	समानांतर Spline इसके साथ चलते हैं:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	चयनित Spline जिनके दोनों सिरे साथ-साथ हों (लगभग 0.3 से 45 मी), ऊँचाई का अंतर लगभग 3 मी के भीतर, उसी दिशा या उल्टी दिशा में। उसी सड़क का अगला टुकड़ा इनमें नहीं आता। लंबाई, त्रिज्या, सिरे और खींची गई गेंद इन्हें एक साथ बदलती हैं
+Snap a vertex of this spline to another vertex	इस Spline के एक शीर्ष को दूसरे शीर्ष पर स्नैप करें
+Snap an edge of this spline to another edge or road	इस Spline के एक किनारे को दूसरे किनारे या सड़क पर स्नैप करें
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	इस पंक्ति के किनारे और पिछली पंक्ति के किनारे के बीच खाली जगह। ऋणात्मक: पंक्तियाँ ओवरलैप होती हैं
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	पिछली पंक्ति की मध्य रेखा से इस पंक्ति तक की दूरी। ऋणात्मक: इस पंक्ति का केंद्र बाईं ओर है
+Add spline types and the set is shown here in 3D	Spline प्रकार जोड़ें और समूह यहाँ 3D में दिखेगा
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	समूह जैसा बिछेगा। घुमाने के लिए खींचें, पहिया ज़ूम करता है, डबल-क्लिक फिर से फिट करता है। पीली रेखा वह है जो आप खींचते हैं; हर संख्या एक पंक्ति है

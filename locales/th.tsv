@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	วางอาคารและต้�
 Add a start point and bus stops with Game logic	เพิ่มจุดเริ่มต้นและป้ายรถเมล์ด้วย ตรรกะเกม
 Drive it in openOMSI with Test drive	ขับในแผนที่ใน openOMSI ด้วย ทดลองขับ
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	สิ่งที่สร้างตามพื้นดิน: ถนน ทางเดิน และรางใช้ความสูงของพื้น (ปิด: วิ่งระดับเดียวจากจุดเริ่ม)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Vertex snap: คลิกจุดยอดต้นทางบน Spline ที่เลือก (Esc เพื่อยกเลิก)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Edge snap: คลิกขอบต้นทางบน Spline ที่เลือก (Esc เพื่อยกเลิก)
+Parallel splines move with this one:	Spline ที่ขนานจะขยับไปด้วยกันกับเส้นนี้:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Spline ที่เลือกซึ่งปลายทั้งสองอยู่ข้างกัน (ประมาณ 0.3 ถึง 45 ม.) ความสูงต่างกันไม่เกินประมาณ 3 ม. ทิศเดียวกันหรือสวนทาง ช่วงถัดไปของถนนเดียวกันไม่นับ ความยาว รัศมี ปลายทั้งสอง และลูกบอลที่ลาก จะเปลี่ยนไปพร้อมกัน
+Snap a vertex of this spline to another vertex	สแน็ปจุดยอดของ Spline นี้ไปยังจุดยอดอื่น
+Snap an edge of this spline to another edge or road	สแน็ปขอบของ Spline นี้ไปยังขอบหรือถนนอื่น
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	ช่องว่างระหว่างขอบของแถวนี้กับขอบของแถวก่อนหน้า ค่าลบ: แถวทับกัน
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	ระยะจากเส้นกึ่งกลางของแถวก่อนหน้าถึงแถวนี้ ค่าลบ: จุดกึ่งกลางของแถวนี้อยู่ทางซ้าย
+Add spline types and the set is shown here in 3D	เพิ่มชนิด Spline แล้วชุดจะแสดงที่นี่แบบ 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	ชุดตามที่จะวาง ลากเพื่อหมุน ล้อซูม ดับเบิลคลิกจัดให้พอดีอีกครั้ง เส้นสีเหลืองคือเส้นที่คุณวาด แต่ละตัวเลขคือหนึ่งแถว

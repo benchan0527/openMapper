@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Placera byggnader och träd med Objekt
 Add a start point and bus stops with Game logic	Lägg till en startpunkt och hållplatser med Spellogik
 Drive it in openOMSI with Test drive	Kör den i openOMSI med Provkör
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Det du bygger följer marken: vägar, stigar och spår tar dess höjd (av: de löper plant från startpunkten)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Vertex snap: klicka på en källpunkt på den valda splinen (Esc för att avbryta)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Edge snap: klicka på en källkant på den valda splinen (Esc för att avbryta)
+Parallel splines move with this one:	Parallella splines rör sig med den här:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Valda splines med båda ändarna sida vid sida (ungefär 0,3 till 45 m), inom ungefär 3 m i höjd, åt samma håll eller tillbaka. Nästa bit av samma väg räknas inte. Längd, radie, ändarna och en dragen kula ändrar dem tillsammans
+Snap a vertex of this spline to another vertex	Fäst en punkt på den här splinen mot en annan punkt
+Snap an edge of this spline to another edge or road	Fäst en kant på den här splinen mot en annan kant eller väg
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Fritt utrymme mellan den här radens kant och kanten på raden före. Negativt: raderna överlappar
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Avstånd från mittlinjen på raden före till den här. Negativt: den här radens mitt ligger till vänster
+Add spline types and the set is shown here in 3D	Lägg till splinetyper så visas uppsättningen här i 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Uppsättningen som den kommer att läggas. Dra för att vrida, hjulet zoomar, ett dubbelklick passar in den igen. Den gula linjen är linjen du ritar; varje tal är en rad

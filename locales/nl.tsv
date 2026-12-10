@@ -5510,3 +5510,13 @@ Place buildings and trees with Objects	Plaats gebouwen en bomen met Objecten
 Add a start point and bus stops with Game logic	Voeg een startpunt en haltes toe met Spellogica
 Drive it in openOMSI with Test drive	Rijd erover in openOMSI met Proefrit
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Wat je bouwt volgt de grond: wegen, paden en sporen nemen zijn hoogte aan (uit: ze lopen vlak vanaf het begin)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Vertex-snap: klik op een bronpunt op de geselecteerde spline (Esc om te annuleren)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Rand snappen: klik op een bronrand op de geselecteerde spline (Esc om te annuleren)
+Parallel splines move with this one:	Parallelle splines bewegen mee met deze:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Geselecteerde splines waarvan beide uiteinden naast elkaar liggen (ongeveer 0,3 tot 45 m), binnen ongeveer 3 m hoogte, dezelfde kant op of terug. Het volgende stuk van dezelfde weg telt niet mee. Lengte, straal, de uiteinden en een gesleepte bol veranderen ze samen
+Snap a vertex of this spline to another vertex	Een hoekpunt van deze spline op een ander hoekpunt snappen
+Snap an edge of this spline to another edge or road	Een rand van deze spline op een andere rand of weg snappen
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Vrije ruimte tussen de rand van deze rij en de rand van de rij ervoor. Negatief: de rijen overlappen
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Afstand van de middenlijn van de rij ervoor tot deze. Negatief: het midden van deze rij ligt links
+Add spline types and the set is shown here in 3D	Voeg spline-typen toe en de set verschijnt hier in 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	De set zoals hij komt te liggen. Slepen draait hem, het wiel zoomt, een dubbelklik past hem weer in. De gele lijn is de lijn die u tekent; elk getal is een rij

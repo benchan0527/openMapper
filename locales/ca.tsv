@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Col·loca edificis i arbres amb Objectes
 Add a start point and bus stops with Game logic	Afegeix un punt d'inici i parades amb Lògica de joc
 Drive it in openOMSI with Test drive	Condueix-lo a openOMSI amb Prova de conducció
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	El que construeixes segueix el terreny: carreteres, camins i vies prenen la seva altura (desactivat: van plans des d'on comencen)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Fixació de vèrtex: feu clic a un vèrtex font de l'spline seleccionat (Esc per cancel·lar)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Fixació de vora: feu clic a una vora font de l'spline seleccionat (Esc per cancel·lar)
+Parallel splines move with this one:	Els splines paral·lels es mouen amb aquest:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Splines seleccionats amb els dos extrems de costat (uns 0,3 a 45 m), a uns 3 m d'altura, en el mateix sentit o en sentit contrari. El tros següent de la mateixa carretera no en forma part. La longitud, el radi, els extrems i una bola arrossegada els canvien tots
+Snap a vertex of this spline to another vertex	Ajusta un vèrtex d'aquest spline a un altre vèrtex
+Snap an edge of this spline to another edge or road	Ajusta una vora d'aquest spline a una altra vora o carretera
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Espai lliure entre la vora d'aquesta filera i la vora de l'anterior. Negatiu: les fileres se superposen
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Distància des de la línia central de la filera anterior fins a aquesta. Negatiu: el centre d'aquesta filera queda a l'esquerra
+Add spline types and the set is shown here in 3D	Afegiu tipus d'spline i el conjunt es mostra aquí en 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	El conjunt tal com es col·locarà. Arrossegueu per girar-lo, la roda fa zoom i un doble clic el torna a encaixar. La línia groga és la que dibuixeu; cada número és una filera

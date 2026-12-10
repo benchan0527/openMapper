@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Tempatkan bangunan dan pohon dengan alat 
 Add a start point and bus stops with Game logic	Tambahkan titik awal dan halte dengan Logika game
 Drive it in openOMSI with Test drive	Kendarai di openOMSI dengan Uji kendara
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Yang Anda bangun mengikuti tanah: jalan, jalur, dan rel mengambil ketinggiannya (mati: rata dari titik awal)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Vertex snap: klik titik sumber pada spline yang dipilih (Esc untuk membatalkan)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Edge snap: klik tepi sumber pada spline yang dipilih (Esc untuk membatalkan)
+Parallel splines move with this one:	Spline sejajar ikut bergerak bersama yang ini:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Spline yang dipilih dengan kedua ujung berdampingan (sekitar 0,3 sampai 45 m), beda tinggi sekitar 3 m, searah atau berlawanan. Potongan berikutnya dari jalan yang sama tidak termasuk. Panjang, radius, ujung, dan bola yang diseret mengubah semuanya bersama
+Snap a vertex of this spline to another vertex	Jepret sebuah titik spline ini ke titik lain
+Snap an edge of this spline to another edge or road	Jepret sebuah tepi spline ini ke tepi atau jalan lain
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Jarak bebas antara tepi baris ini dan tepi baris sebelumnya. Negatif: baris saling tumpang tindih
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Jarak dari garis tengah baris sebelumnya ke baris ini. Negatif: pusat baris ini ada di kiri
+Add spline types and the set is shown here in 3D	Tambahkan jenis spline dan rangkaiannya ditampilkan di sini dalam 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Rangkaian seperti yang akan dipasang. Seret untuk memutar, roda memperbesar, klik ganda menyesuaikan lagi. Garis kuning adalah garis yang Anda gambar; setiap angka adalah satu baris

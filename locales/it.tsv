@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Posiziona edifici e alberi con Oggetti
 Add a start point and bus stops with Game logic	Aggiungi un punto di partenza e le fermate con Logica di gioco
 Drive it in openOMSI with Test drive	Guidala in openOMSI con Prova di guida
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Ciò che costruisci segue il terreno: strade, percorsi e binari ne prendono l'altezza (disattivato: vanno in piano dal punto di inizio)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Snap al vertice: fare clic su un vertice di origine sullo spline selezionato (Esc per annullare)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Snap al bordo: fare clic su un bordo di origine sullo spline selezionato (Esc per annullare)
+Parallel splines move with this one:	Gli spline paralleli si muovono con questo:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Spline selezionati con entrambe le estremità affiancate (circa 0,3–45 m), entro circa 3 m di altezza, nello stesso verso o in quello opposto. Il pezzo successivo della stessa strada non conta. Lunghezza, raggio, estremità e una sfera trascinata li modificano insieme
+Snap a vertex of this spline to another vertex	Aggancia un vertice di questo spline a un altro vertice
+Snap an edge of this spline to another edge or road	Aggancia un bordo di questo spline a un altro bordo o a una strada
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Spazio libero tra il bordo di questa fila e il bordo della fila precedente. Negativo: le file si sovrappongono
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Distanza dalla linea centrale della fila precedente a questa. Negativo: il centro di questa fila è a sinistra
+Add spline types and the set is shown here in 3D	Aggiungi tipi di spline e l'insieme è mostrato qui in 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	L'insieme come verrà posato. Trascina per ruotarlo, la rotella ingrandisce, un doppio clic lo inquadra di nuovo. La linea gialla è quella che disegni; ogni numero è una fila

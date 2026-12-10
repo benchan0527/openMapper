@@ -5505,3 +5505,13 @@ Place buildings and trees with Objects	用“物体”放置建筑和树木
 Add a start point and bus stops with Game logic	用“游戏逻辑”添加起点和公交站
 Drive it in openOMSI with Test drive	用“试驾”在 openOMSI 中驾驶
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	新建内容贴合地面：道路、路径和轨道采用地面高度（关闭：从起点起保持水平）
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	顶点吸附：点击所选 Spline 上的来源顶点（Esc 取消）
+Edge snap: click a source edge on the selected spline (Esc to cancel)	边缘吸附：点击所选 Spline 上的来源边缘（Esc 取消）
+Parallel splines move with this one:	平行 Spline 会一起移动：
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	已选取、两端并排（约 0.3 至 45 米）、高度相差约 3 米以内、同向或反向的 Spline。同一条路的下一段不算。改长度、半径、两端，或拖动圆点，会一起改变
+Snap a vertex of this spline to another vertex	将这条 Spline 的顶点吸附到另一个顶点
+Snap an edge of this spline to another edge or road	将这条 Spline 的边吸附到另一条边或道路
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	此排边缘与上一排边缘之间的空隙。负数：两排重叠
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	上一排中心线到这一排中心线的距离。负数：这一排的中心在左边
+Add spline types and the set is shown here in 3D	加入 Spline 类型后，组合会在这里以 3D 显示
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	组合铺设后的样子。拖动旋转，滚轮缩放，双击再置中。黄线是你画的线；数字是每一排

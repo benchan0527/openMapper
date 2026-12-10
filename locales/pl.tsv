@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Postaw budynki i drzewa narzędziem Obiek
 Add a start point and bus stops with Game logic	Dodaj punkt startowy i przystanki narzędziem Logika gry
 Drive it in openOMSI with Test drive	Przejedź ją w openOMSI: Jazda próbna
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	To, co budujesz, podąża za gruntem: drogi, ścieżki i tory przyjmują jego wysokość (wył.: biegną poziomo od punktu startu)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Lokalizacja wierzchołka: kliknij wierzchołek źródłowy na wybranym splinie (Esc, aby anulować)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Przyciąganie do krawędzi: kliknij krawędź źródłową wybranego splinu (Esc, aby anulować)
+Parallel splines move with this one:	Równoległe spline'y poruszają się razem z tym:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Wybrane spline'y, których oba końce leżą obok siebie (około 0,3 do 45 m), z różnicą wysokości do około 3 m, w tę samą stronę albo wstecz. Następny odcinek tej samej drogi się nie liczy. Długość, promień, końce i przeciągana kulka zmieniają je razem
+Snap a vertex of this spline to another vertex	Przyciągnij wierzchołek tego splinu do innego wierzchołka
+Snap an edge of this spline to another edge or road	Przyciągnij krawędź tego splinu do innej krawędzi lub drogi
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Wolne miejsce między krawędzią tego rzędu a krawędzią rzędu przed nim. Ujemne: rzędy nachodzą na siebie
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Odległość od osi rzędu przed nim do tego. Ujemne: środek tego rzędu jest po lewej
+Add spline types and the set is shown here in 3D	Dodaj typy splinów, a zestaw pojawi się tutaj w 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Zestaw taki, jaki zostanie ułożony. Przeciągnij, aby obrócić, kółko przybliża, podwójne kliknięcie dopasowuje ponownie. Żółta linia to linia, którą rysujesz; każda liczba to rząd

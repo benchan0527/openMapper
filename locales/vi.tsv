@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Đặt nhà và cây bằng công cụ Đ
 Add a start point and bus stops with Game logic	Thêm điểm xuất phát và trạm dừng bằng Logic trò chơi
 Drive it in openOMSI with Test drive	Lái trên bản đồ trong openOMSI bằng Lái thử
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Những gì bạn xây theo mặt đất: đường, lối đi và ray lấy độ cao của nó (tắt: chạy phẳng từ chỗ bắt đầu)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Chụp đỉnh: nhấp vào đỉnh nguồn trên spline đã chọn (Esc để hủy)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Chụp cạnh: nhấp vào cạnh nguồn trên spline đã chọn (Esc để hủy)
+Parallel splines move with this one:	Các spline song song di chuyển cùng cái này:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Các spline đã chọn có hai đầu nằm cạnh nhau (khoảng 0,3 đến 45 m), chênh cao khoảng 3 m, cùng chiều hoặc ngược chiều. Đoạn tiếp theo của cùng một đường không tính. Chiều dài, bán kính, hai đầu và quả cầu kéo sẽ đổi chúng cùng lúc
+Snap a vertex of this spline to another vertex	Chụp một đỉnh của spline này vào đỉnh khác
+Snap an edge of this spline to another edge or road	Chụp một cạnh của spline này vào cạnh hoặc đường khác
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Khoảng trống giữa mép hàng này và mép hàng trước. Âm: các hàng chồng lên nhau
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Khoảng cách từ đường tâm của hàng trước tới hàng này. Âm: tâm hàng này nằm bên trái
+Add spline types and the set is shown here in 3D	Thêm loại spline và bộ sẽ hiện ở đây dưới dạng 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Bộ như khi được đặt. Kéo để xoay, con lăn phóng to, nháy đúp để vừa khung lại. Đường vàng là đường bạn vẽ; mỗi số là một hàng

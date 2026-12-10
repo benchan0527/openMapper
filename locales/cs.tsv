@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Umístěte budovy a stromy nástrojem Obj
 Add a start point and bus stops with Game logic	Přidejte startovní bod a zastávky nástrojem Logika hry
 Drive it in openOMSI with Test drive	Projeďte ji v openOMSI: Zkušební jízda
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	To, co stavíte, sleduje zem: silnice, cesty a koleje přebírají její výšku (vypnuto: vedou rovně od počátku)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Uchop vertexu: klikněte na zdrojový vertex na vybraném splinu (Esc pro zrušení)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Uchopení hrany: klikněte na zdrojovou hranu na vybraném splinu (zrušte pomocí klávesy Esc)
+Parallel splines move with this one:	Rovnoběžné spliny se pohybují s tímto:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Vybrané spliny, jejichž oba konce leží vedle sebe (asi 0,3 až 45 m), s výškovým rozdílem do asi 3 m, ve stejném směru nebo zpět. Další díl téže silnice se nepočítá. Délka, poloměr, konce a tažená koule je mění společně
+Snap a vertex of this spline to another vertex	Přichytit vrchol tohoto splinu k jinému vrcholu
+Snap an edge of this spline to another edge or road	Přichytit hranu tohoto splinu k jiné hraně nebo silnici
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Volné místo mezi hranou této řady a hranou řady před ní. Záporné: řady se překrývají
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Vzdálenost od osy řady před ní k této. Záporné: osa této řady je vlevo
+Add spline types and the set is shown here in 3D	Přidejte typy splinů a sada se zde ukáže ve 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Sada tak, jak bude položena. Tažením ji otočíte, kolečko přibližuje, dvojklik ji znovu vejde. Žlutá čára je čára, kterou kreslíte; každé číslo je řada

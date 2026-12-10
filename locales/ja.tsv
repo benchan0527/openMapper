@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	「オブジェクト」で建物や木�
 Add a start point and bus stops with Game logic	「ゲームロジック」で開始地点とバス停を加えます
 Drive it in openOMSI with Test drive	「テスト走行」で openOMSI で走らせます
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	作成するものが地面に追従します：道路、経路、線路が地面の高さを取ります（オフ：始点から水平）
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	頂点スナップ: 選択したスプライン上のソース頂点をクリックします (キャンセルするには Esc)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	エッジスナップ: 選択したスプライン上のソース辺をクリックします (キャンセルするには Esc)
+Parallel splines move with this one:	平行なスプラインはこれと一緒に動きます:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	両端が並んでいる選択中のスプライン（横約 0.3～45 m、高さの差は約 3 m 以内、同じ向きか逆向き）。同じ道路の次の区間は含みません。長さ、半径、両端、ドラッグした球がまとめて変わります
+Snap a vertex of this spline to another vertex	このスプラインの頂点を別の頂点にスナップ
+Snap an edge of this spline to another edge or road	このスプラインの辺を別の辺または道路にスナップ
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	この列の端と前の列の端のあいだの空き。負の値: 列が重なる
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	前の列の中心線からこの列までの距離。負の値: この列の中心が左にある
+Add spline types and the set is shown here in 3D	スプラインの種類を追加すると、セットがここに 3D で表示されます
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	敷かれるときのセット。ドラッグで回転、ホイールでズーム、ダブルクリックで再び収まります。黄線は描く線、数字は各列です

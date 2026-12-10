@@ -5507,3 +5507,13 @@ Place buildings and trees with Objects	Placez bâtiments et arbres avec Objets
 Add a start point and bus stops with Game logic	Ajoutez un point de départ et des arrêts avec Logique de jeu
 Drive it in openOMSI with Test drive	Parcourez-la dans openOMSI avec Essai de conduite
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Ce que vous construisez suit le sol : routes, chemins et voies prennent sa hauteur (désactivé : ils restent de niveau depuis le départ)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Accrochage de sommet : cliquez sur un sommet source sur le spline sélectionné (Esc pour annuler)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Accrochage des bords : cliquez sur un bord source sur le spline sélectionné (Esc pour annuler)
+Parallel splines move with this one:	Les splines parallèles bougent avec celui-ci :
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Splines sélectionnés dont les deux extrémités sont côte à côte (environ 0,3 à 45 m), à moins d'environ 3 m de hauteur, dans le même sens ou en sens inverse. Le tronçon suivant de la même route n'en fait pas partie. La longueur, le rayon, les extrémités et une boule tirée les modifient ensemble
+Snap a vertex of this spline to another vertex	Accrocher un sommet de ce spline à un autre sommet
+Snap an edge of this spline to another edge or road	Accrocher un bord de ce spline à un autre bord ou à une route
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Espace libre entre le bord de cette rangée et le bord de la rangée précédente. Négatif : les rangées se chevauchent
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Distance entre l'axe de la rangée précédente et celui de celle-ci. Négatif : l'axe de cette rangée est à gauche
+Add spline types and the set is shown here in 3D	Ajoutez des types de spline et l'ensemble s'affiche ici en 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	L'ensemble tel qu'il sera posé. Faites glisser pour le tourner, la molette zoome, un double-clic le recadre. La ligne jaune est celle que vous tracez ; chaque nombre est une rangée

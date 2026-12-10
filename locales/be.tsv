@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Пастаўце дамы і дрэвы �
 Add a start point and bus stops with Game logic	Дадайце пункт старту і прыпынкі ў «Службовым»
 Drive it in openOMSI with Test drive	Праедзьце яе ў openOMSI: «Тэст-драйв»
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Новае падладжваецца пад рэльеф: дарогі, шляхі і рэйкі бяруць яго вышыню (выкл.: ідуць роўна ад кропкі пачатку)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Прывязка да вяршыні: пстрыкніце зыходную вяршыню на выбраным сплайне (Esc для адмены)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Прывязка краю: пстрыкніце зыходны край на выбраным сплайне (Esc для адмены)
+Parallel splines move with this one:	Паралельныя сплайны рухаюцца разам з гэтым:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Выбраныя сплайны, абодва канцы якіх стаяць побач (каля 0,3–45 м), з розніцай вышыні каля 3 м, у той самы бок ці назад. Наступны кавалак той самай дарогі не лічыцца. Даўжыня, радыус, канцы і перацягваны шарык мяняюць іх разам
+Snap a vertex of this spline to another vertex	Прывязаць вяршыню гэтага сплайна да іншай вяршыні
+Snap an edge of this spline to another edge or road	Прывязаць край гэтага сплайна да іншага краю ці дарогі
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Вольнае месца паміж краем гэтага рада і краем папярэдняга. Адмоўнае: рады перакрываюцца
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Адлегласць ад восевай лініі папярэдняга рада да гэтага. Адмоўнае: вось гэтага рада ляжыць злева
+Add spline types and the set is shown here in 3D	Дадайце тыпы сплайнаў, і набор пакажацца тут у 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Набор такім, якім ён ляжа. Цягніце, каб павярнуць, кола набліжае, падвойны пстрык зноў умествае. Жоўтая лінія: тая, што вы малюеце; кожны лік — рад

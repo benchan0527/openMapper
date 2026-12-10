@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Bina ve ağaçları Nesneler aracıyla ye
 Add a start point and bus stops with Game logic	Oyun mantığı ile bir başlangıç noktası ve duraklar ekleyin
 Drive it in openOMSI with Test drive	Test sürüşü ile openOMSI'de sürün
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Yaptığınız şey zemini izler: yollar, patikalar ve raylar onun yüksekliğini alır (kapalı: başladıkları yerden düz giderler)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Köşe yakalama: seçilen spline üzerindeki bir kaynak köşeye tıklayın (iptal etmek için Esc)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Kenar yakalama: seçili spline üzerinde bir kaynak kenara tıklayın (iptal etmek için Esc)
+Parallel splines move with this one:	Paralel spline'lar bununla birlikte hareket eder:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	İki ucu yan yana duran seçili spline'lar (yaklaşık 0,3 ile 45 m), yükseklik farkı yaklaşık 3 m içinde, aynı yönde veya ters yönde. Aynı yolun sonraki parçası sayılmaz. Uzunluk, yarıçap, uçlar ve sürüklenen top hepsini birlikte değiştirir
+Snap a vertex of this spline to another vertex	Bu spline'ın bir köşesini başka bir köşeye yasla
+Snap an edge of this spline to another edge or road	Bu spline'ın bir kenarını başka bir kenara veya yola yasla
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Bu sıranın kenarı ile önceki sıranın kenarı arasındaki boşluk. Negatif: sıralar üst üste biner
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Önceki sıranın orta çizgisinden bu sıraya uzaklık. Negatif: bu sıranın merkezi soldadır
+Add spline types and the set is shown here in 3D	Spline türleri ekleyin, takım burada 3B olarak görünür
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Takım döşeneceği haliyle. Döndürmek için sürükleyin, tekerlek yakınlaştırır, çift tıklama yeniden sığdırır. Sarı çizgi çizdiğiniz çizgidir; her sayı bir sıradır

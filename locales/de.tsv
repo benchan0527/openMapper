@@ -5507,3 +5507,13 @@ Place buildings and trees with Objects	Setze Gebäude und Bäume mit „Objekte�
 Add a start point and bus stops with Game logic	Füge mit „Spiellogik“ einen Startpunkt und Haltestellen hinzu
 Drive it in openOMSI with Test drive	Fahre sie in openOMSI mit „Probefahrt“
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Was du baust, folgt dem Boden: Straßen, Pfade und Gleise übernehmen seine Höhe (aus: Sie verlaufen eben ab ihrem Anfang)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Scheitelpunktfang: Klicken Sie auf einen Quellscheitelpunkt des ausgewählten Splines (Esc zum Abbrechen).
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Kantenfang: Klicken Sie auf eine Quellkante am ausgewählten Spline (Esc zum Abbrechen).
+Parallel splines move with this one:	Parallele Splines bewegen sich mit diesem:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Ausgewählte Splines, deren beide Enden nebeneinander liegen (etwa 0,3 bis 45 m), mit höchstens etwa 3 m Höhenunterschied, in derselben oder der Gegenrichtung. Das nächste Stück derselben Straße zählt nicht. Länge, Radius, die Enden und eine gezogene Kugel ändern sie gemeinsam
+Snap a vertex of this spline to another vertex	Einen Scheitelpunkt dieses Splines an einen anderen Scheitelpunkt einrasten
+Snap an edge of this spline to another edge or road	Eine Kante dieses Splines an eine andere Kante oder Straße einrasten
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Freier Abstand zwischen der Kante dieser Reihe und der Kante der Reihe davor. Negativ: die Reihen überlappen sich
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Abstand von der Mittellinie der Reihe davor zu dieser. Negativ: die Mitte dieser Reihe liegt links
+Add spline types and the set is shown here in 3D	Spline-Typen hinzufügen, dann erscheint die Gruppe hier in 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Die Gruppe, wie sie gelegt wird. Ziehen dreht sie, das Rad zoomt, ein Doppelklick passt sie wieder ein. Die gelbe Linie ist die Linie, die Sie zeichnen; jede Zahl ist eine Reihe

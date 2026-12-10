@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Helyezz el épületeket és fákat az Obj
 Add a start point and bus stops with Game logic	Adj hozzá kezdőpontot és megállókat a Játéklogika eszközzel
 Drive it in openOMSI with Test drive	Vezess rajta az openOMSI-ban: Tesztvezetés
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Amit építesz, követi a talajt: az utak, ösvények és sínek átveszik a magasságát (ki: a kezdőponttól vízszintesen futnak)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Csúcspont raszter: kattintson egy forráscsúcsra a kiválasztott spline-on (Esc a törléshez)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Élrögzítés: kattintson a forrás élére a kiválasztott spline-on (Esc a törléshez)
+Parallel splines move with this one:	A párhuzamos spline-ok ezzel együtt mozognak:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Kiválasztott spline-ok, amelyek mindkét vége egymás mellett van (kb. 0,3–45 m), kb. 3 m-en belüli magassággal, azonos vagy ellenkező irányban. Ugyanazon út következő darabja nem számít. A hossz, a sugár, a végek és egy húzott golyó együtt változtatja őket
+Snap a vertex of this spline to another vertex	A spline egy csúcsának rögzítése egy másik csúcshoz
+Snap an edge of this spline to another edge or road	A spline egy élének rögzítése egy másik élhez vagy úthoz
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Szabad hely e sor széle és az előző sor széle között. Negatív: a sorok átfedik egymást
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Távolság az előző sor középvonalától ennek a középvonaláig. Negatív: e sor közepe balra van
+Add spline types and the set is shown here in 3D	Adjon hozzá spline-típusokat, és a készlet itt 3D-ben jelenik meg
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	A készlet, ahogyan le lesz fektetve. Húzza az elforgatáshoz, a kerék nagyít, a dupla kattintás újra beilleszti. A sárga vonal az, amit rajzol; minden szám egy sor

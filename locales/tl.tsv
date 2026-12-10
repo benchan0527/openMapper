@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	Maglagay ng gusali at puno gamit ang Mga 
 Add a start point and bus stops with Game logic	Magdagdag ng simulang punto at mga hintuan gamit ang Game logic
 Drive it in openOMSI with Test drive	Imaneho ito sa openOMSI gamit ang Test drive
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Sumusunod sa lupa ang itinatayo mo: kinukuha ng mga kalsada, path at track ang taas nito (naka-off: patag mula sa simula)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Vertex snap: mag-click ng source vertex sa napiling spline (Esc para kanselahin)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Edge snap: mag-click ng source edge sa napiling spline (Esc para kanselahin)
+Parallel splines move with this one:	Ang magkakahanay na spline ay gumagalaw kasama nito:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Mga napiling spline na magkatabi ang dalawang dulo (mga 0.3 hanggang 45 m), sa loob ng mga 3 m ang taas, parehong direksyon o pabalik. Hindi kasama ang susunod na piraso ng parehong kalsada. Ang haba, radius, mga dulo, at hinila na bola ay magkasamang nagbabago
+Snap a vertex of this spline to another vertex	I-snap ang isang vertex ng spline na ito sa ibang vertex
+Snap an edge of this spline to another edge or road	I-snap ang isang gilid ng spline na ito sa ibang gilid o kalsada
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Bakanteng agwat sa pagitan ng gilid ng hilera na ito at ng gilid ng naunang hilera. Negatibo: nagsasapawan ang mga hilera
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Distansya mula sa gitnang linya ng naunang hilera hanggang dito. Negatibo: ang gitna ng hilera na ito ay nasa kaliwa
+Add spline types and the set is shown here in 3D	Magdagdag ng mga uri ng spline at ipapakita rito ang set sa 3D
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Ang set kung paano ito ilalatag. I-drag para iikot, nagzu-zoom ang gulong, doble-click para muling ipasakto. Ang dilaw na linya ang linya na iginuguhit mo; bawat numero ay isang hilera

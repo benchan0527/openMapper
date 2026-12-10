@@ -5509,3 +5509,13 @@ Place buildings and trees with Objects	«Нысандар» құралымен �
 Add a start point and bus stops with Game logic	«Ойын логикасы» арқылы бастау нүктесі мен аялдамаларды қосыңыз
 Drive it in openOMSI with Test drive	«Сынақ жүру» арқылы оны openOMSI-де жүріп өтіңіз
 What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	Салынатын нәрсе жерді ереді: жолдар, жолақтар мен рельстер оның биіктігін алады (өшірулі: басталған жерден тегіс жүреді)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	Шыңға қондырма: таңдалған сплайндағы бастапқы шыңды басыңыз (бас тарту үшін Esc)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	Жиекті қысу: таңдалған сплайндағы бастапқы жиекті басыңыз (бас тарту үшін Esc)
+Parallel splines move with this one:	Параллель сплайндар осымен бірге жылжиды:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	Екі ұшы қатар тұрған таңдалған сплайндар (шамамен 0,3–45 м), биіктік айырмасы шамамен 3 м ішінде, бір бағытта немесе кері. Сол жолдың келесі бөлігі кірмейді. Ұзындық, радиус, ұштар және сүйрелетін шар оларды бірге өзгертеді
+Snap a vertex of this spline to another vertex	Осы сплайнның шыңын басқа шыңға бекіту
+Snap an edge of this spline to another edge or road	Осы сплайнның жиегін басқа жиекке немесе жолға бекіту
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	Осы қатардың жиегі мен алдыңғы қатардың жиегі арасындағы бос орын. Теріс: қатарлар қабаттасады
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	Алдыңғы қатардың орта сызығынан осы қатарға дейінгі қашықтық. Теріс: осы қатардың ортасы сол жақта
+Add spline types and the set is shown here in 3D	Сплайн түрлерін қосыңыз, жиынтық мұнда 3D түрде көрінеді
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	Жиынтық төселетін күйінде. Бұру үшін сүйреңіз, дөңгелек үлкейтеді, екі рет басу қайта сыйғызады. Сары сызық — сіз сызатын сызық; әр сан — қатар
