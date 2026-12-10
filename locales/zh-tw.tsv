@@ -5554,7 +5554,7 @@ No road within 60 m to put the copies along	60 公尺內沒有道路可沿路放
 No copies to make	沒有要做的複本
 Paste special	特殊貼上
 Randomize	隨機化
-Cordon: click one corner on the map, then the other (or drag); Esc calls it off	隔離框：在地圖上按一個角，再按另一個角（或拖曳）；Esc 取消
+Cordon: click one corner on the map, then the other (or drag); Esc calls it off	隔離框：在地圖上按一個角，再按另一個角（或拖動）；Esc 取消
 The cordon box is too small	隔離框太小
 Set	組
 Stops placed:	已放置車站：
@@ -5625,7 +5625,7 @@ buildings made:	已產生的建築物：
 ground painted by land use	地面已按土地用途上色
 streets	街道
 divided (two carriageways made one)	有分隔帶（兩條行車道做成一條路）
-lanes from tags	由標籤取得的車道
+lanes from tags	由標籤取得的行車線
 measured on LiDAR	以 LiDAR 量得
 Slip roads merging:	匯流的匝道：
 [switch] but no path sets the points ([switchdir])	有 [switch]，但沒有路徑設定道岔位置（[switchdir]）
@@ -5679,9 +5679,9 @@ Spray it with the brush	用筆刷噴灑
 Paint it over the map with the mouse held down, scattered and turned at random (the Objects tool's spray brush)	按住滑鼠在地圖上畫它，隨機散開並旋轉（物件工具的噴灑筆刷）
 Add to the spray mix	加入噴灑混合
 Shift+click more assets in the grid to spray a mix	在格線裡 Shift+點擊更多素材，以混合噴灑
-Play the program: the drawing and the signal heads on the map show each second of it	播放程式：地圖上的圖和號誌燈會顯示每一秒
+Play the program: the drawing and the signal heads on the map show each second of it	播放程式：地圖上的圖和紅綠燈會顯示每一秒
 Stop: the map shows the lights as the game runs them again	停止：地圖再次顯示遊戲實際運行的燈號
-Drag a ball of one of them: the matching balls of the others beside it come along, and splines lying side by side stay parallel	拖曳其中一個的控制球：旁邊其他 spline 的對應控制球會跟着走，並排的 spline 保持平行
+Drag a ball of one of them: the matching balls of the others beside it come along, and splines lying side by side stay parallel	拖動其中一個的控制球：旁邊其他 spline 的對應控制球會跟着走，並排的 spline 保持平行
 Custom shape between them	在它們之間做自訂形狀
 A custom shape filling the space between the selected splines (two kerbs, road edges), or what they close when they join round an outline. Its vertices, texture and Flip UV are then on the right	用自訂形狀填滿所選 spline 之間的空間（兩條路緣、道路邊緣），或在它們圍成輪廓時填滿封閉的範圍。完成後，頂點、紋理和 Flip UV 在右側
 Place the map on the Earth first (Real place: satellite, terrain, OSM…)	請先把地圖放到地球上（真實地點：衛星、地形、OSM…）
@@ -5843,7 +5843,7 @@ The map has no LiDAR yet: Terrain tool > Import LiDAR…	地圖還沒有 LiDAR�
 Look at every road	檢查每一條道路
 Apply all	全部套用
 Roads given another type:	已改成其他類型的道路：
-Each road read across every 3 m: kerbs, the asphalt's width and the footways, compared with the road types of the catalogue	每條道路每隔 3 公尺讀一次：路緣、瀝青寬度和人行道，並與目錄中的道路類型比較
+Each road read across every 3 m: kerbs, the asphalt's width and the footways, compared with the road types of the catalogue	每條道路每隔 3 米讀一次：路緣、瀝青闊度和行人路，並與目錄中的道路類型比較
 Every road the LiDAR covers has a type that fits	LiDAR 覆蓋的每一條道路都有相符的類型
 Measured	已量得
 Recommended	建議
@@ -5864,7 +5864,7 @@ A street lamp model was found	已找到街燈模型
 No street lamp model: openMapper's own lamp is made	沒有街燈模型：會製作 openMapper 自己的街燈
 What to make	要製作什麼
 Roads and junctions	道路與路口
-Footpaths and cycleways	人行道與單車徑
+Footpaths and cycleways	行人路與單車徑
 Zebra crossings at junctions	路口的斑馬線
 Street lamps	街燈
 Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	沿每條街道的路緣，寬路和分隔道路的兩邊都放；街道在 OSM 已有街燈的，按其放置。安裝目錄沒有街燈模型時，使用 openMapper 自己的街燈，夜間會亮
@@ -5881,7 +5881,7 @@ Woods, parks, tree rows, hedges	樹林、公園、樹列、樹籬
 trees a hectare in woods	樹林中每公頃的樹木
 Where LiDAR does not show the crowns themselves	LiDAR 本身沒有顯示樹冠的地方
 Trees along residential streets	住宅街道沿線的樹木
-In the verge behind the sidewalk, where there is room before the houses	在人行道後的草地，房屋之前還有空間的地方
+In the verge behind the sidewalk, where there is room before the houses	在行人路後的草地，房屋之前還有空間的地方
 Paint the ground by land use	按土地用途畫地面
 Grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways: with the installation's ground textures, each on its own layer	公園和草坪的草、樹林的林床、田地、鐵路旁的沙和碎石：使用安裝目錄的地面紋理，各自一層
 The map has no LiDAR surface (Map → LiDAR…)	地圖沒有 LiDAR 表面（地圖 → LiDAR…）
@@ -5962,7 +5962,7 @@ Vertices:	頂點：
 Close the outline (Enter)	封閉輪廓（Enter）
 Last vertex back (Esc)	撤回最後一個頂點（Esc）
 Stop drawing: no shape is made	停止繪製：不會做出形狀
-Then: drag its vertices, Ctrl+click on an edge adds one, Tab when done. Its texture, Flip UV and Fit To Mesh are in the properties on the right	然後：拖曳它的頂點，Ctrl+點擊邊可增加一個，完成時按 Tab。紋理、Flip UV 和貼合網格在右側的屬性裡
+Then: drag its vertices, Ctrl+click on an edge adds one, Tab when done. Its texture, Flip UV and Fit To Mesh are in the properties on the right	然後：拖動它的頂點，Ctrl+點擊邊可增加一個，完成時按 Tab。紋理、Flip UV 和貼合網格在右側的屬性裡
 Flip U	翻轉 U
 Flip the texture left to right (mirror along U); again to put it back	把紋理由左翻到右（沿 U 鏡像）；再做一次即還原
 Flip V	翻轉 V
