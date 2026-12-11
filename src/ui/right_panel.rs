@@ -73,7 +73,8 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
         map_properties(ui, st, ed, lib, actions);
         return;
     };
-    if ed.selection().len() > 1 {
+    // (parallel splines selected together keep the ordinary road panel: length, radius, the ends)
+    if ed.selection().len() > 1 && !ed.moves_as_one_spline() {
         crate::ui_edit::group_properties(ui, ed, lib, st.parent_lights.as_ref(), actions);
         let presets = st.rule_presets.clone();
         crate::ui_path_rules::section(ui, ed, lib, &presets, actions);
@@ -81,7 +82,7 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
         let splines = ed.selection().len() - objects;
         Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| {
             // (here with the selection, as for one object: the tool panel on the left had them too)
-            if objects > 0 {
+            if objects > 0 || splines > 0 {
                 snap_buttons_for(ui, ed);
                 ui.add_space(6.0);
             }
@@ -89,6 +90,10 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
         });
         return;
     }
+    let parallel_with = match sel {
+        Sel::Spline(k, id) => ed.edit_mates(k, id).len(),
+        _ => 0,
+    };
     section(ui, Icon::Tune, tr("Properties", "Свойства"));
     let mut delete = false;
     let mut changed_labels: Option<Vec<String>> = None;
@@ -435,6 +440,9 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                 let a = lib.find(&s.file);
                 ui.label(RichText::new(a.map(|a| a.name.clone()).unwrap_or_else(|| s.file.clone())).strong().color(pal().text_strong));
                 ui.label(RichText::new(&s.file).small().color(pal().text_dim));
+                if parallel_with > 0 {
+                    ui.label(RichText::new(format!("{} {parallel_with}", tr("Parallel splines move with this one:", "Параллельные сплайны двигаются вместе с этим:"))).small().color(pal().text_dim)).on_hover_text(tr("Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together", "Выбранные сплайны: оба конца рядом (около 0,3–45 м), высота в пределах около 3 м, по ходу или обратно. Следующий кусок той же дороги не считается. Длина, радиус, концы и перетаскиваемый шарик меняют их вместе"));
+                }
                 ui.add_space(4.0);
                 egui::Grid::new("spl").num_columns(2).spacing(Vec2::new(8.0, 5.0)).show(ui, |ui| {
                     prop_row(ui, "ID", |ui| {
@@ -514,6 +522,18 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                     });
                 });
                 ui.add_space(2.0);
+                if wide(ui, egui::Button::new(icons::labelled(Icon::Snap, &format!("{}{}", tr("Snap vertex", "Привязать вершину"), crate::controls::key_hint(crate::controls::Cmd::SnapVertex)))).selected(v_armed))
+                    .on_hover_text(tr("Snap a vertex of this spline to another vertex", "Привязать вершину этого сплайна к другой вершине"))
+                    .clicked()
+                {
+                    toggle_vertex_snap = true;
+                }
+                if wide(ui, egui::Button::new(icons::labelled(Icon::Line, &format!("{}{}", tr("Snap edge", "Привязать ребро"), crate::controls::key_hint(crate::controls::Cmd::SnapEdge)))).selected(e_armed))
+                    .on_hover_text(tr("Snap an edge of this spline to another edge or road", "Привязать ребро этого сплайна к другому ребру или дороге"))
+                    .clicked()
+                {
+                    toggle_edge_snap = true;
+                }
                 ui.horizontal_wrapped(|ui| {
                     if ui.small_button(icons::labelled(Icon::Ground, tr("Lay on the ground", "Положить на землю"))).on_hover_text(crate::ui_edit::lay_help()).clicked() {
                         lay = true;

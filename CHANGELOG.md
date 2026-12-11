@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.3.11 - 2026-12-08
+
+This release includes the changes listed under [0.3.9 and 0.3.10](https://github.com/turbo-devv/openMapper/blob/v0.3.11/CHANGELOG.md#0310---2026-12-08), which had no published downloads.
+
+### Fixed
+- **Hong Kong Chinese**: use local terms for width and bus stops in the help text.
+- **Dependencies**: update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649, RUSTSEC-2026-0650, and RUSTSEC-2026-0659.
+
 ## 0.3.10 - 2026-12-08
 
 ### Added
