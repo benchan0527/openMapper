@@ -1248,9 +1248,10 @@ impl Editor {
             let back = crate::junction::cut_back(doc, assets, &[p, q, Some((nk, nid, at_end))], r);
             // (a side of the road too short to be left between this junction and one made
             // before: the road run in joins that one, an arm off its middle)
-            if let Some(n) = (0..2).find(|&n| [p, q][n].is_some_and(|x| plate_beside(doc, assets, &content, x, back[n]).is_some())) {
+            if let Some(n) = (0..2).filter(|_| !self.no_fold).find(|&n| [p, q][n].is_some_and(|x| plate_beside(doc, assets, &content, x, back[n]).is_some())) {
                 let x = [p, q][n].unwrap();
                 let (jk, jid) = plate_beside(doc, assets, &content, x, back[n]).unwrap();
+                log::debug!("T junction at {at:.1} on {id}: folded into the junction {jid} beside it, the road {} taken away to its far end", x.1);
                 self.history.touch_tile(doc, jk);
                 let held = fold_into_plate(doc, assets, &content, jk, jid, centre);
                 let _ = doc.trim(x.0, x.1, x.2, chain_far_end(doc, x).map(|e| e.0).unwrap_or(0.0) + 1.0);
@@ -1375,10 +1376,11 @@ impl Editor {
             // (each cut back as far as its corners ask, and clear of the other road's roadway)
             let back = crate::junction::cut_back(doc, assets, &[p1, q1, p2, q2], r);
             // (the same where it crosses a road just beside a junction made before)
-            if let Some(n) = (2..4).find(|&n| [p1, q1, p2, q2][n].is_some_and(|x| plate_beside(doc, assets, &content, x, back[n]).is_some())) {
+            if let Some(n) = (2..4).filter(|_| !self.no_fold).find(|&n| [p1, q1, p2, q2][n].is_some_and(|x| plate_beside(doc, assets, &content, x, back[n]).is_some())) {
                 let sides = [p1, q1, p2, q2];
                 let x = sides[n].unwrap();
                 let (jk, jid) = plate_beside(doc, assets, &content, x, back[n]).unwrap();
+                log::debug!("crossing {id1} x {id2}: folded into the junction {jid} beside it, the road {} taken away to its far end", x.1);
                 self.history.touch_tile(doc, jk);
                 let held = fold_into_plate(doc, assets, &content, jk, jid, centre);
                 let _ = doc.trim(x.0, x.1, x.2, chain_far_end(doc, x).map(|e| e.0).unwrap_or(0.0) + 1.0);
@@ -1393,6 +1395,17 @@ impl Editor {
                 self.pending_rebuild.push(jid);
                 count += 1;
                 continue;
+            }
+            // (on a ring, a road between it and a junction just outside is cut back no further
+            // than to a metre of it: taken away, that junction lost the road to the ring)
+            let mut back = back;
+            if self.no_fold {
+                for (b, x) in back.iter_mut().zip([p1, q1, p2, q2]).skip(2) {
+                    // (the metre a road runs on past the ring's line is cut away as ever)
+                    if let Some(len) = x.and_then(|x| chain_far_end(doc, x)).map(|e| e.0).filter(|l| *l > 3.0) {
+                        *b = b.min(len - 1.0);
+                    }
+                }
             }
             let arms = [p1.and_then(|x| doc.trim(x.0, x.1, x.2, back[0])), q1.and_then(|x| doc.trim(x.0, x.1, x.2, back[1])), p2.and_then(|x| doc.trim(x.0, x.1, x.2, back[2])), q2.and_then(|x| doc.trim(x.0, x.1, x.2, back[3]))];
             for a in arms.iter().take(2).flatten() {

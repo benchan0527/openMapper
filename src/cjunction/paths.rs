@@ -349,8 +349,35 @@ impl Junction {
             stages.iter().any(|s| s.arms.contains(&ia) && s.arms.contains(&ib))
         };
         let n = plan.links.len();
+        if let Some(ring) = &self.ring {
+            // a roundabout: a way on waits for those round the ring passing where it comes on
+            // (and the few metres before)
+            let lanes = ring.lanes.max(1) as f64;
+            let reach = ring.width / lanes / 2.0 + 1.5;
+            for (l, link) in plan.links.iter().enumerate() {
+                let Some(&first) = of[l].first() else { continue };
+                // (where it comes onto the ring's lanes, and a little before that round the ring)
+                let Some(on) = link.pts.iter().copied().find(|p| p.length() < ring.radius - ring.width / lanes * 0.5 + 0.05) else { continue };
+                let back = (6.0 / on.length().max(1.0)).to_degrees() * if self.left_hand { -1.0 } else { 1.0 };
+                let watch = [on, roads::dir(roads::heading_of(on) + back) * on.length()];
+                for (m, other) in plan.links.iter().enumerate() {
+                    if other.from.0 == link.from.0 {
+                        continue;
+                    }
+                    for &k in &of[m] {
+                        let pts = seg_pts(&out[k].seg);
+                        if pts.iter().any(|p| watch.iter().any(|w| (*p - *w).length() < reach)) && !out[k].blocks.contains(&first) {
+                            out[k].blocks.push(first);
+                        }
+                    }
+                }
+            }
+        }
         for a in 0..n {
             for b in a + 1..n {
+                if self.ring.is_some() {
+                    break;
+                }
                 let (la, lb) = (&plan.links[a], &plan.links[b]);
                 if la.from == lb.from || !green_together(la.from.0, lb.from.0) {
                     continue;
@@ -489,7 +516,7 @@ impl Junction {
             let za = pa.mouth_of(l.from.1).map(|m| pa.mouth[m].z - a.profile.road_z).unwrap_or(0.0);
             let zb = pb.mouth_of(l.to.1).map(|m| pb.mouth[m].z - b.profile.road_z).unwrap_or(0.0);
             let (h0, h1) = (roads::norm_deg(a.heading + 180.0), b.heading);
-            let mut pts = if l.slip.is_some() { l.pts.clone() } else { bez_pts(&l.ctrl, 0.5) };
+            let mut pts = if l.slip.is_some() || l.ring { l.pts.clone() } else { bez_pts(&l.ctrl, 0.5) };
             if let Some(((_, ga, ta), (_, gb, tb))) = self.slip_ends(plan, l) {
                 // (leaving before the stop line, or joining past it: on along the lane to there)
                 let (xa, xb) = (pa.gate[ga].x, pb.gate[gb].x);

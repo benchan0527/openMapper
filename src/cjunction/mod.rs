@@ -18,6 +18,7 @@ pub mod geom;
 pub mod map;
 pub mod mesh;
 pub mod paths;
+pub mod template;
 
 use std::path::{Path, PathBuf};
 
@@ -149,7 +150,9 @@ impl Profile {
             }
         }
         let centre = (mid_lo + mid_hi) / 2.0;
-        let (mut left, mut right) = merged.iter().find(|m| m.0 <= centre + 0.01 && m.1 >= centre - 0.01).copied().unwrap_or((mid_lo, mid_hi));
+        let band_at = |x: f64| merged.iter().find(|m| m.0 <= x + 0.01 && m.1 >= x - 0.01).copied();
+        // (one roadway across the middle; a divided road's two, each side's outer edge from its own)
+        let (mut left, mut right) = band_at(centre).unwrap_or_else(|| (band_at(mid_lo + 0.3).map(|b| b.0).unwrap_or(mid_lo), band_at(mid_hi - 0.3).map(|b| b.1).unwrap_or(mid_hi)));
         // (lanes painted on a roadway narrower than they are still lie on the plate)
         left = left.min(mid_lo).min(-0.5);
         right = right.max(mid_hi).max(0.5);
@@ -532,6 +535,42 @@ pub struct Junction {
     pub dropped_kerbs: bool,
     /// Trams turn from every arm with track into every other (else only straight on).
     pub tram_turns: bool,
+    /// A roundabout: the arms meet a ring round a raised middle island (None: they meet in
+    /// the open).
+    pub ring: Option<Ring>,
+}
+
+/// A roundabout's ring: its roadway round the middle island, the corners from the arms onto
+/// it, its lanes. Traffic goes round it the way the map drives (anticlockwise keeping right),
+/// and gives way to traffic already on it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Ring {
+    /// The outer kerb's radius (m).
+    pub radius: f64,
+    /// The ring's roadway, kerb to island (m), and its lanes.
+    pub width: f64,
+    pub lanes: u32,
+    /// The kerb's radius round each corner from an arm onto the ring (m).
+    pub flare: f64,
+    /// How far apart an arm's lanes in and out lie by the ring, for the island between them
+    /// (m; 0: no island).
+    pub splitter: f64,
+    /// The picture the middle island is covered with (a file: grass, say); None: the footways'.
+    pub island: Option<String>,
+    /// A band round the middle island that long vehicles may drive over (m; 0: none), and
+    /// its picture (cobbles, say; None: plain).
+    pub apron: f64,
+    pub apron_surface: Option<String>,
+    /// A mini roundabout: its middle island and the islands at its arms only laid on the
+    /// road (driven over), not raised.
+    pub flat: bool,
+}
+
+impl Default for Ring {
+    fn default() -> Self {
+        Ring { radius: 15.0, width: 7.0, lanes: 1, flare: 12.0, splitter: 2.5, island: None, apron: 0.0, apron_surface: None, flat: false }
+    }
 }
 
 impl Default for Junction {
@@ -557,6 +596,7 @@ impl Default for Junction {
             asphalt: None,
             dropped_kerbs: true,
             tram_turns: true,
+            ring: None,
         }
     }
 }
@@ -586,7 +626,13 @@ impl Junction {
             a.heading = roads::norm_deg(a.heading);
         }
         let mut order: Vec<usize> = (0..self.arms.len()).collect();
-        order.sort_by(|&a, &b| self.arms[a].heading.total_cmp(&self.arms[b].heading));
+        // (round a ring: by where each arm's line meets it, an arm aside from the middle being
+        // round from the way it points)
+        let key = |a: &Arm| match &self.ring {
+            Some(r) if r.radius > 0.0 => roads::norm_deg(a.heading + (a.shift / r.radius).clamp(-1.0, 1.0).asin().to_degrees()),
+            _ => a.heading,
+        };
+        order.sort_by(|&a, &b| key(&self.arms[a]).total_cmp(&key(&self.arms[b])));
         let arms = std::mem::take(&mut self.arms);
         let mut slots = vec![0; arms.len()];
         let mut arms: Vec<Option<Arm>> = arms.into_iter().map(Some).collect();

@@ -617,6 +617,177 @@ fn write_at(roots: &Roots, rel: &str, j: &Junction, asphalt: Option<&std::path::
     Ok(())
 }
 
+/// How far out along each road its way out of a junction is measured (m): past the kink of its
+/// last metres, about where it is cut back to.
+const WAY_OUT: f64 = 18.0;
+/// The tightest bend a road is brought onto a junction's arm with (m).
+const BEND: f64 = 20.0;
+
+impl Draft {
+    /// A junction at `centre` of the roads whose ends are given (in that order, not sorted):
+    /// each arm on its road's line, the way the road runs from its end out to some way along
+    /// it (`shift`ed aside where that line misses the centre), its heights and slope from the
+    /// roads there. Gives back too the point out along each road the arm's line is put
+    /// through (to set it again when the arm is turned). None when an end is no road.
+    pub fn from_ends(doc: &Document, assets: &mut Assets, centre: DVec2, ends: &[(TileKey, i64, bool)]) -> Option<(Draft, Vec<DVec2>)> {
+        let mut d = Draft { centre, ..Default::default() };
+        d.junction.left_hand = doc.global.left_hand_traffic;
+        let mut surface = Vec::new();
+        let mut through = Vec::new();
+        for &(k, id, at_end) in ends {
+            let s = doc.spline(k, id)?;
+            let m = assets.spline_wait(&s.file, 2000).filter(|m| is_road(m))?;
+            let (p, out) = end_of(doc, k, id, at_end)?;
+            let profile = Profile::read(&m, at_end, s.mirror);
+            let along = WAY_OUT.min(crate::editor::reach_along(doc, k, id, at_end) * 0.7);
+            let far = crate::roundabout::back_along(doc, (k, id, at_end), along).map(|q| q.0).filter(|q| (q.truncate() - p.truncate()).length() > 3.0);
+            let heading = far.map(|q| roads::heading_of(q.truncate() - p.truncate())).unwrap_or(out);
+            let at = far.unwrap_or(p);
+            let shift = (at.truncate() - centre).dot(roads::right(heading));
+            surface.push(at.truncate().extend(at.z + profile.road_z));
+            through.push(at.truncate());
+            d.junction.arms.push(Arm { heading, shift, road: s.file.clone(), profile, ..Default::default() });
+            d.links.push(Some(Link::End { key: k, id, at_end }));
+        }
+        let (slope, z0) = slope_through(centre, &surface);
+        d.junction.slope = if surface.len() >= 3 { slope } else { [0.0, 0.0] };
+        d.z = if z0.is_finite() { z0 } else { doc.ground(centre) + 0.1 };
+        Some((d, through))
+    }
+
+    /// Each arm set on its road's line where the road will join it: through the road's points
+    /// a little past the arm's end and some way further out (as `plan` reaches), so the road is
+    /// bent onto it as little as can be. An arm whose road is too short keeps its line.
+    pub fn aim_at_roads(&mut self, doc: &Document, plan: &super::geom::Plan) {
+        for (i, a) in self.junction.arms.iter_mut().enumerate() {
+            let (Some(ap), Some(Some(Link::End { key, id, at_end }))) = (plan.arms.get(i), self.links.get(i).copied()) else { continue };
+            let has = crate::editor::reach_along(doc, key, id, at_end);
+            // (the road's points by how far they lie from the centre, a metre apart)
+            let mut near: Option<DVec2> = None;
+            let mut far: Option<DVec2> = None;
+            let mut s = 0.0;
+            while s < has - 1.0 {
+                let Some((q, _)) = crate::roundabout::back_along(doc, (key, id, at_end), s) else { break };
+                let r = (q.truncate() - self.centre).length();
+                if near.is_none() && r >= ap.reach + 2.0 {
+                    near = Some(q.truncate());
+                } else if near.is_some() && r >= ap.reach + 16.0 {
+                    far = Some(q.truncate());
+                    break;
+                }
+                s += 1.0;
+            }
+            if let (Some(p), Some(q)) = (near, far) {
+                let h = roads::heading_of(q - p);
+                a.heading = h;
+                a.shift = (p - self.centre).dot(roads::right(h));
+            }
+        }
+    }
+
+    /// Whether arm `i` can be put on the map as it is: how far its road is cut back so it bends
+    /// gently onto the arm (not checked: the shape as a whole).
+    pub fn fit_arm(&self, doc: &Document, plan: &super::geom::Plan, i: usize) -> Result<f64, String> {
+        let a = self.junction.arms.get(i).ok_or("no such arm")?;
+        let Some(ap) = plan.arms.get(i) else { return Err("an arm has no plan".into()) };
+        let to = self.centre + a.at(ap.reach, 0.0);
+        if !doc.tiles.contains_key(&tile_of(to)) {
+            return Err("it reaches past the map".into());
+        }
+        let Some(Link::End { key, id, at_end }) = self.links.get(i).copied().flatten() else {
+            return Ok(0.0);
+        };
+        let (p, _) = end_of(doc, key, id, at_end).ok_or("a road is gone")?;
+        let into = roads::norm_deg(a.heading + 180.0);
+        let inside = (-(to - p.truncate()).dot(roads::dir(into))).max(0.0);
+        let has = crate::editor::reach_along(doc, key, id, at_end);
+        // (the piece that bends it onto the arm, as it will be laid: in line already, or two
+        // arcs no tighter than BEND, gently aside from the arm's line)
+        let mut last = (0.0, 0.0);
+        for step in 0..16 {
+            let extra = step as f64 * 2.0;
+            let total = inside + extra + CONNECT;
+            if total + 1.0 > has {
+                break;
+            }
+            let Some((q, hq)) = crate::roundabout::back_along(doc, (key, id, at_end), total) else { break };
+            let v = q.truncate() - to;
+            let (out_t, side) = (v.dot(a.dir()), v.dot(a.right_v()));
+            last = (side, out_t);
+            let in_line = side.abs() < 0.03 && roads::signed_deg(hq - into).abs() < 0.3;
+            let gentle = out_t >= 1.0 && side.abs() <= 0.35 * out_t && roads::biarc(q.truncate(), hq, to, into).map(|segs| segs.iter().all(|g| g.radius == 0.0 || g.radius.abs() >= BEND)).unwrap_or(false);
+            if in_line || gentle {
+                return Ok(inside + extra);
+            }
+        }
+        if last == (0.0, 0.0) {
+            Err(format!("a road is too short for its arm ({has:.1} m, {:.1} m needed)", inside + CONNECT + 1.0))
+        } else {
+            Err(format!("a road cannot bend gently onto its arm at {:.0}° ({:.1} m aside over {:.1} m)", a.heading, last.0, last.1))
+        }
+    }
+}
+
+/// The junction of a draft put on the map (no undo step of its own: the caller's): the roads
+/// running through cut, every road brought to its arm's end, a short road on each arm with
+/// none, the object written and put down, the ground brought to it (`follow`).
+pub fn put(doc: &mut Document, roots: &Roots, d: &mut Draft, plan: &super::geom::Plan, asphalt: Option<&std::path::Path>, follow: bool) -> Result<(TileKey, i64), String> {
+    for (k, id) in &d.replaces {
+        doc.delete_object(*k, *id);
+    }
+    // roads running through: cut, each side its own arm
+    type Sides = (Option<(TileKey, i64, bool)>, Option<(TileKey, i64, bool)>);
+    let mut cuts: Vec<((TileKey, i64, u64), Sides)> = Vec::new();
+    for l in d.links.iter_mut() {
+        if let Some(Link::Cut { key, id, at, after }) = *l {
+            let tag = (key, id, at.to_bits());
+            let sides = match cuts.iter().find(|c| c.0 == tag) {
+                Some(c) => c.1,
+                None => {
+                    let s = doc.cut_at(key, id, at);
+                    cuts.push((tag, s));
+                    s
+                }
+            };
+            // (the two sides are roads of their own now: the joint between them goes)
+            if let (Some(p), Some(q)) = sides {
+                link(doc, (p.0, p.1), p.2, 0);
+                link(doc, (q.0, q.1), q.2, 0);
+            }
+            let side = if after { sides.1 } else { sides.0 };
+            *l = side.map(|(key, id, at_end)| Link::End { key, id, at_end });
+        }
+    }
+    let j = &d.junction;
+    for (i, a) in j.arms.iter().enumerate() {
+        let e = a.at(plan.arms[i].reach, 0.0);
+        let line_z = d.z + j.rise(e) - a.profile.road_z;
+        let to = d.centre + e;
+        match d.links[i] {
+            Some(Link::End { key, id, at_end }) => snap_end(doc, (key, id, at_end), to, line_z, roads::norm_deg(a.heading + 180.0))?,
+            _ => {
+                // a short road of its own, on with the junction's slope
+                let seg = Seg { start: to, heading: a.heading, length: STUB, radius: 0.0 };
+                let rise = j.slope[0] * a.dir().x + j.slope[1] * a.dir().y;
+                lay(doc, &a.road, &[seg], line_z, line_z + rise * STUB).ok_or_else(|| tr("The junction reaches past the map: add tiles there first", "Перекрёсток выходит за карту: сначала добавьте тайлы").to_string())?;
+            }
+        }
+    }
+    let rel = write_object(roots, doc, j, asphalt).map_err(|e| e.to_string())?;
+    let k = tile_of(d.centre);
+    let org = tile_origin(k);
+    let id = doc.new_id();
+    let t = doc.tiles.get_mut(&k).ok_or_else(|| tr("The junction reaches past the map: add tiles there first", "Перекрёсток выходит за карту: сначала добавьте тайлы").to_string())?;
+    t.tile.objects.push(MapObject { file: rel, id, pos: [d.centre.x - org.x, d.centre.y - org.y, d.z], rot: [0.0, 0.0, 0.0], ..Default::default() });
+    t.touch_content();
+    if follow {
+        let ends: Vec<DVec3> = d.ends();
+        let r = plan.arms.iter().map(|a| a.reach).fold(0.0, f64::max) + j.arms.iter().map(|a| a.profile.walk_left.max(a.profile.walk_right)).fold(0.0, f64::max) + 1.0;
+        conform_disc(doc, d.centre.extend(d.z - j.arms.first().map(|a| a.profile.road_z).unwrap_or(0.1)), r, &ends);
+    }
+    Ok((k, id))
+}
+
 impl Editor {
     /// The junction built on the map from the draft, in one undo step: the roads brought to
     /// its arms, short roads on arms with none, its object put down and selected.
@@ -639,62 +810,7 @@ impl Editor {
             self.history.touch_tile(doc, k);
         }
         self.history.touch_global(doc);
-        let res = (|| -> Result<(TileKey, i64), String> {
-            for (k, id) in &d.replaces {
-                doc.delete_object(*k, *id);
-            }
-            // roads running through: cut, each side its own arm
-            type Sides = (Option<(TileKey, i64, bool)>, Option<(TileKey, i64, bool)>);
-            let mut cuts: Vec<((TileKey, i64, u64), Sides)> = Vec::new();
-            for l in d.links.iter_mut() {
-                if let Some(Link::Cut { key, id, at, after }) = *l {
-                    let tag = (key, id, at.to_bits());
-                    let sides = match cuts.iter().find(|c| c.0 == tag) {
-                        Some(c) => c.1,
-                        None => {
-                            let s = doc.cut_at(key, id, at);
-                            cuts.push((tag, s));
-                            s
-                        }
-                    };
-                    // (the two sides are roads of their own now: the joint between them goes)
-                    if let (Some(p), Some(q)) = sides {
-                        link(doc, (p.0, p.1), p.2, 0);
-                        link(doc, (q.0, q.1), q.2, 0);
-                    }
-                    let side = if after { sides.1 } else { sides.0 };
-                    *l = side.map(|(key, id, at_end)| Link::End { key, id, at_end });
-                }
-            }
-            let j = &d.junction;
-            for (i, a) in j.arms.iter().enumerate() {
-                let e = a.at(plan.arms[i].reach, 0.0);
-                let line_z = d.z + j.rise(e) - a.profile.road_z;
-                let to = d.centre + e;
-                match d.links[i] {
-                    Some(Link::End { key, id, at_end }) => snap_end(doc, (key, id, at_end), to, line_z, roads::norm_deg(a.heading + 180.0))?,
-                    _ => {
-                        // a short road of its own, on with the junction's slope
-                        let seg = Seg { start: to, heading: a.heading, length: STUB, radius: 0.0 };
-                        let rise = j.slope[0] * a.dir().x + j.slope[1] * a.dir().y;
-                        lay(doc, &a.road, &[seg], line_z, line_z + rise * STUB).ok_or_else(|| tr("The junction reaches past the map: add tiles there first", "Перекрёсток выходит за карту: сначала добавьте тайлы").to_string())?;
-                    }
-                }
-            }
-            let rel = write_object(roots, doc, j, asphalt.as_deref()).map_err(|e| e.to_string())?;
-            let k = tile_of(d.centre);
-            let org = tile_origin(k);
-            let id = doc.new_id();
-            let t = doc.tiles.get_mut(&k).ok_or_else(|| tr("The junction reaches past the map: add tiles there first", "Перекрёсток выходит за карту: сначала добавьте тайлы").to_string())?;
-            t.tile.objects.push(MapObject { file: rel, id, pos: [d.centre.x - org.x, d.centre.y - org.y, d.z], rot: [0.0, 0.0, 0.0], ..Default::default() });
-            t.touch_content();
-            if follow {
-                let ends: Vec<DVec3> = d.ends();
-                let r = plan.arms.iter().map(|a| a.reach).fold(0.0, f64::max) + j.arms.iter().map(|a| a.profile.walk_left.max(a.profile.walk_right)).fold(0.0, f64::max) + 1.0;
-                conform_disc(doc, d.centre.extend(d.z - j.arms.first().map(|a| a.profile.road_z).unwrap_or(0.1)), r, &ends);
-            }
-            Ok((k, id))
-        })();
+        let res = put(doc, roots, &mut d, &plan, asphalt.as_deref(), follow);
         match res {
             Ok((k, id)) => {
                 self.history.commit();

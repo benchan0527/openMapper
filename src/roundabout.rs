@@ -39,7 +39,13 @@ pub const ENTRY_RADIUS: f64 = 15.0;
 /// junction is found. Two arcs join the road to that straight, tangent to both: no kink where
 /// the road was cut. None where the road ends too near the ring for that, runs away from it,
 /// or would have to bend tighter than [`ENTRY_RADIUS`].
+#[cfg_attr(not(test), allow(dead_code))]
 pub fn entry(c: DVec2, r: f64, from: DVec2, heading: f64, towards: DVec2, straight: f64) -> Option<Vec<Seg>> {
+    entry_bending(c, r, from, heading, towards, straight, ENTRY_RADIUS)
+}
+
+/// As [`entry`], bending no tighter than `tightest` (m).
+pub fn entry_bending(c: DVec2, r: f64, from: DVec2, heading: f64, towards: DVec2, straight: f64, tightest: f64) -> Option<Vec<Seg>> {
     let u = (towards - c).try_normalize()?;
     let inward = roads::heading_of(-u);
     let (outer, end) = (c + u * (r + straight), c + u * (r - 1.0));
@@ -53,7 +59,7 @@ pub fn entry(c: DVec2, r: f64, from: DVec2, heading: f64, towards: DVec2, straig
         return roads::straight(from, end).map(|s| vec![s]);
     }
     let mut segs = roads::biarc(from, heading, outer, inward)?;
-    if segs.iter().any(|s| s.radius != 0.0 && s.radius.abs() < ENTRY_RADIUS) {
+    if segs.iter().any(|s| s.radius != 0.0 && s.radius.abs() < tightest) {
         return None;
     }
     segs.extend(roads::straight(outer, end));
@@ -63,14 +69,24 @@ pub fn entry(c: DVec2, r: f64, from: DVec2, heading: f64, towards: DVec2, straig
 /// Where roads come into a ring of radius `r`: each at its heading from the centre in `angles`,
 /// its junction taking `room` metres of the ring either side. Entries closer than their rooms
 /// allow are moved apart, each as little as it can be, so a piece of ring is left between every
-/// two junctions; where the ring has no room for them all, as they were.
+/// two junctions; where the ring has no room for them all, each its share of it.
+#[cfg_attr(not(test), allow(dead_code))]
 pub fn spread(angles: &[f64], room: &[f64], r: f64) -> Vec<f64> {
+    spread_held(angles, room, &vec![false; angles.len()], r)
+}
+
+/// As `spread`, the entries `held` kept where they are (a road too short to bend round the
+/// ring to another place): the others moved the whole way instead.
+pub fn spread_held(angles: &[f64], room: &[f64], held: &[bool], r: f64) -> Vec<f64> {
     let n = angles.len();
     let mut a: Vec<f64> = angles.iter().map(|h| roads::norm_deg(*h)).collect();
-    let need = |i: usize, j: usize| ((room[i] + room[j]) / r).to_degrees();
-    if n < 2 || (0..n).map(|i| 2.0 * room[i] / r).sum::<f64>().to_degrees() >= 360.0 {
+    if n < 2 {
         return a;
     }
+    // (more room asked for than the ring has: each given its share, spread evenly as they can be)
+    let total = (0..n).map(|i| 2.0 * room[i] / r).sum::<f64>().to_degrees();
+    let scale = if total >= 360.0 { 359.0 / total } else { 1.0 };
+    let need = |i: usize, j: usize| ((room[i] + room[j]) * scale / r).to_degrees();
     for _ in 0..500 {
         let mut order: Vec<usize> = (0..n).collect();
         order.sort_by(|x, y| a[*x].total_cmp(&a[*y]));
@@ -80,9 +96,15 @@ pub fn spread(angles: &[f64], room: &[f64], r: f64) -> Vec<f64> {
             let gap = (a[j] - a[i]).rem_euclid(360.0);
             let short = need(i, j) - gap;
             if short > 1e-6 {
-                // (a little over, so a cluster settles)
-                a[i] = roads::norm_deg(a[i] - short * 0.5 - 1e-4);
-                a[j] = roads::norm_deg(a[j] + short * 0.5 + 1e-4);
+                // (a little over, so a cluster settles; two held ones stay as they are)
+                let (wi, wj) = match (held[i], held[j]) {
+                    (false, false) => (0.5, 0.5),
+                    (true, false) => (0.0, 1.0),
+                    (false, true) => (1.0, 0.0),
+                    (true, true) => continue,
+                };
+                a[i] = roads::norm_deg(a[i] - (short + 2e-4) * wi);
+                a[j] = roads::norm_deg(a[j] + (short + 2e-4) * wj);
                 moved = true;
             }
         }
@@ -293,8 +315,19 @@ mod tests {
         assert!((a[0] - 210.0 + need * 0.5).abs() < 0.01, "as little as it can be: {a:?}");
         // far apart: as they were
         assert_eq!(spread(&[0.0, 120.0, 240.0], &[10.0; 3], r), vec![0.0, 120.0, 240.0]);
-        // no room for them all: as they were
-        assert_eq!(spread(&[0.0, 10.0, 20.0], &[30.0; 3], r), vec![0.0, 10.0, 20.0]);
+        // no room for them all: as far apart as they can be, each its share
+        let a = spread(&[0.0, 10.0, 20.0], &[30.0; 3], r);
+        assert!((0..3).all(|i| gap(a[i], a[(i + 1) % 3]) > 110.0), "{a:?}");
+    }
+
+    /// A road held where it is (too short to bend round): the other makes all the room.
+    #[test]
+    fn a_held_entry_stays_and_the_other_moves() {
+        let r = 22.0;
+        let a = spread_held(&[200.0, 220.0], &[10.0, 10.0], &[true, false], r);
+        let need = (20.0 / r).to_degrees();
+        assert_eq!(a[0], 200.0);
+        assert!((a[1] - (200.0 + need)).abs() < 0.01, "{a:?}");
     }
 
     #[test]

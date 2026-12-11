@@ -5556,3 +5556,18 @@ fn a_plant_stroke_is_one_step_and_a_line_sets_its_rows_out() {
     ed.plant_outline = vec![DVec2::new(20.0, 150.0), DVec2::new(120.0, 150.0)];
     assert_eq!(ed.finish_plant_outline(&mut assets), 0);
 }
+
+/// The ground under a plate whose arms end nearly in a line, at heights a little apart, stays
+/// between those heights: a plane fitted to such ends tilted wildly across the line, and the
+/// ground at the plate's far side went metres up through the asphalt (Ernst-Reuter-Platz).
+#[test]
+fn ground_under_a_plate_with_its_ends_in_a_line_is_not_tilted_across_it() {
+    let mut doc = crate::selection::tests::flat_map(1);
+    let centre = DVec3::new(150.0, 150.0, 0.0);
+    let ends = [DVec3::new(130.0, 150.0, 0.0), DVec3::new(150.0, 150.3, -0.15), DVec3::new(170.0, 150.0, 0.0)];
+    super::conform_disc(&mut doc, centre, 30.0, &ends);
+    for p in [DVec2::new(150.0, 175.0), DVec2::new(150.0, 125.0), DVec2::new(135.0, 170.0), DVec2::new(165.0, 130.0)] {
+        let z = doc.ground(p) as f64;
+        assert!((-0.3..=0.05).contains(&z), "{p}: {z}");
+    }
+}

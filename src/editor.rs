@@ -565,6 +565,9 @@ pub struct Editor {
     /// openMapper's junctions whose arms changed: their plates are made again before the
     /// open history step is closed (the next tick, which has the models).
     pending_rebuild: Vec<i64>,
+    /// Junctions made while laying a ring: one beside a junction made before is never folded
+    /// into it (the plate moved over the ring would cut it apart).
+    no_fold: bool,
     /// New options for a junction being made again, and roads to add to it as arms.
     pending_options: std::collections::HashMap<i64, crate::junction::Options>,
     pending_arms: std::collections::HashMap<i64, Vec<crate::junction::Arm>>,
@@ -925,6 +928,7 @@ impl Default for Editor {
             last_click: None,
             last_mesh_click: None,
             pending_rebuild: Vec::new(),
+            no_fold: false,
             pending_options: Default::default(),
             pending_arms: Default::default(),
             road_plate_start: None,
@@ -1943,6 +1947,9 @@ pub struct PlateAsk {
     pub back: Option<f64>,
     /// How far each road is cut back, one by one in the order of the ends (over `back`).
     pub backs: Option<Vec<f64>>,
+    /// The right of way, in the order of the ends: those true go first (no stop line), the
+    /// others give way. None: the main road through the junction, if any, goes first.
+    pub priority: Option<Vec<bool>>,
 }
 
 mod editing;
@@ -1981,6 +1988,7 @@ pub mod menu_ops;
 pub mod hammer;
 
 mod streets;
+mod street_rings;
 pub use streets::*;
 
 #[cfg(test)]

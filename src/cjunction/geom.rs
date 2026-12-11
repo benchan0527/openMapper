@@ -156,6 +156,8 @@ pub enum Source {
     Splitter(u32),
     /// Round the slip lane of the corner after an arm.
     Slip(u32),
+    /// A roundabout's middle island.
+    Middle,
 }
 
 #[derive(Debug, Clone)]
@@ -186,6 +188,8 @@ pub struct PlanLink {
     /// The way as points, a metre or so apart.
     pub pts: Vec<DVec2>,
     pub width: f64,
+    /// Round a roundabout's ring (`pts` is the way, not `ctrl`).
+    pub ring: bool,
 }
 
 /// A zebra crossing not across an arm: one the person put, or over a slip lane. From `a` to
@@ -549,7 +553,8 @@ impl Junction {
             plan.problems.push(tr("A junction needs at least two arms", "Перекрёстку нужно хотя бы два въезда").to_string());
             return plan;
         }
-        if self.sharpest() < super::MIN_GAP - 1e-6 {
+        // (round a ring, what counts is the room along it between their corners: see ring_bend)
+        if self.ring.is_none() && self.sharpest() < super::MIN_GAP - 1e-6 {
             plan.problems.push(tr("Two arms are too close together: spread them out", "Два въезда слишком близко: разведите их").to_string());
         }
         plan.arms = self.arms.iter().map(|a| self.layout(a)).collect();
@@ -557,7 +562,16 @@ impl Junction {
         let mut bends: Vec<Bend> = Vec::with_capacity(n);
         for k in 0..n {
             let j = (k + 1) % n;
-            let b = bend(&self.arms[k], plan.arms[k].gate_kerb.1, &self.arms[j], plan.arms[j].gate_kerb.0);
+            let b = match &self.ring {
+                Some(r) => ring_bend(&self.arms[k], plan.arms[k].gate_kerb.1, &self.arms[j], plan.arms[j].gate_kerb.0, r).unwrap_or_else(|| {
+                    let p = tr("The arms are too close together round the ring: make it bigger or the corners smaller", "Въезды на кольцо слишком близко: увеличьте кольцо или уменьшите углы").to_string();
+                    if !plan.problems.contains(&p) {
+                        plan.problems.push(p);
+                    }
+                    bend(&self.arms[k], plan.arms[k].gate_kerb.1, &self.arms[j], plan.arms[j].gate_kerb.0)
+                }),
+                None => bend(&self.arms[k], plan.arms[k].gate_kerb.1, &self.arms[j], plan.arms[j].gate_kerb.0),
+            };
             if let Some(w) = b.warn.clone().filter(|w| !plan.warnings.contains(w)) {
                 plan.warnings.push(w);
             }
@@ -579,6 +593,12 @@ impl Junction {
                     }
                     t
                 };
+                if let Some(r) = &self.ring {
+                    // (a roundabout's: where the arm's roadway meets the ring)
+                    let (l, rr) = plan.arms[i].gate_kerb;
+                    let x = (self.arms[i].shift + l).abs().max((self.arms[i].shift + rr).abs());
+                    return (r.radius * r.radius - x * x).max(0.0).sqrt() + 0.3;
+                }
                 side(i, plan.arms[i].corner_t.1, true).max(side(left, plan.arms[i].corner_t.0, false)).max(0.0)
             })
             .collect();
@@ -587,15 +607,28 @@ impl Junction {
             let need = ap.corner_t.0.max(ap.corner_t.1).max(0.0);
             let cw = arm.crosswalk_width(self);
             let mut t = mark_from[i] + GAP;
-            ap.crosswalk = arm.crosswalk.then(|| {
-                let c0 = arm.crosswalk_at.unwrap_or(t).max(0.0);
-                t = t.max(c0 + cw + GAP);
-                (c0, c0 + cw)
-            });
-            ap.stop = arm.stop_line.then(|| {
-                let s0 = arm.stop_at.unwrap_or(t).max(0.0);
-                (s0, s0 + STOP_W)
-            });
+            if self.ring.is_some() {
+                // (a roundabout's: the give-way line at the ring, the crossing a car's length out)
+                ap.stop = arm.stop_line.then(|| {
+                    let s0 = arm.stop_at.unwrap_or(mark_from[i]).max(0.0);
+                    (s0, s0 + STOP_W)
+                });
+                let after = ap.stop.map(|s| s.1).unwrap_or(mark_from[i]) + 4.5;
+                ap.crosswalk = arm.crosswalk.then(|| {
+                    let c0 = arm.crosswalk_at.unwrap_or(after).max(0.0);
+                    (c0, c0 + cw)
+                });
+            } else {
+                ap.crosswalk = arm.crosswalk.then(|| {
+                    let c0 = arm.crosswalk_at.unwrap_or(t).max(0.0);
+                    t = t.max(c0 + cw + GAP);
+                    (c0, c0 + cw)
+                });
+                ap.stop = arm.stop_line.then(|| {
+                    let s0 = arm.stop_at.unwrap_or(t).max(0.0);
+                    (s0, s0 + STOP_W)
+                });
+            }
             ap.gate_t = match (ap.stop, ap.crosswalk) {
                 (Some((s0, s1)), _) => (s0 + s1) / 2.0,
                 (None, Some((_, c1))) => c1 + GAP,
@@ -692,6 +725,29 @@ impl Junction {
                 plan.crossings.push(PlanCrossing { a: c.a, b: c.b, width: c.width.max(1.0) });
             }
         }
+        // a roundabout's middle island
+        if let Some(r) = &self.ring {
+            let inner = r.radius - r.width;
+            if inner > 0.5 {
+                let circle = |rad: f64, k0: usize, k1: usize, n: usize| -> Vec<DVec2> { (k0..=k1).map(|k| roads::dir(360.0 * k as f64 / n as f64) * rad).collect() };
+                let n = ((inner * std::f64::consts::TAU / 1.0).ceil() as usize).clamp(24, 240) / 2 * 2;
+                // (the band to drive over: two halves, each laid on the road)
+                let apron = if r.flat { 0.0 } else { r.apron.min(inner - 1.5).max(0.0) };
+                if apron > 0.2 {
+                    for half in 0..2 {
+                        let (k0, k1) = (half * n / 2, (half + 1) * n / 2);
+                        let mut pts = circle(inner, k0, k1, n);
+                        pts.extend(circle(inner - apron, k0, k1, n).into_iter().rev());
+                        plan.islands.push(PlanIsland { pts, raised: false, area: true, surface: r.apron_surface.clone(), source: Source::Middle });
+                    }
+                }
+                let mut pts = circle(inner - apron, 0, n - 1, n);
+                pts.dedup();
+                plan.islands.push(PlanIsland { pts, raised: !r.flat, area: r.flat, surface: r.island.clone(), source: Source::Middle });
+            } else {
+                plan.problems.push(tr("The ring is wider than the roundabout: no room for its middle island", "Кольцо шире развязки: нет места для центрального островка").to_string());
+            }
+        }
         // splitters: where the lanes in and out lie apart
         for (i, a) in self.arms.iter().enumerate() {
             let ap = &plan.arms[i];
@@ -711,7 +767,12 @@ impl Junction {
             if gap(ap.gate_t) < 0.6 {
                 continue;
             }
-            let nose = ap.crosswalk.map(|c| c.0 - 2.0).unwrap_or(ap.gate_t - 2.5).max(ap.corner_t.0.max(ap.corner_t.1)).max(0.5);
+            let nose = match (&self.ring, ap.stop) {
+                // (a roundabout's: its nose by the give-way line, at the ring)
+                (Some(_), Some((s0, _))) => s0,
+                (Some(r), None) => r.radius + 0.5,
+                _ => ap.crosswalk.map(|c| c.0 - 2.0).unwrap_or(ap.gate_t - 2.5).max(ap.corner_t.0.max(ap.corner_t.1)).max(0.5),
+            };
             // (out to where the gap closes, or the arm's end)
             let mut end = ap.reach;
             for t in ap.ts(ap.gate_t, ap.reach) {
@@ -733,7 +794,9 @@ impl Junction {
                 ring.extend(ts.iter().rev().map(|t| a.at(*t, edges(*t).1)));
                 dedup_ring(&mut ring);
                 if ring.len() >= 3 {
-                    plan.islands.push(PlanIsland { pts: rounded(&ring, 0.4), raised: true, area: false, surface: None, source: Source::Splitter(a.id) });
+                    // (a mini roundabout's: painted)
+                    let raised = !self.ring.as_ref().is_some_and(|r| r.flat);
+                    plan.islands.push(PlanIsland { pts: rounded(&ring, 0.4), raised, area: false, surface: None, source: Source::Splitter(a.id) });
                 }
             }
         }
@@ -804,6 +867,10 @@ impl Junction {
 
     /// The ways through: those the lanes' arrows give, less those taken away, and those added.
     fn plan_links(&self, plan: &mut Plan) {
+        if let Some(r) = &self.ring {
+            self.plan_ring_links(plan, r);
+            return;
+        }
         let n = self.arms.len();
         let kerb = if self.left_hand { -1.0 } else { 1.0 };
         let mut keys: Vec<(LinkKey, bool)> = Vec::new();
@@ -884,7 +951,7 @@ impl Junction {
                 pts[m - 1] = b.at(t_of(to.0), lb.x);
                 let _ = (start_arm, end_arm);
                 let ctrl = [pts[0], pts[0], pts[pts.len() - 1], pts[pts.len() - 1]];
-                plan.links.push(PlanLink { key, from, to, blinker, ctrl, slip: Some(c), auto, pts, width });
+                plan.links.push(PlanLink { key, from, to, blinker, ctrl, slip: Some(c), auto, pts, width, ring: false });
                 continue;
             }
             let p0 = a.at(pa.gate_t, la.x);
@@ -894,7 +961,7 @@ impl Junction {
             let [s0, s1] = self.bends.iter().find(|(k, _)| *k == key).map(|(_, b)| *b).unwrap_or([auto_pull, auto_pull]);
             let ctrl = [p0, p0 + d0 * s0.max(0.0), p3 - d3 * s1.max(0.0), p3];
             let pts = bez_pts(&ctrl, 1.0);
-            plan.links.push(PlanLink { key, from, to, blinker, ctrl, slip: None, auto, pts, width });
+            plan.links.push(PlanLink { key, from, to, blinker, ctrl, slip: None, auto, pts, width, ring: false });
         }
         // (a way over a raised island)
         let raised: Vec<&PlanIsland> = plan.islands.iter().filter(|i| i.raised).collect();
@@ -910,6 +977,120 @@ impl Junction {
                     }
                 }
                 let _ = l;
+            }
+        }
+    }
+}
+
+/// Points round an arc about `c` from `p` to `q` (the shorter way), about a metre apart.
+fn arc_pts(c: DVec2, p: DVec2, q: DVec2) -> Vec<DVec2> {
+    let r = (p - c).length();
+    let (a0, a1) = ((p - c).y.atan2((p - c).x), (q - c).y.atan2((q - c).x));
+    let mut d = a1 - a0;
+    while d > std::f64::consts::PI {
+        d -= std::f64::consts::TAU;
+    }
+    while d < -std::f64::consts::PI {
+        d += std::f64::consts::TAU;
+    }
+    let n = ((d.abs() * r).ceil() as usize).max(2);
+    (0..=n).map(|k| { let a = a0 + d * k as f64 / n as f64; c + DVec2::new(a.cos(), a.sin()) * r }).collect()
+}
+
+/// A roundabout's corner from arm `a` (its right kerb `ra`) to arm `b` (its left kerb `lb`):
+/// down `a`'s kerb, round onto the ring's outer kerb, along it clockwise and round off it onto
+/// `b`'s kerb. The corners round as much as the ring allows (its `flare`, less where two arms
+/// are near); None when even a small one does not fit.
+fn ring_bend(a: &Arm, ra: f64, b: &Arm, lb: f64, ring: &super::Ring) -> Option<Bend> {
+    let big = ring.radius;
+    for f in [1.0, 0.7, 0.45, 0.25, 0.12] {
+        let rf = (ring.flare * f).max(1.0);
+        // (where the corner leaves an arm's kerb, its centre, and where it meets the ring)
+        let leave = |arm: &Arm, edge: f64, side: f64| -> Option<(f64, DVec2, DVec2)> {
+            let e = arm.shift + edge + side * rf;
+            let s = (big + rf).powi(2) - e * e;
+            (s > 0.0).then(|| {
+                let t = s.sqrt();
+                let c = arm.dir() * t + arm.right_v() * e;
+                (t, c, c * (big / (big + rf)))
+            })
+        };
+        let (Some((ta, ca, pa)), Some((tb, cb, pb))) = (leave(a, ra, 1.0), leave(b, lb, -1.0)) else { continue };
+        let (ha, hb) = (roads::heading_of(pa), roads::heading_of(pb));
+        let sweep = roads::norm_deg(hb - ha);
+        // (the two corners must not run into each other: two arms side by side)
+        if (ca - cb).length() < 2.0 * rf - 1e-6 {
+            continue;
+        }
+        // (a bit of ring between the two corners, and none the wrong way round)
+        if !(0.5..359.0).contains(&sweep) || sweep * big.to_radians() < 0.5 {
+            continue;
+        }
+        let mut pts = arc_pts(ca, a.at(ta, ra), pa);
+        let n = ((sweep.to_radians() * big).ceil() as usize).max(2);
+        pts.extend((1..n).map(|k| roads::dir(ha + sweep * k as f64 / n as f64) * big));
+        pts.extend(arc_pts(cb, pb, b.at(tb, lb)));
+        let mid = Some(roads::dir(ha + sweep / 2.0) * big);
+        return Some(Bend { ta, tb, pts, ctrl: None, mid, warn: None });
+    }
+    None
+}
+
+impl Junction {
+    /// A roundabout's ways: from every lane in, round onto the ring (the lane by the kerb onto
+    /// its outer lane), round it the way traffic goes and off it to every other arm's lanes out.
+    fn plan_ring_links(&self, plan: &mut Plan, ring: &super::Ring) {
+        let n = self.arms.len();
+        let kerb = if self.left_hand { -1.0 } else { 1.0 };
+        // (which way round, in degrees of heading: keeping right, anticlockwise)
+        let turn = if self.left_hand { 1.0 } else { -1.0 };
+        let lanes = ring.lanes.max(1) as usize;
+        let lane_r = |k: usize| ring.radius - ring.width * (k.min(lanes - 1) as f64 + 0.5) / lanes as f64;
+        let bez = |p0: DVec2, d0: DVec2, p3: DVec2, d3: DVec2| -> Vec<DVec2> {
+            let l = (p3 - p0).length() * 0.4;
+            bez_pts(&[p0, p0 + d0 * l, p3 - d3 * l, p3], 1.0)
+        };
+        for i in 0..n {
+            let (a, pa) = (&self.arms[i], &plan.arms[i]);
+            let mut ins: Vec<usize> = (0..pa.gate.len()).filter(|g| pa.gate[*g].way == Way::In && pa.gate[*g].kind != LaneKind::Cycle).collect();
+            ins.sort_by(|p, q| (pa.gate[*p].x * kerb).total_cmp(&(pa.gate[*q].x * kerb)));
+            for k in (0..n).filter(|k| *k != i) {
+                let (b, pb) = (&self.arms[k], &plan.arms[k]);
+                let mut outs: Vec<usize> = (0..pb.gate.len()).filter(|g| pb.gate[*g].way == Way::Out && pb.gate[*g].kind != LaneKind::Cycle).collect();
+                outs.sort_by(|p, q| (pb.gate[*q].x * kerb).total_cmp(&(pb.gate[*p].x * kerb)));
+                if outs.is_empty() {
+                    continue;
+                }
+                for (r, &g) in ins.iter().enumerate() {
+                    let o = outs[r.min(outs.len() - 1)];
+                    let (la, lb) = (&pa.gate[g], &pb.gate[o]);
+                    let rl = lane_r(r);
+                    let lead = (6.0 / rl).to_degrees();
+                    // on: from the give-way line to the ring's lane a little on from where the
+                    // lane's line meets it
+                    let p0 = a.at(pa.gate_t, la.x);
+                    let xe = (a.shift + la.x).clamp(-rl * 0.9, rl * 0.9);
+                    let fe = a.heading + (xe / rl).asin().to_degrees() + turn * lead;
+                    let e = roads::dir(fe) * rl;
+                    // off: from the ring's lane a little before the lane out's line to it
+                    let p3 = b.at(pb.gate_t, lb.x);
+                    let xx = (b.shift + lb.x).clamp(-rl * 0.9, rl * 0.9);
+                    let fx = b.heading + (xx / rl).asin().to_degrees() - turn * lead;
+                    let x = roads::dir(fx) * rl;
+                    let tangent = |f: f64| roads::dir(f + turn * 90.0);
+                    let mut sweep = ((fx - fe) * turn).rem_euclid(360.0);
+                    if sweep < 1.0 {
+                        sweep += 360.0;
+                    }
+                    let mut pts = bez(p0, -a.dir(), e, tangent(fe));
+                    let m = ((sweep.to_radians() * rl / 1.5).ceil() as usize).max(2);
+                    pts.extend((1..m).map(|q| roads::dir(fe + turn * sweep * q as f64 / m as f64) * rl));
+                    pts.extend(bez(x, tangent(fx), p3, b.dir()));
+                    let key = LinkKey { from: (a.id, la.id), to: (b.id, lb.id) };
+                    let ctrl = [p0, p0, p3, p3];
+                    let blinker = if self.left_hand { 2 } else { 3 };
+                    plan.links.push(PlanLink { key, from: (i, g), to: (k, o), blinker, ctrl, slip: None, auto: true, pts, width: la.width.min(lb.width).max(2.5), ring: true });
+                }
             }
         }
     }

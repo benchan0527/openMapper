@@ -102,6 +102,7 @@ impl Server {
             crossings: a.get("crossings").map(|_| a.ids("crossings").into_iter().map(|i| i.max(0) as usize).collect()),
             back: a.f64("cut_back"),
             backs: a.get("cut_back").and_then(|v| v.as_array()).map(|v| v.iter().map(|x| x.as_f64().unwrap_or(0.0)).collect()),
+            priority: None,
         };
         // (one undo step, as the Streets build that lays plates the same way makes: what the
         // plate trims, links and reshapes may reach any tile its roads cross)
@@ -191,6 +192,18 @@ impl Server {
         }
         if let Some(r) = a.f64("radius") {
             d.junction.arms.iter_mut().for_each(|x| x.corner = r);
+        }
+        // (a roundabout: `ring` {radius: the middle line's, lanes})
+        if let Some(rg) = a.get("ring") {
+            let radius = rg.get("radius").and_then(|v| v.as_f64()).ok_or("ring.radius is needed")?;
+            let lanes = rg.get("lanes").and_then(|v| v.as_u64()).unwrap_or(1) as u32;
+            let mut ring = crate::cjunction::template::roundabout(radius, lanes).ok_or("a roundabout that big is a gyratory: no ring")?;
+            crate::cjunction::template::dress(&mut ring, &crate::cjunction::template::looks(&self.roots.omsi), crate::cjunction::template::pick_at(glam::DVec2::new(at.x, at.y)));
+            for x in d.junction.arms.iter_mut() {
+                crate::cjunction::template::ring_arm(x, &ring);
+            }
+            d.junction.ring = Some(ring);
+            d.junction.control = crate::cjunction::Control::Open;
         }
         let roots = self.roots.clone();
         let (_, id) = self.ed.build_complex_junction(&roots, &d)?;

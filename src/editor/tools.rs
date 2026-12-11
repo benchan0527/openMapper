@@ -206,7 +206,7 @@ impl Editor {
             doc.tiles.get_mut(&k).map(|t| t.touch_content());
         }
         // the roads brought in square to the ring, at its height
-        self.ring_entries(assets, centre.truncate(), r, z, half, &made, &cut);
+        self.ring_entries(assets, centre.truncate(), r, z, half, &made, &cut, false);
         let n = if self.auto_junctions { self.make_junctions(assets, &made, half, None, None) } else { 0 };
         self.history.commit();
         self.toast(format!("{} {n}", tr("Roundabout built; roads joined to it:", "Кольцо построено; дорог присоединено:")));

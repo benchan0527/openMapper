@@ -874,6 +874,8 @@ impl Server {
             },
             lights: Default::default(),
             crossings: Vec::new(),
+            templates: a.bool("templates").unwrap_or(true).then(|| self.roots.clone()),
+            minis: Vec::new(),
         };
         // (a dry run: the model only, for looking at it)
         if a.bool("dry_run").unwrap_or(false) {

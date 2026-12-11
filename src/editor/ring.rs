@@ -22,30 +22,17 @@ impl Editor {
     /// at its own height rising or falling to the ring's. A road whose way in would bend
     /// too tight is left as it was. Inside the open history step of the ring. Returns how many
     /// were brought in.
+    /// `loose`: a road that cannot come in so (the map generator's, whose roads were drawn
+    /// onto a ring at any angle) comes in along a shorter straight, bending as tight as 6 m,
+    /// rather than being left short of the ring.
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn ring_entries(&mut self, assets: &mut Assets, c: DVec2, r: f64, z: f64, ring_half: f64, ring: &[(TileKey, i64)], cut: &[(TileKey, i64, bool)]) -> usize {
+    pub(super) fn ring_entries(&mut self, assets: &mut Assets, c: DVec2, r: f64, z: f64, ring_half: f64, ring: &[(TileKey, i64)], cut: &[(TileKey, i64, bool)], loose: bool) -> usize {
         let styles = self.road_styles.clone();
         let Some(doc) = self.doc.as_ref() else { return 0 };
         // (the ends: those cut, then free ends just outside the ring facing it)
-        let mut ends: Vec<(TileKey, i64, bool)> = cut.to_vec();
         let reach = r + crate::junction::radius(&[ring_half]) * 2.0 + 30.0;
-        for (k, t) in &doc.tiles {
-            let org = tile_origin(*k);
-            for s in t.tile.splines.iter().filter(|s| !s.deleted && !ring.iter().any(|m| m.1 == s.id)) {
-                if !assets.spline(&s.file).map(|m| m.joinable() && !m.is_track()).unwrap_or(false) {
-                    continue;
-                }
-                let cv = omsi_geometry::SplineCurve::from_map(s, org);
-                for (at_end, free) in [(false, s.prev_id == 0), (true, s.next_id == 0)] {
-                    let (p, on) = if at_end { (cv.end_point(), cv.heading_at(s.length)) } else { (cv.point_at(0.0), cv.heading_at(0.0) + 180.0) };
-                    let d = p.truncate() - c;
-                    let facing = roads::signed_deg(roads::heading_of(-d) - on).abs() < 50.0;
-                    if free && facing && d.length() > r - 0.5 && d.length() < reach && !ends.contains(&(*k, s.id, at_end)) {
-                        ends.push((*k, s.id, at_end));
-                    }
-                }
-            }
-        }
+        let content = self.content_dir.clone();
+        let ends = ends_facing(doc, assets, content.as_deref(), c, r - 0.5, reach, ring, cut);
         // where each comes in: the radius through where it meets the circle (where it was cut,
         // or where the road carried on would reach it), and how much of the ring its junction
         // takes either side (as much as of the straight it comes in along, and a metre)
@@ -65,27 +52,89 @@ impl Editor {
             plans.push(Entry { end, file, half, straight, angle: roads::heading_of(towards - c) });
         }
         // (entries too close for a piece of ring to be left between their junctions moved apart:
-        // the second junction cut the ring between them away, and the ring was joined to the road)
-        let angles = crate::roundabout::spread(&plans.iter().map(|p| p.angle).collect::<Vec<_>>(), &plans.iter().map(|p| p.straight - 2.0).collect::<Vec<_>>(), r);
+        // the second junction cut the ring between them away, and the ring was joined to the road.
+        // Each junction's plate takes a little more of the ring either side than the straight
+        // the road comes in along: room for that and a few metres of ring between)
+        // (a road too short to bend round to another place, a stub between the ring and a
+        // junction just outside it, stays where it is; the others make room)
+        let held: Vec<bool> = match self.doc.as_ref() {
+            Some(doc) => plans.iter().map(|p| chain_far_end(doc, p.end).map(|e| e.0).unwrap_or(f64::MAX) < p.straight * 2.0 + 10.0).collect(),
+            None => vec![false; plans.len()],
+        };
+        let angles = crate::roundabout::spread_held(&plans.iter().map(|p| p.angle).collect::<Vec<_>>(), &plans.iter().map(|p| p.straight + 1.0).collect::<Vec<_>>(), &held, r);
+        log::debug!("ring: entries {:?} at {:?}, held {held:?}, spread to {:?}", plans.iter().map(|p| p.end.1).collect::<Vec<_>>(), plans.iter().map(|p| p.angle.round()).collect::<Vec<_>>(), angles.iter().map(|a| a.round()).collect::<Vec<_>>());
         let mut done = 0;
         for (Entry { end, file, half, straight, .. }, angle) in plans.into_iter().zip(angles) {
             let towards = c + roads::dir(angle) * r;
             let Some(doc) = self.doc.as_ref() else { break };
             let Some((tip, _)) = crate::roundabout::back_along(doc, end, 0.0) else { continue };
             // (cut back as far as it must for a bend no tighter than an entry may have)
-            let fits = |doc: &Document, back: f64| -> Option<(DVec3, Vec<Seg>)> {
-                let (p, h) = crate::roundabout::back_along(doc, end, back)?;
-                crate::roundabout::entry(c, r, p.truncate(), h, towards, straight).map(|segs| (p, segs))
+            let try_with = |doc: &Document, straight: f64, tightest: f64| -> Option<f64> {
+                let fits = |back: f64| -> bool {
+                    crate::roundabout::back_along(doc, end, back).and_then(|(p, h)| crate::roundabout::entry_bending(c, r, p.truncate(), h, towards, straight, tightest)).is_some()
+                };
+                [0.0, 10.0, 20.0, 35.0, 50.0, 70.0].into_iter().map(|b| b + ((r + straight + 1.0) - (tip.truncate() - c).length()).max(0.0)).find(|b| fits(*b))
             };
-            let Some(back) = [0.0, 10.0, 20.0, 35.0, 50.0, 70.0].into_iter().map(|b| b + ((r + straight + 1.0) - (tip.truncate() - c).length()).max(0.0)).find(|b| fits(doc, *b).is_some()) else {
-                log::debug!("ring: the road {} comes in too sharply to be brought in square", end.1);
-                continue;
+            let (back, straight, tightest) = match try_with(doc, straight, crate::roundabout::ENTRY_RADIUS) {
+                Some(b) => (b, straight, crate::roundabout::ENTRY_RADIUS),
+                None => {
+                    let short = (straight * 0.6).max(4.0);
+                    match try_with(doc, short, 6.0).filter(|_| loose) {
+                        Some(b) => (b, short, 6.0),
+                        None => {
+                            log::debug!("ring: the road {} comes in too sharply to be brought in square", end.1);
+                            // (a short road already pointing at the middle, a stub between the ring
+                            // and a junction just outside it: run on straight to the ring)
+                            if loose {
+                                let Some(doc) = self.doc.as_ref() else { break };
+                                if let Some((tip, on)) = crate::roundabout::back_along(doc, end, 0.0) {
+                                    let (p, d) = (tip.truncate(), roads::dir(on));
+                                    let inward = roads::heading_of(c - p);
+                                    let to = p - c;
+                                    let (b, rr) = (to.dot(d), r - 1.0);
+                                    let disc = b * b - (to.length_squared() - rr * rr);
+                                    log::debug!("ring: the road {} run on straight? off by {:.0}°, {:.1} m out, disc {disc:.1}", end.1, roads::signed_deg(inward - on), to.length());
+                                    if roads::signed_deg(inward - on).abs() < 30.0 && to.length() > rr + 0.6 && disc >= 0.0 {
+                                        let t = -b - disc.sqrt();
+                                        if let Some(seg) = roads::straight(p, p + d * t).filter(|_| t > 0.0) {
+                                            let start = Anchor { pos: tip, heading: seg.heading, spline: Some(end), mid: None };
+                                            if self.lay_road(assets, &file, &[seg], tip.z, z, start, None, half).is_some() {
+                                                done += 1;
+                                                continue;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            // (left short of the ring, clear of its kerb: a road end under the
+                            // ring would be taken for a crossing and cut it apart)
+                            if loose {
+                                let clear = r + ring_half + 3.0;
+                                if let Some(doc) = self.doc.as_mut() {
+                                    let mut cur = end;
+                                    for _ in 0..12 {
+                                        let Some((tip, _)) = crate::roundabout::back_along(doc, cur, 0.0) else { break };
+                                        let short = clear - (tip.truncate() - c).length();
+                                        if short <= 0.0 {
+                                            break;
+                                        }
+                                        match doc.trim(cur.0, cur.1, cur.2, short.max(1.0)) {
+                                            Some(x) => cur = x,
+                                            None => break,
+                                        }
+                                    }
+                                }
+                            }
+                            continue;
+                        }
+                    }
+                }
             };
             let Some(doc) = self.doc.as_mut() else { break };
             let kept = if back > 0.5 { doc.trim(end.0, end.1, end.2, back) } else { Some(end) };
             let Some(kept) = kept else { continue };
             // (from where the road now really ends: a cut near a joint stops at the joint)
-            let Some((p, segs)) = crate::roundabout::back_along(doc, kept, 0.0).and_then(|(p, h)| Some((p, crate::roundabout::entry(c, r, p.truncate(), h, towards, straight)?))) else { continue };
+            let Some((p, segs)) = crate::roundabout::back_along(doc, kept, 0.0).and_then(|(p, h)| Some((p, crate::roundabout::entry_bending(c, r, p.truncate(), h, towards, straight, tightest)?))) else { continue };
             let start = Anchor { pos: p, heading: segs[0].heading, spline: Some(kept), mid: None };
             let pieces = roads::split(&segs, 50.0);
             if self.lay_road(assets, &file, &pieces, p.z, z, start, None, half).is_some() {
@@ -94,6 +143,47 @@ impl Editor {
         }
         done
     }
+}
+
+/// The road ends a ring at `c` takes in: `cut` (those cut for it), then the free ends of
+/// roads, not the ring's own pieces (`ring`), between `from` and `reach` of its centre and
+/// facing it.
+#[allow(clippy::too_many_arguments)]
+pub(super) fn ends_facing(doc: &Document, assets: &mut Assets, content: Option<&std::path::Path>, c: DVec2, from: f64, reach: f64, ring: &[(TileKey, i64)], cut: &[(TileKey, i64, bool)]) -> Vec<(TileKey, i64, bool)> {
+    let mut ends: Vec<(TileKey, i64, bool)> = cut.to_vec();
+    // (not a road's end at a junction's plate just outside: it is that junction's arm, though
+    // nothing links it, and goes on into the plate, not into the ring)
+    let mut plated: Vec<DVec2> = Vec::new();
+    if let Some(content) = content {
+        for (k, t) in &doc.tiles {
+            for o in t.tile.objects.iter().filter(|o| is_own_junction(&o.file)) {
+                if (tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]) - c).length() > reach + 40.0 {
+                    continue;
+                }
+                let Some((abs, helpers)) = plate_helpers(content, assets, &o.file) else { continue };
+                plated.extend(selection::helper_points(doc, *k, o.id, abs, &helpers).iter().map(|(p, _)| p.truncate()));
+            }
+        }
+    }
+    for (k, t) in &doc.tiles {
+        let org = tile_origin(*k);
+        for s in t.tile.splines.iter().filter(|s| !s.deleted && !ring.iter().any(|m| m.1 == s.id)) {
+            if !assets.spline(&s.file).map(|m| m.joinable() && !m.is_track()).unwrap_or(false) {
+                continue;
+            }
+            let cv = omsi_geometry::SplineCurve::from_map(s, org);
+            for (at_end, free) in [(false, s.prev_id == 0), (true, s.next_id == 0)] {
+                let (p, on) = if at_end { (cv.end_point(), cv.heading_at(s.length)) } else { (cv.point_at(0.0), cv.heading_at(0.0) + 180.0) };
+                let d = p.truncate() - c;
+                let facing = roads::signed_deg(roads::heading_of(-d) - on).abs() < 50.0;
+                let at_plate = plated.iter().any(|q| (*q - p.truncate()).length() < 1.5);
+                if free && facing && !at_plate && d.length() > from && d.length() < reach && !ends.contains(&(*k, s.id, at_end)) {
+                    ends.push((*k, s.id, at_end));
+                }
+            }
+        }
+    }
+    ends
 }
 
 #[cfg(test)]

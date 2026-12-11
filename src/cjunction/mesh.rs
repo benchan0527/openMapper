@@ -215,7 +215,14 @@ impl Junction {
             {
                 let lo = ins.iter().map(|l| l.x - l.width / 2.0).fold(f64::INFINITY, f64::min).max(ap.gate_kerb.0 + 0.2);
                 let hi = ins.iter().map(|l| l.x + l.width / 2.0).fold(f64::NEG_INFINITY, f64::max).min(ap.gate_kerb.1 - 0.2);
-                if hi > lo {
+                if hi > lo && self.ring.is_some() {
+                    // (a roundabout's give-way line: broken, half a metre painted, a quarter not)
+                    let mut x = lo;
+                    while x < hi - 0.1 {
+                        strip(&mut out, a, t0, t1, x, (x + 0.5).min(hi));
+                        x += 0.75;
+                    }
+                } else if hi > lo {
                     strip(&mut out, a, t0, t1, lo, hi);
                 }
             }
@@ -261,7 +268,7 @@ impl Junction {
                 }
             }
             // arrows on lanes coming in, where there are more than one
-            if ins.len() >= 2 || ap.gate.iter().any(|l| l.arrows.is_some()) {
+            if self.ring.is_none() && (ins.len() >= 2 || ap.gate.iter().any(|l| l.arrows.is_some())) {
                 for (g, l) in ap.gate.iter().enumerate() {
                     let bits = ap.arrows.get(g).copied().unwrap_or(0);
                     if l.way != Way::In || bits == 0 {
@@ -272,6 +279,23 @@ impl Junction {
                         continue;
                     }
                     arrow_marks(&mut out, a, base, l.x, bits, self.left_hand, &|p| lift(p, PAINT_LIFT));
+                }
+            }
+        }
+        // a roundabout's lanes: broken lines round between them (three metres painted, three not)
+        if let Some(r) = self.ring.as_ref().filter(|r| r.lanes >= 2) {
+            for k in 1..r.lanes {
+                let rad = r.radius - r.width * k as f64 / r.lanes as f64;
+                let dashes = ((rad * std::f64::consts::TAU / 6.0).floor() as usize).max(4);
+                let step = 360.0 / dashes as f64;
+                for d in 0..dashes {
+                    let (h0, h1) = (d as f64 * step, d as f64 * step + step / 2.0);
+                    let pts: Vec<f64> = (0..=4).map(|q| h0 + (h1 - h0) * q as f64 / 4.0).collect();
+                    for w in pts.windows(2) {
+                        let (a, b) = (crate::roads::dir(w[0]), crate::roads::dir(w[1]));
+                        let p = [a * (rad - 0.06), b * (rad - 0.06), b * (rad + 0.06), a * (rad + 0.06)];
+                        quad(&mut out, p.map(|q| lift(q, PAINT_LIFT)), [DVec2::ZERO; 4], up, &paint);
+                    }
                 }
             }
         }

@@ -105,7 +105,9 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, keep: &Keep) -> Vec<T
     let mut out: Vec<TreePlan> = Vec::new();
     // (no two closer than this: trees already put, in 4 m cells)
     let mut taken: HashMap<(i64, i64), Vec<DVec2>> = HashMap::new();
-    let mut put = |out: &mut Vec<TreePlan>, at: DVec2, h: f64, conifer: Option<bool>, bush: bool, id: u64| {
+    // (`mix`: the kinds a wood, park or row is of, as a part of the catalogue's choice and how
+    // much of it: each wood its own few kinds, a row one; None: any)
+    let mut put = |out: &mut Vec<TreePlan>, at: DVec2, h: f64, conifer: Option<bool>, bush: bool, id: u64, mix: Option<(f64, f64)>| {
         if !ev.inside(at) || !ix.free(at, &blocked) {
             return;
         }
@@ -118,7 +120,12 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, keep: &Keep) -> Vec<T
                 }
             }
         }
-        let pick = chance(id as i64, opt.seed, 7);
+        let pick = match mix {
+            Some((from, part)) => (from + part * chance(id as i64, opt.seed, 7)).fract(),
+            None => chance(id as i64, opt.seed, 7),
+        };
+        // (no two trees of a kind quite the same size)
+        let h = h * (0.9 + 0.2 * chance(id as i64, opt.seed, 9));
         let Some((m, scale)) = cat.tree_for(h, conifer, bush, pick) else { return };
         taken.entry(c).or_default().push(at);
         out.push(TreePlan { at, rel: m.rel.clone(), scale, heading: chance(id as i64, opt.seed, 11) * 360.0 });
@@ -129,7 +136,7 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, keep: &Keep) -> Vec<T
     if let Some(l) = ev.lidar.as_ref() {
         for (at, h) in crowns(l, ev.clip) {
             let id = ((at.x * 10.0) as i64 as u64).wrapping_mul(31) ^ (at.y * 10.0) as i64 as u64;
-            put(&mut out, at, h, None, h < 2.5, id);
+            put(&mut out, at, h, None, h < 2.5, id, None);
         }
     }
     // 2. OSM single trees and rows, where the scan does not reach
@@ -139,7 +146,7 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, keep: &Keep) -> Vec<T
             continue;
         }
         let h = p.tags.get("height").and_then(|h| h.trim_end_matches('m').trim().parse::<f64>().ok()).unwrap_or(12.0);
-        put(&mut out, at, h, match p.tag("leaf_type") { "needleleaved" => Some(true), "broadleaved" => Some(false), _ => None }, false, p.id as u64);
+        put(&mut out, at, h, match p.tag("leaf_type") { "needleleaved" => Some(true), "broadleaved" => Some(false), _ => None }, false, p.id as u64, None);
     }
     for w in ev.osm.ways.iter().filter(|w| w.tag("natural") == "tree_row" || w.tag("barrier") == "hedge") {
         let hedge = w.tag("barrier") == "hedge";
@@ -149,7 +156,7 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, keep: &Keep) -> Vec<T
             if covered(at) && !hedge {
                 continue;
             }
-            put(&mut out, at, if hedge { 1.6 } else { 11.0 }, None, hedge, (w.id as u64).wrapping_mul(1000) + i as u64);
+            put(&mut out, at, if hedge { 1.6 } else { 11.0 }, None, hedge, (w.id as u64).wrapping_mul(1000).wrapping_add(i as u64), Some((chance(w.id, opt.seed, 31), 0.04)));
         }
     }
     // 3. OSM areas sown by their kind (where the scan does not reach)
@@ -164,13 +171,13 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, keep: &Keep) -> Vec<T
                     continue;
                 }
                 let spacing = (10_000.0 / per_ha).sqrt();
-                for (i, at) in sow(&poly, spacing, ev.clip, a.id as u64 * 2 + k, opt.seed).into_iter().enumerate() {
+                for (i, at) in sow(&poly, spacing, ev.clip, (a.id as u64).wrapping_mul(2).wrapping_add(k), opt.seed).into_iter().enumerate() {
                     if covered(at) || holes.iter().any(|h| inside(h, at)) {
                         continue;
                     }
-                    let id = (a.id as u64).wrapping_mul(7919).wrapping_add(i as u64 * 2 + k);
+                    let id = (a.id as u64).wrapping_mul(7919).wrapping_add((i as u64).wrapping_mul(2).wrapping_add(k));
                     let h = if bush { 1.0 + chance(id as i64, opt.seed, 3) * 1.5 } else { 9.0 + chance(id as i64, opt.seed, 3) * 12.0 };
-                    put(&mut out, at, h, conifer, bush, id);
+                    put(&mut out, at, h, conifer, bush, id, Some((chance(a.id, opt.seed, 31 + k), 0.35)));
                 }
             }
         }
