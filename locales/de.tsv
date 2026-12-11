@@ -5977,3 +5977,24 @@ Flip the texture left to right (mirror along U); again to put it back	Textur von
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Textur von oben nach unten spiegeln (entlang V); noch einmal, um sie zurückzusetzen
 Place the map on the Earth first (Map > Real place)	Setze die Karte zuerst auf die Erde (Karte > Echter Ort)
+all	alle
+Only the roads of the bus lines:	Nur die Straßen der Buslinien:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Keine Buslinien in den Daten (ein älterer Download, oder hier keine erfasst): OSM erneut herunterladen
+The ring is wider than the roundabout: no room for its middle island	Die Kreisfahrbahn ist breiter als der Kreisverkehr: kein Platz für die Mittelinsel
+The arms are too close together round the ring: make it bigger or the corners smaller	Die Zufahrten liegen am Kreis zu dicht beieinander: den Kreis größer oder die Ecken kleiner machen
+Roundabouts built as rings:	Als Ring gebaute Kreisverkehre:
+By kind	Nach Art
+Only where buses run	Nur wo Busse fahren
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Die Daten enthalten keine Buslinien: OSM erneut herunterladen (ältere Downloads und Dateien ohne Relationen haben keine)
+every line	alle Linien
+lines	Linien
+None ticked: every line	Nichts angehakt: alle Linien
+Motorways, trunk, primary and secondary roads	Autobahnen, Kraftfahrstraßen, Bundes- und Landesstraßen
+Tertiary	Kreisstraßen
+Tertiary and unclassified roads	Kreis- und Gemeindeverbindungsstraßen
+Residential	Wohnstraßen
+Residential and living streets	Wohnstraßen und verkehrsberuhigte Bereiche
+Service	Erschließungswege
+Yards, car parks' ways in, depots	Höfe, Parkplatzzufahrten, Betriebshöfe
+Railways and tram tracks	Eisenbahn- und Straßenbahngleise
+Laid as single splines, without switches or junctions: a start to finish by hand	Als einzelne Splines gelegt, ohne Weichen und Kreuzungen: ein Anfang, den man von Hand fertigstellt

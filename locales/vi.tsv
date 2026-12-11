@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Lật kế
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Lật kết cấu từ trên xuống dưới (gương dọc V); lần nữa để đặt lại
 Place the map on the Earth first (Map > Real place)	Hãy đặt bản đồ lên Trái Đất trước (Bản đồ > Nơi thực)
+all	tất cả
+Only the roads of the bus lines:	Chỉ các đường của tuyến xe buýt:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Không có tuyến xe buýt trong dữ liệu (bản tải cũ, hoặc nơi này chưa được vẽ): hãy tải lại OSM
+The ring is wider than the roundabout: no room for its middle island	Vành xuyến rộng hơn vòng xuyến: không còn chỗ cho đảo giữa
+The arms are too close together round the ring: make it bigger or the corners smaller	Các nhánh quá gần nhau quanh vành xuyến: hãy làm vòng xuyến lớn hơn hoặc góc nhỏ hơn
+Roundabouts built as rings:	Vòng xuyến dựng thành vành:
+By kind	Theo loại
+Only where buses run	Chỉ nơi xe buýt chạy
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Dữ liệu không có tuyến xe buýt: hãy tải lại OSM (bản tải cũ và tệp không có quan hệ không chứa chúng)
+every line	mọi tuyến
+lines	tuyến
+None ticked: every line	Không chọn gì: mọi tuyến
+Motorways, trunk, primary and secondary roads	Đường cao tốc, đường trục, đường chính và đường phụ
+Tertiary	Cấp ba
+Tertiary and unclassified roads	Đường cấp ba và đường chưa phân loại
+Residential	Dân cư
+Residential and living streets	Đường dân cư và đường nội bộ
+Service	Phục vụ
+Yards, car parks' ways in, depots	Sân, lối vào bãi đỗ xe, bãi xe
+Railways and tram tracks	Đường sắt và đường ray tàu điện
+Laid as single splines, without switches or junctions: a start to finish by hand	Đặt thành các spline đơn, không có ghi hay nút giao: điểm khởi đầu để hoàn thiện bằng tay

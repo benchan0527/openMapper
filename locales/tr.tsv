@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Dokuyu sol
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Dokuyu yukarıdan aşağı çevir (V boyunca ayna); yeniden eski haline getirir
 Place the map on the Earth first (Map > Real place)	Önce haritayı Dünya'ya yerleştir (Harita > Gerçek yer)
+all	tümü
+Only the roads of the bus lines:	Yalnızca otobüs hatlarının yolları:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Verilerde otobüs hattı yok (eski bir indirme ya da burada haritalanmamış): OSM'yi yeniden indirin
+The ring is wider than the roundabout: no room for its middle island	Halka, dönel kavşaktan daha geniş: orta ada için yer yok
+The arms are too close together round the ring: make it bigger or the corners smaller	Halkanın çevresindeki kollar birbirine çok yakın: halkayı büyütün veya köşeleri küçültün
+Roundabouts built as rings:	Halka olarak yapılan dönel kavşaklar:
+By kind	Türe göre
+Only where buses run	Yalnızca otobüslerin geçtiği yerler
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Verilerde otobüs hattı yok: OSM'yi yeniden indirin (eski indirmelerde ve ilişki içermeyen dosyalarda bulunmaz)
+every line	tüm hatlar
+lines	hat
+None ticked: every line	Hiçbiri işaretli değil: tüm hatlar
+Motorways, trunk, primary and secondary roads	Otoyollar, ana yollar, birincil ve ikincil yollar
+Tertiary	Üçüncül
+Tertiary and unclassified roads	Üçüncül ve sınıflandırılmamış yollar
+Residential	Konut
+Residential and living streets	Konut sokakları ve yaşam sokakları
+Service	Servis
+Yards, car parks' ways in, depots	Avlular, otopark girişleri, garajlar
+Railways and tram tracks	Demiryolları ve tramvay hatları
+Laid as single splines, without switches or junctions: a start to finish by hand	Makas ya da kavşak olmadan tek tek spline olarak döşenir: elle tamamlanacak bir başlangıç

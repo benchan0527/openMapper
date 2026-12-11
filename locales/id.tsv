@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Balik teks
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Balik tekstur dari atas ke bawah (cermin sepanjang V); lagi untuk mengembalikannya
 Place the map on the Earth first (Map > Real place)	Letakkan peta di Bumi dulu (Peta > Tempat nyata)
+all	semua
+Only the roads of the bus lines:	Hanya jalan jalur bus:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Tidak ada jalur bus dalam data (unduhan lama, atau tidak ada yang dipetakan di sini): unduh OSM lagi
+The ring is wider than the roundabout: no room for its middle island	Cincin lebih lebar dari bundaran: tidak ada ruang untuk pulau tengah
+The arms are too close together round the ring: make it bigger or the corners smaller	Lengan terlalu berdekatan di sekeliling cincin: perbesar cincin atau perkecil sudutnya
+Roundabouts built as rings:	Bundaran yang dibangun sebagai cincin:
+By kind	Menurut jenis
+Only where buses run	Hanya yang dilalui bus
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Data tidak punya jalur bus: unduh OSM lagi (unduhan lama dan berkas tanpa relasi tidak memilikinya)
+every line	semua jalur
+lines	jalur
+None ticked: every line	Tidak ada yang dicentang: semua jalur
+Motorways, trunk, primary and secondary roads	Jalan tol, jalan arteri, jalan primer dan sekunder
+Tertiary	Tersier
+Tertiary and unclassified roads	Jalan tersier dan tak terklasifikasi
+Residential	Permukiman
+Residential and living streets	Jalan permukiman dan jalan lingkungan
+Service	Servis
+Yards, car parks' ways in, depots	Halaman, jalan masuk parkir, depo
+Railways and tram tracks	Rel kereta dan rel trem
+Laid as single splines, without switches or junctions: a start to finish by hand	Dipasang sebagai spline tunggal, tanpa wesel atau persimpangan: awal untuk diselesaikan dengan tangan

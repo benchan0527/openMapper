@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Vire a tex
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Vire a textura de cima para baixo (espelho ao longo de V); de novo para recolocá-la
 Place the map on the Earth first (Map > Real place)	Coloque primeiro o mapa na Terra (Mapa > Lugar real)
+all	todas
+Only the roads of the bus lines:	Somente as vias das linhas de ônibus:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Não há linhas de ônibus nos dados (um download antigo, ou nenhuma mapeada aqui): baixe o OSM novamente
+The ring is wider than the roundabout: no room for its middle island	O anel é mais largo que a rotatória: não há espaço para a ilha central
+The arms are too close together round the ring: make it bigger or the corners smaller	Os ramos estão próximos demais ao redor do anel: aumente-o ou diminua as esquinas
+Roundabouts built as rings:	Rotatórias construídas como anel:
+By kind	Por tipo
+Only where buses run	Só por onde passam ônibus
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Os dados não têm linhas de ônibus: baixe o OSM novamente (downloads antigos e arquivos sem relações não as têm)
+every line	todas as linhas
+lines	linhas
+None ticked: every line	Nenhuma marcada: todas as linhas
+Motorways, trunk, primary and secondary roads	Rodovias, vias expressas, vias primárias e secundárias
+Tertiary	Terciárias
+Tertiary and unclassified roads	Vias terciárias e não classificadas
+Residential	Residenciais
+Residential and living streets	Ruas residenciais e áreas de convivência
+Service	De serviço
+Yards, car parks' ways in, depots	Pátios, entradas de estacionamentos, garagens
+Railways and tram tracks	Ferrovias e trilhos de bonde
+Laid as single splines, without switches or junctions: a start to finish by hand	Colocadas como splines soltas, sem chaves ou junções: um começo para terminar à mão

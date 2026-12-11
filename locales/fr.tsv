@@ -5977,3 +5977,24 @@ Flip the texture left to right (mirror along U); again to put it back	Retourne l
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Retourne la texture de haut en bas (miroir le long de V) ; encore une fois pour la remettre
 Place the map on the Earth first (Map > Real place)	Place d'abord la carte sur la Terre (Carte > Lieu réel)
+all	toutes
+Only the roads of the bus lines:	Seulement les routes des lignes de bus :
+No bus lines in the data (an older download, or none mapped here): download OSM again	Aucune ligne de bus dans les données (un ancien téléchargement, ou aucune cartographiée ici) : retéléchargez OSM
+The ring is wider than the roundabout: no room for its middle island	L'anneau est plus large que le giratoire : pas de place pour l'îlot central
+The arms are too close together round the ring: make it bigger or the corners smaller	Les branches sont trop proches autour de l'anneau : agrandissez-le ou réduisez les angles
+Roundabouts built as rings:	Giratoires construits en anneau :
+By kind	Par type
+Only where buses run	Seulement où passent les bus
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Les données n'ont aucune ligne de bus : retéléchargez OSM (les anciens téléchargements et les fichiers sans relations n'en ont pas)
+every line	toutes les lignes
+lines	lignes
+None ticked: every line	Rien de coché : toutes les lignes
+Motorways, trunk, primary and secondary roads	Autoroutes, voies express, routes principales et secondaires
+Tertiary	Tertiaires
+Tertiary and unclassified roads	Routes tertiaires et non classées
+Residential	Résidentielles
+Residential and living streets	Rues résidentielles et zones de rencontre
+Service	De service
+Yards, car parks' ways in, depots	Cours, entrées de parkings, dépôts
+Railways and tram tracks	Voies ferrées et voies de tram
+Laid as single splines, without switches or junctions: a start to finish by hand	Posées comme des splines isolées, sans aiguillages ni jonctions : un début à finir à la main

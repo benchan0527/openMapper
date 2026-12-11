@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Capovolgi 
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Capovolgi la texture dall'alto in basso (specchio lungo V); di nuovo per rimetterla
 Place the map on the Earth first (Map > Real place)	Metti prima la mappa sulla Terra (Mappa > Luogo reale)
+all	tutte
+Only the roads of the bus lines:	Solo le strade delle linee di autobus:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Nessuna linea di autobus nei dati (un download vecchio, o nessuna mappata qui): scarica di nuovo OSM
+The ring is wider than the roundabout: no room for its middle island	L'anello è più largo della rotatoria: non c'è spazio per l'isola centrale
+The arms are too close together round the ring: make it bigger or the corners smaller	I rami sono troppo vicini intorno all'anello: ingrandiscilo o riduci gli angoli
+Roundabouts built as rings:	Rotatorie costruite come anelli:
+By kind	Per tipo
+Only where buses run	Solo dove passano gli autobus
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	I dati non hanno linee di autobus: scarica di nuovo OSM (i download vecchi e i file senza relazioni non le contengono)
+every line	tutte le linee
+lines	linee
+None ticked: every line	Nessuna spuntata: tutte le linee
+Motorways, trunk, primary and secondary roads	Autostrade, superstrade, strade primarie e secondarie
+Tertiary	Terziarie
+Tertiary and unclassified roads	Strade terziarie e non classificate
+Residential	Residenziali
+Residential and living streets	Strade residenziali e zone residenziali
+Service	Di servizio
+Yards, car parks' ways in, depots	Cortili, ingressi dei parcheggi, depositi
+Railways and tram tracks	Ferrovie e binari del tram
+Laid as single splines, without switches or junctions: a start to finish by hand	Posati come spline singole, senza scambi né incroci: una base da finire a mano

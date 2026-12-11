@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Vira a tex
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Vira a textura de cima para baixo (espelho ao longo de V); outra vez para a repor
 Place the map on the Earth first (Map > Real place)	Coloca primeiro o mapa na Terra (Mapa > Lugar real)
+all	todas
+Only the roads of the bus lines:	Apenas as estradas das linhas de autocarro:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Não há linhas de autocarro nos dados (uma transferência antiga, ou nenhuma mapeada aqui): transfira o OSM novamente
+The ring is wider than the roundabout: no room for its middle island	O anel é mais largo do que a rotunda: não há espaço para a ilha central
+The arms are too close together round the ring: make it bigger or the corners smaller	Os ramos estão demasiado próximos à volta do anel: aumente-o ou diminua os cantos
+Roundabouts built as rings:	Rotundas construídas como anel:
+By kind	Por tipo
+Only where buses run	Só por onde passam autocarros
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Os dados não têm linhas de autocarro: transfira o OSM novamente (transferências antigas e ficheiros sem relações não as têm)
+every line	todas as linhas
+lines	linhas
+None ticked: every line	Nenhuma marcada: todas as linhas
+Motorways, trunk, primary and secondary roads	Autoestradas, vias rápidas, estradas principais e secundárias
+Tertiary	Terciárias
+Tertiary and unclassified roads	Estradas terciárias e não classificadas
+Residential	Residenciais
+Residential and living streets	Ruas residenciais e zonas de coexistência
+Service	De serviço
+Yards, car parks' ways in, depots	Pátios, entradas de parques de estacionamento, recolhas
+Railways and tram tracks	Caminhos de ferro e linhas de elétrico
+Laid as single splines, without switches or junctions: a start to finish by hand	Colocadas como splines soltas, sem agulhas nem cruzamentos: um começo para acabar à mão

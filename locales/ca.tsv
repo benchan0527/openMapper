@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Gira la te
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Gira la textura de dalt a baix (mirall al llarg de V); una altra vegada per tornar-la
 Place the map on the Earth first (Map > Real place)	Col·loca primer el mapa a la Terra (Mapa > Lloc real)
+all	totes
+Only the roads of the bus lines:	Només les carreteres de les línies d'autobús:
+No bus lines in the data (an older download, or none mapped here): download OSM again	No hi ha línies d'autobús a les dades (una baixada antiga, o no n'hi ha de cartografiades aquí): torneu a baixar OSM
+The ring is wider than the roundabout: no room for its middle island	L'anell és més ample que la rotonda: no hi ha lloc per a l'illa central
+The arms are too close together round the ring: make it bigger or the corners smaller	Els brancals són massa a prop al voltant de l'anell: feu-lo més gran o les cantonades més petites
+Roundabouts built as rings:	Rotondes fetes com a anells:
+By kind	Per tipus
+Only where buses run	Només on passen autobusos
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Les dades no tenen línies d'autobús: torneu a baixar OSM (les baixades antigues i els fitxers sense relacions no en tenen)
+every line	totes les línies
+lines	línies
+None ticked: every line	Cap marcada: totes les línies
+Motorways, trunk, primary and secondary roads	Autopistes, vies troncals, carreteres primàries i secundàries
+Tertiary	Terciàries
+Tertiary and unclassified roads	Carreteres terciàries i sense classificar
+Residential	Residencials
+Residential and living streets	Carrers residencials i zones de convivència
+Service	De servei
+Yards, car parks' ways in, depots	Patis, entrades d'aparcaments, cotxeres
+Railways and tram tracks	Ferrocarrils i vies de tramvia
+Laid as single splines, without switches or junctions: a start to finish by hand	Es posen com a splines soltes, sense canvis d'agulla ni cruïlles: un punt de partida per acabar a mà

@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Voltea la 
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Voltea la textura de arriba abajo (espejo a lo largo de V); otra vez para devolverla
 Place the map on the Earth first (Map > Real place)	Coloca primero el mapa en la Tierra (Mapa > Lugar real)
+all	todas
+Only the roads of the bus lines:	Solo las calles de las líneas de autobús:
+No bus lines in the data (an older download, or none mapped here): download OSM again	No hay líneas de autobús en los datos (una descarga antigua, o no hay ninguna cartografiada aquí): vuelve a descargar OSM
+The ring is wider than the roundabout: no room for its middle island	El anillo es más ancho que la glorieta: no queda sitio para la isleta central
+The arms are too close together round the ring: make it bigger or the corners smaller	Los ramales están demasiado juntos alrededor del anillo: hazlo más grande o las esquinas más pequeñas
+Roundabouts built as rings:	Glorietas hechas como anillos:
+By kind	Por tipo
+Only where buses run	Solo por donde pasan autobuses
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Los datos no tienen líneas de autobús: vuelve a descargar OSM (las descargas antiguas y los archivos sin relaciones no las tienen)
+every line	todas las líneas
+lines	líneas
+None ticked: every line	Ninguna marcada: todas las líneas
+Motorways, trunk, primary and secondary roads	Autopistas, vías troncales, carreteras primarias y secundarias
+Tertiary	Terciarias
+Tertiary and unclassified roads	Carreteras terciarias y sin clasificar
+Residential	Residenciales
+Residential and living streets	Calles residenciales y zonas de convivencia
+Service	De servicio
+Yards, car parks' ways in, depots	Patios, entradas de aparcamientos, cocheras
+Railways and tram tracks	Ferrocarriles y vías de tranvía
+Laid as single splines, without switches or junctions: a start to finish by hand	Se colocan como splines sueltos, sin desvíos ni cruces: un punto de partida para terminar a mano

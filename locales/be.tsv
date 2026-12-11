@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Адлюс
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Адлюстраваць тэкстуру зверху ўніз (уздоўж V); яшчэ раз — вярнуць
 Place the map on the Earth first (Map > Real place)	Спачатку змясціце карту на Зямлю (Карта > Сапраўднае месца)
+all	усе
+Only the roads of the bus lines:	Толькі дарогі аўтобусных ліній:
+No bus lines in the data (an older download, or none mapped here): download OSM again	У даных няма аўтобусных маршрутаў (старая загрузка або іх тут не нанеслі): спампуйце OSM нанава
+The ring is wider than the roundabout: no room for its middle island	Кальцо шырэйшае за развязку: няма месца для цэнтральнага астраўка
+The arms are too close together round the ring: make it bigger or the corners smaller	Уезды на кальцо занадта блізка: павялічце кальцо або памяншыце вуглы
+Roundabouts built as rings:	Кальцавыя развязкі:
+By kind	Па відах
+Only where buses run	Толькі дзе ходзяць аўтобусы
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	У даных няма аўтобусных маршрутаў: спампуйце OSM нанава (старыя загрузкі і файлы без адносін іх не маюць)
+every line	усе маршруты
+lines	маршрутаў
+None ticked: every line	Нічога не адзначана — усе маршруты
+Motorways, trunk, primary and secondary roads	Аўтамагістралі, магістральныя, першасныя і другасныя дарогі
+Tertiary	Трацічныя
+Tertiary and unclassified roads	Трацічныя і некласіфікаваныя дарогі
+Residential	Жылыя вуліцы
+Residential and living streets	Жылыя вуліцы і жылыя зоны
+Service	Службовыя
+Yards, car parks' ways in, depots	Двары, уезды на паркоўкі, дэпо
+Railways and tram tracks	Чыгункі і трамвайныя пуці
+Laid as single splines, without switches or junctions: a start to finish by hand	Кладуцца асобнымі сплайнамі, без стрэлак і развязак: аснова, каб давесці рукамі

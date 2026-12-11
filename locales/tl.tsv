@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Baligtarin
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Baligtarin ang tekstura mula itaas pababa (salamin sa V); muli para ibalik
 Place the map on the Earth first (Map > Real place)	Ilagay muna ang mapa sa Daigdig (Mapa > Tunay na lugar)
+all	lahat
+Only the roads of the bus lines:	Ang mga daan lamang ng mga linya ng bus:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Walang linya ng bus sa data (lumang download, o walang naka-mapa rito): i-download muli ang OSM
+The ring is wider than the roundabout: no room for its middle island	Mas malapad ang singsing kaysa sa rotonda: walang puwang para sa gitnang isla
+The arms are too close together round the ring: make it bigger or the corners smaller	Masyadong magkakalapit ang mga sanga sa paligid ng singsing: palakihin ito o paliitin ang mga kanto
+Roundabouts built as rings:	Mga rotondang ginawang singsing:
+By kind	Ayon sa uri
+Only where buses run	Kung saan lang dumadaan ang bus
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Walang linya ng bus ang data: i-download muli ang OSM (wala nito ang mga lumang download at mga file na walang relation)
+every line	lahat ng linya
+lines	linya
+None ticked: every line	Walang naka-tsek: lahat ng linya
+Motorways, trunk, primary and secondary roads	Mga expressway, trunk, pangunahin at pangalawang daan
+Tertiary	Tersiyaryo
+Tertiary and unclassified roads	Mga tersiyaryo at hindi nauuring daan
+Residential	Residensyal
+Residential and living streets	Mga residensyal na kalye at living street
+Service	Serbisyo
+Yards, car parks' ways in, depots	Mga bakuran, pasukan ng paradahan, depot
+Railways and tram tracks	Mga riles ng tren at tram
+Laid as single splines, without switches or junctions: a start to finish by hand	Inilalatag bilang hiwalay na spline, walang switch o junction: simula na tatapusin nang mano-mano

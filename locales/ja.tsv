@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	テクス�
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	テクスチャを上下に反転（V 方向の鏡映）。もう一度で元に戻します
 Place the map on the Earth first (Map > Real place)	先にマップを地球上に置いてください（マップ > 実在の場所）
+all	すべて
+Only the roads of the bus lines:	バス路線の道路のみ:
+No bus lines in the data (an older download, or none mapped here): download OSM again	データにバス路線がありません（古いダウンロード、またはここには登録されていません）: OSM をもう一度ダウンロードしてください
+The ring is wider than the roundabout: no room for its middle island	環道がラウンドアバウトより広く、中央島の場所がありません
+The arms are too close together round the ring: make it bigger or the corners smaller	環道の周りで流入路が近すぎます: 環道を大きくするか角を小さくしてください
+Roundabouts built as rings:	環道として作ったラウンドアバウト:
+By kind	種類で
+Only where buses run	バスが走る道路だけ
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	データにバス路線がありません: OSM をもう一度ダウンロードしてください（古いダウンロードやリレーションのないファイルには含まれません）
+every line	全路線
+lines	路線
+None ticked: every line	チェックなし: 全路線
+Motorways, trunk, primary and secondary roads	高速道路、幹線道路、主要道路と二次道路
+Tertiary	三次道路
+Tertiary and unclassified roads	三次道路と未分類道路
+Residential	住宅街
+Residential and living streets	住宅街の道路と生活道路
+Service	サービス道路
+Yards, car parks' ways in, depots	中庭、駐車場への進入路、車庫
+Railways and tram tracks	鉄道と路面電車の線路
+Laid as single splines, without switches or junctions: a start to finish by hand	分岐や交差なしの単独スプラインとして敷きます: 手で仕上げるための下地

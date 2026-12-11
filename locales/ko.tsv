@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	텍스처�
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	텍스처를 위에서 아래로 뒤집기 (V를 따라 거울). 다시 하면 되돌립니다
 Place the map on the Earth first (Map > Real place)	먼저 맵을 지구 위에 놓으세요 (맵 > 실제 장소)
+all	전체
+Only the roads of the bus lines:	버스 노선의 도로만:
+No bus lines in the data (an older download, or none mapped here): download OSM again	데이터에 버스 노선이 없습니다(이전 다운로드이거나 여기에 등록된 노선이 없음): OSM을 다시 다운로드하세요
+The ring is wider than the roundabout: no room for its middle island	회전 차로가 회전교차로보다 넓어 중앙 교통섬을 둘 자리가 없습니다
+The arms are too close together round the ring: make it bigger or the corners smaller	회전 차로 둘레의 진입로가 너무 가깝습니다: 회전교차로를 키우거나 모서리를 줄이세요
+Roundabouts built as rings:	회전 차로로 만든 회전교차로:
+By kind	종류별
+Only where buses run	버스가 다니는 곳만
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	데이터에 버스 노선이 없습니다: OSM을 다시 다운로드하세요 (이전 다운로드와 relation이 없는 파일에는 없습니다)
+every line	모든 노선
+lines	노선
+None ticked: every line	선택 없음: 모든 노선
+Motorways, trunk, primary and secondary roads	고속도로, 간선도로, 주요 도로와 보조 도로
+Tertiary	3차 도로
+Tertiary and unclassified roads	3차 도로와 미분류 도로
+Residential	주거지
+Residential and living streets	주거지 도로와 생활도로
+Service	서비스 도로
+Yards, car parks' ways in, depots	마당, 주차장 진입로, 차고지
+Railways and tram tracks	철도와 트램 선로
+Laid as single splines, without switches or junctions: a start to finish by hand	분기기나 교차 없이 단일 스플라인으로 깔립니다: 손으로 마무리할 출발점

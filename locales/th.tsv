@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	พลิ�
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	พลิกเท็กซ์เจอร์จากบนลงล่าง (กระจกตาม V); อีกครั้งเพื่อคืน
 Place the map on the Earth first (Map > Real place)	วางแผนที่บนโลกก่อน (แผนที่ > สถานที่จริง)
+all	ทั้งหมด
+Only the roads of the bus lines:	เฉพาะถนนของสายรถเมล์:
+No bus lines in the data (an older download, or none mapped here): download OSM again	ไม่มีสายรถเมล์ในข้อมูล (ดาวน์โหลดเก่า หรือไม่มีการทำแผนที่ไว้ที่นี่): ดาวน์โหลด OSM อีกครั้ง
+The ring is wider than the roundabout: no room for its middle island	วงแหวนกว้างกว่าวงเวียน: ไม่มีที่สำหรับเกาะกลาง
+The arms are too close together round the ring: make it bigger or the corners smaller	ทางแยกรอบวงแหวนอยู่ใกล้กันเกินไป: ขยายวงเวียนหรือลดขนาดมุม
+Roundabouts built as rings:	วงเวียนที่สร้างเป็นวงแหวน:
+By kind	ตามประเภท
+Only where buses run	เฉพาะที่รถเมล์วิ่ง
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	ข้อมูลไม่มีสายรถเมล์: ดาวน์โหลด OSM อีกครั้ง (การดาวน์โหลดเก่าและไฟล์ที่ไม่มี relation จะไม่มี)
+every line	ทุกสาย
+lines	สาย
+None ticked: every line	ไม่ได้เลือก: ทุกสาย
+Motorways, trunk, primary and secondary roads	ทางด่วน ทางหลวงสายหลัก ถนนสายหลักและสายรอง
+Tertiary	ถนนสายย่อย
+Tertiary and unclassified roads	ถนนสายย่อยและถนนไม่จัดประเภท
+Residential	ที่อยู่อาศัย
+Residential and living streets	ถนนในที่อยู่อาศัยและถนนในชุมชน
+Service	ถนนบริการ
+Yards, car parks' ways in, depots	ลาน ทางเข้าลานจอดรถ อู่รถ
+Railways and tram tracks	ทางรถไฟและรางรถราง
+Laid as single splines, without switches or junctions: a start to finish by hand	วางเป็นสไปลน์เดี่ยว ไม่มีประแจหรือทางแยก: จุดเริ่มต้นให้ทำต่อด้วยมือ

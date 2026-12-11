@@ -4,6 +4,18 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.3.12 - 2026-12-10
+
+### Added
+- **Map generator: junctions of standard shapes.** A junction of three or more roads is laid as one of a set of standard shapes instead of a plate to wherever the roads end: arms set straight through, square to each other or on 15° steps (each turned as little as it can be), corners rounded for the roads' class (6, 8 or 10 m), the roads bent gently onto the arms. The main road (by its OSM class or width) goes first and the side roads get give-way lines; main roads get a turning pocket for turning across traffic or refuge islands with the zebra crossing through them, and wide roads at traffic lights slip lanes round an island. Where a shape does not fit, the plate is laid as before.
+- **Map generator: roundabouts of standard sizes**, built as one object (11 to 90 m, one to three lanes): a middle island of grass, a cobbled band round it that lorries and buses may drive over on compact ones, splitter islands at the arms, give-way lines, zebra crossings a car's length out, broken lines between the ring's lanes, and paths round the ring with right of way for the traffic on it. Small ones are mini roundabouts whose middle and islands can be driven over, and OSM's `highway=mini_roundabout` nodes become them. The MCP `complex_junction` tool takes a `ring`.
+- **Parallel splines controlled as one**: the multi-spline tool previews the rows (offsets, mirrors, gaps) before the set is built; parallel edits follow the selected splines that lie side by side; a selected spline snaps vertex to vertex and edge to edge like an object.
+
+### Fixed
+- **Handles, lines and the ruler drawn huge** after flying near the ground or on maps whose ground lies high (#172): the camera's pivot is kept on the ground in view, and everything drawn to a size on the screen is sized from it.
+- **Zebra crossings of the map generator** are put on junctions whose roads end right at the junction's node.
+- **Footways round corners of divided roads** at complex junctions keep their texture.
+
 ## 0.3.11 - 2026-12-08
 
 This release includes the changes listed under [0.3.9 and 0.3.10](https://github.com/turbo-devv/openMapper/blob/v0.3.11/CHANGELOG.md#0310---2026-12-08), which had no published downloads.

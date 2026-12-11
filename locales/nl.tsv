@@ -5980,3 +5980,24 @@ Flip the texture left to right (mirror along U); again to put it back	Textuur va
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Textuur van boven naar onder spiegelen (spiegel langs V); nog eens om hem terug te zetten
 Place the map on the Earth first (Map > Real place)	Plaats de kaart eerst op de aarde (Kaart > Echte plek)
+all	alle
+Only the roads of the bus lines:	Alleen de wegen van de buslijnen:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Geen buslijnen in de gegevens (een oudere download, of hier niet in kaart gebracht): download OSM opnieuw
+The ring is wider than the roundabout: no room for its middle island	De ring is breder dan de rotonde: geen ruimte voor het middeneiland
+The arms are too close together round the ring: make it bigger or the corners smaller	De takken liggen te dicht bij elkaar rond de ring: maak de ring groter of de hoeken kleiner
+Roundabouts built as rings:	Rotondes gebouwd als ring:
+By kind	Per soort
+Only where buses run	Alleen waar bussen rijden
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	De gegevens bevatten geen buslijnen: download OSM opnieuw (oudere downloads en bestanden zonder relaties hebben ze niet)
+every line	alle lijnen
+lines	lijnen
+None ticked: every line	Niets aangevinkt: alle lijnen
+Motorways, trunk, primary and secondary roads	Snelwegen, autowegen, hoofdwegen en secundaire wegen
+Tertiary	Tertiaire
+Tertiary and unclassified roads	Tertiaire en niet-geclassificeerde wegen
+Residential	Woonstraten
+Residential and living streets	Woonstraten en woonerven
+Service	Dienstwegen
+Yards, car parks' ways in, depots	Binnenplaatsen, inritten van parkeerterreinen, remises
+Railways and tram tracks	Spoorwegen en tramsporen
+Laid as single splines, without switches or junctions: a start to finish by hand	Gelegd als losse splines, zonder wissels of kruisingen: een begin om met de hand af te maken

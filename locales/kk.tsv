@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	Текст
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	Текстураны жоғарыдан төмен аудару (V бойымен айна); тағы бір рет қайтарады
 Place the map on the Earth first (Map > Real place)	Алдымен картаны Жерге орналастырыңыз (Карта > Нақты орын)
+all	барлығы
+Only the roads of the bus lines:	Тек автобус бағыттарының жолдары:
+No bus lines in the data (an older download, or none mapped here): download OSM again	Деректерде автобус бағыттары жоқ (ескі жүктеу немесе мұнда белгіленбеген): OSM-ді қайта жүктеңіз
+The ring is wider than the roundabout: no room for its middle island	Сақина айналма жолдан кең: орталық аралға орын жоқ
+The arms are too close together round the ring: make it bigger or the corners smaller	Сақина айналасындағы кіреберістер тым жақын: сақинаны үлкейтіңіз немесе бұрыштарды кішірейтіңіз
+Roundabouts built as rings:	Сақина ретінде салынған айналма жолдар:
+By kind	Түрі бойынша
+Only where buses run	Тек автобустар жүретін жерде
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	Деректерде автобус бағыттары жоқ: OSM-ді қайта жүктеңіз (ескі жүктеулер мен қатынассыз файлдарда олар болмайды)
+every line	барлық бағыт
+lines	бағыт
+None ticked: every line	Ештеңе белгіленбеген: барлық бағыт
+Motorways, trunk, primary and secondary roads	Автомагистральдар, магистральдық, бірінші және екінші дәрежелі жолдар
+Tertiary	Үшінші дәрежелі
+Tertiary and unclassified roads	Үшінші дәрежелі және жіктелмеген жолдар
+Residential	Тұрғын көшелер
+Residential and living streets	Тұрғын көшелер мен тұрғын аймақтар
+Service	Қызметтік
+Yards, car parks' ways in, depots	Аулалар, тұраққа кіреберістер, депо
+Railways and tram tracks	Темір жолдар мен трамвай жолдары
+Laid as single splines, without switches or junctions: a start to finish by hand	Бағыттамаларсыз және қиылыстарсыз жеке сплайндар ретінде салынады: қолмен аяқтауға арналған негіз

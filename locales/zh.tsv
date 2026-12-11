@@ -5975,3 +5975,24 @@ Flip the texture left to right (mirror along U); again to put it back	将纹理�
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	将纹理上下翻转（沿 V 镜像）；再一次会还原
 Place the map on the Earth first (Map > Real place)	请先将地图放在地球上（地图 > 真实地点）
+all	全部
+Only the roads of the bus lines:	仅公交线路的道路：
+No bus lines in the data (an older download, or none mapped here): download OSM again	数据中没有公交线路（较旧的下载，或此处没有绘制）：请重新下载 OSM
+The ring is wider than the roundabout: no room for its middle island	环道比环岛还宽：没有空间放置中心岛
+The arms are too close together round the ring: make it bigger or the corners smaller	环道周围的进口道太近：请放大环岛或缩小转角
+Roundabouts built as rings:	建成环道的环岛：
+By kind	按类型
+Only where buses run	仅公交经过的道路
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	数据中没有公交线路：请重新下载 OSM（较旧的下载和没有关系的文件不包含线路）
+every line	所有线路
+lines	条线路
+None ticked: every line	未勾选：所有线路
+Motorways, trunk, primary and secondary roads	高速公路、快速路、主干道和次干道
+Tertiary	三级道路
+Tertiary and unclassified roads	三级道路和未分类道路
+Residential	住宅
+Residential and living streets	住宅道路和生活街道
+Service	服务道路
+Yards, car parks' ways in, depots	院落、停车场入口、车场
+Railways and tram tracks	铁路和有轨电车轨道
+Laid as single splines, without switches or junctions: a start to finish by hand	铺设为单独的样条，没有道岔或交叉：供手动完成的起点

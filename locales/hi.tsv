@@ -5979,3 +5979,24 @@ Flip the texture left to right (mirror along U); again to put it back	बना�
 Flip V	Flip V
 Flip the texture top to bottom (mirror along V); again to put it back	बनावट को ऊपर से नीचे पलटें (V के साथ दर्पण); फिर से करने पर वापस
 Place the map on the Earth first (Map > Real place)	पहले मानचित्र को पृथ्वी पर रखें (मानचित्र > वास्तविक स्थान)
+all	सभी
+Only the roads of the bus lines:	केवल बस लाइनों की सड़कें:
+No bus lines in the data (an older download, or none mapped here): download OSM again	डेटा में कोई बस लाइन नहीं है (पुराना डाउनलोड, या यहाँ कोई मैप नहीं की गई): OSM फिर से डाउनलोड करें
+The ring is wider than the roundabout: no room for its middle island	रिंग गोलचक्कर से चौड़ी है: बीच के द्वीप के लिए जगह नहीं
+The arms are too close together round the ring: make it bigger or the corners smaller	रिंग के चारों ओर शाखाएँ बहुत पास हैं: इसे बड़ा करें या कोने छोटे करें
+Roundabouts built as rings:	रिंग के रूप में बने गोलचक्कर:
+By kind	प्रकार के अनुसार
+Only where buses run	केवल जहाँ बसें चलती हैं
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	डेटा में कोई बस लाइन नहीं है: OSM फिर से डाउनलोड करें (पुराने डाउनलोड और बिना relations वाली फ़ाइलों में ये नहीं होतीं)
+every line	सभी लाइनें
+lines	लाइनें
+None ticked: every line	कुछ नहीं चुना: सभी लाइनें
+Motorways, trunk, primary and secondary roads	मोटरवे, ट्रंक, प्राथमिक और द्वितीयक सड़कें
+Tertiary	तृतीयक
+Tertiary and unclassified roads	तृतीयक और अवर्गीकृत सड़कें
+Residential	आवासीय
+Residential and living streets	आवासीय और लिविंग स्ट्रीट
+Service	सर्विस
+Yards, car parks' ways in, depots	आँगन, पार्किंग के रास्ते, डिपो
+Railways and tram tracks	रेलवे और ट्राम ट्रैक
+Laid as single splines, without switches or junctions: a start to finish by hand	बिना स्विच या जंक्शन के अलग-अलग स्प्लाइन के रूप में बिछाए जाते हैं: हाथ से पूरा करने के लिए एक शुरुआत
