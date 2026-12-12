@@ -24,8 +24,27 @@ use crate::lidar::surface::Surface;
 #[derive(Clone, Debug)]
 pub struct Options {
     pub roads: bool,
+    /// Which roads are made: motorways, trunk, primary and secondary roads (and their links)...
+    pub main_roads: bool,
+    /// ...tertiary and unclassified roads...
+    pub minor_roads: bool,
+    /// ...residential and living streets...
+    pub residential: bool,
+    /// ...service roads (yards, car parks' ways in, depots).
+    pub service_roads: bool,
+    /// Only the roads bus and trolleybus lines run on (the kinds above are not asked then): a
+    /// roundabout on the way is made whole.
+    pub bus_routes: bool,
+    /// The lines whose roads are made (their numbers); none: every line's.
+    pub bus_lines: Vec<String>,
+    /// Junctions of a standard shape (the arms set square or on 15° steps, the corners as
+    /// round as the roads' class wants, the roads bent onto them); off: a plate made to the
+    /// roads' ends as they lie.
+    pub junction_templates: bool,
     /// Footways and paths (not sidewalks: those are part of the roads).
     pub paths: bool,
+    /// Railways and tram tracks.
+    pub tracks: bool,
     pub buildings: bool,
     pub vegetation: bool,
     pub water: bool,
@@ -61,7 +80,16 @@ impl Default for Options {
     fn default() -> Options {
         Options {
             roads: true,
+            main_roads: true,
+            minor_roads: true,
+            residential: true,
+            // (yards and car parks' ways in: seldom wanted on a bus map, and the messiest)
+            service_roads: false,
+            bus_routes: false,
+            bus_lines: Vec::new(),
+            junction_templates: true,
             paths: true,
+            tracks: false,
             buildings: true,
             vegetation: true,
             water: true,
@@ -252,6 +280,11 @@ pub fn interpret(ev: &Evidence, opt: &Options, cat: &catalogue::Catalogue, progr
     }
     if opt.stops {
         plan.stops = stops(ev);
+        // (a tram stop without its tracks, and a stop by a road not made, would stand alone)
+        plan.stops.retain(|s| !s.tram || opt.tracks);
+        if let Some(r) = plan.roads.as_ref().filter(|_| opt.bus_routes || !(opt.main_roads && opt.minor_roads && opt.residential && opt.service_roads)) {
+            plan.stops.retain(|s| r.net.streets.iter().any(|st| st.axis.windows(2).any(|w| crate::roads::dist_to_segment(s.at, w[0], w[1]) < 25.0)));
+        }
     }
     progress.set(1000, crate::i18n::tr("Plan ready", "План готов"));
     plan
@@ -300,6 +333,8 @@ fn stops(ev: &Evidence) -> Vec<StopPlan> {
 pub struct Report {
     pub roads: usize,
     pub junctions: usize,
+    /// Of them, of a standard shape.
+    pub templates: usize,
     pub buildings: usize,
     pub made_models: usize,
     pub trees: usize,

@@ -13,6 +13,8 @@ use super::{Evidence, Options};
 pub struct JunctionPlan {
     /// Where footways cross the roads near junctions (world).
     pub crossings: Vec<DVec2>,
+    /// Where OSM maps a mini roundabout (a `highway=mini_roundabout` node) at a junction (world).
+    pub minis: Vec<DVec2>,
 }
 
 /// How far from a junction's node OSM's crossing nodes are taken to be its own (m): they stand
@@ -26,6 +28,14 @@ pub fn plan(ev: &Evidence, opt: &Options, roads: &RoadPlan) -> JunctionPlan {
     let deg: Vec<usize> = (0..net.nodes.len()).map(|n| net.degree(n)).collect();
     let junctions: Vec<usize> = (0..net.nodes.len()).filter(|n| deg[*n] >= 3).collect();
     let nearest = |p: DVec2| junctions.iter().map(|n| (*n, (net.nodes[*n] - p).length())).filter(|(_, d)| *d < REACH).min_by(|a, b| a.1.total_cmp(&b.1)).map(|(n, _)| n);
+    for p in &ev.osm.points {
+        if p.tag("highway") == "mini_roundabout" {
+            let q = ev.world(p.at);
+            if let Some(n) = junctions.iter().find(|n| (net.nodes[**n] - q).length() < 3.0) {
+                out.minis.push(net.nodes[*n]);
+            }
+        }
+    }
     if opt.crossings {
         let mut pts: Vec<DVec2> = net.crossings.iter().map(|c| c.1).collect();
         for p in &ev.osm.points {

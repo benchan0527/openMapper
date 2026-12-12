@@ -148,6 +148,7 @@ impl MapgenUi {
             // 2. what to make, grouped by what a mapper thinks of
             ui.strong(tr("What to make", "Что строить"));
             let has_lidar = lidar.exists();
+            let lines: Vec<String> = self.osm.as_ref().map(|d| d.line_numbers()).unwrap_or_default();
             let o = &mut self.opt;
             let before = format!("{o:?}");
             egui::Grid::new("mapgen what").num_columns(2).spacing([18.0, 6.0]).striped(false).show(ui, |ui| {
@@ -156,8 +157,53 @@ impl MapgenUi {
                 ui.vertical(|ui| {
                     ui.checkbox(&mut o.roads, tr("Roads and junctions", "Дороги и перекрёстки"));
                     ui.add_enabled_ui(o.roads, |ui| {
+                        // which roads: by their kind, or the ones the buses run on
+                        ui.horizontal(|ui| {
+                            ui.radio_value(&mut o.bus_routes, false, tr("By kind", "По видам"));
+                            ui.radio_value(&mut o.bus_routes, true, tr("Only where buses run", "Только где ходят автобусы")).on_hover_text(tr(
+                                "The roads OSM's bus and trolleybus lines run along, with the roundabouts on their way; side streets are left out",
+                                "Дороги, по которым идут автобусные и троллейбусные маршруты OSM, с кольцами на их пути; боковые улицы не строятся",
+                            ));
+                        });
+                        if o.bus_routes {
+                            if lines.is_empty() {
+                                ui.weak(tr("The data has no bus lines: download OSM again (older downloads and files without relations hold none)", "В данных нет автобусных маршрутов: скачайте OSM заново (в старых загрузках и файлах без отношений их нет)"));
+                            } else {
+                                let shown = if o.bus_lines.is_empty() { tr("every line", "все маршруты").to_string() } else { o.bus_lines.join(", ") };
+                                egui::CollapsingHeader::new(format!("{} {} ({shown})", lines.len(), tr("lines", "маршрутов"))).id_salt("mapgen lines").show(ui, |ui| {
+                                    ui.horizontal(|ui| {
+                                        if ui.small_button(tr("All", "Все")).clicked() {
+                                            o.bus_lines.clear();
+                                        }
+                                        ui.weak(tr("None ticked: every line", "Ничего не отмечено — все маршруты"));
+                                    });
+                                    egui::ScrollArea::vertical().max_height(140.0).show(ui, |ui| {
+                                        ui.horizontal_wrapped(|ui| {
+                                            for l in &lines {
+                                                let mut on = o.bus_lines.iter().any(|x| x == l);
+                                                if ui.checkbox(&mut on, l).changed() {
+                                                    if on {
+                                                        o.bus_lines.push(l.clone());
+                                                    } else {
+                                                        o.bus_lines.retain(|x| x != l);
+                                                    }
+                                                }
+                                            }
+                                        });
+                                    });
+                                });
+                            }
+                        } else {
+                            ui.horizontal_wrapped(|ui| {
+                                ui.checkbox(&mut o.main_roads, tr("Main", "Главные")).on_hover_text(tr("Motorways, trunk, primary and secondary roads", "Магистрали, первичные и вторичные дороги"));
+                                ui.checkbox(&mut o.minor_roads, tr("Tertiary", "Третичные")).on_hover_text(tr("Tertiary and unclassified roads", "Третичные и неклассифицированные дороги"));
+                                ui.checkbox(&mut o.residential, tr("Residential", "Жилые улицы")).on_hover_text(tr("Residential and living streets", "Жилые улицы и жилые зоны"));
+                                ui.checkbox(&mut o.service_roads, tr("Service", "Служебные")).on_hover_text(tr("Yards, car parks' ways in, depots", "Дворы, въезды на парковки, депо"));
+                            });
+                        }
                         ui.checkbox(&mut o.paths, tr("Footpaths and cycleways", "Пешеходные и велодорожки"));
                         ui.checkbox(&mut o.crossings, tr("Zebra crossings at junctions", "Пешеходные переходы на перекрёстках"));
+                        ui.checkbox(&mut o.tracks, tr("Railways and tram tracks", "Железные дороги и трамвайные пути")).on_hover_text(tr("Laid as single splines, without switches or junctions: a start to finish by hand", "Кладутся отдельными сплайнами, без стрелок и узлов: заготовка для ручной доводки"));
                     });
                 });
                 ui.end_row();

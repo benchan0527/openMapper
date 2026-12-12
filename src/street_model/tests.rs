@@ -50,6 +50,27 @@ fn two_one_way_ways_make_one_divided_street_and_sidewalks_are_absorbed() {
     assert_eq!(net.crossings.len(), 1);
 }
 
+#[test]
+fn a_divided_road_whose_cross_streets_are_left_out_is_paired_between_where_they_met_and_made_one() {
+    // (the carriageways end far apart: whole, they are no pair)
+    let uneven = vec![
+        way(1, &[("highway", "primary"), ("oneway", "yes")], &[(0.0, 0.0), (100.0, 0.0), (300.0, 0.0)], &[1, 2, 3]),
+        way(2, &[("highway", "primary"), ("oneway", "yes")], &[(200.0, 12.0), (100.0, 12.0), (0.0, 12.0)], &[4, 5, 6]),
+    ];
+    assert!(network(&uneven).streets.iter().all(|s| s.median == 0.0));
+    let cut: HashSet<i64> = [2, 5].into_iter().collect();
+    let net = network_cut(&uneven, &cut);
+    assert!(net.streets.iter().any(|s| s.median > 10.0 && s.axis.iter().all(|p| p.x <= 100.5)), "{:?}", net.streets);
+    // (ending across: paired piece by piece, and the pieces made one street again)
+    let even = vec![
+        way(1, &[("highway", "primary"), ("oneway", "yes")], &[(0.0, 0.0), (100.0, 0.0), (200.0, 0.0)], &[1, 2, 3]),
+        way(2, &[("highway", "primary"), ("oneway", "yes")], &[(200.0, 12.0), (100.0, 12.0), (0.0, 12.0)], &[4, 5, 6]),
+    ];
+    let net = network_cut(&even, &cut);
+    assert_eq!(net.streets.len(), 1, "{:?}", net.streets);
+    assert!((net.streets[0].median - 12.0).abs() < 0.5);
+}
+
 /// A divided main road, its eastbound carriageway joined by a slip road from the south at
 /// x = 200 (and its westbound one not).
 fn merge_ways() -> Vec<RawWay> {
@@ -234,13 +255,15 @@ fn settled_paths_bend_through_two_way_nodes_and_stop_at_the_corridor() {
     net.settle_paths();
     assert_eq!(net.path_edges.len(), 1, "one path through the two-way node: {:?}", net.path_edges);
     let c = net.corridor(0);
+    let kerb = net.streets[0].width * 0.5;
     let (pts, _) = &net.path_edges[0];
+    // onto the sidewalk by 1.5 m at the most, never onto the carriageway
     for p in pts {
-        assert!(p.y.abs() >= c - 0.1, "inside the corridor ({c}): {p:?}");
+        assert!(p.y.abs() >= c - 1.6 && p.y.abs() > kerb + 0.5, "too far in ({c}, kerb {kerb}): {p:?}");
     }
-    // it reaches the corridor's edge (the sidewalk), not stopping short
+    // it reaches the sidewalk, not stopping short
     let lowest = pts.iter().map(|p| p.y).fold(f64::MAX, f64::min);
-    assert!(lowest - c < 0.2, "{lowest} vs {c}");
+    assert!(lowest < c - 1.0, "{lowest} vs {c}");
     // fitted, it runs smoothly through the corner
     let segs = fit_g1(pts, 3);
     assert!(max_break(&segs) < 0.02 && max_gap(&segs) < 0.01, "{segs:?}");

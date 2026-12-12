@@ -67,6 +67,23 @@ pub fn radius_at(half_widths: &[f64], angle: f64) -> f64 {
     base.max((hw + 2.5) / half.tan()).min(base * 3.0)
 }
 
+/// Room a junction needs, corner by corner: `pairs` are two arms and the angle between their
+/// headings (degrees, 0..180). A narrow corner asks for its own two roads' room only, as
+/// `radius_at` does for one; the widest road elsewhere in the junction asks for no more than
+/// `radius`.
+pub fn radius_of_corners(half_widths: &[f64], pairs: &[(usize, usize, f64)]) -> f64 {
+    let base = radius(half_widths);
+    pairs
+        .iter()
+        .map(|&(i, j, angle)| {
+            let hw = half_widths[i].max(half_widths[j]).max(3.0);
+            let half = (angle.abs().min(180.0).max(20.0) * 0.5).to_radians();
+            (hw + 2.5) / half.tan()
+        })
+        .fold(base, f64::max)
+        .min(base * 3.0)
+}
+
 /// The arms' geometry: where each ends, which way it goes in, its half width and lanes.
 fn arm_ends(doc: &Document, assets: &mut Assets, arms: &[Arm]) -> Option<(Vec<(DVec3, f64, f64, String)>, Vec<LaneEnd>)> {
     let mut ends = Vec::new();

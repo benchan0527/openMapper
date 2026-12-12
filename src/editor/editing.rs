@@ -1260,7 +1260,8 @@ fn load_spline_paths(file: &str) -> Option<Vec<omsi_scenery::PathDef>> {
 fn connector_path(paths: &[omsi_scenery::PathDef], mirror: f64, kind: i32) -> Option<(f64, f64, i32)> {
     let pick = |dir: i32| paths.iter().find(|p| p.kind == kind && p.direction == dir);
     let p = pick(0).or_else(|| pick(2)).or_else(|| pick(1))?;
-    Some((p.start[0] as f64 * mirror, p.start[2] as f64, p.direction))
+    let dir = if mirror < 0.0 && p.direction != 2 { 1 - p.direction } else { p.direction };
+    Some((p.start[0] as f64 * mirror, p.start[2] as f64, dir))
 }
 
 fn path_end(pos: DVec3, heading: f64, slope: f64) -> crate::complete::End {
@@ -1348,7 +1349,7 @@ fn offset_centerline(segs: &[Seg], x: f64) -> Option<Vec<Seg>> {
             continue;
         }
         let radius = s.radius + x;
-        if radius.abs() < 1.0 {
+        if radius.abs() < 1.0 || radius.signum() != s.radius.signum() {
             return None;
         }
         out.push(Seg { start, heading: s.heading, length: s.length * radius / s.radius, radius });

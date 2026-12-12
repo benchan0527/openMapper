@@ -34,6 +34,28 @@ pub struct Point {
     pub at: LatLon,
 }
 
+/// A bus or trolleybus line's way through the place (one relation: one direction or variant of a
+/// line): the ways it runs along.
+#[derive(Clone, Debug, Default)]
+pub struct Route {
+    pub id: i64,
+    /// `ref`, else the name.
+    pub number: String,
+    pub name: String,
+    pub ways: Vec<i64>,
+}
+
+/// The kinds of `route` relation that are bus lines.
+fn is_bus_route(tags: &HashMap<String, String>) -> bool {
+    matches!(tags.get("route").map(String::as_str), Some("bus" | "trolleybus" | "minibus"))
+}
+
+fn route_of(id: i64, tags: &HashMap<String, String>, ways: Vec<i64>) -> Route {
+    let t = |k: &str| tags.get(k).map(|v| v.trim().to_string()).unwrap_or_default();
+    let number = if t("ref").is_empty() { t("name") } else { t("ref") };
+    Route { id, number, name: t("name"), ways }
+}
+
 /// What a place holds in OpenStreetMap.
 #[derive(Clone, Debug, Default)]
 pub struct OsmData {
@@ -43,6 +65,24 @@ pub struct OsmData {
     /// Areas: buildings, landuse, natural, leisure, water, car parks.
     pub areas: Vec<Area>,
     pub points: Vec<Point>,
+    /// Bus and trolleybus lines (an older download has none).
+    pub routes: Vec<Route>,
+}
+
+impl OsmData {
+    /// The lines' numbers, each once, in order.
+    pub fn line_numbers(&self) -> Vec<String> {
+        let mut n: Vec<String> = self.routes.iter().map(|r| r.number.clone()).filter(|n| !n.is_empty()).collect();
+        n.sort_by(|a, b| natural(a).cmp(&natural(b)).then(a.cmp(b)));
+        n.dedup();
+        n
+    }
+}
+
+/// A line number's sort key: its leading digits as a number (so 2 comes before 10).
+fn natural(s: &str) -> (u64, String) {
+    let d: String = s.chars().skip_while(|c| !c.is_ascii_digit()).take_while(|c| c.is_ascii_digit()).collect();
+    (d.parse().unwrap_or(u64::MAX), s.to_string())
 }
 
 impl Way {
@@ -117,7 +157,7 @@ pub fn query(b: [f64; 4]) -> String {
         "node[\"highway\"=\"bus_stop\"]",
         "node[\"public_transport\"=\"platform\"]",
         "node[\"railway\"=\"tram_stop\"]",
-        "node[\"highway\"~\"^(street_lamp|traffic_signals|crossing)$\"]",
+        "node[\"highway\"~\"^(street_lamp|traffic_signals|crossing|mini_roundabout)$\"]",
         "node[\"amenity\"~\"^(bench|waste_basket|post_box|bicycle_parking)$\"]",
         "node[\"leisure\"=\"picnic_table\"]",
         "node[\"emergency\"=\"fire_hydrant\"]",
@@ -128,6 +168,8 @@ pub fn query(b: [f64; 4]) -> String {
         q.push(';');
     }
     q.push_str(");out geom;");
+    // the bus lines, their members only (their ways' geometry is in the answer already)
+    q.push_str(&format!("rel[\"route\"~\"^(bus|trolleybus|minibus)$\"]{bb};out body;"));
     q
 }
 
@@ -160,6 +202,11 @@ pub fn parse_json(body: &str) -> Result<OsmData, String> {
             }
             Some("relation") => {
                 let tags = tags_of(e);
+                if is_bus_route(&tags) {
+                    let ways = e.get("members").and_then(|m| m.as_array()).into_iter().flatten().filter(|m| m.get("type").and_then(|t| t.as_str()) == Some("way")).filter_map(|m| m.get("ref")?.as_i64()).collect();
+                    out.routes.push(route_of(id, &tags, ways));
+                    continue;
+                }
                 let members: Vec<(String, Vec<LatLon>)> = e
                     .get("members")
                     .and_then(|m| m.as_array())
@@ -207,12 +254,18 @@ pub fn parse_xml(text: &str) -> Result<OsmData, String> {
     }
     for r in root.children().filter(|c| c.has_tag_name("relation")) {
         let id = r.attribute("id").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+        let tags = tags_of(r);
+        if is_bus_route(&tags) {
+            let ways = r.children().filter(|c| c.has_tag_name("member") && c.attribute("type") == Some("way")).filter_map(|c| c.attribute("ref")?.parse().ok()).collect();
+            out.routes.push(route_of(id, &tags, ways));
+            continue;
+        }
         let members: Vec<(String, Vec<LatLon>)> = r
             .children()
             .filter(|c| c.has_tag_name("member") && c.attribute("type") == Some("way"))
             .filter_map(|c| Some((c.attribute("role").unwrap_or("").to_string(), way_pts.get(&c.attribute("ref")?.parse::<i64>().ok()?)?.clone())))
             .collect();
-        add_relation(&mut out, id, tags_of(r), members);
+        add_relation(&mut out, id, tags, members);
     }
     Ok(out)
 }
@@ -313,6 +366,28 @@ mod tests {
         assert_eq!(forest.outer.len(), 1);
         assert_eq!(forest.outer[0].len(), 4, "three pieces joined into one ring");
         assert_eq!(forest.inner.len(), 1);
+    }
+
+    #[test]
+    fn bus_lines_are_read_with_their_ways_from_either_file() {
+        let body = r#"{"elements":[
+            {"type":"relation","id":30,"tags":{"type":"route","route":"bus","ref":"10","name":"Bus 10: A => B"},"members":[{"type":"node","ref":1,"role":"stop"},{"type":"way","ref":5,"role":""},{"type":"way","ref":6,"role":""}]},
+            {"type":"relation","id":31,"tags":{"type":"route","route":"trolleybus","ref":"2"},"members":[{"type":"way","ref":7,"role":""}]},
+            {"type":"relation","id":32,"tags":{"type":"route","route":"bus","ref":"10","name":"Bus 10: B => A"},"members":[{"type":"way","ref":6,"role":""}]},
+            {"type":"relation","id":33,"tags":{"type":"route","route":"bicycle","ref":"R1"},"members":[{"type":"way","ref":8,"role":""}]}
+        ]}"#;
+        let d = parse_json(body).unwrap();
+        assert_eq!(d.routes.len(), 3, "the bicycle route is no bus line");
+        assert_eq!(d.routes[0].ways, vec![5, 6]);
+        assert_eq!(d.line_numbers(), vec!["2".to_string(), "10".to_string()], "each once, 2 before 10");
+        let text = r#"<?xml version="1.0"?><osm version="0.6">
+            <node id="1" lat="50" lon="8"/><node id="2" lat="50.001" lon="8"/>
+            <way id="5"><nd ref="1"/><nd ref="2"/><tag k="highway" v="primary"/></way>
+            <relation id="40"><member type="way" ref="5" role=""/><member type="node" ref="1" role="platform"/><tag k="type" v="route"/><tag k="route" v="bus"/><tag k="name" v="Night line"/></relation>
+        </osm>"#;
+        let d = parse_xml(text).unwrap();
+        assert_eq!(d.routes.len(), 1);
+        assert_eq!((d.routes[0].number.as_str(), d.routes[0].ways.clone()), ("Night line", vec![5]), "no ref: the name");
     }
 
     #[test]

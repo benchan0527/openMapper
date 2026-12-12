@@ -26,11 +26,12 @@ impl Server {
         let clip = doc.tiles.keys().fold((DVec2::splat(f64::MAX), DVec2::splat(f64::MIN)), |(a, b), k| (a.min(tile_origin(*k)), b.max(tile_origin(*k) + DVec2::splat(tile_size()))));
         let dir = doc.dir.clone();
         let mut opt = crate::mapgen::Options::default();
-        for (k, v) in [("roads", &mut opt.roads), ("paths", &mut opt.paths), ("buildings", &mut opt.buildings), ("vegetation", &mut opt.vegetation), ("water", &mut opt.water), ("stops", &mut opt.stops), ("terrain", &mut opt.terrain), ("make_buildings", &mut opt.make_buildings), ("crossings", &mut opt.crossings), ("lamps", &mut opt.lamps), ("street_trees", &mut opt.street_trees), ("furniture", &mut opt.furniture), ("barriers", &mut opt.barriers), ("ground", &mut opt.ground)] {
+        for (k, v) in [("roads", &mut opt.roads), ("main_roads", &mut opt.main_roads), ("minor_roads", &mut opt.minor_roads), ("residential", &mut opt.residential), ("service_roads", &mut opt.service_roads), ("bus_routes", &mut opt.bus_routes), ("junction_templates", &mut opt.junction_templates), ("tracks", &mut opt.tracks), ("paths", &mut opt.paths), ("buildings", &mut opt.buildings), ("vegetation", &mut opt.vegetation), ("water", &mut opt.water), ("stops", &mut opt.stops), ("terrain", &mut opt.terrain), ("make_buildings", &mut opt.make_buildings), ("crossings", &mut opt.crossings), ("lamps", &mut opt.lamps), ("street_trees", &mut opt.street_trees), ("furniture", &mut opt.furniture), ("barriers", &mut opt.barriers), ("ground", &mut opt.ground)] {
             if let Some(b) = a.bool(k) {
                 *v = b;
             }
         }
+        opt.bus_lines = a.strings("bus_lines");
         // the catalogue, read as the window reads it
         let mut reader = crate::mapgen::catalogue::Reader::default();
         reader.start(&self.lib, &self.roots.omsi);
@@ -55,7 +56,7 @@ impl Server {
             "plan": plan.summary(),
             "notes": plan.notes,
             "catalogue": { "buildings": cat.buildings.len(), "trees": cat.trees.len(), "asphalt": cat.asphalt.as_ref().map(|p| p.display().to_string()), "tram_track": cat.tram_track, "rail_track": cat.rail_track },
-            "laid": { "roads": rep.roads, "junctions": rep.junctions, "buildings": rep.buildings, "made_models": rep.made_models, "trees": rep.trees, "props": rep.props, "barriers": rep.barriers, "ground_texels": rep.painted, "water": rep.water, "stops": rep.stops, "tracks": rep.tracks },
+            "laid": { "roads": rep.roads, "junctions": rep.junctions, "standard_junctions": rep.templates, "buildings": rep.buildings, "made_models": rep.made_models, "trees": rep.trees, "props": rep.props, "barriers": rep.barriers, "ground_texels": rep.painted, "water": rep.water, "stops": rep.stops, "tracks": rep.tracks },
             "problems": rep.problems,
             "seconds": { "plan": planned, "all": t0.elapsed().as_secs_f64() },
         }))

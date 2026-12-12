@@ -57,6 +57,28 @@ const NOT_BUILDING: &[&str] = &["tree", "baum", "busstop", "haltestelle", "sign"
 const CONIFER: &[&str] = &["fir", "pine", "spruce", "conifer", "tanne", "kiefer", "fichte", "larch", "laerche", "lärche", "cedar", "cypress", "ель", "сосн", "pinus", "picea", "abies"];
 const BUSH: &[&str] = &["bush", "busch", "strauch", "shrub", "hedge", "hecke", "куст"];
 
+/// Words in a file's name that make it no tree whatever folder it lies in (a folder named
+/// for a wood holds its houses too; "Baumarkt" has "baum" in it).
+const NOT_TREE: &[&str] = &[
+    "haus", "house", "markt", "market", "shop", "laden", "station", "sign", "schild", "kiosk", "garage", "halle", "zaun", "fence", "lamp", "laterne", "bench", "bank", "wall", "mauer", "kuebel", "kübel", "planter", "pot_", "topf", "dach", "roof", "build", "gebaeude", "gebäude", "дом", "здан", "забор",
+    // (an arbor is a garden plot with its shed and hedges, a "Laube"; a six-pack is six of them)
+    "arbor_", "arbors", "laube", "garten", "garden", "allotment", "sixpack", "parzelle", "дача", "сад_",
+];
+
+/// Whether a model taken for a tree by its name is one: a `[tree]` billboard is; a mesh is when
+/// its file's own name has no word of something else in it, and it is not a block wider than
+/// it is tall (a house in a folder of trees).
+fn plant_shaped(rel: &str, billboard: bool, (w, d, h): (f64, f64, f64)) -> bool {
+    if billboard {
+        return true;
+    }
+    let file = rel.rsplit(['\\', '/']).next().unwrap_or(rel);
+    if has(file, NOT_TREE) {
+        return false;
+    }
+    !(h >= 4.0 && w.max(d) > h * 1.15)
+}
+
 fn has(name: &str, words: &[&str]) -> bool {
     let l = name.to_lowercase();
     words.iter().any(|w| l.contains(w))
@@ -67,17 +89,28 @@ pub fn candidates(lib: &Library) -> (Vec<String>, Vec<String>) {
     let mut b = Vec::new();
     let mut t = Vec::new();
     // (openMapper's own objects are not a catalogue: buildings it made for other maps, junctions)
-    for a in lib.assets.iter().filter(|a| a.kind == Kind::Object && !a.rel.to_ascii_lowercase().starts_with("sceneryobjects\\openmapper\\")) {
+    // (nor the copies it scaled for them, `name_scaled_…`: one kind many times over, they would
+    // crowd the others out of the few hundred kept)
+    for a in lib.assets.iter().filter(|a| a.kind == Kind::Object && !a.rel.to_ascii_lowercase().starts_with("sceneryobjects\\openmapper\\") && !a.rel.to_ascii_lowercase().contains("_scaled_")) {
         if a.category == Category::Trees || (has(&a.rel, &["tree", "baum", "plant", "дерев", "bush", "busch", "strauch"]) && a.category == Category::Objects) {
             t.push(a.rel.clone());
         } else if a.category == Category::Objects && has(&format!("{} {}", a.dir, a.name), BUILDING_WORDS) && !has(&a.rel, NOT_BUILDING) {
             b.push(a.rel.clone());
         }
     }
-    // (a huge installation: the generator keeps to a few hundred of each)
-    b.truncate(600);
-    t.truncate(200);
-    (b, t)
+    // (a huge installation: the generator keeps to a few hundred of each, taken evenly through
+    // the folders, not the first folders' only)
+    (spread(b, 600), spread(t, 200))
+}
+
+/// At most `n` of `v`, sorted, taken evenly through it.
+fn spread(mut v: Vec<String>, n: usize) -> Vec<String> {
+    v.sort_unstable();
+    if v.len() <= n {
+        return v;
+    }
+    let len = v.len();
+    (0..n).map(|k| v[k * len / n].clone()).collect()
 }
 
 /// Reads the catalogue a frame at a time (the models load on the assets' threads).
@@ -143,7 +176,8 @@ impl Reader {
         self.trees.retain(|rel| match assets.object(rel) {
             Some(m) => {
                 let h = m.tree.as_ref().map(|t| t.2 as f64).unwrap_or((m.hi.z - m.lo.z) as f64);
-                if (m.tree.is_some() || m.is_tree) && h > 0.3 {
+                let (w, d) = ((m.hi.x - m.lo.x) as f64, (m.hi.y - m.lo.y) as f64);
+                if (m.tree.is_some() || m.is_tree) && h > 0.3 && plant_shaped(rel, m.tree.is_some(), (w, d, h)) {
                     cat.trees.push(TreeModel { rel: rel.clone(), height: h, conifer: has(rel, CONIFER), bush: has(rel, BUSH) || h < 2.5 });
                 }
                 false
@@ -164,6 +198,10 @@ impl Reader {
             // (the same order every time, whatever order they loaded in: the same plan)
             cat.buildings.sort_by(|a, b| a.rel.cmp(&b.rel));
             cat.trees.sort_by(|a, b| a.rel.cmp(&b.rel));
+            // (one model copied into many folders is one kind of tree: counted once, so the
+            // choice among kinds is not one kind many times over)
+            let mut seen = std::collections::HashSet::new();
+            cat.trees.retain(|t| seen.insert(t.rel.rsplit(['\\', '/']).next().unwrap_or(&t.rel).to_lowercase()));
             cat.props.sort();
             return true;
         }
@@ -240,10 +278,18 @@ impl Catalogue {
             if v.is_empty() { self.trees.iter().filter(|t| t.bush == bush).collect() } else { v }
         };
         let pool = if pool.is_empty() { self.trees.iter().collect() } else { pool };
+        // (any of those that can be scaled to the height asked without looking stretched: up
+        // to half again or two thirds of it, the nearer the likelier; so a wood is of many kinds,
+        // not of the one model nearest each height)
         let err = |t: &TreeModel| (t.height.max(0.1) / height.max(0.1)).ln().abs();
         let best = pool.iter().map(|t| err(t)).fold(f64::MAX, f64::min);
-        let near: Vec<&&TreeModel> = pool.iter().filter(|t| err(t) <= best + 0.15).collect();
-        let t = *near.get(((pick * near.len() as f64) as usize).min(near.len().saturating_sub(1)))?;
+        let near: Vec<(&&TreeModel, f64)> = pool.iter().filter(|t| err(t) <= (best + 0.15).max(0.45)).map(|t| (t, 1.0 / (0.15 + err(t)))).collect();
+        let total: f64 = near.iter().map(|x| x.1).sum();
+        let mut at = pick.clamp(0.0, 0.999_999) * total;
+        let t = near.iter().find(|x| {
+            at -= x.1;
+            at < 0.0
+        }).or(near.last())?.0;
         let scale = (height / t.height.max(0.1)).clamp(0.6, 1.6);
         Some((t, scale))
     }
@@ -252,6 +298,21 @@ impl Catalogue {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_big_library_is_kept_to_a_few_taken_evenly() {
+        let v: Vec<String> = (0..1000).map(|k| format!("{k:04}")).collect();
+        let got = spread(v, 200);
+        assert_eq!(got.len(), 200);
+        assert_eq!((got[0].as_str(), got[199].as_str()), ("0000", "0995"));
+    }
+
+    #[test]
+    fn a_garden_plot_or_a_house_is_no_tree() {
+        assert!(!plant_shaped("Sceneryobjects\\Trees_MC\\arbor_1.sco", false, (8.0, 9.0, 8.0)));
+        assert!(!plant_shaped("Sceneryobjects\\X\\Gartenhaus.sco", false, (3.0, 3.0, 3.0)));
+        assert!(plant_shaped("Sceneryobjects\\Trees_MC\\tree_medium_01.sco", false, (6.0, 6.0, 9.0)));
+    }
 
     #[test]
     fn trees_are_chosen_by_height_and_kind() {

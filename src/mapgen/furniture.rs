@@ -277,8 +277,9 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, roads: Option<&RoadPl
                     if props.iter().any(|p| p.kind == Prop::Lamp && (p.at - at).length() < 4.0) {
                         continue;
                     }
-                    let h = 9.0 + chance(id, opt.seed, 43) * 6.0;
-                    let Some((m, scale)) = cat.tree_for(h, Some(false), false, chance(id, opt.seed, 44)) else { continue };
+                    // (a street's trees one kind, planted together: about one height)
+                    let h = (9.0 + chance(si as i64, opt.seed, 43) * 6.0) * (0.92 + 0.16 * chance(id, opt.seed, 46));
+                    let Some((m, scale)) = cat.tree_for(h, Some(false), false, (chance(si as i64, opt.seed, 44) + 0.03 * chance(id, opt.seed, 44)).fract()) else { continue };
                     trees.push(TreePlan { at, rel: m.rel.clone(), scale, heading: chance(id, opt.seed, 45) * 360.0 });
                 }
             }
