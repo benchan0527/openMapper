@@ -7,11 +7,22 @@ version from this file.
 ## Unreleased
 
 ### Fixed
+- **A corner's mitre is no longer cut short at 4**: the skew openMapper puts on two splines that
+  meet is the tangent of half the turn, and it stopped at 4 - a joint of about 152°. Turning a
+  road past that angle left the two profiles unmited, so one side stuck out. It now goes on to
+  32, the slant the game itself draws (`omsi_geometry::skewed_point`), which is a cut just short
+  of 88°, and stops there.
 - **A spline's skew is no longer limited to ±4**, and no longer rewritten just by being shown: the
   field clamps what it displays to its range, so opening the panel on a spline whose skew lay
   beyond it - a white line on a diagonal crossing, which real maps carry up to 70 - saved the
   clamped value back as an edit. Omsi.exe's own field takes any slant, so the range is gone.
   (The game draws a slant of more than 32 as 32, and so does the editor.)
+- **A placement's rotation is no longer limited or normalised just by being shown**: the panel
+  held the three angles between -360° and 720° and wrapped the heading into 0..360°, and the
+  field clamps what it displays - so selecting an object whose bank was 930° (the Hong Kong bus
+  stop flags) or whose heading was 706° saved the clamped value back as an edit, turning it. Any
+  angle is now kept as the map wrote it and as it is typed, as Omsi.exe keeps it; the game
+  itself wraps a heading when it draws it.
 
 ## 0.3.12 - 2026-12-10
 

@@ -201,9 +201,13 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                         let r = o.rot;
                         let mut v = [r[1], r[2], r[0]];
                         ui.vertical(|ui| {
-                            let ch = crate::ui_xform::xyz(ui, &mut v, ed.rot_drag, "°", 2, Some((-360.0, 720.0)), [tr("Tilt forward (pitch)", "Наклон вперёд (тангаж)"), tr("Bank to the side (roll)", "Крен вбок"), tr("Heading", "Направление (курс)")]);
+                            // (no range, and the heading kept as typed: Omsi.exe's own fields
+                            // take any angle, and a map holds what it holds - a range here
+                            // rewrote a placement's bank of 930° to 720° and its heading of
+                            // 706° to 346° as soon as the panel showed them)
+                            let ch = crate::ui_xform::xyz(ui, &mut v, ed.rot_drag, "°", 2, None, [tr("Tilt forward (pitch)", "Наклон вперёд (тангаж)"), tr("Bank to the side (roll)", "Крен вбок"), tr("Heading", "Направление (курс)")]);
                             if ch.iter().any(|c| *c) {
-                                new_rot = Some([v[2].rem_euclid(360.0), v[0], v[1]]);
+                                new_rot = Some([v[2], v[0], v[1]]);
                             }
                             ui.horizontal(|ui| {
                                 if icons::small(ui, Icon::Road, tr("Turn it the way the nearest road runs beside it", "Повернуть по ходу ближайшей дороги рядом")).clicked() {
@@ -216,7 +220,7 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                                     lean_surface = true;
                                 }
                                 if (r[1] != 0.0 || r[2] != 0.0) && icons::small(ui, Icon::Restart, tr("Stand it upright again", "Поставить ровно")).clicked() {
-                                    new_rot = Some([r[0].rem_euclid(360.0), 0.0, 0.0]);
+                                    new_rot = Some([r[0], 0.0, 0.0]);
                                 }
                             });
                         });
