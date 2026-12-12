@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## Unreleased
+
+### Fixed
+- **A spline's skew is no longer limited to ±4**, and no longer rewritten just by being shown: the
+  field clamps what it displays to its range, so opening the panel on a spline whose skew lay
+  beyond it - a white line on a diagonal crossing, which real maps carry up to 70 - saved the
+  clamped value back as an edit. Omsi.exe's own field takes any slant, so the range is gone.
+  (The game draws a slant of more than 32 as 32, and so does the editor.)
+
 ## 0.3.12 - 2026-12-10
 
 ### Added

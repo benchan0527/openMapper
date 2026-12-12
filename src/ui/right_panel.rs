@@ -492,8 +492,11 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                     let mut mode = s.terrain_align.map(|v| v as u8).unwrap_or(s.terrain_align_flag as u8);
                     prop_row(ui, tr("Skew", "Скос"), |ui| {
                         ui.horizontal(|ui| {
-                            let a = ui.add(egui::DragValue::new(&mut skew.0).speed(0.01).range(-4.0..=4.0).max_decimals(3)).on_hover_text(tr("The start cut on a slant: 1 is 45° (two fences meeting at a corner: 1 and -1)", "Скошенный срез в начале: 1: это 45° (два забора в углу: 1 и -1)"));
-                            let b = ui.add(egui::DragValue::new(&mut skew.1).speed(0.01).range(-4.0..=4.0).max_decimals(3)).on_hover_text(tr("The end cut on a slant", "Скошенный срез в конце"));
+                            // (no range: Omsi.exe's own field takes any slant, and a map holds
+                            // what it holds - a clamp here rewrote the values of a real map's
+                            // white lines, which reach 70, as soon as the panel showed them)
+                            let a = ui.add(egui::DragValue::new(&mut skew.0).speed(0.01).max_decimals(3)).on_hover_text(tr("The start cut on a slant: 1 is 45° (two fences meeting at a corner: 1 and -1)", "Скошенный срез в начале: 1: это 45° (два забора в углу: 1 и -1)"));
+                            let b = ui.add(egui::DragValue::new(&mut skew.1).speed(0.01).max_decimals(3)).on_hover_text(tr("The end cut on a slant", "Скошенный срез в конце"));
                             if a.changed() || b.changed() {
                                 spline_extra = Some((skew.0, skew.1, mode));
                             }
